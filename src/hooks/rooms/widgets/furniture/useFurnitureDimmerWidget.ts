@@ -1,11 +1,4 @@
-import {
-    GetSessionDataManager,
-    RoomControllerLevel,
-    RoomEngineDimmerStateEvent,
-    RoomEngineTriggerWidgetEvent,
-    RoomId,
-    RoomSessionDimmerPresetsEvent
-} from '@octane/renderer';
+import { RoomControllerLevel, RoomEngineDimmerStateEvent, RoomEngineTriggerWidgetEvent, RoomId, RoomSessionDimmerPresetsEvent } from '@octane/renderer';
 import { useEffect, useState } from 'react';
 import { DimmerFurnitureWidgetPresetItem, FurnitureDimmerUtilities, IsAnyRoomController, IsPlayTestRestricted } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
@@ -82,7 +75,7 @@ const useFurnitureDimmerWidgetState = () => {
         FurnitureDimmerUtilities.savePreset(preset.id, selectedEffectId, selectedColor, selectedBrightness, true, selectedKeepLights);
     };
 
-    useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_DIMMER, (event) => {
+    useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_DIMMER, () => {
         if (!canOpenWidget()) return;
 
         roomSession.requestMoodlightSettings();

@@ -132,8 +132,12 @@ afterEach(() => {
         useHandheldStore.setState({ layout: DESKTOP_LAYOUT });
         useNavigatorRoomInfoPopupStore.getState().hide();
     });
-    Object.values(spies).forEach((spy) => spy.mockClear());
-    Object.values(handlers).forEach((spy) => spy.mockClear());
+    Object.values(spies).forEach((spy) => {
+        spy.mockClear();
+    });
+    Object.values(handlers).forEach((spy) => {
+        spy.mockClear();
+    });
 });
 
 describe('HandheldNavigatorView', () => {

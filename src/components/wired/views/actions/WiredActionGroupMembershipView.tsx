@@ -20,7 +20,7 @@ const ROW_FALLBACKS: Record<string, string> = {
  * Official wf_act_invite_group (65) and wf_act_remove_group (66), AIR GroupMembershipAction: one of the groups the editor
  * owns (wired context 9). intParams invite `[groupId]`, remove `[groupId, cancelInvitation]`; 0 is no group.
  */
-export const WiredActionGroupMembershipView: FC<{}> = () => {
+export const WiredActionGroupMembershipView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

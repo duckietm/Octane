@@ -182,7 +182,7 @@ export const ChatInputView: FC = () => {
 
     const updateChatInput = useCallback(
         (value: string) => {
-            if (!value || !value.length) {
+            if (!value?.length) {
                 setIsTyping(false);
             } else {
                 setIsTyping(true);
@@ -228,7 +228,7 @@ export const ChatInputView: FC = () => {
 
                         if (selected) {
                             event.preventDefault();
-                            setChatValue(':' + selected.key + ' ');
+                            setChatValue(`:${selected.key} `);
                             return;
                         }
                         break;
@@ -359,7 +359,7 @@ export const ChatInputView: FC = () => {
     useEffect(() => {
         if (!roomSession) return;
 
-        if (portalTarget && portalTarget.isConnected) return;
+        if (portalTarget?.isConnected) return;
 
         let frame = 0;
 
@@ -392,7 +392,7 @@ export const ChatInputView: FC = () => {
                     commands={filteredCommands}
                     selectedIndex={selectedIndex}
                     onSelect={(cmd) => {
-                        setChatValue(':' + cmd.key + ' ');
+                        setChatValue(`:${cmd.key} `);
                         inputRef.current?.focus();
                     }}
                     onHover={setSelectedIndex}
@@ -519,7 +519,7 @@ export const ChatInputView: FC = () => {
                         value={chatValue}
                         onChange={(event) => updateChatInput(event.target.value)}
                         onFocus={() => nuxReminder.dismiss()}
-                        onMouseDown={(event) => setInputFocus()}
+                        onMouseDown={() => setInputFocus()}
                     />
                 </div>
             )}

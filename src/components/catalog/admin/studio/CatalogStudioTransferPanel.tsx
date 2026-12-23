@@ -1,4 +1,4 @@
-import { type ChangeEvent, type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { type ChangeEvent, type FC, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { FaDownload, FaFileImport, FaUpload } from 'react-icons/fa';
 import { localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -17,6 +17,7 @@ const downloadDocument = (document: string) => {
 };
 
 export const CatalogStudioTransferPanel: FC = () => {
+    const uid = useId();
     const studio = useCatalogStudio();
     const [document, setDocument] = useState('');
     const downloadPending = useRef(false);
@@ -63,11 +64,11 @@ export const CatalogStudioTransferPanel: FC = () => {
                 </div>
             </div>
             <div className="octane-catalog-admin-import-toolbar">
-                <label className="octane-catalog-admin-btn" htmlFor="catalog-studio-file-import">
+                <label className="octane-catalog-admin-btn" htmlFor={`${uid}-catalog-studio-file-import`}>
                     <FaFileImport /> {localizeWithFallback('octane.catalog.import_file', 'Import file')}
                 </label>
                 <input
-                    id="catalog-studio-file-import"
+                    id={`${uid}-catalog-studio-file-import`}
                     className="d-none"
                     type="file"
                     accept=".sql,application/sql,text/plain"

@@ -81,7 +81,7 @@ export const PurseView: FC = () => {
     const currencyDisplayNumberShort = useMemo(() => GetConfigurationValue<boolean>('currency.display.number.short', false), []);
 
     const currencyTypes = useMemo(() => {
-        if (!purse || !purse.activityPoints || !purse.activityPoints.size) return [];
+        if (!purse?.activityPoints?.size) return [];
 
         const types = Array.from(purse.activityPoints.keys()).filter((type) => displayedCurrencies.indexOf(type) >= 0);
         types.sort((a, b) => {

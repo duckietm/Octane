@@ -140,8 +140,7 @@ import {
     managedHolderFurniCategory as managedHolderFurniCategoryOf,
     managedHolderInfoLines as managedHolderInfoLinesOf,
     managedHolderPanelTitle as managedHolderPanelTitleOf,
-    managedHolderWarningText as managedHolderWarningTextOf,
-    variableManageCategoryHeader as variableManageCategoryHeaderOf
+    managedHolderWarningText as managedHolderWarningTextOf
 } from './WiredVariableManage.helpers';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_USER, type WiredHolderDescription, WiredVariableOwnersView } from './WiredVariableOwnersView';
 import type { WiredVariablesTabViewProps } from './WiredVariablesTabView';
@@ -243,7 +242,6 @@ export const WiredCreatorToolsView: FC = () => {
         furniVariableAssignments,
         roomVariableDefinitions,
         roomVariableAssignments,
-        contextVariableDefinitions,
         requestUserVariables,
         assignUserVariable,
         removeUserVariable,
@@ -261,7 +259,6 @@ export const WiredCreatorToolsView: FC = () => {
         'furniVariableAssignments',
         'roomVariableDefinitions',
         'roomVariableAssignments',
-        'contextVariableDefinitions',
         'requestUserVariables',
         'assignUserVariable',
         'removeUserVariable',
@@ -273,9 +270,17 @@ export const WiredCreatorToolsView: FC = () => {
     );
     const { catalog: variableCatalog, ready: variableCatalogReady, refresh: refreshVariableCatalog } = useWiredVariableCatalog();
     // AIR's inspection tab reads the inspected object's variables from the server (and re-reads them while open).
+    // Keyed on the two ids: the store replaces the selected furni and user objects while the id stays the same.
+    const selectedFurniObjectId = selectedFurni?.objectId ?? null;
+    const selectedUserRoomIndex = selectedUser?.roomIndex ?? null;
     const objectInspectionRequest = useMemo(
-        () => getWiredObjectInspectionRequest(inspectionType, selectedFurni, selectedUser),
-        [inspectionType, selectedFurni?.objectId, selectedUser?.roomIndex]
+        () =>
+            getWiredObjectInspectionRequest(
+                inspectionType,
+                selectedFurniObjectId === null ? null : { objectId: selectedFurniObjectId },
+                selectedUserRoomIndex === null ? null : { roomIndex: selectedUserRoomIndex }
+            ),
+        [inspectionType, selectedFurniObjectId, selectedUserRoomIndex]
     );
     const { data: objectInspection, refresh: refreshObjectInspection } = useWiredObjectInspection({
         active: isVisible && activeTab === 'inspection' && !!roomSession?.roomId && roomSettings.canInspect,
@@ -980,7 +985,6 @@ export const WiredCreatorToolsView: FC = () => {
 
         return availableManagedHolderDefinitions.find((definition) => definition.itemId === managedGiveVariableItemId) ?? availableManagedHolderDefinitions[0];
     }, [availableManagedHolderDefinitions, managedGiveVariableItemId]);
-    const variableManageCategoryHeader = useMemo(() => variableManageCategoryHeaderOf(variablesType), [variablesType]);
     const managedHolderPanelTitle = useMemo(() => managedHolderPanelTitleOf(variablesType), [variablesType]);
     const managedHolderInfoLines = useMemo(
         () => managedHolderInfoLinesOf(variablesType, selectedManagedVariableEntry, roomSession),
@@ -1524,15 +1528,13 @@ export const WiredCreatorToolsView: FC = () => {
                                 />
                             )}
                             {absentHolderKey !== null && !!absentHolder.figure && <LayoutAvatarImageView direction={2} figure={absentHolder.figure} />}
-                            {variablesType === 'user' && managedHolderUserData && (
-                                <>
-                                    {managedHolderUserData.type === RoomObjectType.PET ? (
-                                        <LayoutPetImageView direction={2} figure={managedHolderUserData.figure} />
-                                    ) : (
-                                        <LayoutAvatarImageView direction={2} figure={managedHolderUserData.figure} />
-                                    )}
-                                </>
-                            )}
+                            {variablesType === 'user' &&
+                                managedHolderUserData &&
+                                (managedHolderUserData.type === RoomObjectType.PET ? (
+                                    <LayoutPetImageView direction={2} figure={managedHolderUserData.figure} />
+                                ) : (
+                                    <LayoutAvatarImageView direction={2} figure={managedHolderUserData.figure} />
+                                ))}
                             {variablesType === 'global' && (
                                 <img
                                     alt={localizeWithFallback('octane.wired_tools.global_placeholder', 'Global placeholder')}
@@ -1596,93 +1598,6 @@ export const WiredCreatorToolsView: FC = () => {
     if (isHandheld)
         return (
             <NativeTextTree>
-                <>
-                    {isVariableHighlightActive && !!variableHighlightOverlays.length && (
-                        <div className="pointer-events-none absolute left-0 top-0 z-30">
-                            {variableHighlightOverlays.map((overlay) => (
-                                <div
-                                    key={overlay.key}
-                                    className="pointer-events-none absolute"
-                                    style={{
-                                        left: overlay.x,
-                                        top: overlay.y,
-                                        transform: 'translateX(-50%)'
-                                    }}
-                                >
-                                    {overlay.hasValue && (
-                                        <div className="absolute left-1/2 -top-7.5 -translate-x-1/2">
-                                            <div className="relative min-w-6 rounded-lg bg-[#86aebccc] px-2 py-1 text-center text-[12px] font-bold leading-none text-white shadow-[inset_0_0_0_1px_rgba(176,211,225,.7)]">
-                                                {overlay.value ?? 0}
-                                                <span className="absolute left-1/2 -bottom-1.75 z-10 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#86aebccc]" />
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                    <HandheldWiredToolsView
-                        activeTab={activeTab}
-                        pickedKey={`${inspectionType}:${selectedFurni?.objectId ?? ''}:${selectedFurni?.category ?? ''}:${selectedUser?.roomIndex ?? ''}`}
-                        pickHint={
-                            inspectionType === 'user'
-                                ? localizeWithFallback('octane.handheld.wired_tools.pick_user', 'Tap a user in the room')
-                                : localizeWithFallback('octane.handheld.wired_tools.pick_furni', 'Tap a furni in the room')
-                        }
-                        tabs={TABS.map((tab) => ({ id: tab.key, label: localizeWithFallback(wiredMenuTabKey(tab.key), tab.label) }))}
-                        title={title}
-                        onClose={() => setIsVisible(false)}
-                        onTab={(id) => setActiveTab(id as WiredToolsTab)}
-                    >
-                        {({ startPicking }) => (
-                            <>
-                                {activeTab === 'monitor' && (
-                                    <HandheldWiredMonitorTab
-                                        {...monitorTabProps}
-                                        errorDetails={selectedMonitorLogDetails}
-                                        errorInfo={selectedMonitorErrorInfo}
-                                        errorSource={selectedMonitorDetailSource}
-                                        formatSource={formatMonitorSource}
-                                        historyRows={filteredMonitorHistoryRows}
-                                        infoSections={monitorInfoSections}
-                                        isHistoryOpen={isMonitorHistoryOpen}
-                                        isInfoOpen={isMonitorInfoOpen}
-                                        severityFilter={monitorHistorySeverityFilter}
-                                        typeFilter={monitorHistoryTypeFilter}
-                                        typeOptions={monitorHistoryTypeOptions}
-                                        onCloseError={() => {
-                                            setSelectedMonitorErrorType(null);
-                                            setSelectedMonitorLogDetails(null);
-                                        }}
-                                        onCloseHistory={() => setIsMonitorHistoryOpen(false)}
-                                        onCloseInfo={() => setIsMonitorInfoOpen(false)}
-                                        onOpenHistoryDetails={openMonitorLogDetails}
-                                        onSeverityFilterChange={setMonitorHistorySeverityFilter}
-                                        onTypeFilterChange={setMonitorHistoryTypeFilter}
-                                    />
-                                )}
-                                {activeTab === 'inspection' && (
-                                    <HandheldWiredInspectionTab
-                                        {...inspectionTabProps}
-                                        onCommitVariableEdit={commitVariableEdit}
-                                        onStartPicking={startPicking}
-                                    />
-                                )}
-                                {activeTab === 'variables' && <HandheldWiredVariablesTab {...variablesTabProps} />}
-                                {activeTab === 'settings' && <WiredToolsSettingsTabView onOpenSelfDonation={() => setIsSelfDonationOpen(true)} />}
-                                {activeTab === 'chests' && <WiredChestsTabView />}
-                                {activeTab === 'share' && <WiredShareTabView />}
-                            </>
-                        )}
-                    </HandheldWiredToolsView>
-                    {roomWindows}
-                </>
-            </NativeTextTree>
-        );
-
-    return (
-        <NativeTextTree>
-            <>
                 {isVariableHighlightActive && !!variableHighlightOverlays.length && (
                     <div className="pointer-events-none absolute left-0 top-0 z-30">
                         {variableHighlightOverlays.map((overlay) => (
@@ -1707,210 +1622,288 @@ export const WiredCreatorToolsView: FC = () => {
                         ))}
                     </div>
                 )}
-                <OctaneCardView
-                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                    handheldPeek={{ label: localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)') }}
-                    className="octane-wired-menu min-w-130 max-w-130"
-                    theme="primary-slim"
-                    uniqueKey="wired-creator-tools"
-                    windowPosition={DraggableWindowPosition.TOP_LEFT}
+                <HandheldWiredToolsView
+                    activeTab={activeTab}
+                    pickedKey={`${inspectionType}:${selectedFurni?.objectId ?? ''}:${selectedFurni?.category ?? ''}:${selectedUser?.roomIndex ?? ''}`}
+                    pickHint={
+                        inspectionType === 'user'
+                            ? localizeWithFallback('octane.handheld.wired_tools.pick_user', 'Tap a user in the room')
+                            : localizeWithFallback('octane.handheld.wired_tools.pick_furni', 'Tap a furni in the room')
+                    }
+                    tabs={TABS.map((tab) => ({ id: tab.key, label: localizeWithFallback(wiredMenuTabKey(tab.key), tab.label) }))}
+                    title={title}
+                    onClose={() => setIsVisible(false)}
+                    onTab={(id) => setActiveTab(id as WiredToolsTab)}
                 >
-                    <OctaneCardHeaderView
-                        headerText={localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)')}
-                        onCloseClick={() => setIsVisible(false)}
-                    />
-                    <OctaneCardTabsView justifyContent="start">
-                        {TABS.map((tab) => (
-                            <OctaneCardTabsItemView key={tab.key} isActive={activeTab === tab.key} onClick={() => setActiveTab(tab.key)}>
-                                <Text>{localizeWithFallback(wiredMenuTabKey(tab.key), tab.label)}</Text>
-                            </OctaneCardTabsItemView>
-                        ))}
-                    </OctaneCardTabsView>
-                    <OctaneCardContentView className="text-black bg-[#e9e6d9]" gap={3}>
-                        {activeTab === 'monitor' && <WiredMonitorTabView {...monitorTabProps} />}
-                        {activeTab === 'inspection' && <WiredInspectionTabView {...inspectionTabProps} />}
-                        {activeTab === 'variables' && <WiredVariablesTabView {...variablesTabProps} />}
-                        {activeTab === 'settings' && <WiredToolsSettingsTabView onOpenSelfDonation={() => setIsSelfDonationOpen(true)} />}
-                        {activeTab === 'chests' && <WiredChestsTabView />}
-                        {activeTab === 'share' && <WiredShareTabView />}
-                    </OctaneCardContentView>
-                </OctaneCardView>
-                {isMonitorHistoryOpen && (
-                    <OctaneCardView
-                        handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                        className="octane-wired-menu min-w-190 max-w-190 max-h-130"
-                        theme="primary-slim"
-                        uniqueKey="wired-monitor-history"
-                        windowPosition={DraggableWindowPosition.TOP_LEFT}
-                        offsetLeft={560}
-                        offsetTop={40}
-                    >
-                        <OctaneCardHeaderView
-                            headerText={localizeWithFallback('wiredmenu.monitor.history.title', 'Wired Monitor Logs')}
-                            onCloseClick={() => setIsMonitorHistoryOpen(false)}
-                        />
-                        <OctaneCardContentView className="text-black bg-[#f4efe3] p-3 flex flex-col gap-3" overflow="hidden">
-                            <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                                <span className="text-[#555]">{localizeWithFallback('octane.wired_tools.severity', 'Severity:')}</span>
-                                {['ALL', 'WARNING', 'ERROR'].map((severity) => (
-                                    <BaseButton
-                                        key={severity}
-                                        className={`rounded border px-2 py-0.5 ${monitorHistorySeverityFilter === severity ? 'border-[#4d7892] bg-[#dbeaf4] text-[#1a4d68]' : 'border-[#b8b2a4] bg-white text-[#555]'}`}
-                                        type="button"
-                                        onClick={() => setMonitorHistorySeverityFilter(severity as 'ALL' | 'ERROR' | 'WARNING')}
-                                    >
-                                        {severity}
-                                    </BaseButton>
-                                ))}
-                                <span className="ml-2 text-[#555]">{localizeWithFallback('octane.wired_tools.type', 'Type:')}</span>
-                                <Select
-                                    className="rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
-                                    value={monitorHistoryTypeFilter}
-                                    onChange={(event) => setMonitorHistoryTypeFilter(event.target.value)}
-                                >
-                                    {monitorHistoryTypeOptions.map((type) => (
-                                        <option key={type} value={type}>
-                                            {type}
-                                        </option>
-                                    ))}
-                                </Select>
-                            </div>
-                            <div className="grow overflow-y-auto border border-[#d1ccbf] rounded bg-white">
-                                <table className="w-full text-[12px]">
-                                    <thead className="bg-[#efede5] sticky top-0">
-                                        <tr>
-                                            <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.type_2', 'Type')}</th>
-                                            <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.severity_2', 'Severity')}</th>
-                                            <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.trigger', 'Trigger')}</th>
-                                            <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.motivation', 'Motivation')}</th>
-                                            <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.occurred_at', 'Occurred at')}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {!filteredMonitorHistoryRows.length && (
-                                            <tr>
-                                                <td className="px-2 py-3 text-center text-[#8b8678]" colSpan={5}>
-                                                    {localizeWithFallback(
-                                                        'octane.wired_tools.no_log_history_for_the_current',
-                                                        'No log history for the current filters'
-                                                    )}
-                                                </td>
-                                            </tr>
-                                        )}
-                                        {filteredMonitorHistoryRows.map((row, index) => (
-                                            <tr
-                                                key={row.id}
-                                                className={`${index % 2 === 0 ? 'bg-white' : 'bg-[#f8f6f0]'} cursor-pointer hover:bg-[#e8eefc]`}
-                                                onClick={() =>
-                                                    openMonitorLogDetails(row.type, {
-                                                        severity: row.category,
-                                                        occurredAt: row.occurredAt,
-                                                        reason: row.reason,
-                                                        sourceLabel: row.sourceLabel,
-                                                        sourceId: row.sourceId
-                                                    })
-                                                }
-                                            >
-                                                <td className="px-2 py-1 text-[#1b57b2]">{row.type}</td>
-                                                <td className="px-2 py-1">{row.category}</td>
-                                                <td className="px-2 py-1">{formatMonitorSource(row.sourceLabel, row.sourceId)}</td>
-                                                <td className="px-2 py-1 text-[#555]">{row.reason}</td>
-                                                <td className="px-2 py-1">{row.occurredAt}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </OctaneCardContentView>
-                    </OctaneCardView>
-                )}
-                {isMonitorInfoOpen && (
-                    <OctaneCardView
-                        handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                        className="octane-wired-menu min-w-140 max-w-140 max-h-130"
-                        theme="primary-slim"
-                        uniqueKey="wired-monitor-info"
-                        windowPosition={DraggableWindowPosition.TOP_LEFT}
-                        offsetLeft={610}
-                        offsetTop={80}
-                    >
-                        <OctaneCardHeaderView
-                            headerText={localizeWithFallback('wiredmenu.monitor.info.title', 'Wired Monitor Information')}
-                            onCloseClick={() => setIsMonitorInfoOpen(false)}
-                        />
-                        <OctaneCardContentView className="text-black bg-[#f4efe3] p-4 flex flex-col gap-4 overflow-y-auto">
-                            {monitorInfoSections.map((section) => (
-                                <div key={section.title} className="flex flex-col gap-1">
-                                    <Text bold>{section.title}</Text>
-                                    {section.lines.map((line, index) => (
-                                        <Text key={`${section.title}-${index}`}>{line}</Text>
-                                    ))}
-                                </div>
-                            ))}
-                        </OctaneCardContentView>
-                    </OctaneCardView>
-                )}
+                    {({ startPicking }) => (
+                        <>
+                            {activeTab === 'monitor' && (
+                                <HandheldWiredMonitorTab
+                                    {...monitorTabProps}
+                                    errorDetails={selectedMonitorLogDetails}
+                                    errorInfo={selectedMonitorErrorInfo}
+                                    errorSource={selectedMonitorDetailSource}
+                                    formatSource={formatMonitorSource}
+                                    historyRows={filteredMonitorHistoryRows}
+                                    infoSections={monitorInfoSections}
+                                    isHistoryOpen={isMonitorHistoryOpen}
+                                    isInfoOpen={isMonitorInfoOpen}
+                                    severityFilter={monitorHistorySeverityFilter}
+                                    typeFilter={monitorHistoryTypeFilter}
+                                    typeOptions={monitorHistoryTypeOptions}
+                                    onCloseError={() => {
+                                        setSelectedMonitorErrorType(null);
+                                        setSelectedMonitorLogDetails(null);
+                                    }}
+                                    onCloseHistory={() => setIsMonitorHistoryOpen(false)}
+                                    onCloseInfo={() => setIsMonitorInfoOpen(false)}
+                                    onOpenHistoryDetails={openMonitorLogDetails}
+                                    onSeverityFilterChange={setMonitorHistorySeverityFilter}
+                                    onTypeFilterChange={setMonitorHistoryTypeFilter}
+                                />
+                            )}
+                            {activeTab === 'inspection' && (
+                                <HandheldWiredInspectionTab {...inspectionTabProps} onCommitVariableEdit={commitVariableEdit} onStartPicking={startPicking} />
+                            )}
+                            {activeTab === 'variables' && <HandheldWiredVariablesTab {...variablesTabProps} />}
+                            {activeTab === 'settings' && <WiredToolsSettingsTabView onOpenSelfDonation={() => setIsSelfDonationOpen(true)} />}
+                            {activeTab === 'chests' && <WiredChestsTabView />}
+                            {activeTab === 'share' && <WiredShareTabView />}
+                        </>
+                    )}
+                </HandheldWiredToolsView>
                 {roomWindows}
-                {!!selectedMonitorErrorInfo && (
-                    <OctaneCardView
-                        handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                        className="octane-wired-menu min-w-117.5 max-w-117.5 max-h-125"
-                        theme="primary-slim"
-                        uniqueKey="wired-monitor-error-info"
-                        windowPosition={DraggableWindowPosition.TOP_LEFT}
-                        offsetLeft={660}
-                        offsetTop={120}
-                    >
-                        <OctaneCardHeaderView
-                            headerText={localizeWithFallback('wiredmenu.error_info.title', 'Wired Error Information')}
-                            onCloseClick={() => {
-                                setSelectedMonitorErrorType(null);
-                                setSelectedMonitorLogDetails(null);
+            </NativeTextTree>
+        );
+
+    return (
+        <NativeTextTree>
+            {isVariableHighlightActive && !!variableHighlightOverlays.length && (
+                <div className="pointer-events-none absolute left-0 top-0 z-30">
+                    {variableHighlightOverlays.map((overlay) => (
+                        <div
+                            key={overlay.key}
+                            className="pointer-events-none absolute"
+                            style={{
+                                left: overlay.x,
+                                top: overlay.y,
+                                transform: 'translateX(-50%)'
                             }}
-                        />
-                        <OctaneCardContentView className="text-black bg-[#f4efe3] p-4 flex flex-col gap-3 overflow-y-auto">
-                            <div className="flex items-start justify-between gap-3">
-                                <Text bold>{selectedMonitorErrorInfo.title}</Text>
-                                <span
-                                    className={`rounded px-2 py-0.5 text-[10px] font-semibold ${(selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity) === 'WARNING' ? 'bg-[#d4f0d0] text-[#2a6a24]' : 'bg-[#f6d7d7] text-[#8c2424]'}`}
-                                >
-                                    {selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity}
-                                </span>
-                            </div>
-                            {!!selectedMonitorLogDetails && (
-                                <div className="rounded border border-[#d8d2c3] bg-white/60 p-3 flex flex-col gap-1">
-                                    <Text>
-                                        <b>{localizeWithFallback('octane.wired_tools.trigger_2', 'Trigger:')}</b> {selectedMonitorDetailSource}
-                                    </Text>
-                                    <Text>
-                                        <b>{localizeWithFallback('octane.wired_tools.motivation_2', 'Motivation:')}</b> {selectedMonitorLogDetails.reason}
-                                    </Text>
-                                    {!!selectedMonitorLogDetails.amount && (
-                                        <Text>
-                                            <b>{localizeWithFallback('octane.wired_tools.amount_2', 'Amount:')}</b> {selectedMonitorLogDetails.amount}
-                                        </Text>
-                                    )}
-                                    {!!selectedMonitorLogDetails.latest && (
-                                        <Text>
-                                            <b>{localizeWithFallback('octane.wired_tools.latest_occurrence', 'Latest occurrence:')}</b>{' '}
-                                            {selectedMonitorLogDetails.latest}
-                                        </Text>
-                                    )}
-                                    {!!selectedMonitorLogDetails.occurredAt && (
-                                        <Text>
-                                            <b>{localizeWithFallback('octane.wired_tools.occurred_at_2', 'Occurred at:')}</b>{' '}
-                                            {selectedMonitorLogDetails.occurredAt}
-                                        </Text>
-                                    )}
+                        >
+                            {overlay.hasValue && (
+                                <div className="absolute left-1/2 -top-7.5 -translate-x-1/2">
+                                    <div className="relative min-w-6 rounded-lg bg-[#86aebccc] px-2 py-1 text-center text-[12px] font-bold leading-none text-white shadow-[inset_0_0_0_1px_rgba(176,211,225,.7)]">
+                                        {overlay.value ?? 0}
+                                        <span className="absolute left-1/2 -bottom-1.75 z-10 h-0 w-0 -translate-x-1/2 border-x-[6px] border-t-[7px] border-x-transparent border-t-[#86aebccc]" />
+                                    </div>
                                 </div>
                             )}
-                            {selectedMonitorErrorInfo.description.map((paragraph, index) => (
-                                <Text key={index}>{paragraph}</Text>
+                        </div>
+                    ))}
+                </div>
+            )}
+            <OctaneCardView
+                handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                handheldPeek={{ label: localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)') }}
+                className="octane-wired-menu min-w-130 max-w-130"
+                theme="primary-slim"
+                uniqueKey="wired-creator-tools"
+                windowPosition={DraggableWindowPosition.TOP_LEFT}
+            >
+                <OctaneCardHeaderView
+                    headerText={localizeWithFallback('wiredmenu.title', 'Wired Creator Tools (:wired)')}
+                    onCloseClick={() => setIsVisible(false)}
+                />
+                <OctaneCardTabsView justifyContent="start">
+                    {TABS.map((tab) => (
+                        <OctaneCardTabsItemView key={tab.key} isActive={activeTab === tab.key} onClick={() => setActiveTab(tab.key)}>
+                            <Text>{localizeWithFallback(wiredMenuTabKey(tab.key), tab.label)}</Text>
+                        </OctaneCardTabsItemView>
+                    ))}
+                </OctaneCardTabsView>
+                <OctaneCardContentView className="text-black bg-[#e9e6d9]" gap={3}>
+                    {activeTab === 'monitor' && <WiredMonitorTabView {...monitorTabProps} />}
+                    {activeTab === 'inspection' && <WiredInspectionTabView {...inspectionTabProps} />}
+                    {activeTab === 'variables' && <WiredVariablesTabView {...variablesTabProps} />}
+                    {activeTab === 'settings' && <WiredToolsSettingsTabView onOpenSelfDonation={() => setIsSelfDonationOpen(true)} />}
+                    {activeTab === 'chests' && <WiredChestsTabView />}
+                    {activeTab === 'share' && <WiredShareTabView />}
+                </OctaneCardContentView>
+            </OctaneCardView>
+            {isMonitorHistoryOpen && (
+                <OctaneCardView
+                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    className="octane-wired-menu min-w-190 max-w-190 max-h-130"
+                    theme="primary-slim"
+                    uniqueKey="wired-monitor-history"
+                    windowPosition={DraggableWindowPosition.TOP_LEFT}
+                    offsetLeft={560}
+                    offsetTop={40}
+                >
+                    <OctaneCardHeaderView
+                        headerText={localizeWithFallback('wiredmenu.monitor.history.title', 'Wired Monitor Logs')}
+                        onCloseClick={() => setIsMonitorHistoryOpen(false)}
+                    />
+                    <OctaneCardContentView className="text-black bg-[#f4efe3] p-3 flex flex-col gap-3" overflow="hidden">
+                        <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                            <span className="text-[#555]">{localizeWithFallback('octane.wired_tools.severity', 'Severity:')}</span>
+                            {['ALL', 'WARNING', 'ERROR'].map((severity) => (
+                                <BaseButton
+                                    key={severity}
+                                    className={`rounded border px-2 py-0.5 ${monitorHistorySeverityFilter === severity ? 'border-[#4d7892] bg-[#dbeaf4] text-[#1a4d68]' : 'border-[#b8b2a4] bg-white text-[#555]'}`}
+                                    type="button"
+                                    onClick={() => setMonitorHistorySeverityFilter(severity as 'ALL' | 'ERROR' | 'WARNING')}
+                                >
+                                    {severity}
+                                </BaseButton>
                             ))}
-                        </OctaneCardContentView>
-                    </OctaneCardView>
-                )}
-            </>
+                            <span className="ml-2 text-[#555]">{localizeWithFallback('octane.wired_tools.type', 'Type:')}</span>
+                            <Select
+                                className="rounded border border-[#b8b2a4] bg-white px-2 py-0.5 text-[12px]"
+                                value={monitorHistoryTypeFilter}
+                                onChange={(event) => setMonitorHistoryTypeFilter(event.target.value)}
+                            >
+                                {monitorHistoryTypeOptions.map((type) => (
+                                    <option key={type} value={type}>
+                                        {type}
+                                    </option>
+                                ))}
+                            </Select>
+                        </div>
+                        <div className="grow overflow-y-auto border border-[#d1ccbf] rounded bg-white">
+                            <table className="w-full text-[12px]">
+                                <thead className="bg-[#efede5] sticky top-0">
+                                    <tr>
+                                        <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.type_2', 'Type')}</th>
+                                        <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.severity_2', 'Severity')}</th>
+                                        <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.trigger', 'Trigger')}</th>
+                                        <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.motivation', 'Motivation')}</th>
+                                        <th className="text-left px-2 py-1">{localizeWithFallback('octane.wired_tools.occurred_at', 'Occurred at')}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {!filteredMonitorHistoryRows.length && (
+                                        <tr>
+                                            <td className="px-2 py-3 text-center text-[#8b8678]" colSpan={5}>
+                                                {localizeWithFallback(
+                                                    'octane.wired_tools.no_log_history_for_the_current',
+                                                    'No log history for the current filters'
+                                                )}
+                                            </td>
+                                        </tr>
+                                    )}
+                                    {filteredMonitorHistoryRows.map((row, index) => (
+                                        <tr
+                                            key={row.id}
+                                            className={`${index % 2 === 0 ? 'bg-white' : 'bg-[#f8f6f0]'} cursor-pointer hover:bg-[#e8eefc]`}
+                                            onClick={() =>
+                                                openMonitorLogDetails(row.type, {
+                                                    severity: row.category,
+                                                    occurredAt: row.occurredAt,
+                                                    reason: row.reason,
+                                                    sourceLabel: row.sourceLabel,
+                                                    sourceId: row.sourceId
+                                                })
+                                            }
+                                        >
+                                            <td className="px-2 py-1 text-[#1b57b2]">{row.type}</td>
+                                            <td className="px-2 py-1">{row.category}</td>
+                                            <td className="px-2 py-1">{formatMonitorSource(row.sourceLabel, row.sourceId)}</td>
+                                            <td className="px-2 py-1 text-[#555]">{row.reason}</td>
+                                            <td className="px-2 py-1">{row.occurredAt}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </OctaneCardContentView>
+                </OctaneCardView>
+            )}
+            {isMonitorInfoOpen && (
+                <OctaneCardView
+                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    className="octane-wired-menu min-w-140 max-w-140 max-h-130"
+                    theme="primary-slim"
+                    uniqueKey="wired-monitor-info"
+                    windowPosition={DraggableWindowPosition.TOP_LEFT}
+                    offsetLeft={610}
+                    offsetTop={80}
+                >
+                    <OctaneCardHeaderView
+                        headerText={localizeWithFallback('wiredmenu.monitor.info.title', 'Wired Monitor Information')}
+                        onCloseClick={() => setIsMonitorInfoOpen(false)}
+                    />
+                    <OctaneCardContentView className="text-black bg-[#f4efe3] p-4 flex flex-col gap-4 overflow-y-auto">
+                        {monitorInfoSections.map((section) => (
+                            <div key={section.title} className="flex flex-col gap-1">
+                                <Text bold>{section.title}</Text>
+                                {section.lines.map((line, index) => (
+                                    <Text key={`${section.title}-${index}`}>{line}</Text>
+                                ))}
+                            </div>
+                        ))}
+                    </OctaneCardContentView>
+                </OctaneCardView>
+            )}
+            {roomWindows}
+            {!!selectedMonitorErrorInfo && (
+                <OctaneCardView
+                    handheldScale={HANDHELD_MIN_FRAME_SCALE}
+                    className="octane-wired-menu min-w-117.5 max-w-117.5 max-h-125"
+                    theme="primary-slim"
+                    uniqueKey="wired-monitor-error-info"
+                    windowPosition={DraggableWindowPosition.TOP_LEFT}
+                    offsetLeft={660}
+                    offsetTop={120}
+                >
+                    <OctaneCardHeaderView
+                        headerText={localizeWithFallback('wiredmenu.error_info.title', 'Wired Error Information')}
+                        onCloseClick={() => {
+                            setSelectedMonitorErrorType(null);
+                            setSelectedMonitorLogDetails(null);
+                        }}
+                    />
+                    <OctaneCardContentView className="text-black bg-[#f4efe3] p-4 flex flex-col gap-3 overflow-y-auto">
+                        <div className="flex items-start justify-between gap-3">
+                            <Text bold>{selectedMonitorErrorInfo.title}</Text>
+                            <span
+                                className={`rounded px-2 py-0.5 text-[10px] font-semibold ${(selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity) === 'WARNING' ? 'bg-[#d4f0d0] text-[#2a6a24]' : 'bg-[#f6d7d7] text-[#8c2424]'}`}
+                            >
+                                {selectedMonitorLogDetails?.severity ?? selectedMonitorErrorInfo.severity}
+                            </span>
+                        </div>
+                        {!!selectedMonitorLogDetails && (
+                            <div className="rounded border border-[#d8d2c3] bg-white/60 p-3 flex flex-col gap-1">
+                                <Text>
+                                    <b>{localizeWithFallback('octane.wired_tools.trigger_2', 'Trigger:')}</b> {selectedMonitorDetailSource}
+                                </Text>
+                                <Text>
+                                    <b>{localizeWithFallback('octane.wired_tools.motivation_2', 'Motivation:')}</b> {selectedMonitorLogDetails.reason}
+                                </Text>
+                                {!!selectedMonitorLogDetails.amount && (
+                                    <Text>
+                                        <b>{localizeWithFallback('octane.wired_tools.amount_2', 'Amount:')}</b> {selectedMonitorLogDetails.amount}
+                                    </Text>
+                                )}
+                                {!!selectedMonitorLogDetails.latest && (
+                                    <Text>
+                                        <b>{localizeWithFallback('octane.wired_tools.latest_occurrence', 'Latest occurrence:')}</b>{' '}
+                                        {selectedMonitorLogDetails.latest}
+                                    </Text>
+                                )}
+                                {!!selectedMonitorLogDetails.occurredAt && (
+                                    <Text>
+                                        <b>{localizeWithFallback('octane.wired_tools.occurred_at_2', 'Occurred at:')}</b> {selectedMonitorLogDetails.occurredAt}
+                                    </Text>
+                                )}
+                            </div>
+                        )}
+                        {selectedMonitorErrorInfo.description.map((paragraph, index) => (
+                            <Text key={index}>{paragraph}</Text>
+                        ))}
+                    </OctaneCardContentView>
+                </OctaneCardView>
+            )}
         </NativeTextTree>
     );
 };

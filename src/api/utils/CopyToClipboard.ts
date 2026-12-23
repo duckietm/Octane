@@ -7,7 +7,9 @@ export const CopyToClipboard = async (text: string): Promise<boolean> => {
         try {
             await navigator.clipboard.writeText(text);
             return true;
-        } catch {}
+        } catch {
+            // The clipboard API refused: the fallback below copies it.
+        }
     }
 
     const previousFocus = document.activeElement;

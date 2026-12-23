@@ -51,7 +51,7 @@ const authHeaders = (): Record<string, string> => {
         'X-Requested-With': 'OctaneCustomBadges'
     };
     const token = getAccessToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
+    if (token) headers.Authorization = `Bearer ${token}`;
     return headers;
 };
 
@@ -140,7 +140,7 @@ const injectTextsIntoLocalization = (texts: Record<string, string> | null | unde
 };
 
 export const ensureCustomBadgeTexts = (): Promise<void> => {
-    if (customBadgeTextsLoadPromise) return customBadgeTextsLoadPromise;
+    if (customBadgeTextsLoadPromise !== null) return customBadgeTextsLoadPromise;
     customBadgeTextsLoadPromise = (async () => {
         try {
             const url = buildUrl('badges.custom.texts.endpoint', '/api/badges/custom/texts');

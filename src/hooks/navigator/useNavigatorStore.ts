@@ -140,7 +140,7 @@ export const useNavigatorStore = () => {
 
     useMessageEvent<UserInfoEvent>(
         UserInfoEvent,
-        useCallback((event) => {
+        useCallback(() => {
             SendMessageComposer(new GetUserFlatCatsMessageComposer());
             SendMessageComposer(new GetUserEventCatsMessageComposer());
         }, [])
@@ -374,13 +374,13 @@ export const useNavigatorStore = () => {
 
             let forwardType = -1;
             let forwardId = -1;
-            if (GetConfigurationValue<string>('friend.id') !== undefined && parseInt(GetConfigurationValue<string>('friend.id')) > 0) {
+            if (GetConfigurationValue<string>('friend.id') !== undefined && parseInt(GetConfigurationValue<string>('friend.id'), 10) > 0) {
                 forwardType = 0;
-                SendMessageComposer(new FollowFriendMessageComposer(parseInt(GetConfigurationValue<string>('friend.id'))));
+                SendMessageComposer(new FollowFriendMessageComposer(parseInt(GetConfigurationValue<string>('friend.id'), 10)));
             }
             if (GetConfigurationValue<number>('forward.type') !== undefined && GetConfigurationValue<number>('forward.id') !== undefined) {
-                forwardType = parseInt(GetConfigurationValue<string>('forward.type'));
-                forwardId = parseInt(GetConfigurationValue<string>('forward.id'));
+                forwardType = parseInt(GetConfigurationValue<string>('forward.type'), 10);
+                forwardId = parseInt(GetConfigurationValue<string>('forward.id'), 10);
             }
             if (forwardType === 2) {
                 TryVisitRoom(forwardId);

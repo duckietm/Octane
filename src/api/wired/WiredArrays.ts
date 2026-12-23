@@ -315,7 +315,7 @@ const readBase = (raw: Record<string, unknown>): IWiredArrayPayloadBase => ({
 });
 
 const readPayload = (stringData: string): Record<string, unknown> => {
-    if (!stringData || stringData.charAt(0) !== '{') return {};
+    if (stringData?.charAt(0) !== '{') return {};
 
     try {
         return asRecord(JSON.parse(stringData));

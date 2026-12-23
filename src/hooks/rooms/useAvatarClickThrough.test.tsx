@@ -9,7 +9,11 @@ const engine = { avatarClickThrough: false };
 const Toggle = () => {
     const [enabled, setEnabled] = useAvatarClickThrough();
 
-    return <button onClick={() => setEnabled(!enabled)}>{enabled ? 'on' : 'off'}</button>;
+    return (
+        <button type="button" onClick={() => setEnabled(!enabled)}>
+            {enabled ? 'on' : 'off'}
+        </button>
+    );
 };
 
 const mount = () =>

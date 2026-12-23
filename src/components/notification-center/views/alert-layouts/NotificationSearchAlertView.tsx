@@ -23,7 +23,7 @@ export const parseSearchResults = (message: string): string[] => {
 };
 
 export const NotificationSeachAlertView: FC<NotificationDefaultAlertViewProps> = (props) => {
-    const { item = null, title = (props.item && props.item.title) || '', onClose = null, ...rest } = props;
+    const { item = null, title = props.item?.title || '', onClose = null, ...rest } = props;
 
     const [searchValue, setSearchValue] = useState('');
     const [results, setResults] = useState<string[]>([]);
@@ -43,7 +43,7 @@ export const NotificationSeachAlertView: FC<NotificationDefaultAlertViewProps> =
         setResults(parseSearchResults(item.messages[0]));
     }, [item]);
 
-    const isAction = item.clickUrl && item.clickUrl.startsWith('event:');
+    const isAction = item.clickUrl?.startsWith('event:');
 
     return (
         <NativeTextTree>
@@ -58,10 +58,9 @@ export const NotificationSeachAlertView: FC<NotificationDefaultAlertViewProps> =
                 </Flex>
                 <Column fullHeight className="py-1" overflow="hidden">
                     <AutoGrid columnCount={1} gap={1}>
-                        {results &&
-                            results.map((n, index) => {
-                                return <span key={index}>{n}</span>;
-                            })}
+                        {results?.map((n, index) => {
+                            return <span key={index}>{n}</span>;
+                        })}
                     </AutoGrid>
                 </Column>
                 <hr className="my-2" />

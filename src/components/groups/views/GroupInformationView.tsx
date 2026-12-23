@@ -126,13 +126,13 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
                 TryVisitRoom(groupInformation.roomId);
                 break;
             case 'furniture':
-                CreateLinkEvent('catalog/open/' + CatalogPageName.GUILD_CUSTOM_FURNI);
+                CreateLinkEvent(`catalog/open/${CatalogPageName.GUILD_CUSTOM_FURNI}`);
                 break;
             case 'popular_groups':
                 CreateLinkEvent('navigator/search/groups');
                 break;
             case 'forum':
-                CreateLinkEvent('groupforum/' + groupInformation.id);
+                CreateLinkEvent(`groupforum/${groupInformation.id}`);
                 break;
             case 'invite_friends':
                 // GroupDetailsCtrl: invite_friends_link_region, for the group's owner and admins.
@@ -187,7 +187,7 @@ export const GroupInformationView: FC<GroupInformationViewProps> = (props) => {
                             <Text bold>{groupInformation.title}</Text>
                             <div className="flex gap-1">
                                 <i
-                                    className={'octane-icon icon-group-type-' + groupInformation.type}
+                                    className={`octane-icon icon-group-type-${groupInformation.type}`}
                                     title={LocalizeText(`group.edit.settings.type.${STATES[groupInformation.type]}.help`)}
                                 />
                                 {groupInformation.canMembersDecorate && (

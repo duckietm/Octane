@@ -1,4 +1,4 @@
-import { type CSSProperties, type ElementType, type FC, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type ElementType, type FC, type ReactNode, useLayoutEffect, useRef, useState } from 'react';
 import guildColorBottom from '../../../assets/images/groups/native/group_guild_color_btm.png';
 import dropmenuArrow from '../../../assets/images/habbo-skin/slices/dropmenu-default-arrow.png';
 import { BaseButton } from '../../../common/BaseButton';
@@ -158,7 +158,7 @@ export const GroupButton: FC<GroupButtonProps> = ({ label, x, y, width, height, 
 
 /** group_guild_color_btm tinted with the guild colour, group_guild_color_top drawn over it. */
 export const GroupSwatch: FC<{ color: string; x: number; y: number }> = ({ color, x, y }) => (
-    <div className="octane-group-native__swatch" style={{ left: x, top: y, '--group-color': '#' + color } as CSSProperties}>
+    <div className="octane-group-native__swatch" style={{ left: x, top: y, '--group-color': `#${color}` } as CSSProperties}>
         <img alt="" draggable={false} src={guildColorBottom} />
         <span className="octane-group-native__swatch-fill" />
     </div>
@@ -231,9 +231,9 @@ export const GroupInput: FC<GroupInputProps> = ({
     const showRaster = !isEditing && rasterFits && value.length > 0;
     const inputProps = {
         'aria-label': label,
-        className: 'octane-group-native__input' + (showRaster ? ' is-raster' : ''),
+        className: `octane-group-native__input${showRaster ? ' is-raster' : ''}`,
         maxLength,
-        style: plain ? { fontSize, lineHeight: Math.round(fontSize * 1.25) + 'px', paddingLeft: inset, paddingRight: inset } : undefined,
+        style: plain ? { fontSize, lineHeight: `${Math.round(fontSize * 1.25)}px`, paddingLeft: inset, paddingRight: inset } : undefined,
         value,
         onBlur: () => setIsEditing(false),
         onFocus: () => setIsEditing(true)

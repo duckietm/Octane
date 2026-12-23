@@ -25,7 +25,7 @@ const CHANGE_FALLBACKS = ['Joins the group', 'Leaves the group'];
  * picked one. intParams `[change]`, stringParam the picked group's id or "" for the room's group. The list is the
  * editor's groups from the wired groups packet (AIR 1942 / 973); until it answers, the groups the client already knows.
  */
-export const WiredTriggerGroupMembershipView: FC<{}> = () => {
+export const WiredTriggerGroupMembershipView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const { data: knownGroups = [] } = useUserGroups();
     const [wiredGroups, setWiredGroups] = useState<IWiredGroupOption[] | null>(null);

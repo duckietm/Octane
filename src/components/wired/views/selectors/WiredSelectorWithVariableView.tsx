@@ -8,24 +8,13 @@ import {
     toOfficialVariableTarget,
     WiredFurniType
 } from '../../../../api';
-import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
-import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
-import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
-import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
-import {
-    CLICKED_USER_SOURCE,
-    FURNI_SOURCES,
-    sortWiredSourceOptions,
-    USER_SOURCES,
-    useAvailableUserSources,
-    type WiredSourceOption
-} from '../WiredSourcesSelector';
+import { CLICKED_USER_SOURCE, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, type WiredSourceOption } from '../WiredSourcesSelector';
 import { isWiredSameHolderEligible, WiredValueOrVariableInput } from '../WiredValueOrVariableInput';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
@@ -58,13 +47,6 @@ const TARGET_CONTEXT = 2;
 const TARGET_GLOBAL = 3;
 const SOURCE_TRIGGER = 0;
 const SOURCE_SECONDARY_SELECTED = 101;
-
-const TARGET_BUTTONS: Array<{ key: VariableTargetType; icon: string; disabled?: boolean }> = [
-    { key: 'furni', icon: furniVariableIcon },
-    { key: 'user', icon: userVariableIcon },
-    { key: 'global', icon: globalVariableIcon },
-    { key: 'context', icon: contextVariableIcon }
-];
 
 const REFERENCE_TARGETS: VariableTargetType[] = ['furni', 'user', 'global', 'context'];
 

@@ -16,7 +16,9 @@ const wasShown = (): boolean => {
 const markShown = (): void => {
     try {
         window.sessionStorage.setItem(SHOWN_KEY, '1');
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };
 /** RoomChatInputView: the chat bar wiggles ten times, 500 ms apart. */
 export const NUX_CHAT_REMINDER_WIGGLE_MS = 5000;

@@ -47,7 +47,7 @@ export const OctanepediaView: FC = () => {
 
                 setHeader(line[0]);
 
-                setDimensions((prevValue) => {
+                setDimensions(() => {
                     if (line[1] && line[1].split(';').length === 2) {
                         const [width, height] = line[1].split(';').map((value) => parseInt(value, 10));
 
@@ -58,7 +58,7 @@ export const OctanepediaView: FC = () => {
                 });
 
                 setContent(SanitizePageHtml(splitData.join('')));
-            } catch (error) {
+            } catch {
                 if (signal.aborted) return;
 
                 OctaneLogger.error(`Failed to fetch help page ${links[0]}`);
@@ -88,7 +88,7 @@ export const OctanepediaView: FC = () => {
                     return;
                 }
 
-                openPage(links);
+                void openPage(links);
             },
             eventUrlPrefix: 'habbopages/'
         };
@@ -116,7 +116,7 @@ export const OctanepediaView: FC = () => {
 
             const link = anchor.href;
 
-            if (!link || !link.length) return;
+            if (!link?.length) return;
 
             OpenUrl(link);
         };

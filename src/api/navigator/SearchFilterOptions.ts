@@ -38,7 +38,7 @@ export const SearchFilterOptions: INavigatorSearchFilter[] = [
 
 /** The name of a search filter as the drop menu and the search box show it. */
 export const getSearchFilterLabel = (filter: INavigatorSearchFilter): string => {
-    const key = 'navigator.filter.' + filter.name;
+    const key = `navigator.filter.${filter.name}`;
 
     return filter.fallback ? localizeWithFallback(key, filter.fallback) : LocalizeText(key);
 };

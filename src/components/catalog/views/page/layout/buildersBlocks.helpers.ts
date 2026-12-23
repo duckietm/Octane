@@ -23,7 +23,7 @@ export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFa
     for (const offer of offers ?? []) {
         const furniData = offer?.product?.furnitureData;
 
-        if (!furniData || !furniData.hasIndexedColor) continue;
+        if (!furniData?.hasIndexedColor) continue;
 
         let family = families.get(furniData.className);
 
@@ -41,7 +41,7 @@ export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFa
 };
 
 export const pickVariant = (family: BuildersBlockFamily, colorIndex: number): IPurchasableOffer | null => {
-    if (!family || !family.colorIndexes.length) return null;
+    if (!family?.colorIndexes.length) return null;
 
     return family.variants.get(colorIndex) ?? family.variants.get(family.colorIndexes[0]) ?? null;
 };

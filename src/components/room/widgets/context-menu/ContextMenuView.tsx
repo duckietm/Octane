@@ -1,5 +1,5 @@
 import { GetStage, type OctaneRectangle, RoomObjectType } from '@octane/renderer';
-import { CSSProperties, type FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AddAnimationTickerCallback, FixedSizeStack, GetRoomObjectBounds, GetRoomObjectScreenLocation, GetRoomSession } from '../../../../api';
 import type { BaseProps } from '../../../../common';
 import { useHandheldDrawer } from '../../../../common/handheld/HandheldInfoDrawer';

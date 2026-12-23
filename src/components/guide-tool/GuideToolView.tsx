@@ -255,7 +255,7 @@ export const GuideToolView: FC = () => {
         }
     });
 
-    useMessageEvent<GuideSessionEndedMessageEvent>(GuideSessionEndedMessageEvent, (event) => {
+    useMessageEvent<GuideSessionEndedMessageEvent>(GuideSessionEndedMessageEvent, () => {
         if (isOnDuty) {
             setOngoingUserId(0);
             setOngoingUsername(null);
@@ -273,7 +273,7 @@ export const GuideToolView: FC = () => {
 
         // SOMETHING_WRONG_REQUEST = 0, NO_HELPERS_AVAILABLE = 1, NO_GUARDIANS_AVAILABLE = 2 / 3
 
-        switch (parser['errorCode']) {
+        switch (parser.errorCode) {
             case 0:
                 updateSessionState(GuideSessionState.USER_SOMETHING_WRONG);
                 break;
@@ -294,7 +294,7 @@ export const GuideToolView: FC = () => {
         }
     });
 
-    useMessageEvent<GuideSessionDetachedMessageEvent>(GuideSessionDetachedMessageEvent, (event) => {
+    useMessageEvent<GuideSessionDetachedMessageEvent>(GuideSessionDetachedMessageEvent, () => {
         setOngoingUserId(0);
         setOngoingUsername(null);
         setOngoingFigure(null);
@@ -553,19 +553,17 @@ export const GuideToolView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isReporting && canReport && <GuideToolReportView onClose={() => setIsReporting(false)} />}
-                <OctaneCardView
-                    handheldScale={HANDHELD_PAN_ONLY_SCALE}
-                    handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
-                    uniqueKey="guide-tool"
-                    className="octane-guide-tool"
-                    theme="primary-slim"
-                >
-                    <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={(event) => processAction('close')} />
-                    <OctaneCardContentView className="text-black">{sessionPage}</OctaneCardContentView>
-                </OctaneCardView>
-            </>
+            {isReporting && canReport && <GuideToolReportView onClose={() => setIsReporting(false)} />}
+            <OctaneCardView
+                handheldScale={HANDHELD_PAN_ONLY_SCALE}
+                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                uniqueKey="guide-tool"
+                className="octane-guide-tool"
+                theme="primary-slim"
+            >
+                <OctaneCardHeaderView headerText={headerText} noCloseButton={noCloseButton} onCloseClick={() => processAction('close')} />
+                <OctaneCardContentView className="text-black">{sessionPage}</OctaneCardContentView>
+            </OctaneCardView>
         </NativeTextTree>
     );
 };

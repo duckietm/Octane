@@ -4,6 +4,8 @@ import { FaCog } from 'react-icons/fa';
 import {
     filterRewardTrackTasks,
     GetConfigurationValue,
+    getRewardTrackClaimOnlyText,
+    getRewardTrackEmptyText,
     getRewardTrackLevelProgress,
     getRewardTrackPremiumBenefits,
     getRewardTrackPrizeState,
@@ -90,6 +92,26 @@ const HandheldRewardTrackBar: FC<{
     );
 };
 
+/**
+ * A premium task or level. Without the pass it carries the lock and says so: a premium task does not move and a
+ * premium level pays nothing until the pass is bought.
+ */
+const HandheldPremiumTag: FC<{ locked: boolean }> = ({ locked }) => (
+    <NativeTextTree>
+        <span className="octane-handheld-rt__premium-tag" data-locked={locked}>
+            <span className="octane-handheld-rt__premium-pill">
+                {locked && <img alt="" draggable={false} src={lockedRewardIcon} />}
+                {localizeWithFallback('reward_track.rewards.premium', 'Premium')}
+            </span>
+            {locked && (
+                <span className="octane-handheld-rt__premium-tag-note">
+                    {localizeWithFallback('octane.quests.premium_pass_needed', 'Counts once you have the premium pass')}
+                </span>
+            )}
+        </span>
+    </NativeTextTree>
+);
+
 const Points: FC<{ value: number }> = ({ value }) => (
     <NativeTextTree>
         <span className="octane-handheld-rt__points">
@@ -134,7 +156,7 @@ const HandheldRewardTrackPrize: FC<{
             </span>
         </>
     );
-    const canUpgrade = state === 'premium_locked' && track.hasPremiumConfig;
+    const canUpgrade = state === 'premium_locked' && track.hasPremiumConfig && !track.claimOnly;
 
     if (state === 'claimable' || canUpgrade) {
         return (
@@ -231,6 +253,8 @@ export interface HandheldRewardTrackViewProps {
     track: RewardTrackData | null;
     /** Every active track (more than one gets a row of chips to switch). */
     tracks: RewardTrackData[];
+    /** The server has the reward track turned off: the sheet says so instead of loading. */
+    disabled?: boolean;
     tracksVersion: number;
     filter: RewardTrackTaskFilter;
     onFilter: (filter: RewardTrackTaskFilter) => void;
@@ -267,6 +291,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
     const {
         track,
         tracks,
+        disabled = false,
         tracksVersion,
         filter,
         onFilter,
@@ -304,7 +329,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
     const claimable = track ? (prizes ?? []).filter((prize) => prize.isClaimable(track)).sort((a, b) => a.requiredPoints - b.requiredPoints) : [];
     // The stop the eye should land on: the first with something to claim, else the one the points are heading for.
     const currentStop = claimable.length ? claimable[0].requiredPoints : nextStop.next;
-    const canUpgrade = !!track && track.hasPremiumConfig && !track.premium;
+    const canUpgrade = !!track && track.hasPremiumConfig && !track.premium && !track.claimOnly;
 
     const filteredTasks = useMemo(() => filterRewardTrackTasks(track?.tasks ?? [], filter), [track, filter]);
     const selectedTask: RewardTrackTaskData = filteredTasks.find((task) => task.id === selectedTaskId) ?? filteredTasks[0] ?? null;
@@ -378,6 +403,11 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
                         )}
                         {!!description && <span className="octane-handheld-rt__desc">{description}</span>}
                         {!!instructions && <span className="octane-handheld-rt__info">{instructions}</span>}
+                        {track.claimOnly && (
+                            <span className="octane-handheld-rt__info is-claim-only" data-testid="handheld-rt-claim-only">
+                                {getRewardTrackClaimOnlyText(track.claimOnlyUntil)}
+                            </span>
+                        )}
                     </div>
                 </div>
                 <div className="octane-handheld-rt__stats">
@@ -536,6 +566,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
                             key={task.id}
                             className="octane-handheld-rt__task"
                             data-complete={task.isComplete}
+                            data-premium={task.premium}
                             data-selected={selectedTask?.id === task.id}
                             data-task={task.id}
                             onClick={() => {
@@ -546,6 +577,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
                             <span className="octane-handheld-rt__glyph">{glyph && <img alt="" draggable={false} src={glyph} />}</span>
                             <span className="octane-handheld-rt__task-copy">
                                 <span className="octane-handheld-rt__task-name">{getRewardTrackTaskText(track.id, task.id, 'name', task.id)}</span>
+                                {task.premium && <HandheldPremiumTag locked={!track.premium} />}
                                 <span className="octane-handheld-rt__task-desc">{getRewardTrackTaskText(track.id, task.id, 'desc', '')}</span>
                                 <span className="octane-handheld-rt__task-progress">
                                     <HandheldRewardTrackBar
@@ -614,9 +646,11 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
                                         className="octane-handheld-rt__level"
                                         data-active={index === selectedTask.activeLevelIndex}
                                         data-complete={ratio >= 1}
+                                        data-premium={level.premium}
                                     >
                                         <span className="octane-handheld-rt__level-name">
                                             {localizeWithFallback('reward_track.levels.level', 'Level %level%', ['level'], [String(index + 1)])}
+                                            {level.premium && <HandheldPremiumTag locked={!track.premium} />}
                                         </span>
                                         <HandheldRewardTrackBar ratio={ratio} snapKey={`${tracksVersion}:${track.id}:${selectedTask.id}`} />
                                         <span className="octane-handheld-rt__count">
@@ -690,9 +724,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
                             <RewardTrackAdminView onClose={() => onEditMode(false)} onPreview={onPreview} />
                         </div>
                     )}
-                    {!editMode && !track && (
-                        <p className="octane-handheld-rt__loading">{localizeWithFallback('reward_track.loading', 'Loading the reward track...')}</p>
-                    )}
+                    {!editMode && !track && <p className="octane-handheld-rt__loading">{getRewardTrackEmptyText(disabled, tracksVersion)}</p>}
                     {showContent && (
                         <div className="octane-handheld-rt__layout" data-detail={showDetail} data-tab={tab}>
                             <div className="octane-handheld-rt__side">

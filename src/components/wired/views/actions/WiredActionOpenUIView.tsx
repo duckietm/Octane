@@ -7,7 +7,7 @@ import { WiredUISourceRows } from '../WiredUISourceRows';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
 /** Official wf_act_open_ui (67): opens the picked windows for the users; intParams[0] = 1 closes a window already open first. */
-export const WiredActionOpenUIView: FC<{}> = () => {
+export const WiredActionOpenUIView: FC = () => {
     const { trigger = null, setIntParams = null } = useWired('trigger', 'setIntParams');
     const [closeExisting, setCloseExisting] = useState(false);
 

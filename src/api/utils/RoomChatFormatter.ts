@@ -1,5 +1,4 @@
 import { convertEmojiShortcodes } from './emojiShortcodes';
-import { LocalizeText } from './LocalizeText';
 
 const allowedColours: Map<string, string> = new Map();
 
@@ -37,7 +36,7 @@ const formatTag = (content: string, tag: string, replacement: (value: string) =>
 
     while (previous !== next && guard < 20) {
         previous = next;
-        next = next.replace(pattern, (match, value) => replacement(value));
+        next = next.replace(pattern, (_match, value) => replacement(value));
         guard++;
     }
 
@@ -210,7 +209,7 @@ const formatAlignedLines = (content: string) => {
     return parts.reduce((html, part, index) => {
         if (!index) return part;
 
-        return html + '<br />' + part;
+        return `${html}<br />${part}`;
     }, '');
 };
 
@@ -236,7 +235,7 @@ export const RoomChatFormatter = (content: string) => {
                 result = text;
             } else {
                 const color = allowedColours.get(colorName);
-                result = '<span style="color: ' + color + '">' + text + '</span>';
+                result = `<span style="color: ${color}">${text}</span>`;
             }
             break;
         }

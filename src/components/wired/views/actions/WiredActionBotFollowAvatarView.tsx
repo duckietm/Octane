@@ -70,11 +70,11 @@ export const WiredActionBotFollowAvatarView: FC = () => {
                         onChange={(event) => setBotName(event.target.value)}
                     />
                     <div className="flex items-center gap-1">
-                        <Radio checked={followMode === 1} id="followMode1" name="followMode" onCheckedChange={() => setFollowMode(1)} />
+                        <Radio checked={followMode === 1} name="followMode" onCheckedChange={() => setFollowMode(1)} />
                         <Text>{LocalizeText('wiredfurni.params.start.following')}</Text>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Radio checked={followMode === 0} id="followMode2" name="followMode" onCheckedChange={() => setFollowMode(0)} />
+                        <Radio checked={followMode === 0} name="followMode" onCheckedChange={() => setFollowMode(0)} />
                         <Text>{LocalizeText('wiredfurni.params.stop.following')}</Text>
                     </div>
                 </div>

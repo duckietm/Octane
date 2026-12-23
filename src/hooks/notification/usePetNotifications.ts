@@ -28,12 +28,11 @@ export const usePetNotifications = (simpleAlert: SimpleAlert, showSingleBubble: 
         );
     });
 
-    useMessageEvent<PetReceivedMessageEvent>(PetReceivedMessageEvent, async (event) => {
+    useMessageEvent<PetReceivedMessageEvent>(PetReceivedMessageEvent, (event) => {
         const parser = event.getParser();
 
-        const text = LocalizeText('notifications.text.' + (parser.boughtAsGift ? 'petbought' : 'petreceived'));
-
-        let imageUrl: string = null;
+        const text = LocalizeText(`notifications.text.${parser.boughtAsGift ? 'petbought' : 'petreceived'}`);
+        const show = (imageUrl: string = null) => showSingleBubble(text, NotificationBubbleType.PETLEVEL, imageUrl);
 
         const imageResult = GetRoomEngine().getRoomObjectPetImage(
             parser.pet.typeId,
@@ -45,15 +44,19 @@ export const usePetNotifications = (simpleAlert: SimpleAlert, showSingleBubble: 
             true
         );
 
-        if (imageResult) imageUrl = (await imageResult.getImage())?.src;
-
-        showSingleBubble(text, NotificationBubbleType.PETLEVEL, imageUrl);
+        if (imageResult) void imageResult.getImage().then((image) => show(image?.src));
+        else show();
     });
 
-    useMessageEvent<PetLevelNotificationEvent>(PetLevelNotificationEvent, async (event) => {
+    useMessageEvent<PetLevelNotificationEvent>(PetLevelNotificationEvent, (event) => {
         const parser = event.getParser();
 
-        let imageUrl: string = null;
+        const show = (imageUrl: string = null) =>
+            showSingleBubble(
+                LocalizeText('notifications.text.petlevel', ['pet_name', 'level'], [parser.petName, parser.level.toString()]),
+                NotificationBubbleType.PETLEVEL,
+                imageUrl
+            );
 
         const imageResult = GetRoomEngine().getRoomObjectPetImage(
             parser.figureData.typeId,
@@ -65,12 +68,7 @@ export const usePetNotifications = (simpleAlert: SimpleAlert, showSingleBubble: 
             true
         );
 
-        if (imageResult) imageUrl = (await imageResult.getImage())?.src;
-
-        showSingleBubble(
-            LocalizeText('notifications.text.petlevel', ['pet_name', 'level'], [parser.petName, parser.level.toString()]),
-            NotificationBubbleType.PETLEVEL,
-            imageUrl
-        );
+        if (imageResult) void imageResult.getImage().then((image) => show(image?.src));
+        else show();
     });
 };

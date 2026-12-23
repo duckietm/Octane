@@ -51,8 +51,7 @@ export const parseWiredNumericText = (text: string): number => {
 };
 
 export type WiredValueTextResult =
-    | { kind: 'literal'; valid: boolean; value?: number }
-    | { kind: 'variable'; valid: boolean; ambiguous: boolean; entry?: IWiredVariablePickerEntry };
+    { kind: 'literal'; valid: boolean; value?: number } | { kind: 'variable'; valid: boolean; ambiguous: boolean; entry?: IWiredVariablePickerEntry };
 
 /**
  * ValueOrVariableSection.onInputTextChanged (L362-412): a number is a literal, in range and whole; "-" and "+" are an

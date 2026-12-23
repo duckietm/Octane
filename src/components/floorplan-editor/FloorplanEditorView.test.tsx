@@ -165,6 +165,26 @@ describe('FloorplanEditorView container', () => {
         expect(composer.thicknessFloor).toBe(1);
     });
 
+    it('loads the floor plan and thickness the server sent on room entry, before the editor was opened', async () => {
+        render(<FloorplanEditorView />);
+        // The room was entered long before the editor's module loads: the packets reach only the shell.
+        act(() => messageHandlers.get(FloorHeightMapEvent)!({ getParser: () => ({ model: '00\r0x', wallHeight: 3 }) }));
+        act(() => messageHandlers.get(RoomVisualizationSettingsEvent)!({ getParser: () => ({ thicknessWall: 2, thicknessFloor: 0.5 }) }));
+        const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
+        act(() => tracker.linkReceived('floor-editor/show'));
+        await waitForPanel();
+        const saveBtn = findByExactText('floor.plan.editor.save');
+        expect(saveBtn).toBeTruthy();
+        sendMessageComposer.mockClear();
+        fireEvent.click(saveBtn!);
+        const composer = sendMessageComposer.mock.calls[0][0];
+        expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
+        expect(composer.tilemap).toBe('00\r0x');
+        expect(composer.wallHeight).toBe(3);
+        expect(composer.thicknessWall).toBe(1);
+        expect(composer.thicknessFloor).toBe(-1);
+    });
+
     it('RoomOccupiedTilesMessageEvent marks tiles occupied without altering the saved tilemap', async () => {
         await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
@@ -237,42 +257,6 @@ describe('FloorplanEditorView container', () => {
         expect(RemoveLinkEventTracker).not.toHaveBeenCalled();
         unmount();
         expect(RemoveLinkEventTracker).toHaveBeenCalledTimes(1);
-    });
-
-    it('reuses the editor for an external arena floor plan without room messages', async () => {
-        const onClose = vi.fn();
-        const onSave = vi.fn();
-
-        const { queryByTestId } = render(
-            <FloorplanEditorView
-                externalSession={{
-                    tilemap: '00\r0x',
-                    occupiedTiles: [
-                        [false, true],
-                        [false, false]
-                    ],
-                    title: 'SnowStorm Floor Plan Editor',
-                    onClose,
-                    onSave
-                }}
-            />
-        );
-
-        // Same boundary: the external session mounts the editor at once, but through Suspense.
-        await waitForPanel();
-
-        expect(document.body.textContent).toContain('SnowStorm Floor Plan Editor');
-        expect(queryByTestId('tool-door')).toBeNull();
-        expect(AddLinkEventTracker).not.toHaveBeenCalled();
-        expect(sendMessageComposer).not.toHaveBeenCalled();
-
-        const saveBtn = findByExactText('floor.plan.editor.save');
-        expect(saveBtn).toBeTruthy();
-        fireEvent.click(saveBtn!);
-
-        expect(onSave).toHaveBeenCalledWith('00\r0x');
-        expect(onClose).toHaveBeenCalledTimes(1);
-        expect(sendMessageComposer).not.toHaveBeenCalled();
     });
 
     it('shows only the flat preview, with no 3D switch (WebGL is too heavy for some devices)', async () => {

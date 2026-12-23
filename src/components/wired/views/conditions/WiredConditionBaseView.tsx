@@ -40,7 +40,7 @@ export const WiredConditionBaseView: FC<PropsWithChildren<WiredConditionBaseView
     } = props;
     const { trigger = null } = useWired('trigger');
 
-    const onSave = () => save && save();
+    const onSave = () => save?.();
 
     const quantified = showQuantifier && hasWiredQuantifier(trigger?.quantifierType);
     const advanced = quantified ? (

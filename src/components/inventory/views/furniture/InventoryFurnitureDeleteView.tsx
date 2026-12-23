@@ -33,9 +33,9 @@ export const InventoryFurnitureDeleteView: FC = () => {
     };
 
     const updateAmount = (value: string) => {
-        let newValue = parseInt(value);
+        let newValue = parseInt(value, 10);
 
-        if (isNaN(newValue)) newValue = 1;
+        if (Number.isNaN(newValue)) newValue = 1;
 
         newValue = Math.max(newValue, 1);
         newValue = Math.min(newValue, maxAmount);
@@ -49,7 +49,7 @@ export const InventoryFurnitureDeleteView: FC = () => {
         confirmOpenRef.current = true;
         setConfirming(true);
 
-        const furniTitle = LocalizeText(item.isWallItem ? 'wallItem.name.' + item.type : 'roomItem.name.' + item.type);
+        const furniTitle = LocalizeText(item.isWallItem ? `wallItem.name.${item.type}` : `roomItem.name.${item.type}`);
 
         showConfirm(
             localizeWithFallback(
@@ -78,7 +78,7 @@ export const InventoryFurnitureDeleteView: FC = () => {
 
     if (!item) return null;
 
-    const furniTitle = LocalizeText(item.isWallItem ? 'wallItem.name.' + item.type : 'roomItem.name.' + item.type);
+    const furniTitle = LocalizeText(item.isWallItem ? `wallItem.name.${item.type}` : `roomItem.name.${item.type}`);
 
     // A phone gets a centred card with the same amount rule, confirm and packet.
     if (isHandheld)

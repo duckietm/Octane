@@ -26,12 +26,14 @@ const t = (key: string, fallback: string, params?: string[], replacements?: stri
     try {
         const value = LocalizeText(key, params ?? null, replacements ?? null);
         if (value && value !== key) return value;
-    } catch {}
+    } catch {
+        // Texts not loaded yet: the fallback below is used.
+    }
 
     if (!params || !replacements) return fallback;
     let out = fallback;
     for (let i = 0; i < params.length; i++) {
-        if (replacements[i] !== undefined) out = out.replace('%' + params[i] + '%', replacements[i]);
+        if (replacements[i] !== undefined) out = out.replace(`%${params[i]}%`, replacements[i]);
     }
     return out;
 };
@@ -124,7 +126,7 @@ const argbToHex = (argb: number): string => {
     const r = (argb >>> 16) & 0xff;
     const g = (argb >>> 8) & 0xff;
     const b = argb & 0xff;
-    return '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('');
+    return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 };
 
 const hexToArgb = (hex: string): number => {
@@ -225,7 +227,7 @@ const loadGridFromUrl = (url: string): Promise<Uint32Array> =>
             }
         };
         image.onerror = () => reject(new Error('Could not load badge image (CORS?).'));
-        image.src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+        image.src = `${url + (url.includes('?') ? '&' : '?')}t=${Date.now()}`;
     });
 
 export const BadgeCreatorView: FC = () => {
@@ -293,8 +295,8 @@ export const BadgeCreatorView: FC = () => {
 
     useEffect(() => {
         if (isVisible) {
-            refresh();
-            ensureCustomBadgeTexts();
+            void refresh();
+            void ensureCustomBadgeTexts();
         }
     }, [isVisible, refresh]);
 
@@ -332,7 +334,7 @@ export const BadgeCreatorView: FC = () => {
         const target = badges.find((b) => b.badgeId === pendingEditBadgeId);
         if (!target) return;
         setPendingEditBadgeId(null);
-        startEdit(target);
+        void startEdit(target);
     }, [pendingEditBadgeId, badges, startEdit]);
 
     // The cell the last paint or erase reached: a drag draws a line from it, so a fast stroke has no gaps.
@@ -526,9 +528,9 @@ export const BadgeCreatorView: FC = () => {
             }
             const body = { name: name.trim(), description: description.trim(), image: b64 };
             const saved = editingBadgeId ? await updateCustomBadge(editingBadgeId, body) : await createCustomBadge(body);
-            if (saved && saved.badgeId) setCustomBadgeText(saved.badgeId, saved.name, saved.description);
+            if (saved?.badgeId) setCustomBadgeText(saved.badgeId, saved.name, saved.description);
             await refresh();
-            refreshCustomBadgeTexts();
+            void refreshCustomBadgeTexts();
             resetEditor();
         } catch (err) {
             setError((err as Error)?.message || 'Could not save the badge.');
@@ -546,7 +548,7 @@ export const BadgeCreatorView: FC = () => {
                         await deleteCustomBadge(badge.badgeId);
                         if (editingBadgeId === badge.badgeId) resetEditor();
                         await refresh();
-                        refreshCustomBadgeTexts();
+                        void refreshCustomBadgeTexts();
                     } catch (err) {
                         setError((err as Error)?.message || 'Could not delete the badge.');
                     }
@@ -789,40 +791,39 @@ export const BadgeCreatorView: FC = () => {
                 </Text>
                 {badges === null && <Text variant="black">{t('badgecreator.list.loading', 'Loading…')}</Text>}
                 {badges !== null && !badges.length && <Text variant="black">{t('badgecreator.list.empty', "You haven't made any badges yet.")}</Text>}
-                {badges !== null &&
-                    badges.map((badge) => (
-                        <Flex
-                            key={badge.badgeId}
-                            alignItems="center"
-                            gap={2}
-                            className="badge-creator-list__row"
-                            style={{ padding: 4, borderTop: '1px solid #ccc' }}
-                        >
-                            <img
-                                src={badge.url}
-                                alt={badge.name || badge.badgeId}
-                                width={GRID_WIDTH}
-                                height={GRID_HEIGHT}
-                                style={{ imageRendering: 'pixelated', border: '1px solid #888' }}
-                            />
-                            <Column gap={0} style={{ flex: 1, minWidth: 0 }}>
-                                <Text bold variant="black" truncate>
-                                    {badge.name || badge.badgeId}
+                {badges?.map((badge) => (
+                    <Flex
+                        key={badge.badgeId}
+                        alignItems="center"
+                        gap={2}
+                        className="badge-creator-list__row"
+                        style={{ padding: 4, borderTop: '1px solid #ccc' }}
+                    >
+                        <img
+                            src={badge.url}
+                            alt={badge.name || badge.badgeId}
+                            width={GRID_WIDTH}
+                            height={GRID_HEIGHT}
+                            style={{ imageRendering: 'pixelated', border: '1px solid #888' }}
+                        />
+                        <Column gap={0} style={{ flex: 1, minWidth: 0 }}>
+                            <Text bold variant="black" truncate>
+                                {badge.name || badge.badgeId}
+                            </Text>
+                            {badge.description && (
+                                <Text small variant="muted" truncate>
+                                    {badge.description}
                                 </Text>
-                                {badge.description && (
-                                    <Text small variant="muted" truncate>
-                                        {badge.description}
-                                    </Text>
-                                )}
-                            </Column>
-                            <Button onClick={() => startEdit(badge)} variant="secondary">
-                                {t('generic.edit', 'Edit')}
-                            </Button>
-                            <Button onClick={() => handleDelete(badge)} variant="danger">
-                                {t('generic.delete', 'Delete')}
-                            </Button>
-                        </Flex>
-                    ))}
+                            )}
+                        </Column>
+                        <Button onClick={() => startEdit(badge)} variant="secondary">
+                            {t('generic.edit', 'Edit')}
+                        </Button>
+                        <Button onClick={() => handleDelete(badge)} variant="danger">
+                            {t('generic.delete', 'Delete')}
+                        </Button>
+                    </Flex>
+                ))}
             </Column>
         </>
     );

@@ -119,7 +119,7 @@ export interface IHousekeepingDangerRequest {
     /** What the operator has to type, e.g. the room id or the username. */
     expected: string;
     confirmLabel: string;
-    onConfirm: () => void;
+    onConfirm: () => unknown;
 }
 
 /** One list from the server as a table: column keys and one string per column in each row. */

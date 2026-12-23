@@ -1,13 +1,6 @@
 import { AvatarFigurePartType } from '@octane/renderer';
 import { type FC, type SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-    AvatarEditorThumbnailsHelper,
-    CreateLinkEvent,
-    GetClubMemberLevel,
-    type IAvatarEditorCategory,
-    IAvatarEditorCategoryPartItem,
-    localizeWithFallback
-} from '../../api';
+import { AvatarEditorThumbnailsHelper, CreateLinkEvent, GetClubMemberLevel, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
 import { slotImageFit } from '../../api/avatar/avatarThumbnailUrls';
 import { LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -43,8 +36,8 @@ export const AvatarEditorPetView: FC<{
     const isHandheld = useIsHandheld();
 
     const petCategory = categories.length ? categories[0] : null;
-    const selectedPetSetId = selectedParts?.['pt'] ?? null;
-    const selectedPetColors = selectedColorParts?.['pt'] ?? null;
+    const selectedPetSetId = selectedParts?.pt ?? null;
+    const selectedPetColors = selectedColorParts?.pt ?? null;
     const hasColors = !!petCategory?.colorItems?.[0]?.length;
 
     const selectedPartItem = useMemo(() => {
@@ -58,15 +51,15 @@ export const AvatarEditorPetView: FC<{
     useEffect(() => {
         if (!petCategory) return;
 
-        const selectedPalettes = selectedColorParts?.['pt'];
+        const selectedPalettes = selectedColorParts?.pt;
 
-        if (!selectedPalettes || !selectedPalettes.length) selectEditorColor?.('pt', 0, getFirstSelectableColor?.('pt'));
+        if (!selectedPalettes?.length) selectEditorColor?.('pt', 0, getFirstSelectableColor?.('pt'));
     }, [petCategory, selectedColorParts, selectEditorColor, getFirstSelectableColor]);
 
     useEffect(() => {
         const requestId = ++thumbnailRequestRef.current;
 
-        if (!selectedPartItem || !selectedPartItem.partSet) {
+        if (!selectedPartItem?.partSet) {
             setSlotThumbnail(null);
 
             return;
@@ -111,7 +104,7 @@ export const AvatarEditorPetView: FC<{
         setSlotThumbnail(null);
     }, [selectEditorPart]);
 
-    if (!petCategory || !petCategory.partItems || !petCategory.partItems.length) {
+    if (!petCategory?.partItems?.length) {
         return (
             <div className={isHandheld ? 'octane-handheld-looks__note' : 'octane-avatar-editor-empty-state'}>
                 {localizeWithFallback('octane.avatar_editor.no_companion_pets_available', 'No companion pets available.')}

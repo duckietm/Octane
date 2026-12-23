@@ -57,7 +57,9 @@ export const useTreasureHuntNotifications = () => {
 
                 const avatar = GetAvatarRenderManager()?.createAvatarImage(info.userFigure, AvatarScaleType.LARGE, info.userGender, {
                     resetFigure: () => render(true),
-                    dispose: () => {},
+                    dispose: () => {
+                        // Nothing to release.
+                    },
                     disposed: false
                 });
 

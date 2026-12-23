@@ -1776,228 +1776,226 @@ export const HotelView: FC = () => {
     return (
         // AIR fills the landing view behind the see-through toolbar; the scene keeps its old box, 55 px up.
         <NativeTextTree>
-            <>
-                {/* The view ends on top of the toolbar: a solid strip stands behind the see-through bar instead of the picture. */}
-                {sceneEndsAboveToolbar && <div className="hotelview-toolbar-backdrop" data-testid="hotelview-toolbar-backdrop" />}
-                <div
-                    className={`octane-hotel-view block fixed w-full h-full${toolbarOpaque ? ' is-toolbar-opaque' : ''}${isDayNight ? ' is-daynight' : ''}`}
-                    style={containerStyle}
-                >
-                    {isDayNight && (
-                        <WidgetErrorBoundary name="HotelDayNightScene">
-                            <HotelDayNightSceneView slot={pickedMoment ? getDayNightMomentSlot(pickedMoment) : undefined} />
-                            <HotelDayNightMomentPicker />
-                        </WidgetErrorBoundary>
-                    )}
-                    {/* The left and right artwork stand on the bottom of the window, behind the see-through toolbar, as in AIR. */}
-                    {!isDayNight && scene.leftUrl && (
-                        <div className="hotelview-edge hotelview-edge-left">
-                            <img src={resolveImageUrl(scene.leftUrl, imageLibraryUrl, assetUrl)} alt="" />
-                            {renderSceneAvatar('hotelview-avatar')}
-                        </div>
-                    )}
-                    {!isDayNight && scene.rightUrl && (
-                        <div className="hotelview-edge hotelview-edge-right">
-                            <img src={resolveImageUrl(scene.rightUrl, imageLibraryUrl, assetUrl)} alt="" />
-                        </div>
-                    )}
-                    <WidgetErrorBoundary name="HotelViewDragonAdoptionButton">
-                        <HotelViewDragonAdoptionButton />
+            {/* The view ends on top of the toolbar: a solid strip stands behind the see-through bar instead of the picture. */}
+            {sceneEndsAboveToolbar && <div className="hotelview-toolbar-backdrop" data-testid="hotelview-toolbar-backdrop" />}
+            <div
+                className={`octane-hotel-view block fixed w-full h-full${toolbarOpaque ? ' is-toolbar-opaque' : ''}${isDayNight ? ' is-daynight' : ''}`}
+                style={containerStyle}
+            >
+                {isDayNight && (
+                    <WidgetErrorBoundary name="HotelDayNightScene">
+                        <HotelDayNightSceneView slot={pickedMoment ? getDayNightMomentSlot(pickedMoment) : undefined} />
+                        <HotelDayNightMomentPicker />
                     </WidgetErrorBoundary>
-                    {showChristmas && (
-                        <WidgetErrorBoundary name="HotelViewChristmas">
-                            <HotelViewChristmasView />
-                        </WidgetErrorBoundary>
+                )}
+                {/* The left and right artwork stand on the bottom of the window, behind the see-through toolbar, as in AIR. */}
+                {!isDayNight && scene.leftUrl && (
+                    <div className="hotelview-edge hotelview-edge-left">
+                        <img src={resolveImageUrl(scene.leftUrl, imageLibraryUrl, assetUrl)} alt="" />
+                        {renderSceneAvatar('hotelview-avatar')}
+                    </div>
+                )}
+                {!isDayNight && scene.rightUrl && (
+                    <div className="hotelview-edge hotelview-edge-right">
+                        <img src={resolveImageUrl(scene.rightUrl, imageLibraryUrl, assetUrl)} alt="" />
+                    </div>
+                )}
+                <WidgetErrorBoundary name="HotelViewDragonAdoptionButton">
+                    <HotelViewDragonAdoptionButton />
+                </WidgetErrorBoundary>
+                {showChristmas && (
+                    <WidgetErrorBoundary name="HotelViewChristmas">
+                        <HotelViewChristmasView />
+                    </WidgetErrorBoundary>
+                )}
+                <div ref={containerRef} className="hotelview-frame">
+                    {(isDayNight ? showAvatar : !scene.leftUrl) && renderSceneAvatar('hotelview-avatar hotelview-avatar-fallback')}
+                    {scene.drapeUrl && (
+                        <div className="hotelview-edge hotelview-edge-drape" style={getScenePositionStyle('drape')}>
+                            <img src={resolveImageUrl(scene.drapeUrl, imageLibraryUrl, assetUrl)} alt="" />
+                            {landingData.canEdit && (
+                                <Hint content={localizeWithFallback('octane.hotel_view.drag_drape', 'Drag drape')}>
+                                    <BaseButton
+                                        aria-label={localizeWithFallback('octane.hotel_view.drag_drape', 'Drag drape')}
+                                        type="button"
+                                        className="hotelview-scene-drag-handle"
+                                        onPointerDown={(event) => startSceneDrag(event, 'drape')}
+                                        onPointerMove={moveSceneDrag}
+                                        onPointerUp={finishSceneDrag}
+                                        onPointerCancel={finishSceneDrag}
+                                    >
+                                        ↕
+                                    </BaseButton>
+                                </Hint>
+                            )}
+                        </div>
                     )}
-                    <div ref={containerRef} className="hotelview-frame">
-                        {(isDayNight ? showAvatar : !scene.leftUrl) && renderSceneAvatar('hotelview-avatar hotelview-avatar-fallback')}
-                        {scene.drapeUrl && (
-                            <div className="hotelview-edge hotelview-edge-drape" style={getScenePositionStyle('drape')}>
-                                <img src={resolveImageUrl(scene.drapeUrl, imageLibraryUrl, assetUrl)} alt="" />
+                    <div className="hotelview-stage" style={stageStyle}>
+                        <div ref={hotelViewRef} className="hotelview">
+                            <NativeTextTransformScale scale={textScale} stage={hotelViewRef}>
+                                <div className="hotelview-background" />
                                 {landingData.canEdit && (
-                                    <Hint content={localizeWithFallback('octane.hotel_view.drag_drape', 'Drag drape')}>
+                                    <BaseButton
+                                        type="button"
+                                        className="hotelview-scene-edit hotelview-scene-edit-left"
+                                        onClick={() => setEditingScene(scene)}
+                                        aria-label={localizeWithFallback('octane.hotel_view.edit_left_image', 'Edit left image')}
+                                    >
+                                        ✎
+                                    </BaseButton>
+                                )}
+                                {landingData.canEdit && (
+                                    <BaseButton
+                                        type="button"
+                                        className="hotelview-scene-edit hotelview-scene-edit-right"
+                                        onClick={() => setEditingScene(scene)}
+                                        aria-label={localizeWithFallback('octane.hotel_view.edit_right_image', 'Edit right image')}
+                                    >
+                                        ✎
+                                    </BaseButton>
+                                )}
+                                {landingData.canEdit && (
+                                    <BaseButton
+                                        type="button"
+                                        className="hotelview-scene-edit hotelview-scene-edit-drape"
+                                        onClick={() => setEditingScene(scene)}
+                                        aria-label={localizeWithFallback('octane.hotel_view.edit_drape_image', 'Edit drape image')}
+                                    >
+                                        ✎
+                                    </BaseButton>
+                                )}
+                                {landingData.canEdit && (
+                                    <Hint content={localizeWithFallback('octane.hotel_view.edit_hotelview_background', 'Edit HotelView background')}>
                                         <BaseButton
-                                            aria-label={localizeWithFallback('octane.hotel_view.drag_drape', 'Drag drape')}
                                             type="button"
-                                            className="hotelview-scene-drag-handle"
-                                            onPointerDown={(event) => startSceneDrag(event, 'drape')}
-                                            onPointerMove={moveSceneDrag}
-                                            onPointerUp={finishSceneDrag}
-                                            onPointerCancel={finishSceneDrag}
+                                            className="hotelview-scene-edit hotelview-scene-edit-background"
+                                            onClick={() => setEditingScene(scene)}
+                                            aria-label={localizeWithFallback('octane.hotel_view.edit_hotelview_background', 'Edit HotelView background')}
                                         >
-                                            ↕
+                                            BG
                                         </BaseButton>
                                     </Hint>
                                 )}
-                            </div>
-                        )}
-                        <div className="hotelview-stage" style={stageStyle}>
-                            <div ref={hotelViewRef} className="hotelview">
-                                <NativeTextTransformScale scale={textScale} stage={hotelViewRef}>
-                                    <div className="hotelview-background" />
-                                    {landingData.canEdit && (
-                                        <BaseButton
-                                            type="button"
-                                            className="hotelview-scene-edit hotelview-scene-edit-left"
-                                            onClick={() => setEditingScene(scene)}
-                                            aria-label={localizeWithFallback('octane.hotel_view.edit_left_image', 'Edit left image')}
-                                        >
-                                            ✎
-                                        </BaseButton>
-                                    )}
-                                    {landingData.canEdit && (
-                                        <BaseButton
-                                            type="button"
-                                            className="hotelview-scene-edit hotelview-scene-edit-right"
-                                            onClick={() => setEditingScene(scene)}
-                                            aria-label={localizeWithFallback('octane.hotel_view.edit_right_image', 'Edit right image')}
-                                        >
-                                            ✎
-                                        </BaseButton>
-                                    )}
-                                    {landingData.canEdit && (
-                                        <BaseButton
-                                            type="button"
-                                            className="hotelview-scene-edit hotelview-scene-edit-drape"
-                                            onClick={() => setEditingScene(scene)}
-                                            aria-label={localizeWithFallback('octane.hotel_view.edit_drape_image', 'Edit drape image')}
-                                        >
-                                            ✎
-                                        </BaseButton>
-                                    )}
-                                    {landingData.canEdit && (
-                                        <Hint content={localizeWithFallback('octane.hotel_view.edit_hotelview_background', 'Edit HotelView background')}>
-                                            <BaseButton
-                                                type="button"
-                                                className="hotelview-scene-edit hotelview-scene-edit-background"
-                                                onClick={() => setEditingScene(scene)}
-                                                aria-label={localizeWithFallback('octane.hotel_view.edit_hotelview_background', 'Edit HotelView background')}
+                                <main className="hotelview-slots">
+                                    {landingData.slots
+                                        .filter((slot) => slot.enabled || landingData.canEdit)
+                                        .map((slot) => (
+                                            <section
+                                                key={slot.id}
+                                                className={`hotelview-slot hotelview-slot-${slot.id} hotelview-slot-${slot.type}${slot.enabled ? '' : ' hotelview-slot-disabled'}`}
+                                                style={getSlotPositionStyle(slot)}
                                             >
-                                                BG
-                                            </BaseButton>
-                                        </Hint>
-                                    )}
-                                    <main className="hotelview-slots">
-                                        {landingData.slots
-                                            .filter((slot) => slot.enabled || landingData.canEdit)
-                                            .map((slot) => (
-                                                <section
-                                                    key={slot.id}
-                                                    className={`hotelview-slot hotelview-slot-${slot.id} hotelview-slot-${slot.type}${slot.enabled ? '' : ' hotelview-slot-disabled'}`}
-                                                    style={getSlotPositionStyle(slot)}
-                                                >
-                                                    {slot.enabled && (
-                                                        <>
-                                                            {slot.imageUrl && (
-                                                                <img
-                                                                    className="hotelview-slot-image"
-                                                                    src={resolveImageUrl(slot.imageUrl, imageLibraryUrl, assetUrl)}
-                                                                    alt=""
-                                                                />
-                                                            )}
-                                                            {!slot.imageUrl && slot.type === 'nextlimitedrarecountdown' && (
-                                                                <img
-                                                                    className="hotelview-slot-image hotelview-ltd-countdown-icon"
-                                                                    src={LTD_COUNTDOWN_ICON}
-                                                                    alt=""
-                                                                />
-                                                            )}
-                                                            <div className="hotelview-slot-copy">{renderSlotContent(slot)}</div>
-                                                        </>
-                                                    )}
-                                                    {!slot.enabled && <span>{localizeWithFallback('octane.hotel_view.disabled_slot', 'Disabled slot')}</span>}
-                                                    {landingData.canEdit && (
-                                                        <Hint content={localizeWithFallback('octane.hotel_view.drag_to_move', 'Drag to move')}>
-                                                            <BaseButton
-                                                                type="button"
-                                                                className="hotelview-slot-drag-handle"
-                                                                onPointerDown={(event) => startSlotDrag(event, slot)}
-                                                                onPointerMove={moveSlotDrag}
-                                                                onPointerUp={finishSlotDrag}
-                                                                onPointerCancel={finishSlotDrag}
-                                                                aria-label={localizeWithFallback(
-                                                                    'octane.hotel_view.move_slot_id',
-                                                                    'Move slot %id%',
-                                                                    ['id'],
-                                                                    [String(slot.id)]
-                                                                )}
-                                                            >
-                                                                ↕
-                                                            </BaseButton>
-                                                        </Hint>
-                                                    )}
-                                                    {landingData.canEdit && (
+                                                {slot.enabled && (
+                                                    <>
+                                                        {slot.imageUrl && (
+                                                            <img
+                                                                className="hotelview-slot-image"
+                                                                src={resolveImageUrl(slot.imageUrl, imageLibraryUrl, assetUrl)}
+                                                                alt=""
+                                                            />
+                                                        )}
+                                                        {!slot.imageUrl && slot.type === 'nextlimitedrarecountdown' && (
+                                                            <img
+                                                                className="hotelview-slot-image hotelview-ltd-countdown-icon"
+                                                                src={LTD_COUNTDOWN_ICON}
+                                                                alt=""
+                                                            />
+                                                        )}
+                                                        <div className="hotelview-slot-copy">{renderSlotContent(slot)}</div>
+                                                    </>
+                                                )}
+                                                {!slot.enabled && <span>{localizeWithFallback('octane.hotel_view.disabled_slot', 'Disabled slot')}</span>}
+                                                {landingData.canEdit && (
+                                                    <Hint content={localizeWithFallback('octane.hotel_view.drag_to_move', 'Drag to move')}>
                                                         <BaseButton
                                                             type="button"
-                                                            className="hotelview-slot-edit"
-                                                            onClick={() => openSlotEditor(slot)}
+                                                            className="hotelview-slot-drag-handle"
+                                                            onPointerDown={(event) => startSlotDrag(event, slot)}
+                                                            onPointerMove={moveSlotDrag}
+                                                            onPointerUp={finishSlotDrag}
+                                                            onPointerCancel={finishSlotDrag}
                                                             aria-label={localizeWithFallback(
-                                                                'octane.hotel_view.edit_slot_id',
-                                                                'Edit slot %id%',
+                                                                'octane.hotel_view.move_slot_id',
+                                                                'Move slot %id%',
                                                                 ['id'],
                                                                 [String(slot.id)]
                                                             )}
                                                         >
-                                                            ✎
+                                                            ↕
                                                         </BaseButton>
-                                                    )}
-                                                </section>
-                                            ))}
-                                    </main>
-                                    {scene.hallOfFameEnabled && scene.hallOfFameUsers.length > 0 && (
-                                        <div
-                                            className="hotelview-hall-of-fame"
-                                            style={getScenePositionStyle('hallOfFame')}
-                                            aria-label={localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame')}
-                                        >
-                                            <header>
-                                                <h2>{localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame')}</h2>
-                                                <p>
-                                                    {localizeWithFallback(
-                                                        'octane.hotel_view.celebrating_the_hotel_s_standout_habbos',
-                                                        'Celebrating the hotel’s standout Habbos'
-                                                    )}
-                                                </p>
-                                            </header>
-                                            {scene.hallOfFameUsers.map((user, index) => (
-                                                <div key={user.id} className="hotelview-hall-of-fame-user" title={user.username}>
-                                                    {/* The CSS keeps each user from growing past 1x (scale(min(1, 1 / stage))): the name is drawn the same way. */}
-                                                    <NativeTextTransformScale scale={Math.min(1, 1 / textScale)}>
-                                                        <LayoutAvatarImageView
-                                                            classNames={['hotelview-hall-of-fame-avatar']}
-                                                            figure={user.figure}
-                                                            gender={user.gender}
-                                                            direction={[2, 4][index % 2]}
-                                                        />
-                                                        <span>{user.username}</span>
-                                                    </NativeTextTransformScale>
-                                                </div>
-                                            ))}
-                                            {landingData.canEdit && (
-                                                <Hint content={localizeWithFallback('octane.hotel_view.drag_hall_of_fame', 'Drag Hall of Fame')}>
+                                                    </Hint>
+                                                )}
+                                                {landingData.canEdit && (
                                                     <BaseButton
-                                                        aria-label={localizeWithFallback('octane.hotel_view.drag_hall_of_fame', 'Drag Hall of Fame')}
                                                         type="button"
-                                                        className="hotelview-hall-of-fame-drag-handle"
-                                                        onPointerDown={(event) => startSceneDrag(event, 'hallOfFame')}
-                                                        onPointerMove={moveSceneDrag}
-                                                        onPointerUp={finishSceneDrag}
-                                                        onPointerCancel={finishSceneDrag}
+                                                        className="hotelview-slot-edit"
+                                                        onClick={() => openSlotEditor(slot)}
+                                                        aria-label={localizeWithFallback(
+                                                            'octane.hotel_view.edit_slot_id',
+                                                            'Edit slot %id%',
+                                                            ['id'],
+                                                            [String(slot.id)]
+                                                        )}
                                                     >
-                                                        ↕
+                                                        ✎
                                                     </BaseButton>
-                                                </Hint>
-                                            )}
-                                        </div>
-                                    )}
-                                    {editingSlot && renderSlotEditor('hotelview-editor')}
-                                    {editingScene && renderSceneEditor('hotelview-editor hotelview-scene-editor')}
-                                </NativeTextTransformScale>
-                            </div>
+                                                )}
+                                            </section>
+                                        ))}
+                                </main>
+                                {scene.hallOfFameEnabled && scene.hallOfFameUsers.length > 0 && (
+                                    <div
+                                        className="hotelview-hall-of-fame"
+                                        style={getScenePositionStyle('hallOfFame')}
+                                        aria-label={localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame')}
+                                    >
+                                        <header>
+                                            <h2>{localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame')}</h2>
+                                            <p>
+                                                {localizeWithFallback(
+                                                    'octane.hotel_view.celebrating_the_hotel_s_standout_habbos',
+                                                    'Celebrating the hotel’s standout Habbos'
+                                                )}
+                                            </p>
+                                        </header>
+                                        {scene.hallOfFameUsers.map((user, index) => (
+                                            <div key={user.id} className="hotelview-hall-of-fame-user" title={user.username}>
+                                                {/* The CSS keeps each user from growing past 1x (scale(min(1, 1 / stage))): the name is drawn the same way. */}
+                                                <NativeTextTransformScale scale={Math.min(1, 1 / textScale)}>
+                                                    <LayoutAvatarImageView
+                                                        classNames={['hotelview-hall-of-fame-avatar']}
+                                                        figure={user.figure}
+                                                        gender={user.gender}
+                                                        direction={[2, 4][index % 2]}
+                                                    />
+                                                    <span>{user.username}</span>
+                                                </NativeTextTransformScale>
+                                            </div>
+                                        ))}
+                                        {landingData.canEdit && (
+                                            <Hint content={localizeWithFallback('octane.hotel_view.drag_hall_of_fame', 'Drag Hall of Fame')}>
+                                                <BaseButton
+                                                    aria-label={localizeWithFallback('octane.hotel_view.drag_hall_of_fame', 'Drag Hall of Fame')}
+                                                    type="button"
+                                                    className="hotelview-hall-of-fame-drag-handle"
+                                                    onPointerDown={(event) => startSceneDrag(event, 'hallOfFame')}
+                                                    onPointerMove={moveSceneDrag}
+                                                    onPointerUp={finishSceneDrag}
+                                                    onPointerCancel={finishSceneDrag}
+                                                >
+                                                    ↕
+                                                </BaseButton>
+                                            </Hint>
+                                        )}
+                                    </div>
+                                )}
+                                {editingSlot && renderSlotEditor('hotelview-editor')}
+                                {editingScene && renderSceneEditor('hotelview-editor hotelview-scene-editor')}
+                            </NativeTextTransformScale>
                         </div>
                     </div>
                 </div>
-            </>
+            </div>
         </NativeTextTree>
     );
 };

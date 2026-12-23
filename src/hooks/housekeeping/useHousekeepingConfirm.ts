@@ -21,12 +21,21 @@ export const useHousekeepingConfirm = () => {
     const { showConfirm } = useNotificationActions();
 
     return useCallback(
-        (message: string, onConfirm: () => void, options: { confirmText?: string; cancelText?: string; title?: string } = {}) => {
+        (message: string, onConfirm: () => unknown, options: { confirmText?: string; cancelText?: string; title?: string } = {}) => {
             const confirmText = options.confirmText ?? LocalizeText('housekeeping.confirm.proceed');
             const cancelText = options.cancelText ?? LocalizeText('housekeeping.confirm.cancel');
             const title = options.title ?? LocalizeText('housekeeping.confirm.title');
 
-            showConfirm(message, onConfirm, () => {}, confirmText, cancelText, title);
+            showConfirm(
+                message,
+                () => void onConfirm(),
+                () => {
+                    // Cancelling changes nothing.
+                },
+                confirmText,
+                cancelText,
+                title
+            );
         },
         [showConfirm]
     );

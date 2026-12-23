@@ -27,22 +27,20 @@ export const WiredLabelOverlayView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <div className="octane-wired-label-overlay" data-testid="wired-label-overlay">
-                    {Object.values(labels).map((label) => (
-                        <WiredLabelBubbleView
-                            key={label.furnitureId}
-                            roomId={roomSession.roomId}
-                            label={label}
-                            open={openIds.includes(label.furnitureId)}
-                            hovered={hoveredId === label.furnitureId}
-                            canModify={canModify}
-                            onClose={() => close(label.furnitureId)}
-                        />
-                    ))}
-                </div>
-                {settingsLabel && canModify && <WiredLabelSettingsView label={settingsLabel} onClose={closeSettings} />}
-            </>
+            <div className="octane-wired-label-overlay" data-testid="wired-label-overlay">
+                {Object.values(labels).map((label) => (
+                    <WiredLabelBubbleView
+                        key={label.furnitureId}
+                        roomId={roomSession.roomId}
+                        label={label}
+                        open={openIds.includes(label.furnitureId)}
+                        hovered={hoveredId === label.furnitureId}
+                        canModify={canModify}
+                        onClose={() => close(label.furnitureId)}
+                    />
+                ))}
+            </div>
+            {settingsLabel && canModify && <WiredLabelSettingsView label={settingsLabel} onClose={closeSettings} />}
         </NativeTextTree>
     );
 };

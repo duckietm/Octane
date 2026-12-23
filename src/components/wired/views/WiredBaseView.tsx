@@ -62,7 +62,7 @@ export interface WiredBaseViewProps {
      * Official element.validate(): true (or nothing) when the settings may be saved; false, or the
      * error text or key, when not. A failure shows the save failed alert unless the view showed one.
      */
-    validate?: () => boolean | string | void;
+    validate?: () => boolean | string | undefined;
     cardStyle?: CSSProperties;
     footer?: ReactNode;
     footerCollapsible?: boolean;
@@ -381,7 +381,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         const furniData = GetSessionDataManager().getFloorItemData(spriteId);
 
         if (!furniData) {
-            setWiredName('NAME: ' + spriteId);
+            setWiredName(`NAME: ${spriteId}`);
         } else {
             setWiredName(furniData.name);
         }
@@ -398,11 +398,11 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
         if (!trigger) return;
 
         setFurniIds((prevValue) => {
-            if (prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
+            if (prevValue?.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
 
             if (requiresFurni <= WiredFurniType.STUFF_SELECTION_OPTION_NONE) return [];
 
-            if (trigger.selectedItems && trigger.selectedItems.length) {
+            if (trigger.selectedItems?.length) {
                 WiredSelectionVisualizer.applySelectionShaderToFurni(trigger.selectedItems);
 
                 return trigger.selectedItems;

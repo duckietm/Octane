@@ -57,7 +57,10 @@ const FALLBACKS: Record<string, string> = {
 const text = (key: string, parameters: string[] = null, replacements: string[] = null) => {
     let fallback = FALLBACKS[key] ?? key;
 
-    if (parameters && replacements) parameters.forEach((parameter, index) => (fallback = fallback.split(`%${parameter}%`).join(replacements[index] ?? '')));
+    if (parameters && replacements)
+        parameters.forEach((parameter, index) => {
+            fallback = fallback.split(`%${parameter}%`).join(replacements[index] ?? '');
+        });
 
     return localizeWithFallback(key, fallback, parameters, replacements);
 };

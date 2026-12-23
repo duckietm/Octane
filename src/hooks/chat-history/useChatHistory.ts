@@ -1,5 +1,5 @@
 import { GetGuestRoomResultEvent, NewConsoleMessageEvent, RoomInviteEvent, RoomSessionEvent } from '@octane/renderer';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import {
     ChatEntryType,
@@ -124,7 +124,7 @@ const useChatHistoryState = () => {
         });
     };
 
-    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.STARTED, (event) => setNeedsRoomInsert(true));
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.STARTED, () => setNeedsRoomInsert(true));
 
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
         if (!needsRoomInsert) return;

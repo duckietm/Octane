@@ -2,7 +2,7 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
 import sourceFurniIcon from '../../../../assets/images/wired/source_furni.png';
 import sourceUserIcon from '../../../../assets/images/wired/source_user.png';
-import { Button, Slider, Text } from '../../../../common';
+import { Slider, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
@@ -45,7 +45,7 @@ const SOURCE_GROUP_BUTTONS = [
 ] as const;
 
 const clampQuantity = (value: number) => {
-    if (isNaN(value)) return MIN_QUANTITY;
+    if (Number.isNaN(Number(value))) return MIN_QUANTITY;
 
     return Math.max(MIN_QUANTITY, Math.min(MAX_QUANTITY, Math.floor(value)));
 };
@@ -153,7 +153,7 @@ export const WiredConditionSelectionQuantityView: FC = () => {
             return;
         }
 
-        updateQuantity(parseInt(value));
+        updateQuantity(parseInt(value, 10));
     };
 
     const save = () => {

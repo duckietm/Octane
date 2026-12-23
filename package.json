@@ -55,7 +55,7 @@
     },
     "devDependencies": {
         "@babel/core": "^7.29.0",
-        "@biomejs/biome": "^2.6.10",
+        "@biomejs/biome": "^2.6.11",
         "@rolldown/plugin-babel": "0.3.2",
         "@tailwindcss/forms": "^0.5.11",
         "@tailwindcss/postcss": "^4.3.5",

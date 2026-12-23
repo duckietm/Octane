@@ -76,7 +76,7 @@ describe('resolveFreeFlowLayout', () => {
     });
 
     it('stacks a burst of bubbles from a single speaker without any of them overlapping', () => {
-        const bubbles = Array.from({ length: 8 }, (unused, index) => ({
+        const bubbles = Array.from({ length: 8 }, (_, index) => ({
             id: index + 1,
             left: 0,
             top: 200,
@@ -212,7 +212,9 @@ describe('createLayoutBatcher', () => {
                 const pending = [...callbacks.values()];
 
                 callbacks.clear();
-                pending.forEach((callback) => callback());
+                pending.forEach((callback) => {
+                    callback();
+                });
             },
             get size() {
                 return callbacks.size;

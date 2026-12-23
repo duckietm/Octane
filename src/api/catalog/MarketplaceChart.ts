@@ -28,7 +28,7 @@ export const getMarketplaceChartYMax = (values: ReadonlyArray<number>): number =
 
     for (const value of values) if (value > max) max = value;
 
-    const step = Math.pow(10, Math.max(Math.trunc(max).toString().length - 1, 0));
+    const step = 10 ** Math.max(Math.trunc(max).toString().length - 1, 0);
 
     return Math.ceil(max / step) * step;
 };

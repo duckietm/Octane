@@ -34,7 +34,7 @@ import {
 } from '../../api';
 import { getRoomRenderResolution } from '../../api/handheld/handheldRoomRendering';
 import { useHandheldStore } from '../../state/handheldStore';
-import { useMessageEvent, useOctaneEvent, useUiEvent } from '../events';
+import { useOctaneEvent, useUiEvent } from '../events';
 import { applyRoomDimmerColor, type RoomTintTarget, updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
 
@@ -82,7 +82,7 @@ const useRoomState = () => {
         updateRoomBackgroundColor(event.hue, event.saturation, event.lightness)
     );
 
-    useUiEvent<RoomWidgetUpdateBackgroundColorPreviewEvent>(RoomWidgetUpdateBackgroundColorPreviewEvent.CLEAR_PREVIEW, (event) => {
+    useUiEvent<RoomWidgetUpdateBackgroundColorPreviewEvent>(RoomWidgetUpdateBackgroundColorPreviewEvent.CLEAR_PREVIEW, () => {
         if (!roomBackground) return;
 
         roomBackground.tint = originalRoomBackgroundColor;

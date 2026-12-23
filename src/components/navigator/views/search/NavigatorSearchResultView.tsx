@@ -50,10 +50,10 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
         // AIR: the server's block text when it has one, else the search code's title.
         // The server often sends a text key (`${navigator.flatcategory.global.BC}`): it is looked up like AIR does.
         if (searchResult.data) return localizeServerText(searchResult.data);
-        if (!name || !name.length) return '';
+        if (!name?.length) return '';
         if (name.startsWith('${')) return localizeServerText(name);
 
-        return localizeWithFallback('navigator.searchcode.title.' + name, name);
+        return localizeWithFallback(`navigator.searchcode.title.${name}`, name);
     };
 
     const toggleDisplayMode = () => {
@@ -64,11 +64,11 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
     };
 
     const showMore = () => {
-        if (searchResult.action == 1) {
+        if (searchResult.action === 1) {
             useNavigatorUiStore.getState().setSearch(searchResult.code, parentFilter);
             return;
         }
-        if (searchResult.action != 2) return;
+        if (searchResult.action !== 2) return;
 
         // Back returns to the previous search, like Habbo; without history it goes to the tab root.
         const store = useNavigatorUiStore.getState();

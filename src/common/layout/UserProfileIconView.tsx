@@ -19,7 +19,7 @@ export const UserProfileIconView: FC<UserProfileIconViewProps> = (props) => {
     }, [classNames]);
 
     return (
-        <Base classNames={getClassNames} pointer={pointer} onClick={(event) => GetUserProfile(userId)} {...rest}>
+        <Base classNames={getClassNames} pointer={pointer} onClick={() => GetUserProfile(userId)} {...rest}>
             {children}
         </Base>
     );

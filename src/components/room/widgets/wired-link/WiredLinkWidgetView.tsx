@@ -42,10 +42,8 @@ export const WiredLinkWidgetView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isOpen && <WiredLinkView />}
-                {isOpen && hasConnections && <WiredLinkConnectionsView />}
-            </>
+            {isOpen && <WiredLinkView />}
+            {isOpen && hasConnections && <WiredLinkConnectionsView />}
         </NativeTextTree>
     );
 };

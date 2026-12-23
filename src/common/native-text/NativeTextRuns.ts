@@ -240,7 +240,7 @@ export function normalizeTextColor(color: TextColor, alpha: number | undefined) 
 }
 export function normalizeArgbColor(color: number | string, name: string) {
     let argb = color;
-    if (typeof argb == 'string') {
+    if (typeof argb === 'string') {
         const match = /^#?([0-9a-f]{8})$/i.exec(argb);
         if (!match) throw new RangeError(`${name} must be an 8-digit ARGB color`);
         argb = Number.parseInt(match[1]!, 16);

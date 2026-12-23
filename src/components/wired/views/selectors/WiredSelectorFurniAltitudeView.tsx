@@ -12,7 +12,7 @@ const ALTITUDE_STEP = 0.01;
 const ALTITUDE_PATTERN = /^\d*(\.\d{0,2})?$/;
 
 const clampAltitude = (value: number) => {
-    if (isNaN(value)) return MIN_ALTITUDE;
+    if (Number.isNaN(Number(value))) return MIN_ALTITUDE;
 
     const clamped = Math.min(MAX_ALTITUDE, Math.max(MIN_ALTITUDE, value));
 
@@ -62,7 +62,7 @@ export const WiredSelectorFurniAltitudeView: FC = () => {
 
         const parsedValue = parseFloat(value);
 
-        if (isNaN(parsedValue)) return;
+        if (Number.isNaN(parsedValue)) return;
 
         if (parsedValue > MAX_ALTITUDE) {
             updateAltitude(MAX_ALTITUDE);

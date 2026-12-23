@@ -62,7 +62,7 @@ export const HousekeepingSecurityView: FC = () => {
             return;
         }
 
-        run();
+        void run();
     };
 
     return (

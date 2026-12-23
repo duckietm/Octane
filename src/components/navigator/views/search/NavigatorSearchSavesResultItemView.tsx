@@ -16,7 +16,7 @@ const savedSearchLabel = (search: NavigatorSavedSearch) => {
     if (code.startsWith('${')) code = code.slice(2, code.length - 1);
     if (code.startsWith('category__')) code = code.slice('category__'.length);
 
-    const title = localizeWithFallback('navigator.searchcode.title.' + code, search.code || code);
+    const title = localizeWithFallback(`navigator.searchcode.title.${code}`, search.code || code);
 
     return search.filter ? `${title} - ${search.filter}` : title;
 };

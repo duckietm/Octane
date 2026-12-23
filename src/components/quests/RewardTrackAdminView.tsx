@@ -167,7 +167,7 @@ const prizeToInput = (trackId: string, prize: RewardTrackAdminPrize): RewardTrac
 /** The twin of a prize on the other row: the free one gets a premium copy 20 points further, and the other way round. */
 const prizeTwin = (trackId: string, prize: RewardTrackAdminPrize): RewardTrackAdminPrizeInput => ({
     ...prizeToInput(trackId, prize),
-    id: prize.premium ? prize.id.replace(/_premium$/, '') + '_free' : prize.id + '_premium',
+    id: prize.premium ? `${prize.id.replace(/_premium$/, '')}_free` : `${prize.id}_premium`,
     premium: !prize.premium,
     requiredPoints: prize.premium ? Math.max(1, prize.requiredPoints - 20) : prize.requiredPoints + 20,
     sortOrder: prize.sortOrder + 1
@@ -303,7 +303,8 @@ const SaveCancel: FC<{ disabled: boolean; errorCount: number; onSave: () => void
 
 const hasErrors = (errors: RewardTrackFieldErrors) => Object.keys(errors).length;
 
-const FURNI_SEARCH_DELAY_MS = 300;
+// Over the server's 500 ms per packet kind: a search sooner after the last one is dropped without an answer.
+const FURNI_SEARCH_DELAY_MS = 550;
 
 /** The furni picker of the prize form: a debounced search on the server, the matches with their icon. */
 const FurniPicker: FC<{
@@ -401,7 +402,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
     const textKeys = useMemo(() => getRewardTrackTextKeys(selectedTrack ? selectedTrack.tasks.map((task) => task.id) : []), [selectedTrack]);
 
     useEffect(() => {
-        requestData && requestData();
+        requestData?.();
     }, [requestData]);
 
     useEffect(() => {
@@ -410,7 +411,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
     // A successful write closes the form it came from; the fresh list follows from the server.
     useEffect(() => {
-        if (!lastResult || !lastResult.success) return;
+        if (!lastResult?.success) return;
 
         setArmed(null);
 
@@ -449,8 +450,12 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
 
         // A duplicate copies the tasks, prizes and texts right behind the track; the queue keeps them in order.
         if (duplicateFrom) {
-            duplicateFrom.tasks.forEach((task) => saveTask && saveTask(taskToInput(trackForm.id, task)));
-            duplicateFrom.prizes.forEach((prize) => savePrize && savePrize(prizeToInput(trackForm.id, prize)));
+            duplicateFrom.tasks.forEach((task) => {
+                saveTask?.(taskToInput(trackForm.id, task));
+            });
+            duplicateFrom.prizes.forEach((prize) => {
+                savePrize?.(prizeToInput(trackForm.id, prize));
+            });
 
             const texts = Object.entries(duplicateFrom.texts ?? {}).map(([key, value]) => ({ key, value }));
 
@@ -718,7 +723,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                 armed={armed === armKey('track', selectedTrack.id)}
                                                 disabled={pending}
                                                 onArm={() => setArmed(armKey('track', selectedTrack.id))}
-                                                onConfirm={() => deleteEntity && deleteEntity('track', selectedTrack.id, '')}
+                                                onConfirm={() => deleteEntity?.('track', selectedTrack.id, '')}
                                             />
                                         </>
                                     }
@@ -852,6 +857,10 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         <td>
                                                             {task.actionType}
                                                             {task.parameter && <span className="octane-reward-track-admin-muted"> ({task.parameter})</span>}
+                                                            {/* The hotel skips a task whose action it does not know: it never counts until it gets one. */}
+                                                            {actionTypes.length > 0 && !actionTypes.includes(task.actionType) && (
+                                                                <Tag kind="off">{text('task.unknown_action', 'unknown action, not counted')}</Tag>
+                                                            )}
                                                         </td>
                                                         <td className="octane-reward-track-admin-chips">
                                                             {task.levels.map((level, levelIndex) => (
@@ -875,7 +884,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                                 armed={armed === armKey('task', task.id)}
                                                                 disabled={pending}
                                                                 onArm={() => setArmed(armKey('task', task.id))}
-                                                                onConfirm={() => deleteEntity && deleteEntity('task', selectedTrack.id, task.id)}
+                                                                onConfirm={() => deleteEntity?.('task', selectedTrack.id, task.id)}
                                                             />
                                                         </td>
                                                     </tr>
@@ -910,6 +919,12 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         value={taskForm.actionType}
                                                         onChange={(e) => setTaskForm({ ...taskForm, actionType: e.target.value })}
                                                     >
+                                                        {/* A stored action the server no longer knows stays shown, so the form says what to replace. */}
+                                                        {taskForm.actionType && !actionTypes.includes(taskForm.actionType) && (
+                                                            <option value={taskForm.actionType}>
+                                                                {`${taskForm.actionType} (${text('task.unknown_action', 'unknown action, not counted')})`}
+                                                            </option>
+                                                        )}
                                                         {actionTypes.map((actionType) => (
                                                             <option key={actionType} value={actionType}>
                                                                 {actionType}
@@ -1008,7 +1023,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                             <SaveCancel
                                                 disabled={pending}
                                                 errorCount={hasErrors(taskErrors)}
-                                                onSave={() => saveTask && saveTask(taskForm)}
+                                                onSave={() => saveTask?.(taskForm)}
                                                 onCancel={() => setTaskForm(null)}
                                                 before={
                                                     <Button
@@ -1115,7 +1130,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                                 armed={armed === armKey('prize', prize.id)}
                                                                 disabled={pending}
                                                                 onArm={() => setArmed(armKey('prize', prize.id))}
-                                                                onConfirm={() => deleteEntity && deleteEntity('prize', selectedTrack.id, prize.id)}
+                                                                onConfirm={() => deleteEntity?.('prize', selectedTrack.id, prize.id)}
                                                             />
                                                         </td>
                                                     </tr>
@@ -1227,7 +1242,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                             <SaveCancel
                                                 disabled={pending}
                                                 errorCount={hasErrors(prizeErrors)}
-                                                onSave={() => savePrize && savePrize(prizeForm)}
+                                                onSave={() => savePrize?.(prizeForm)}
                                                 onCancel={() => setPrizeForm(null)}
                                             />
                                         </div>

@@ -43,7 +43,7 @@ const WiredCinematicBars: FC<WiredCinematicBarsProps> = ({ active, indicator, sk
  * mode; it only asks the server), the darkness and fx overlays and the speech bubbles. The state comes from
  * `useWiredCinematicStore`, fed by `useWiredCinematicEvents` in the room view.
  */
-export const WiredCinematicView: FC<{}> = () => {
+export const WiredCinematicView: FC = () => {
     const controlled = useWiredCinematicStore((state) => state.controlled);
     const allowSkip = useWiredCinematicStore((state) => !!state.control?.allowSkip);
     const roomId = useWiredCinematicStore((state) => state.roomId);

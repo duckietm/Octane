@@ -1,6 +1,6 @@
 import { OctaneLogger } from '@octane/renderer';
-import { FC, useEffect, useRef } from 'react';
-import { createHotelChristmasScene, IHotelChristmasScene } from '../../api/hotel-view/HotelChristmasScene';
+import { type FC, useEffect, useRef } from 'react';
+import { createHotelChristmasScene, type IHotelChristmasScene } from '../../api/hotel-view/HotelChristmasScene';
 
 export interface HotelViewChristmasViewProps {
     className?: string;

@@ -1,5 +1,5 @@
 import { GetConfiguration } from '@octane/renderer';
-import { type FC, useActionState, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FC, useActionState, useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { FaDice } from 'react-icons/fa';
 import { GetConfigurationValue } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
@@ -9,7 +9,6 @@ import { Hint } from '../../../common/Tooltip';
 import { configFileUrl } from '../../../secure-assets';
 import { TurnstileWidget } from '../TurnstileWidget';
 import { t } from '../utils/i18n';
-import { interpolate } from '../utils/loginLocale';
 import { clearRegistrationDraft, loadRegistrationDraft, saveRegistrationDraft } from '../utils/registrationDraft';
 import type { DialogSharedProps } from './LoginDialogShared';
 import { LoginModal } from './LoginModal';
@@ -102,7 +101,7 @@ export const buildFigureString = (selection: FigureSelection): string => {
         seen.add(setType);
         const sel = selection[setType];
         if (!sel || sel.partId < 0) return;
-        const tail = sel.colors && sel.colors.length ? `-${sel.colors.join('-')}` : '';
+        const tail = sel.colors?.length ? `-${sel.colors.join('-')}` : '';
         parts.push(`${setType}-${sel.partId}${tail}`);
     };
     for (const setType of AVATAR_SET_TYPES) push(setType);
@@ -111,6 +110,7 @@ export const buildFigureString = (selection: FigureSelection): string => {
 };
 
 export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
+    const uid = useId();
     const { onCancel, onSubmit, onCheckEmail, onCheckUsername, onCheckServer, submitting, error, info, turnstileEnabled, turnstileSiteKey, roomTemplatesUrl } =
         props;
 
@@ -195,7 +195,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
 
     useEffect(() => {
         let cancelled = false;
-        (async () => {
+        void (async () => {
             const ok = await onCheckServer();
             if (!cancelled) setServerReachable(ok);
         })();
@@ -228,7 +228,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
             .then((json) => {
                 if (!cancelled && json) setFigureData(json as FigureData);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No figure data: the avatar step stays on its defaults.
+            });
         return () => {
             cancelled = true;
         };
@@ -257,7 +259,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                 result[st.type] = [];
                 continue;
             }
-            result[st.type] = palette.colors.filter((c) => c.selectable && c.club === 0).map((c) => ({ id: c.id, hex: '#' + c.hexCode.toUpperCase() }));
+            result[st.type] = palette.colors.filter((c) => c.selectable && c.club === 0).map((c) => ({ id: c.id, hex: `#${c.hexCode.toUpperCase()}` }));
         }
         return result;
     }, [figureData]);
@@ -281,7 +283,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                 }
                 if (parsed.length) setHotLooks(parsed);
             })
-            .catch(() => {});
+            .catch(() => {
+                // No hot looks: the list stays empty.
+            });
         return () => {
             cancelled = true;
         };
@@ -373,7 +377,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
     const getPartList = useCallback(
         (setType: string): number[] => {
             const loaded = partOptions[setType]?.[gender];
-            if (loaded && loaded.length) return loaded;
+            if (loaded?.length) return loaded;
             const fallback = FALLBACK_DEFAULTS[gender][setType]?.partId;
             return fallback !== undefined ? [fallback] : [];
         },
@@ -383,7 +387,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
     const getColorList = useCallback(
         (setType: string): number[] => {
             const loaded = paletteOptions[setType];
-            if (loaded && loaded.length) return loaded.map((c) => c.id);
+            if (loaded?.length) return loaded.map((c) => c.id);
             const fallback = FALLBACK_DEFAULTS[gender][setType]?.colors?.[0];
             return fallback !== undefined ? [fallback] : [];
         },
@@ -583,9 +587,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                             </div>
                         )}
                         <div className="field">
-                            <label htmlFor="register-email">{t('nitro.login.forgot.email.label', 'Email')}</label>
+                            <label htmlFor={`${uid}-register-email`}>{t('nitro.login.forgot.email.label', 'Email')}</label>
                             <input
-                                id="register-email"
+                                id={`${uid}-register-email`}
                                 name="email"
                                 type="email"
                                 maxLength={120}
@@ -595,9 +599,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                             />
                         </div>
                         <div className="field">
-                            <label htmlFor="register-password">{t('generic.password', 'Password')}</label>
+                            <label htmlFor={`${uid}-register-password`}>{t('generic.password', 'Password')}</label>
                             <input
-                                id="register-password"
+                                id={`${uid}-register-password`}
                                 name="password"
                                 type="password"
                                 maxLength={128}
@@ -607,9 +611,9 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                             />
                         </div>
                         <div className="field">
-                            <label htmlFor="register-confirm">{t('nitro.login.register.confirm.label', 'Confirm password')}</label>
+                            <label htmlFor={`${uid}-register-confirm`}>{t('nitro.login.register.confirm.label', 'Confirm password')}</label>
                             <input
-                                id="register-confirm"
+                                id={`${uid}-register-confirm`}
                                 name="confirm"
                                 type="password"
                                 maxLength={128}
@@ -650,7 +654,7 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
                         )}
                         <div className="field">
                             <input
-                                id="register-username"
+                                id={`${uid}-register-username`}
                                 type="text"
                                 maxLength={16}
                                 autoComplete="username"
@@ -773,33 +777,32 @@ export const RegisterDialog: FC<RegisterDialogProps> = (props) => {
 
                             {roomTemplates === null && <div className="info-line">{t('nitro.login.register.room.loading', 'Loading rooms…')}</div>}
 
-                            {roomTemplates !== null &&
-                                roomTemplates.map((template) => (
-                                    <label
-                                        key={template.templateId}
-                                        className={`room-template-option ${selectedTemplateId === template.templateId ? 'selected' : ''}`}
-                                    >
-                                        <Radio
-                                            name="register-room-template"
-                                            checked={selectedTemplateId === template.templateId}
-                                            onCheckedChange={() => setSelectedTemplateId(template.templateId)}
+                            {roomTemplates?.map((template) => (
+                                <label
+                                    key={template.templateId}
+                                    className={`room-template-option ${selectedTemplateId === template.templateId ? 'selected' : ''}`}
+                                >
+                                    <Radio
+                                        name="register-room-template"
+                                        checked={selectedTemplateId === template.templateId}
+                                        onCheckedChange={() => setSelectedTemplateId(template.templateId)}
+                                    />
+                                    {template.thumbnail && (
+                                        <img
+                                            className="room-template-thumb"
+                                            src={template.thumbnail}
+                                            alt={template.title}
+                                            onError={(e) => {
+                                                (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
+                                            }}
                                         />
-                                        {template.thumbnail && (
-                                            <img
-                                                className="room-template-thumb"
-                                                src={template.thumbnail}
-                                                alt={template.title}
-                                                onError={(e) => {
-                                                    (e.currentTarget as HTMLImageElement).style.visibility = 'hidden';
-                                                }}
-                                            />
-                                        )}
-                                        <div className="room-template-body">
-                                            <div className="room-template-title">{template.title}</div>
-                                            {template.description && <div className="room-template-description">{template.description}</div>}
-                                        </div>
-                                    </label>
-                                ))}
+                                    )}
+                                    <div className="room-template-body">
+                                        <div className="room-template-title">{template.title}</div>
+                                        {template.description && <div className="room-template-description">{template.description}</div>}
+                                    </div>
+                                </label>
+                            ))}
                         </div>
 
                         {roomTemplatesError && <div className="error-line">{roomTemplatesError}</div>}

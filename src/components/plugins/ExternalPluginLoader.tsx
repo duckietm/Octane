@@ -125,7 +125,7 @@ export const ExternalPluginLoader: FC = () => {
 
         let cancelled = false;
 
-        fetchServerPluginScripts(serverUrl, hosts, window.location.origin, warn).then((scripts) => {
+        void fetchServerPluginScripts(serverUrl, hosts, window.location.origin, warn).then((scripts) => {
             if (cancelled || !scripts.length) return;
 
             console.log(

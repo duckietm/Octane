@@ -6,7 +6,6 @@ import {
     FurnitureListRemovedEvent,
     FurnitureMultiStateComposer,
     GetRoomEngine,
-    GetSessionDataManager,
     GetSoundManager,
     type IAdvancedMap,
     type IMessageEvent,
@@ -83,15 +82,15 @@ const useFurniturePlaylistEditorWidgetState = () => {
         );
     });
 
-    useOctaneEvent<SongDiskInventoryReceivedEvent>(SongDiskInventoryReceivedEvent.SDIR_SONG_DISK_INVENTORY_RECEIVENT_EVENT, (event) => {
+    useOctaneEvent<SongDiskInventoryReceivedEvent>(SongDiskInventoryReceivedEvent.SDIR_SONG_DISK_INVENTORY_RECEIVENT_EVENT, () => {
         setDiskInventory(GetSoundManager().musicController?.songDiskInventory.clone());
     });
 
-    useOctaneEvent<PlayListStatusEvent>(PlayListStatusEvent.PLUE_PLAY_LIST_UPDATED, (event) => {
+    useOctaneEvent<PlayListStatusEvent>(PlayListStatusEvent.PLUE_PLAY_LIST_UPDATED, () => {
         setPlaylist(GetSoundManager().musicController?.getRoomItemPlaylist()?.entries.concat());
     });
 
-    useOctaneEvent<PlayListStatusEvent>(PlayListStatusEvent.PLUE_PLAY_LIST_FULL, (event) => {
+    useOctaneEvent<PlayListStatusEvent>(PlayListStatusEvent.PLUE_PLAY_LIST_FULL, () => {
         simpleAlert(
             LocalizeText('playlist.editor.alert.playlist.full'),
             NotificationAlertType.ALERT,

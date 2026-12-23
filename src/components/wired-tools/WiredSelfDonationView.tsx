@@ -36,7 +36,7 @@ export const searchFurnitureTypes = (all: IFurnitureData[], query: string, limit
     const results: SelfDonationCandidate[] = [];
 
     for (const data of all) {
-        if (!data || !data.className) continue;
+        if (!data?.className) continue;
 
         const name = data.name || data.className;
 

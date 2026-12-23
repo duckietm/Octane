@@ -58,7 +58,7 @@ export const NewsWindow: FC<NewsWindowProps> = ({ newsUrl }) => {
 
         fetch(newsUrl, { credentials: 'omit', signal: controller.signal })
             .then(async (r) => {
-                if (!r.ok) throw new Error('status ' + r.status);
+                if (!r.ok) throw new Error(`status ${r.status}`);
                 return r.json();
             })
             .then((json: unknown) => {
@@ -88,7 +88,7 @@ export const NewsWindow: FC<NewsWindowProps> = ({ newsUrl }) => {
     }, [items, index, autoTick]);
 
     if (failed) return null;
-    if (!items || !items.length) return null;
+    if (!items?.length) return null;
 
     const current = items[Math.min(index, items.length - 1)];
     const hasMany = items.length > 1;

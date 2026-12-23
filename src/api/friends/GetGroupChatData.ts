@@ -1,12 +1,12 @@
-import { IGroupChatData } from './IGroupChatData';
+import type { IGroupChatData } from './IGroupChatData';
 
-export const GetGroupChatData = (extraData: string) => {
-    if (!extraData || !extraData.length) return null;
+export const GetGroupChatData = (extraData: string): IGroupChatData | null => {
+    if (!extraData?.length) return null;
 
     const splitData = extraData.split('/');
     const username = splitData[0];
     const figure = splitData[1];
-    const userId = parseInt(splitData[2]);
+    const userId = parseInt(splitData[2], 10);
 
     return { username: username, figure: figure, userId: userId };
 };

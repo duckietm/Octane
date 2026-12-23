@@ -19,7 +19,7 @@ vi.mock('../../../hooks', () => ({
         handler = callback;
     }
 }));
-vi.mock('../../../layout', () => ({ OctaneButton: (props: { children: unknown }) => <button>{props.children as never}</button> }));
+vi.mock('../../../layout', () => ({ OctaneButton: (props: { children: unknown }) => <button type="button">{props.children as never}</button> }));
 
 const { MyReportsStatusView } = await import('./MyReportsStatusView');
 

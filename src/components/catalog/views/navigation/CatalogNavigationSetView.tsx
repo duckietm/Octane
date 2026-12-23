@@ -15,15 +15,13 @@ export const CatalogNavigationSetView: FC<CatalogNavigationSetViewProps> = (prop
 
     return (
         <NativeTextTree>
-            <>
-                {node &&
-                    node.children.length > 0 &&
-                    node.children.map((n, index) => {
-                        if (!n.isVisible) return null;
+            {node &&
+                node.children.length > 0 &&
+                node.children.map((n, index) => {
+                    if (!n.isVisible) return null;
 
-                        return <CatalogNavigationItemView key={getCatalogNodeKey(n, index)} child={child} node={n} runtime={runtime} />;
-                    })}
-            </>
+                    return <CatalogNavigationItemView key={getCatalogNodeKey(n, index)} child={child} node={n} runtime={runtime} />;
+                })}
         </NativeTextTree>
     );
 };

@@ -82,8 +82,7 @@ const useAvatarEditorState = () => {
     const pendingClothingWear = useRef<PendingClothingWear | null>(null);
     const [figureSetNames, setFigureSetNames] = useState<Record<number, string>>({});
     const [savedFigures, setSavedFigures] = useState<[IAvatarFigureContainer, string][]>(null);
-    const { selectedColors, gender, setGender, loadAvatarData, selectPart, selectColor, getFigureString, getFigureStringWithFace, selectedParts } =
-        useFigureData();
+    const { selectedColors, gender, loadAvatarData, selectPart, selectColor, getFigureString, getFigureStringWithFace, selectedParts } = useFigureData();
 
     const activeModel = useMemo(() => avatarModels[activeModelKey] ?? null, [activeModelKey, avatarModels]);
 
@@ -112,11 +111,11 @@ const useAvatarEditorState = () => {
 
     const selectEditorPart = useCallback(
         (setType: string, partId: number) => {
-            if (!setType || !setType.length) return;
+            if (!setType?.length) return;
 
             const category = activeModel?.find((category) => category.setType === setType);
 
-            if (!category || !category.partItems || !category.partItems.length) return;
+            if (!category?.partItems?.length) return;
 
             const partItem = category.partItems.find((partItem) => partItem.id === partId);
 
@@ -148,15 +147,15 @@ const useAvatarEditorState = () => {
 
     const selectEditorColor = useCallback(
         (setType: string, paletteId: number, colorId: number) => {
-            if (!setType || !setType.length) return;
+            if (!setType?.length) return;
 
             const category = activeModel?.find((category) => category.setType === setType);
 
-            if (!category || !category.colorItems || !category.colorItems.length) return;
+            if (!category?.colorItems?.length) return;
 
             const palette = category.colorItems[paletteId];
 
-            if (!palette || !palette.length) return;
+            if (!palette?.length) return;
 
             const partColor = palette.find((partColor) => partColor.id === colorId);
 
@@ -214,7 +213,7 @@ const useAvatarEditorState = () => {
                     return option;
                 });
 
-                if (!options || !options.length) return null;
+                if (!options?.length) return null;
 
                 return Randomizer.getRandomElement(options);
             };
@@ -226,7 +225,7 @@ const useAvatarEditorState = () => {
                     return option;
                 });
 
-                if (!options || !options.length) return null;
+                if (!options?.length) return null;
 
                 const getTotalColors = (partSet: IFigurePartSet) => {
                     const parts = partSet.parts;
@@ -390,7 +389,7 @@ const useAvatarEditorState = () => {
             if (!palette) return null;
 
             for (const partColor of palette.colors.getValues()) {
-                if (!partColor || !partColor.isSelectable) continue;
+                if (!partColor?.isSelectable) continue;
 
                 for (let i = 0; i < MAX_PALETTES; i++) colorItems[i].push(partColor);
             }
@@ -407,7 +406,7 @@ const useAvatarEditorState = () => {
             for (let i = partSets.length; i >= 0; i--) {
                 const partSet = partSets.getWithIndex(i);
 
-                if (!partSet || !partSet.isSelectable || (partSet.gender !== gender && partSet.gender !== AvatarFigurePartType.UNISEX)) continue;
+                if (!partSet?.isSelectable || (partSet.gender !== gender && partSet.gender !== AvatarFigurePartType.UNISEX)) continue;
 
                 if (gatePartSets && !gatePartSets[setType]?.has(partSet.id)) continue;
 

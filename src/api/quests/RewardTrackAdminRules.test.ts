@@ -29,6 +29,18 @@ describe('reward track editor rules', () => {
         expect(validateRewardTrackInput({ ...track, hasPremium: false, premiumBoostPercent: 5000 })).toEqual({});
     });
 
+    // The server refuses these: a boost under 1x would lower the points, a currency prize of 0 hands out nothing.
+    it('mirror the server on the boost floor and empty currency prizes', () => {
+        expect(validateRewardTrackInput({ ...track, premiumBoostPercent: 50 }).premiumBoostPercent).toBeTruthy();
+        expect(validateRewardTrackInput({ ...track, premiumBoostPercent: 0 })).toEqual({});
+        expect(validateRewardTrackInput({ ...track, premiumBoostPercent: 100 })).toEqual({});
+
+        const prize = { id: 'p1', requiredPoints: 20, productItemTypeId: 0, rewardType: 'duckets', extraParams: '', rewardAmount: 0 };
+
+        expect(validateRewardTrackPrizeInput(prize, ['duckets']).rewardAmount).toBeTruthy();
+        expect(validateRewardTrackPrizeInput({ ...prize, rewardType: 'badge', extraParams: 'ACH1' }, ['badge'])).toEqual({});
+    });
+
     it('point at the level that breaks the growing order', () => {
         const actions = ['chat_with_someone'];
         const task = {

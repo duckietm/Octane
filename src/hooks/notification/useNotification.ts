@@ -55,7 +55,7 @@ import { usePetNotifications } from './usePetNotifications';
 import { useRecyclerNotifications } from './useRecyclerNotifications';
 import { useWiredTransactionNotifications } from './useWiredTransactionNotifications';
 
-const cleanText = (text: string) => (text && text.length ? text.replace(/\\r/g, '\r') : '');
+const cleanText = (text: string) => (text?.length ? text.replace(/\\r/g, '\r') : '');
 
 const HOTEL_ALERT_TOAST_MAX_LENGTH = 240;
 
@@ -184,9 +184,9 @@ const useNotificationStore = () => {
         ) => {
             countSimpleAlert();
 
-            if (!title || !title.length) title = LocalizeText('notifications.broadcast.title');
+            if (!title?.length) title = LocalizeText('notifications.broadcast.title');
 
-            if (!type || !type.length) type = NotificationAlertType.DEFAULT;
+            if (!type?.length) type = NotificationAlertType.DEFAULT;
 
             const alertItem = new NotificationAlertItem([cleanText(message)], type, clickUrl, clickUrlText, title, imageUrl, timeoutSeconds, data);
 
@@ -243,7 +243,7 @@ const useNotificationStore = () => {
             return;
         }
 
-        const configuration = getNotificationConfig('notification.' + type);
+        const configuration = getNotificationConfig(`notification.${type}`);
 
         if (configuration) for (const key in configuration) options.set(key, configuration[key]);
 
@@ -277,11 +277,11 @@ const useNotificationStore = () => {
             type: string = null,
             titleBarColor: string = null
         ) => {
-            if (!confirmText || !confirmText.length) confirmText = LocalizeText('generic.confirm');
+            if (!confirmText?.length) confirmText = LocalizeText('generic.confirm');
 
-            if (!cancelText || !cancelText.length) cancelText = LocalizeText('generic.cancel');
+            if (!cancelText?.length) cancelText = LocalizeText('generic.cancel');
 
-            if (!title || !title.length) title = LocalizeText('notifications.broadcast.title');
+            if (!title?.length) title = LocalizeText('notifications.broadcast.title');
 
             const confirmItem = new NotificationConfirmItem(type, message, onConfirm, onCancel, confirmText, cancelText, title, titleBarColor);
 
@@ -290,7 +290,7 @@ const useNotificationStore = () => {
         []
     );
 
-    const showModeratorMessage = (message: string, url: string = null, showHabboWay: boolean = true) => {
+    const showModeratorMessage = (message: string, url: string = null, _showHabboWay: boolean = true) => {
         simpleAlert(message, NotificationAlertType.DEFAULT, url, LocalizeText('mod.alert.link'), LocalizeText('mod.alert.title'));
     };
 
@@ -340,7 +340,7 @@ const useNotificationStore = () => {
     const closeAlert = useCallback((alert: NotificationAlertItem) => {
         setAlerts((prevValue) => {
             const newAlerts = [...prevValue];
-            const index = newAlerts.findIndex((value) => alert === value);
+            const index = newAlerts.indexOf(alert);
 
             if (index >= 0) newAlerts.splice(index, 1);
 
@@ -351,7 +351,7 @@ const useNotificationStore = () => {
     const closeBubbleAlert = useCallback((item: NotificationBubbleItem) => {
         setBubbleAlerts((prevValue) => {
             const newAlerts = [...prevValue];
-            const index = newAlerts.findIndex((value) => item === value);
+            const index = newAlerts.indexOf(item);
 
             if (index >= 0) newAlerts.splice(index, 1);
 
@@ -362,7 +362,7 @@ const useNotificationStore = () => {
     const closeConfirm = useCallback((item: NotificationConfirmItem) => {
         setConfirms((prevValue) => {
             const newConfirms = [...prevValue];
-            const index = newConfirms.findIndex((value) => item === value);
+            const index = newConfirms.indexOf(item);
 
             if (index >= 0) newConfirms.splice(index, 1);
 
@@ -531,7 +531,7 @@ const useNotificationStore = () => {
     useMessageEvent<ClubGiftSelectedEvent>(ClubGiftSelectedEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser.products || !parser.products.length) return;
+        if (!parser.products?.length) return;
 
         const productData = parser.products[0];
 
@@ -562,16 +562,6 @@ const useNotificationStore = () => {
         const parser = event.getParser();
 
         switch (parser.errorCode) {
-            default:
-            case 0:
-                simpleAlert(
-                    LocalizeText('connection.server.error.desc', ['errorCode'], [parser.errorCode.toString()]),
-                    NotificationAlertType.ALERT,
-                    null,
-                    null,
-                    LocalizeText('connection.server.error.title')
-                );
-                break;
             case 1001:
             case 1002:
             case 1003:
@@ -601,6 +591,15 @@ const useNotificationStore = () => {
                     null,
                     null,
                     LocalizeText('connection.room.maintenance.title')
+                );
+                break;
+            default:
+                simpleAlert(
+                    LocalizeText('connection.server.error.desc', ['errorCode'], [parser.errorCode.toString()]),
+                    NotificationAlertType.ALERT,
+                    null,
+                    null,
+                    LocalizeText('connection.server.error.title')
                 );
                 break;
         }

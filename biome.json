@@ -45,19 +45,52 @@
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "warn",
                 "useAriaPropsSupportedByRole": "warn",
-                "useButtonType": "warn",
+                "useButtonType": "error",
                 "useFocusableInteractive": "warn",
                 "useKeyWithClickEvents": "warn",
                 "useSemanticElements": "warn"
             },
             "complexity": {
-                "noImportantStyles": "off"
+                "noBannedTypes": "error",
+                "noCommaOperator": "error",
+                "noImportantStyles": "off",
+                "noThisInStatic": "error",
+                "noUselessConstructor": "error",
+                "noUselessFragments": "error",
+                "noUselessSwitchCase": "error",
+                "noUselessStringConcat": "error",
+                "noUselessTernary": "error",
+                "useFlatMap": "error",
+                "useIndexOf": "error",
+                "useLiteralKeys": "error",
+                "useMathMinMax": "error",
+                "useOptionalChain": "error"
             },
             "style": {
-                "noDescendingSpecificity": "off"
+                "noDescendingSpecificity": "off",
+                "useArrayLiterals": "error",
+                "useAsConstAssertion": "error",
+                "useConst": "error",
+                "useDefaultParameterLast": "error",
+                "useExportType": "error",
+                "useImportType": "error",
+                "useNodejsImportProtocol": "error",
+                "useObjectSpread": "error",
+                "useTemplate": "error",
+                "useThrowOnlyError": "error"
             },
             "correctness": {
                 "noComponentHookFactories": "error",
+                "noNestedComponentDefinitions": "error",
+                "noReactPropAssignments": "error",
+                "noUndeclaredVariables": "error",
+                "noUnusedFunctionParameters": "error",
+                "noUnusedImports": "error",
+                "noUnusedPrivateClassMembers": "error",
+                "noUnusedVariables": "error",
+                "useJsxKeyInIterable": "error",
+                "useUniqueElementIds": "error",
+                "useParseIntRadix": "error",
                 "useExhaustiveDependencies": {
                     "level": "error",
                     "options": {
@@ -70,14 +103,33 @@
                     }
                 }
             },
+            "nursery": {
+                "noFloatingPromises": "error",
+                "noMisusedPromises": "error"
+            },
+            "performance": {
+                "noAccumulatingSpread": "error"
+            },
             "security": {
                 "noDangerouslySetInnerHtml": "warn"
             },
             "suspicious": {
+                "noApproximativeNumericConstant": "error",
                 "noArrayIndexKey": "warn",
                 "noAssignInExpressions": "warn",
-                "noDoubleEquals": "warn",
-                "useIterableCallbackReturn": "warn"
+                "noConfusingVoidType": "error",
+                "noDoubleEquals": "error",
+                "noEmptyBlockStatements": "error",
+                "noGlobalIsFinite": "error",
+                "noGlobalIsNan": "error",
+                "noImplicitAnyLet": "error",
+                "noSkippedTests": "error",
+                "noTemplateCurlyInString": "off",
+                "noTsIgnore": "error",
+                "noUnassignedVariables": "error",
+                "useDefaultSwitchClauseLast": "error",
+                "useIsArray": "error",
+                "useIterableCallbackReturn": "error"
             }
         }
     },
@@ -106,6 +158,26 @@
                 "rules": {
                     "correctness": {
                         "noComponentHookFactories": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/octane-renderer.mock.ts"],
+            "linter": {
+                "rules": {
+                    "suspicious": {
+                        "noEmptyBlockStatements": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/common/native-text/NativeText{Compose,Csm,Glyph,Layout,Math,Raster,Renderer,Runs}.ts"],
+            "linter": {
+                "rules": {
+                    "complexity": {
+                        "noCommaOperator": "off"
                     }
                 }
             }

@@ -122,16 +122,14 @@ const ProjectileSection: FC<PropsWithChildren<{ title: string; open: boolean; fi
 
     return (
         <NativeTextTree>
-            <>
-                {!first && <div className="octane-wired__divider" />}
-                <Collapsible.Root className="octane-wired__projectile-section" open={open} onOpenChange={() => onToggle()}>
-                    <Collapsible.Trigger className="octane-wired__projectile-section-header">
-                        <Text bold>{title}</Text>
-                        {open ? <FaChevronUp className="octane-wired__projectile-chevron" /> : <FaChevronDown className="octane-wired__projectile-chevron" />}
-                    </Collapsible.Trigger>
-                    <Collapsible.Panel className="octane-wired__projectile-section-body">{children}</Collapsible.Panel>
-                </Collapsible.Root>
-            </>
+            {!first && <div className="octane-wired__divider" />}
+            <Collapsible.Root className="octane-wired__projectile-section" open={open} onOpenChange={() => onToggle()}>
+                <Collapsible.Trigger className="octane-wired__projectile-section-header">
+                    <Text bold>{title}</Text>
+                    {open ? <FaChevronUp className="octane-wired__projectile-chevron" /> : <FaChevronDown className="octane-wired__projectile-chevron" />}
+                </Collapsible.Trigger>
+                <Collapsible.Panel className="octane-wired__projectile-section-body">{children}</Collapsible.Panel>
+            </Collapsible.Root>
         </NativeTextTree>
     );
 };

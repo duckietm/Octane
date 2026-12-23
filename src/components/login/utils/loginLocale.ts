@@ -21,7 +21,9 @@ export const interpolate = (value: string | null | undefined): string => {
 
     try {
         output = GetConfiguration().interpolate(value) || value;
-    } catch {}
+    } catch {
+        // Configuration not ready: the placeholders are resolved one by one below.
+    }
 
     return output.replace(/\$\{([^}]+)\}/g, (_, key: string) => {
         if (key === 'api.url' && typeof (window as any).OctaneSecureApiUrl === 'string') {
@@ -34,13 +36,17 @@ export const interpolate = (value: string | null | undefined): string => {
             const configValue = GetConfiguration().getValue<string>(key, '');
 
             if (configValue) return configValue;
-        } catch {}
+        } catch {
+            // Configuration not ready: the next source is tried.
+        }
 
         try {
             const configValue = GetConfigurationValue<string>(key, '');
 
             if (configValue) return configValue;
-        } catch {}
+        } catch {
+            // Configuration not ready: the placeholder resolves to nothing.
+        }
 
         return '';
     });
@@ -134,7 +140,9 @@ export const readCachedLocale = (): LoginLocale => {
         const settings = JSON.parse(localStorage.getItem(CHAT_TRANSLATION_SETTINGS_KEY) || '{}');
 
         if (typeof settings.uiTextLanguage === 'string' && settings.uiTextLanguage.length) return resolveLoginLocale(settings.uiTextLanguage);
-    } catch {}
+    } catch {
+        // Unreadable settings: the code below decides the language.
+    }
 
     return getBrowserLocale();
 };
@@ -151,5 +159,7 @@ export const applyLocaleSelection = (locale: LoginLocale): void => {
         };
 
         localStorage.setItem(CHAT_TRANSLATION_SETTINGS_KEY, JSON.stringify(nextSettings));
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };

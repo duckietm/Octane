@@ -77,7 +77,7 @@ export const FurnitureStickieView: FC = () => {
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
             >
                 <div
-                    className={'octane-stickie ' + (isThemed ? 'octane-stickie-image stickie-' + getStickieTypeName(type) : 'stickie-plain')}
+                    className={`octane-stickie ${isThemed ? `octane-stickie-image stickie-${getStickieTypeName(type)}` : 'stickie-plain'}`}
                     style={isThemed ? undefined : ({ '--stickie-color': getStickieColor(color) } as CSSProperties)}
                 >
                     <div className="flex items-center stickie-header drag-handler">
@@ -85,21 +85,18 @@ export const FurnitureStickieView: FC = () => {
                             {canModify && (
                                 <>
                                     <BaseButton type="button" className="octane-stickie-image stickie-trash header-trash" onClick={trash}></BaseButton>
-                                    {!isThemed && (
-                                        <>
-                                            {STICKIE_COLORS.map((stickieColor) => {
-                                                return (
-                                                    <BaseButton
-                                                        type="button"
-                                                        key={stickieColor}
-                                                        className="stickie-color ms-1"
-                                                        style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}
-                                                        onClick={(event) => updateColor(stickieColor)}
-                                                    />
-                                                );
-                                            })}
-                                        </>
-                                    )}
+                                    {!isThemed &&
+                                        STICKIE_COLORS.map((stickieColor) => {
+                                            return (
+                                                <BaseButton
+                                                    type="button"
+                                                    key={stickieColor}
+                                                    className="stickie-color ms-1"
+                                                    style={{ backgroundColor: ColorUtils.makeColorHex(stickieColor) }}
+                                                    onClick={() => updateColor(stickieColor)}
+                                                />
+                                            );
+                                        })}
                                 </>
                             )}
                         </div>
@@ -107,7 +104,7 @@ export const FurnitureStickieView: FC = () => {
                     </div>
                     <div className="stickie-context">
                         {!isEditing || !canModify ? (
-                            <div className="context-text" onClick={(event) => canModify && setIsEditing(true)}>
+                            <div className="context-text" onClick={() => canModify && setIsEditing(true)}>
                                 {text}
                             </div>
                         ) : (

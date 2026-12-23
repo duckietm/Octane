@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../../../api', () => ({
-    LocalizeText: (key: string, params?: string[], values?: string[]) => (values?.length ? `${key}:${values.join(',')}` : key)
+    LocalizeText: (key: string, _params?: string[], values?: string[]) => (values?.length ? `${key}:${values.join(',')}` : key)
 }));
 
 import {

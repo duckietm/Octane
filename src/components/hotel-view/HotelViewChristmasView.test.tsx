@@ -1,5 +1,6 @@
 /* @vitest-environment jsdom */
 
+import { readFileSync } from 'node:fs';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -68,5 +69,15 @@ describe('HotelViewChristmasView', () => {
         expect(filter).toBeTruthy();
         expect(filter?.querySelectorAll('feOffset')).toHaveLength(2);
         expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('lets the snow lie on the desktop toolbar, without a gap', () => {
+        const read = (path: string) => readFileSync(`src/css/${path}`, 'utf8');
+        const toolbarHeight = /\.octane-toolbar-hobba \{[^}]*?\bheight: (\d+px);/.exec(read('toolbar/ToolBar.css'))?.[1];
+        const desktop = read('hotelview/HotelViewChristmas.css').split('@media not')[1];
+
+        expect(toolbarHeight).toBeTruthy();
+        expect(/\.hotelview-christmas \{\s*bottom: (\d+px);/.exec(desktop)?.[1]).toBe(toolbarHeight);
+        expect(desktop).toMatch(/\.is-toolbar-opaque > \.hotelview-christmas \{\s*bottom: 0;/);
     });
 });

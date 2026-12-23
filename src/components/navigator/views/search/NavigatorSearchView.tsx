@@ -17,7 +17,7 @@ interface NavigatorSearchViewProps {
 const buildQuery = (filterIndex: number, value: string) => {
     const searchFilter: INavigatorSearchFilter = SearchFilterOptions[filterIndex] ?? SearchFilterOptions[0];
 
-    return (searchFilter.query ? searchFilter.query + ':' : '') + value;
+    return (searchFilter.query ? `${searchFilter.query}:` : '') + value;
 };
 
 export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
@@ -55,7 +55,7 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
 
         if (!filter) filter = SearchFilterOptions[0];
 
-        setSearchFilterIndex(SearchFilterOptions.findIndex((option) => option === filter));
+        setSearchFilterIndex(SearchFilterOptions.indexOf(filter));
         setInputText(value);
     }, [resultCode, resultData]);
 

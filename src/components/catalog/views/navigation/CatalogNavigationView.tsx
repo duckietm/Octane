@@ -69,10 +69,9 @@ export const CatalogNavigationView: FC<CatalogNavigationViewProps> = (props) => 
                 role="tree"
             >
                 {/* CatalogNavigator.addSearchNodesToList: the filtered rows, sub-item templates from depth 3. */}
-                {searchResult &&
-                    searchResult.filteredNodes.map(({ node: n, depth }, index) => (
-                        <CatalogNavigationItemView key={getCatalogNodeKey(n, index)} child={depth > 2} node={n} runtime={runtime} searchDepth={depth} />
-                    ))}
+                {searchResult?.filteredNodes.map(({ node: n, depth }, index) => (
+                    <CatalogNavigationItemView key={getCatalogNodeKey(n, index)} child={depth > 2} node={n} runtime={runtime} searchDepth={depth} />
+                ))}
                 {!searchResult && <CatalogNavigationSetView node={node} runtime={runtime} />}
             </ClassicScrollAreaView>
         </NativeTextTree>

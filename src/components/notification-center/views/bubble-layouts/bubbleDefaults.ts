@@ -26,4 +26,4 @@ const DEFAULT_LINKS: Record<string, string> = {
 
 export const getBubbleIcon = (type: string, iconUrl: string | null): string | null => iconUrl ?? DEFAULT_ICONS[type] ?? null;
 
-export const getBubbleLink = (type: string, linkUrl: string | null): string | null => (linkUrl && linkUrl.length ? linkUrl : (DEFAULT_LINKS[type] ?? null));
+export const getBubbleLink = (type: string, linkUrl: string | null): string | null => (linkUrl?.length ? linkUrl : (DEFAULT_LINKS[type] ?? null));

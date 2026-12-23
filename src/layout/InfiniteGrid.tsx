@@ -209,7 +209,7 @@ const InfiniteGridVirtualized = <T,>(props: Props<T>) => {
 
     const content = virtualItems.map((virtualRow) => (
         <div
-            key={virtualRow.key + 'a'}
+            key={`${virtualRow.key}a`}
             ref={virtualizer.measureElement}
             className={`grid ${fixedColsClass} gap-1 absolute top-0 left-0 last:pb-0 w-full`}
             data-index={virtualRow.index}
@@ -221,11 +221,11 @@ const InfiniteGridVirtualized = <T,>(props: Props<T>) => {
                 transform: `translateY(${virtualRow.start}px)`
             }}
         >
-            {Array.from(Array(columnCount)).map((e, i) => {
+            {Array.from(Array(columnCount)).map((_, i) => {
                 const index = i + virtualRow.index * columnCount;
                 const item = items[index];
 
-                if (!item) return <Fragment key={virtualRow.index + i + 'b'} />;
+                if (!item) return <Fragment key={`${virtualRow.index + i}b`} />;
 
                 return <Fragment key={itemKey ? itemKey(item, index) : i}>{itemRender(item, index)}</Fragment>;
             })}
@@ -301,7 +301,7 @@ const InfiniteGridItem = ({
     const disposed = useRef<boolean>(false);
 
     useEffect(() => {
-        if (!itemImage || !itemImage.length) {
+        if (!itemImage?.length) {
             setBackgroundImageUrl(null);
 
             return;
@@ -332,7 +332,7 @@ const InfiniteGridItem = ({
             pressed={itemActive}
             className={classNames(
                 'flex flex-col items-center justify-center cursor-pointer overflow-hidden relative bg-center bg-no-repeat w-full rounded-md border-2',
-                itemImage && (!backgroundImageUrl || !backgroundImageUrl.length) && 'octane-icon icon-loading',
+                itemImage && !backgroundImageUrl?.length && 'octane-icon icon-loading',
                 itemActive
                     ? itemColor
                         ? 'border-card-grid-item-active'
@@ -346,8 +346,7 @@ const InfiniteGridItem = ({
                 className
             )}
             style={styleNames(
-                backgroundImageUrl &&
-                    backgroundImageUrl.length &&
+                backgroundImageUrl?.length &&
                     !(itemUniqueSoldout || itemUniqueNumber > 0) && {
                         backgroundImage: `url(${backgroundImageUrl})`
                     },

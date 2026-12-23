@@ -6,7 +6,11 @@ import { useRoomWheelZoom } from './useRoomWheelZoom';
 const Toggle = () => {
     const [enabled, setEnabled] = useRoomWheelZoom();
 
-    return <button onClick={() => setEnabled(!enabled)}>{enabled ? 'on' : 'off'}</button>;
+    return (
+        <button type="button" onClick={() => setEnabled(!enabled)}>
+            {enabled ? 'on' : 'off'}
+        </button>
+    );
 };
 
 const Reader = () => {

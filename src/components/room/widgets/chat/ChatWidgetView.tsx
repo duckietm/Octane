@@ -134,8 +134,8 @@ export const ChatWidgetView: FC = () => {
     }, [chatMessages, getScrollSpeed]);
 
     useEffect(() => {
-        const resize = (event: UIEvent = null) => {
-            if (!elementRef || !elementRef.current) return;
+        const resize = () => {
+            if (!elementRef?.current) return;
 
             const currentHeight = elementRef.current.offsetHeight;
             const configuredHeightPercentage = GetConfigurationValue<number>('chat.viewer.height.percentage', 0.25);
@@ -145,7 +145,9 @@ export const ChatWidgetView: FC = () => {
 
             // Positions are laid out on the bubbles themselves, as the layout pass does: a state updater that
             // changed them and returned the same list re-rendered nothing and could run more than once.
-            chatMessagesRef.current.forEach((chat) => (chat.top -= currentHeight - newHeight));
+            chatMessagesRef.current.forEach((chat) => {
+                chat.top -= currentHeight - newHeight;
+            });
 
             window.requestAnimationFrame(() => {
                 batcherRef.current.flushNow();

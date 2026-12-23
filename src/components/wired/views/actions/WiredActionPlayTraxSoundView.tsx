@@ -55,7 +55,9 @@ const packIcon = (packId: number): string | null => {
 const previewSample = (sampleId: number) => {
     void GetSoundManager()
         ?.musicController?.previewSample(sampleId)
-        ?.catch(() => {});
+        ?.catch(() => {
+            // A preview that cannot play stays silent.
+        });
 };
 
 const PackIcon: FC<{ packId: number }> = ({ packId }) => {
@@ -71,7 +73,7 @@ const PackIcon: FC<{ packId: number }> = ({ packId }) => {
  * target, pack source, audience]`, variableIds `[sample variable | n]`; the sample variable's holder is the merged
  * selection [[1, 1]]; user slot 0 is the audience. The 3x3 buttons preview a sample through the Trax player.
  */
-export const WiredActionPlayTraxSoundView: FC<{}> = () => {
+export const WiredActionPlayTraxSoundView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

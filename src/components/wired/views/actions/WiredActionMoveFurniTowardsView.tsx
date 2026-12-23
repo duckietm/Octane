@@ -45,7 +45,7 @@ const TARGET_USER_SOURCES = sortWiredSourceOptions(
  * Habbo's pathfinding. intParams `[targetIsUser, tiles]`; furni slot 0 the moving furni, the target the merged
  * selection [[1, 0]] (furni slot 1 or user slot 0).
  */
-export const WiredActionMoveFurniTowardsView: FC<{}> = () => {
+export const WiredActionMoveFurniTowardsView: FC = () => {
     const { trigger = null, setIntParams = null, setSourceTypes = null } = useWired('trigger', 'setIntParams', 'setSourceTypes');
     const [targetIsUser, setTargetIsUser] = useState(false);
     const [tiles, setTiles] = useState(String(MOVE_TOWARDS_MIN_TILES));

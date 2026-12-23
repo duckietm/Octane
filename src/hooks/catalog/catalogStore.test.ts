@@ -100,7 +100,7 @@ describe('catalogStore navigation', () => {
     });
 
     it('activating the active open node closes it', () => {
-        const { root, furni, chairs } = buildIndex();
+        const { root, chairs } = buildIndex();
         client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map() });
 
         useCatalogStore.getState().activateNode(chairs);

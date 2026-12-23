@@ -52,7 +52,11 @@ const CatalogViewInner: FC = () => {
     } = useCatalogActions();
     const catalogAdmin = useCatalogAdmin();
     const adminMode = catalogAdmin?.adminMode ?? false;
-    const setAdminMode = catalogAdmin?.setAdminMode ?? (() => {});
+    const setAdminMode =
+        catalogAdmin?.setAdminMode ??
+        (() => {
+            // Without the admin hook there is no mode to switch.
+        });
 
     // One function for the whole session: a layout that hides the navigation must not hide it again on every render.
     const hideNavigation = useCallback(() => setNavigationHidden?.(true), [setNavigationHidden]);
@@ -157,7 +161,7 @@ const CatalogViewInner: FC = () => {
                     case 'open':
                         if (parts.length > 2) {
                             if (parts.length === 4 && parts[2] === 'offerId') {
-                                openPageByOfferId(parseInt(parts[3]));
+                                openPageByOfferId(parseInt(parts[3], 10));
                             } else if (parts.length > 3) {
                                 // A page path: catalog/open/clothing/effects.
                                 openPageByName(parts.slice(2).join('/'));

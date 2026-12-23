@@ -26,9 +26,7 @@ const composerTypes = vi.hoisted(() => {
         ) {}
     }
 
-    class PurchaseFromCatalogAsGiftComposer {
-        public constructor(..._args: unknown[]) {}
-    }
+    class PurchaseFromCatalogAsGiftComposer {}
 
     return { PurchaseFromCatalogAsGiftComposer, PurchaseFromCatalogComposer };
 });

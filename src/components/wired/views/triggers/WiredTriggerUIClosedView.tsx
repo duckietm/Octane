@@ -6,7 +6,7 @@ import { hasWiredAdvancedSources, WiredUISourceRows } from '../WiredUISourceRows
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 /** Official wf_trg_ui_closed (32): fires when a player ends one of the picked windows; only the window furni are picked. */
-export const WiredTriggerUIClosedView: FC<{}> = () => {
+export const WiredTriggerUIClosedView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
 
     const save = () => {

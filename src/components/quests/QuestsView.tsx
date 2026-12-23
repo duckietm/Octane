@@ -34,7 +34,7 @@ export const QuestsView: FC = () => {
 
     const show = useCallback(() => {
         setIsVisible(true);
-        requestQuests && requestQuests();
+        requestQuests?.();
     }, [requestQuests]);
 
     useEffect(() => {
@@ -60,7 +60,7 @@ export const QuestsView: FC = () => {
                         }
 
                         setIsVisible((prevValue) => {
-                            if (!prevValue) requestQuests && requestQuests();
+                            if (!prevValue) requestQuests?.();
 
                             return !prevValue;
                         });
@@ -113,7 +113,7 @@ export const QuestsView: FC = () => {
 
     const onAccept = useCallback(
         (quest: QuestMessageData) => {
-            acceptQuest && acceptQuest(quest.id);
+            acceptQuest?.(quest.id);
             setDetailsQuest(null);
         },
         [acceptQuest]
@@ -121,7 +121,7 @@ export const QuestsView: FC = () => {
 
     const onReject = useCallback(
         (quest: QuestMessageData) => {
-            rejectQuest && rejectQuest(quest.id);
+            rejectQuest?.(quest.id);
             setDetailsQuest(null);
         },
         [rejectQuest]
@@ -158,54 +158,52 @@ export const QuestsView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isVisible && (
-                    <OctaneCard className="octane-quests" handheldSheet uniqueKey="quests" windowPosition={DraggableWindowPosition.TOP_CENTER} offsetTop={-30}>
-                        <OctaneCard.Header headerText={localizeWithFallback('quests.list.caption', 'Quests')} onCloseClick={() => setIsVisible(false)} />
-                        <OctaneCard.Content className="octane-quests-content">
-                            <div className="octane-quests-list">
-                                {quests.map((quest) => (
-                                    <QuestEntryView
-                                        key={`${quest.campaignCode}-${quest.id}`}
-                                        quest={quest}
-                                        onAccept={onAccept}
-                                        onReject={onReject}
-                                        onDetails={setDetailsQuest}
-                                    />
-                                ))}
-                            </div>
-                            <div className="octane-quests-hc-info">
-                                <Text className="octane-quests-hc-text">
-                                    {hasClub
-                                        ? localizeWithFallback('hc.has.double_duckets.info', 'You get double duckets as you are an HC member!')
-                                        : localizeWithFallback('hc.get.double_duckets.info', 'Get HC membership to gain double duckets!')}
-                                </Text>
-                                {!hasClub && (
-                                    <Button variant="success" className="octane-quests-get-hc" onClick={() => CreateLinkEvent('catalog/open/hc_membership')}>
-                                        {localizeWithFallback('generic.get_hc', 'Get HC')}
-                                    </Button>
-                                )}
-                            </div>
-                        </OctaneCard.Content>
-                    </OctaneCard>
-                )}
-                {detailsQuest && (
-                    <OctaneCard className="octane-quest-details" uniqueKey="quest-details" windowPosition={DraggableWindowPosition.CENTER}>
-                        <OctaneCard.Header
-                            headerText={localizeWithFallback('quests.details.caption', 'Quest details')}
-                            onCloseClick={() => setDetailsQuest(null)}
-                        />
-                        <OctaneCard.Content className="octane-quest-details-content">
-                            <QuestEntryView quest={detailsQuest} showHint onAccept={onAccept} onReject={onReject} />
-                            {detailsQuest.catalogPageName && detailsQuest.catalogPageName.length > 0 && (
-                                <BaseButton className="octane-quest-link" onClick={() => CreateLinkEvent(`catalog/open/${detailsQuest.catalogPageName}`)}>
-                                    {localizeWithFallback('quests.list.opencatalog', 'Open the catalogue')}
-                                </BaseButton>
+            {isVisible && (
+                <OctaneCard className="octane-quests" handheldSheet uniqueKey="quests" windowPosition={DraggableWindowPosition.TOP_CENTER} offsetTop={-30}>
+                    <OctaneCard.Header headerText={localizeWithFallback('quests.list.caption', 'Quests')} onCloseClick={() => setIsVisible(false)} />
+                    <OctaneCard.Content className="octane-quests-content">
+                        <div className="octane-quests-list">
+                            {quests.map((quest) => (
+                                <QuestEntryView
+                                    key={`${quest.campaignCode}-${quest.id}`}
+                                    quest={quest}
+                                    onAccept={onAccept}
+                                    onReject={onReject}
+                                    onDetails={setDetailsQuest}
+                                />
+                            ))}
+                        </div>
+                        <div className="octane-quests-hc-info">
+                            <Text className="octane-quests-hc-text">
+                                {hasClub
+                                    ? localizeWithFallback('hc.has.double_duckets.info', 'You get double duckets as you are an HC member!')
+                                    : localizeWithFallback('hc.get.double_duckets.info', 'Get HC membership to gain double duckets!')}
+                            </Text>
+                            {!hasClub && (
+                                <Button variant="success" className="octane-quests-get-hc" onClick={() => CreateLinkEvent('catalog/open/hc_membership')}>
+                                    {localizeWithFallback('generic.get_hc', 'Get HC')}
+                                </Button>
                             )}
-                        </OctaneCard.Content>
-                    </OctaneCard>
-                )}
-            </>
+                        </div>
+                    </OctaneCard.Content>
+                </OctaneCard>
+            )}
+            {detailsQuest && (
+                <OctaneCard className="octane-quest-details" uniqueKey="quest-details" windowPosition={DraggableWindowPosition.CENTER}>
+                    <OctaneCard.Header
+                        headerText={localizeWithFallback('quests.details.caption', 'Quest details')}
+                        onCloseClick={() => setDetailsQuest(null)}
+                    />
+                    <OctaneCard.Content className="octane-quest-details-content">
+                        <QuestEntryView quest={detailsQuest} showHint onAccept={onAccept} onReject={onReject} />
+                        {detailsQuest.catalogPageName && detailsQuest.catalogPageName.length > 0 && (
+                            <BaseButton className="octane-quest-link" onClick={() => CreateLinkEvent(`catalog/open/${detailsQuest.catalogPageName}`)}>
+                                {localizeWithFallback('quests.list.opencatalog', 'Open the catalogue')}
+                            </BaseButton>
+                        )}
+                    </OctaneCard.Content>
+                </OctaneCard>
+            )}
         </NativeTextTree>
     );
 };

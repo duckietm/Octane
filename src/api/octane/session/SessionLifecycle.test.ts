@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getPlacingItemId, isObjectMoverRequested, setObjectMoverRequested, setPlacingItemId } from '../../inventory/InventoryUtilities';
-import { consumeSnowWarReturnRoom, setSnowWarReturnRoom } from '../../snowwar/snowWarReturnRoom';
 import {
     clearSessionLifecycleForTests,
     getSessionUserId,
@@ -22,7 +21,9 @@ const onSessionReset = (listener: SessionResetListener) => {
 };
 
 afterEach(() => {
-    stops.splice(0).forEach((stop) => stop());
+    stops.splice(0).forEach((stop) => {
+        stop();
+    });
     clearSessionLifecycleForTests();
 });
 
@@ -94,13 +95,6 @@ describe('the session lifecycle', () => {
 });
 
 describe('modules that keep per-player state', () => {
-    it('forget the SnowWar return room when the session ends', () => {
-        setSnowWarReturnRoom(42);
-        resetSession('ended');
-
-        expect(consumeSnowWarReturnRoom()).toBeNull();
-    });
-
     it('forget a furni placement in progress when the session ends', () => {
         setPlacingItemId(12);
         setObjectMoverRequested(true);
@@ -111,10 +105,10 @@ describe('modules that keep per-player state', () => {
     });
 
     it('keep their state while the session goes on', () => {
-        setSnowWarReturnRoom(5);
+        setPlacingItemId(5);
         observeSession(signedIn(3));
         observeSession({ phase: 'reconnecting', authenticated: false, userId: 3 });
 
-        expect(consumeSnowWarReturnRoom()).toBe(5);
+        expect(getPlacingItemId()).toBe(5);
     });
 });

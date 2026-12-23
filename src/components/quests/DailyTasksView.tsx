@@ -146,7 +146,7 @@ export const DailyTasksView: FC = () => {
     useEffect(() => {
         if (!isVisible) return;
 
-        requestTasks && requestTasks();
+        requestTasks?.();
 
         const interval = window.setInterval(() => setTick((prevValue) => prevValue + 1), 1000);
 
@@ -182,7 +182,7 @@ export const DailyTasksView: FC = () => {
 
     if (!isVisible) return null;
 
-    const onClaim = (task: DailyTaskData) => claimTask && claimTask(task.taskId);
+    const onClaim = (task: DailyTaskData) => claimTask?.(task.taskId);
 
     // Phone layout: one sheet in the phone's own look; the unclaimed rewards window is its second tab.
     if (isHandheld) {
@@ -208,68 +208,66 @@ export const DailyTasksView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <OctaneCard
-                    className="octane-daily-tasks"
-                    handheldSheet
-                    uniqueKey="daily-tasks"
-                    windowPosition={DraggableWindowPosition.TOP_CENTER}
-                    offsetTop={-30}
-                >
-                    <OctaneCard.Header headerText={getDailyTasksWindowCaption(maxSecondsLeft)} onCloseClick={() => setIsVisible(false)} />
-                    <OctaneCard.Content className="octane-daily-tasks-content">
-                        {unclaimedTasks.length > 0 && (
-                            <div className="octane-daily-tasks-extra">
-                                <Button
-                                    variant="secondary"
-                                    className="octane-daily-tasks-unclaimed-button"
-                                    title={localizeWithFallback('dailytasks.unclaimed.tooltip', 'Rewards of earlier days you have not claimed yet')}
-                                    onClick={() => setShowUnclaimed(true)}
-                                >
-                                    {localizeWithFallback('dailytasks.unclaimed', 'Unclaimed rewards')}
-                                </Button>
-                            </div>
+            <OctaneCard
+                className="octane-daily-tasks"
+                handheldSheet
+                uniqueKey="daily-tasks"
+                windowPosition={DraggableWindowPosition.TOP_CENTER}
+                offsetTop={-30}
+            >
+                <OctaneCard.Header headerText={getDailyTasksWindowCaption(maxSecondsLeft)} onCloseClick={() => setIsVisible(false)} />
+                <OctaneCard.Content className="octane-daily-tasks-content">
+                    {unclaimedTasks.length > 0 && (
+                        <div className="octane-daily-tasks-extra">
+                            <Button
+                                variant="secondary"
+                                className="octane-daily-tasks-unclaimed-button"
+                                title={localizeWithFallback('dailytasks.unclaimed.tooltip', 'Rewards of earlier days you have not claimed yet')}
+                                onClick={() => setShowUnclaimed(true)}
+                            >
+                                {localizeWithFallback('dailytasks.unclaimed', 'Unclaimed rewards')}
+                            </Button>
+                        </div>
+                    )}
+                    <div className="octane-daily-tasks-list">
+                        {activeTasks.map((task) => (
+                            <DailyTaskRowView key={task.taskId} task={task} onClaim={onClaim} />
+                        ))}
+                    </div>
+                    <div className="octane-quests-hc-info">
+                        <Text className="octane-quests-hc-text">
+                            {hasClub
+                                ? localizeWithFallback('hc.has.double_duckets.info', 'You get double duckets as you are an HC member!')
+                                : localizeWithFallback('hc.get.double_duckets.info', 'Get HC membership to gain double duckets!')}
+                        </Text>
+                        {!hasClub && (
+                            <Button variant="success" className="octane-quests-get-hc" onClick={() => CreateLinkEvent('catalog/open/hc_membership')}>
+                                {localizeWithFallback('generic.get_hc', 'Get HC')}
+                            </Button>
                         )}
+                    </div>
+                </OctaneCard.Content>
+            </OctaneCard>
+            {showUnclaimed && (
+                <OctaneCard
+                    className="octane-daily-tasks octane-daily-tasks-unclaimed"
+                    uniqueKey="daily-tasks-unclaimed"
+                    handheldSheet
+                    windowPosition={DraggableWindowPosition.CENTER}
+                >
+                    <OctaneCard.Header
+                        headerText={localizeWithFallback('dailytasks.unclaimed', 'Unclaimed rewards')}
+                        onCloseClick={() => setShowUnclaimed(false)}
+                    />
+                    <OctaneCard.Content className="octane-daily-tasks-content">
                         <div className="octane-daily-tasks-list">
-                            {activeTasks.map((task) => (
+                            {unclaimedTasks.map((task) => (
                                 <DailyTaskRowView key={task.taskId} task={task} onClaim={onClaim} />
                             ))}
                         </div>
-                        <div className="octane-quests-hc-info">
-                            <Text className="octane-quests-hc-text">
-                                {hasClub
-                                    ? localizeWithFallback('hc.has.double_duckets.info', 'You get double duckets as you are an HC member!')
-                                    : localizeWithFallback('hc.get.double_duckets.info', 'Get HC membership to gain double duckets!')}
-                            </Text>
-                            {!hasClub && (
-                                <Button variant="success" className="octane-quests-get-hc" onClick={() => CreateLinkEvent('catalog/open/hc_membership')}>
-                                    {localizeWithFallback('generic.get_hc', 'Get HC')}
-                                </Button>
-                            )}
-                        </div>
                     </OctaneCard.Content>
                 </OctaneCard>
-                {showUnclaimed && (
-                    <OctaneCard
-                        className="octane-daily-tasks octane-daily-tasks-unclaimed"
-                        uniqueKey="daily-tasks-unclaimed"
-                        handheldSheet
-                        windowPosition={DraggableWindowPosition.CENTER}
-                    >
-                        <OctaneCard.Header
-                            headerText={localizeWithFallback('dailytasks.unclaimed', 'Unclaimed rewards')}
-                            onCloseClick={() => setShowUnclaimed(false)}
-                        />
-                        <OctaneCard.Content className="octane-daily-tasks-content">
-                            <div className="octane-daily-tasks-list">
-                                {unclaimedTasks.map((task) => (
-                                    <DailyTaskRowView key={task.taskId} task={task} onClaim={onClaim} />
-                                ))}
-                            </div>
-                        </OctaneCard.Content>
-                    </OctaneCard>
-                )}
-            </>
+            )}
         </NativeTextTree>
     );
 };

@@ -6,7 +6,7 @@ export const CatalogFirstProductSelectorWidgetView: FC = () => {
     const { setCurrentOffer = null } = useCatalogUiState();
 
     useEffect(() => {
-        if (!currentPage || !currentPage.offers.length) return;
+        if (!currentPage?.offers.length) return;
 
         setCurrentOffer(currentPage.offers[0]);
     }, [currentPage, setCurrentOffer]);

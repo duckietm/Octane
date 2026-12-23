@@ -43,7 +43,9 @@ import {
     withRememberLock
 } from './api';
 import { getRoomRenderResolution, isRoomCovered, RoomDrawGate, readHandheldRoomMaxFps } from './api/handheld/handheldRoomRendering';
+import { isLivecamTicket } from './api/livecam/LivecamStatus';
 import { Base } from './common';
+import { LivecamView } from './components/livecam/LivecamView';
 import { LoadingView } from './components/loading/LoadingView';
 import { LoginView } from './components/login/LoginView';
 import { MainView } from './components/MainView';
@@ -89,7 +91,9 @@ const preloadImage = (url: string): void => {
         const image = new Image();
         image.decoding = 'async';
         image.src = url;
-    } catch {}
+    } catch {
+        // A preload is a hint: an image that cannot be created is loaded when it is shown.
+    }
 };
 
 const asStringArray = (value: unknown): string[] => {
@@ -103,6 +107,12 @@ const hasRememberLogin = (): boolean => !!GetRememberLogin();
 
 export const App: FC = () => {
     const connectionState = useConnectionState();
+    // A CMS livecam page (`?livecam=`): the room on air and nothing else. It never signs a player in, so it leaves the
+    // stored login, the access token and the heartbeat of this browser alone.
+    const [livecamMode] = useState(() => isLivecamTicket(window.OctaneConfig?.['sso.ticket']));
+    // A livecam ticket works once: a reconnect would log in with a used ticket, which the server counts as a failed
+    // login of this address. The renderer has set its retry timer when this event is out, so the stop waits a tick.
+    useOctaneEvent(OctaneEventType.SOCKET_RECONNECTING, () => queueMicrotask(() => GetCommunication().connection.dispose()), livecamMode);
     // Ends a player's session (logout, connection closed for good, another player) for every module that keeps state.
     useSessionLifecycle();
     const devicePixelRatio = useDevicePixelRatio();
@@ -122,18 +132,22 @@ export const App: FC = () => {
 
                 if (typeof fromLoc === 'string' && fromLoc.length && fromLoc !== key) return fromLoc;
             }
-        } catch {}
+        } catch {
+            // Localization not ready: the next source is tried.
+        }
 
         // A loading text the external texts don't have yet may come from the config; it is optional there.
         try {
             const fromConfig = GetConfiguration().definitions.has(key) ? GetConfiguration().getValue<string>(key, '') : '';
             if (typeof fromConfig === 'string' && fromConfig.length) return fromConfig;
-        } catch {}
+        } catch {
+            // Configuration not ready: the caller's fallback is used.
+        }
 
         return fallback;
     }, []);
     const bumpProgress = useCallback((value: number, task?: string) => {
-        setLoadingProgress((prev) => (value > prev ? value : prev));
+        setLoadingProgress((prev) => Math.max(value, prev));
         if (task !== undefined) setLoadingTask(task);
     }, []);
     // Each boot step runs once and is shared; a step that failed is dropped, so the next login retries it.
@@ -154,11 +168,15 @@ export const App: FC = () => {
         ClearRememberLogin();
         clearAccessToken();
         try {
-            delete (window as any).OctaneConfig?.['sso.ticket'];
-        } catch {}
+            delete (window as Window & { OctaneConfig?: Record<string, unknown> }).OctaneConfig?.['sso.ticket'];
+        } catch {
+            // Nothing to delete when the global is frozen or missing.
+        }
         try {
             GetConfiguration().setValue('sso.ticket', '');
-        } catch {}
+        } catch {
+            // Configuration not ready: there is no ticket to clear.
+        }
         try {
             const url = new URL(window.location.href);
 
@@ -166,7 +184,9 @@ export const App: FC = () => {
                 url.searchParams.delete('sso');
                 window.history.replaceState({}, '', url.toString());
             }
-        } catch {}
+        } catch {
+            // The address bar keeps the parameter when history cannot be rewritten.
+        }
     }, []);
 
     // The heartbeat and the token renewal belong to a live session: on the session expired screen they kept firing
@@ -183,7 +203,7 @@ export const App: FC = () => {
         stopSessionTimers();
         clearStoredCredentials();
 
-        const baseUrl = window.location.origin + '/';
+        const baseUrl = `${window.location.origin}/`;
         setHomeUrl(baseUrl);
         setErrorMessage(
             localizeWithFallback('octane.app.your_session_has_expired_please_log', 'Your session has expired.\nPlease log in again to enter the hotel.')
@@ -223,7 +243,7 @@ export const App: FC = () => {
     useEffect(() => {
         const ssoTicket = window.OctaneConfig?.['sso.ticket'];
 
-        if (typeof ssoTicket === 'string' && ssoTicket.length) void exchangeSsoTicketForAccessToken(ssoTicket);
+        if (typeof ssoTicket === 'string' && ssoTicket.length && !isLivecamTicket(ssoTicket)) void exchangeSsoTicketForAccessToken(ssoTicket);
     }, []);
 
     const handleAuthenticated = useCallback(
@@ -268,7 +288,9 @@ export const App: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             const ssoTicket = typeof payload.ssoTicket === 'string' ? payload.ssoTicket : typeof payload.sso === 'string' ? payload.sso : '';
 
@@ -326,7 +348,9 @@ export const App: FC = () => {
             let payload: Record<string, unknown> = {};
             try {
                 payload = await response.json();
-            } catch {}
+            } catch {
+                // A body that is not JSON leaves the payload empty.
+            }
 
             if (response.ok) {
                 persistAccessTokenFromPayload(payload);
@@ -347,6 +371,9 @@ export const App: FC = () => {
         const currentPhase = connectionState.phase;
         previousConnectionPhaseRef.current = currentPhase;
 
+        // The livecam shows its own "stopped" card: a viewer has no login to forget or to ask for again.
+        if (livecamMode) return;
+
         const action = getConnectionFailureAction(previousPhase, currentPhase, isReady, connectionState.disconnectReason);
 
         if (action === 'kicked') {
@@ -360,7 +387,7 @@ export const App: FC = () => {
         } else if (action === 'expired') {
             showSessionExpired();
         }
-    }, [connectionState.phase, connectionState.disconnectReason, clearStoredCredentials, fallbackToLogin, isReady, showSessionExpired]);
+    }, [connectionState.phase, connectionState.disconnectReason, clearStoredCredentials, fallbackToLogin, isReady, livecamMode, showSessionExpired]);
 
     useEffect(() => {
         if (typeof BroadcastChannel === 'undefined') return;
@@ -580,7 +607,7 @@ export const App: FC = () => {
                         }
                     } else {
                         if (configInitError) {
-                            setHomeUrl(window.location.origin + '/');
+                            setHomeUrl(`${window.location.origin}/`);
                             setErrorMessage(`Unable to load the configuration files.\n${String((configInitError as Error)?.message ?? configInitError)}`);
                             setIsReady(false);
                             setShowLogin(false);
@@ -626,22 +653,25 @@ export const App: FC = () => {
 
                 const renderer = await startRenderer(width, height);
 
-                if (!bootstrapDoneRef.current) {
-                    bootstrapDoneRef.current = true;
-                    if (LegacyExternalInterface.available) LegacyExternalInterface.call('legacyTrack', 'authentication', 'authok', []);
-                    HabboWebTools.sendHeartBeat();
+                // No heartbeat and no token renewal for the livecam: a viewer is nobody's session.
+                if (!livecamMode) {
+                    if (!bootstrapDoneRef.current) {
+                        bootstrapDoneRef.current = true;
+                        if (LegacyExternalInterface.available) LegacyExternalInterface.call('legacyTrack', 'authentication', 'authok', []);
+                        HabboWebTools.sendHeartBeat();
+                    }
+
+                    if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);
+                    heartbeatIntervalRef.current = window.setInterval(() => HabboWebTools.sendHeartBeat(), 10000);
+
+                    if (rememberRotateIntervalRef.current !== null) window.clearInterval(rememberRotateIntervalRef.current);
+
+                    const rotateMinutes = Math.max(1, Number(GetConfiguration().getValue<unknown>('login.remember.rotate.interval.minutes', 15)) || 15);
+                    if (isRememberedLogin(GetRememberLogin()))
+                        rememberRotateIntervalRef.current = window.setInterval(() => rotateRememberLogin(), rotateMinutes * 60 * 1000);
+                    // Without a remembered login the access token is renewed from the session before it expires.
+                    else rememberRotateIntervalRef.current = window.setInterval(() => void renewAccessTokenIfDue(), 60 * 1000);
                 }
-
-                if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);
-                heartbeatIntervalRef.current = window.setInterval(() => HabboWebTools.sendHeartBeat(), 10000);
-
-                if (rememberRotateIntervalRef.current !== null) window.clearInterval(rememberRotateIntervalRef.current);
-
-                const rotateMinutes = Math.max(1, Number(GetConfiguration().getValue<unknown>('login.remember.rotate.interval.minutes', 15)) || 15);
-                if (isRememberedLogin(GetRememberLogin()))
-                    rememberRotateIntervalRef.current = window.setInterval(() => rotateRememberLogin(), rotateMinutes * 60 * 1000);
-                // Without a remembered login the access token is renewed from the session before it expires.
-                else rememberRotateIntervalRef.current = window.setInterval(() => void renewAccessTokenIfDue(), 60 * 1000);
 
                 if (!tickersStartedRef.current) {
                     tickersStartedRef.current = true;
@@ -661,7 +691,7 @@ export const App: FC = () => {
                         )
                             renderer.render(stage);
                     });
-                    GetTicker().add((ticker) => GetTexturePool().run());
+                    GetTicker().add(() => GetTexturePool().run());
                 }
 
                 bumpProgress(100, taskLabel('onboarding.button.ready', 'Ready!'));
@@ -671,6 +701,12 @@ export const App: FC = () => {
             } catch (err) {
                 // A newer login replaced this run (and its connection attempt): that one owns the screen now.
                 if (run !== prepareRunRef.current) return;
+
+                if (livecamMode) {
+                    OctaneLogger.error('[App] The livecam could not start', err);
+                    setErrorMessage(localizeWithFallback('octane.livecam.failed', 'The livecam could not start. Reload the page to try again.'));
+                    return;
+                }
 
                 OctaneLogger.error('[App] Initialization failed — falling back to login', err);
                 onInitFailure();
@@ -682,7 +718,7 @@ export const App: FC = () => {
 
         const { width, height } = getViewportDimensions();
 
-        prepare(width, height);
+        void prepare(width, height);
 
         return () => {
             if (heartbeatIntervalRef.current !== null) window.clearInterval(heartbeatIntervalRef.current);
@@ -698,7 +734,8 @@ export const App: FC = () => {
         applySsoTicket,
         rotateRememberLogin,
         bumpProgress,
-        taskLabel
+        taskLabel,
+        livecamMode
     ]);
 
     return (
@@ -709,10 +746,17 @@ export const App: FC = () => {
             {!isReady && showLogin && <LoginView onAuthenticated={handleAuthenticated} isEntering={isEnteringHotel} />}
             {isReady && (
                 <SharedHookRegistry fallback={<LoadingView message={localizeWithFallback('octane.common.loading', 'Loading…')} />}>
-                    <MainView />
-                    <ReconnectView />
+                    {livecamMode ? (
+                        <LivecamView />
+                    ) : (
+                        <>
+                            <MainView />
+                            <ReconnectView />
+                        </>
+                    )}
                 </SharedHookRegistry>
             )}
+            {/* biome-ignore lint/correctness/useUniqueElementIds: the one mount point draggable windows look up by id */}
             <Base id="draggable-windows-container" />
         </Base>
     );

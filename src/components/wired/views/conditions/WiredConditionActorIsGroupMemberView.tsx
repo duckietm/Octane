@@ -28,11 +28,11 @@ export const WiredConditionActorIsGroupMemberView: FC = () => {
     useEffect(() => {
         if (!trigger) return;
 
-        const groupId = parseInt((trigger.stringData ?? '').trim(), 10);
+        const groupId = parseInt((trigger.stringData ?? '').trim(), 10) || 0;
 
         setUserSource(trigger.userSourceTypes?.[0] ?? 0);
         setGroupType(groupId > 0 ? GROUP_SELECTED : GROUP_CURRENT_ROOM);
-        setSelectedGroupId(groupId > 0 ? groupId : 0);
+        setSelectedGroupId(Math.max(groupId, 0));
     }, [trigger]);
 
     useEffect(() => {
@@ -72,7 +72,7 @@ export const WiredConditionActorIsGroupMemberView: FC = () => {
                         <Select
                             className="form-select form-select-sm"
                             value={selectedGroupId}
-                            onChange={(event) => setSelectedGroupId(parseInt(event.target.value))}
+                            onChange={(event) => setSelectedGroupId(parseInt(event.target.value, 10))}
                         >
                             {!selectedGroupOptions.length && <option value={0}>-</option>}
                             {selectedGroupOptions.map((group) => (

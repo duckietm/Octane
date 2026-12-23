@@ -12,10 +12,8 @@ import {
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
-import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
-import { Hint } from '../../common/Tooltip';
 import { useMessageEvent, useNotificationActions, useRoom } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredChestsTab } from './handheld/HandheldWiredRoomTabs';
@@ -199,64 +197,62 @@ export const WiredChestsTabView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <div className="p-3 flex flex-col gap-3">
-                    <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
-                        <div className="flex items-center justify-between gap-2">
-                            <Text bold>{localizeWithFallback('wiredmenu.chests.room_logs.title', 'Room transaction log')}</Text>
-                            <Select
-                                className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-0.5 text-[12px] text-[#333]"
-                                value={filter}
-                                onChange={(event) => setFilter(parseInt(event.target.value, 10))}
-                            >
-                                {FILTERS.map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {localizeWithFallback(option.key, option.fallback)}
-                                    </option>
-                                ))}
-                            </Select>
-                        </div>
-                        <div className="max-h-45 overflow-y-auto border border-[#d1ccbf] rounded">{renderPreviewBody()}</div>
-                        <div className="flex items-center justify-between gap-2">
-                            <span className="text-[12px] text-[#6b6659] tabular-nums">
-                                {localizeWithFallback('wiredmenu.chests.room_logs.total', '%count% transactions', ['count'], [String(totalRows)])}
-                            </span>
-                            <Button disabled={!totalRows} variant="secondary" onClick={() => setDetailsOpen(true)}>
-                                {localizeWithFallback('wiredmenu.chests.room_logs.view_in_detail', 'View in detail')}
-                            </Button>
-                        </div>
+            <div className="p-3 flex flex-col gap-3">
+                <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                        <Text bold>{localizeWithFallback('wiredmenu.chests.room_logs.title', 'Room transaction log')}</Text>
+                        <Select
+                            className="rounded border border-[#7f7f7f] bg-[#ece9e1] px-2 py-0.5 text-[12px] text-[#333]"
+                            value={filter}
+                            onChange={(event) => setFilter(parseInt(event.target.value, 10))}
+                        >
+                            {FILTERS.map((option) => (
+                                <option key={option.value} value={option.value}>
+                                    {localizeWithFallback(option.key, option.fallback)}
+                                </option>
+                            ))}
+                        </Select>
                     </div>
-
-                    <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
-                        <Text bold>{localizeWithFallback('wiredmenu.chests.chest_control.title', 'Chest control')}</Text>
-                        <div className="text-[12px] text-[#6b6659]">
-                            {localizeWithFallback(
-                                'wiredmenu.chests.chest_control.hint',
-                                'A locked chest still answers wired - only what people do by hand is blocked, in both directions.'
-                            )}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            <Button disabled={!canManageOwn || lockBusy} variant="secondary" onClick={() => sendLock(true, false)}>
-                                {localizeWithFallback('wiredmenu.chests.chest_control.lock_own', 'Lock my chests')}
-                            </Button>
-                            <Button disabled={!canManageOwn || lockBusy} variant="secondary" onClick={() => sendLock(false, false)}>
-                                {localizeWithFallback('wiredmenu.chests.chest_control.unlock_own', 'Unlock my chests')}
-                            </Button>
-                            <Button disabled={!canManageAll || lockBusy} variant="danger" onClick={lockEveryChest}>
-                                {localizeWithFallback('wiredmenu.chests.chest_control.lock_all', 'Lock every chest')}
-                            </Button>
-                        </div>
-                        {!canManageAll && (
-                            <div className="text-[12px] text-[#8c877d]">
-                                {localizeWithFallback('wiredmenu.chests.chest_control.owner_only', 'Only the room owner can lock every chest.')}
-                            </div>
-                        )}
+                    <div className="max-h-45 overflow-y-auto border border-[#d1ccbf] rounded">{renderPreviewBody()}</div>
+                    <div className="flex items-center justify-between gap-2">
+                        <span className="text-[12px] text-[#6b6659] tabular-nums">
+                            {localizeWithFallback('wiredmenu.chests.room_logs.total', '%count% transactions', ['count'], [String(totalRows)])}
+                        </span>
+                        <Button disabled={!totalRows} variant="secondary" onClick={() => setDetailsOpen(true)}>
+                            {localizeWithFallback('wiredmenu.chests.room_logs.view_in_detail', 'View in detail')}
+                        </Button>
                     </div>
                 </div>
 
-                {/* AIR: "View detailed list" opens the transaction log window on the room's list. */}
-                {detailsOpen && <WiredChestTransactionLogView chestId={0} onClose={closeDetails} />}
-            </>
+                <div className="bg-white rounded border border-[#b9b3a5] p-2 flex flex-col gap-2">
+                    <Text bold>{localizeWithFallback('wiredmenu.chests.chest_control.title', 'Chest control')}</Text>
+                    <div className="text-[12px] text-[#6b6659]">
+                        {localizeWithFallback(
+                            'wiredmenu.chests.chest_control.hint',
+                            'A locked chest still answers wired - only what people do by hand is blocked, in both directions.'
+                        )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        <Button disabled={!canManageOwn || lockBusy} variant="secondary" onClick={() => sendLock(true, false)}>
+                            {localizeWithFallback('wiredmenu.chests.chest_control.lock_own', 'Lock my chests')}
+                        </Button>
+                        <Button disabled={!canManageOwn || lockBusy} variant="secondary" onClick={() => sendLock(false, false)}>
+                            {localizeWithFallback('wiredmenu.chests.chest_control.unlock_own', 'Unlock my chests')}
+                        </Button>
+                        <Button disabled={!canManageAll || lockBusy} variant="danger" onClick={lockEveryChest}>
+                            {localizeWithFallback('wiredmenu.chests.chest_control.lock_all', 'Lock every chest')}
+                        </Button>
+                    </div>
+                    {!canManageAll && (
+                        <div className="text-[12px] text-[#8c877d]">
+                            {localizeWithFallback('wiredmenu.chests.chest_control.owner_only', 'Only the room owner can lock every chest.')}
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* AIR: "View detailed list" opens the transaction log window on the room's list. */}
+            {detailsOpen && <WiredChestTransactionLogView chestId={0} onClose={closeDetails} />}
         </NativeTextTree>
     );
 };

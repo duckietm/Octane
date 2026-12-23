@@ -21,6 +21,33 @@ import { usePendingWatchdog } from '../collectibles/usePendingWatchdog';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 
+// Server answers (RewardTrackManager) that mean the list on screen is out of date.
+const CLAIM_ALREADY_CLAIMED = 6;
+const CLAIM_RESULTS_TO_REFRESH = new Set([1, 2, 3, 4, 5, 8]);
+const PREMIUM_RESULTS_TO_REFRESH = new Set([1, 2, 4, 5]);
+
+/**
+ * Changes a copy of one track and returns the new list. The views (and the React Compiler's caches) compare
+ * tracks, tasks and prizes by reference, so a track changed in place kept showing its old progress or prize.
+ * A renderer without `clone()` changes the track itself, as before.
+ */
+const updateTrack = (tracks: RewardTrackData[], trackId: string, change: (track: RewardTrackData) => void): RewardTrackData[] => {
+    const index = tracks.findIndex((existing) => existing.id === trackId);
+
+    if (index === -1) return tracks;
+
+    const current = tracks[index];
+    const copy = typeof current.clone === 'function' ? current.clone() : current;
+
+    change(copy);
+
+    const next = [...tracks];
+
+    next[index] = copy;
+
+    return next;
+};
+
 /** RewardTrackController: the active tracks, claims, progress and the premium purchase. */
 const useRewardTracksState = () => {
     const [tracks, setTracks] = useState<RewardTrackData[]>([]);
@@ -98,7 +125,9 @@ const useRewardTracksState = () => {
 
         const manager = GetLocalizationManager();
 
-        texts.forEach((value, key) => manager.setValue(key, value));
+        texts.forEach((value, key) => {
+            manager.setValue(key, value);
+        });
         setTextsVersion((prevValue) => prevValue + 1);
     });
 
@@ -116,33 +145,33 @@ const useRewardTracksState = () => {
         const parser = event.getParser();
         // The bubble is shown here, outside the state updater: an updater runs while React renders, and
         // showing a notification there updates another component during that render.
-        const track = tracksRef.current.find((existing) => existing.id === parser.trackId);
-
-        if (!track) return;
+        const track = tracksRef.current.find((existing) => existing.id === parser.trackId) ?? null;
 
         if (parser.resultCode === 0) {
+            if (!track) return;
+
             const prize = track.getPrize(parser.rewardId);
 
-            setTracks((prevValue) => {
-                const current = prevValue.find((existing) => existing.id === parser.trackId);
-
-                if (!current) return prevValue;
-
-                current.markPrizeClaimed(parser.rewardId);
-
-                return [...prevValue];
-            });
+            setTracks((prevValue) => updateTrack(prevValue, parser.trackId, (current) => current.markPrizeClaimed(parser.rewardId)));
 
             if (showSingleBubble) {
                 showSingleBubble(
                     localizeWithFallback('reward_track.claim.notification.success', 'Reward claimed!'),
                     NotificationBubbleType.INFO,
-                    prize && prize.premium ? PREMIUM_CLAIM_ICON : FREE_CLAIM_ICON,
+                    prize?.premium ? PREMIUM_CLAIM_ICON : FREE_CLAIM_ICON,
                     `reward_track/open/${track.id}`
                 );
             }
 
             return;
+        }
+
+        // The server already paid this prize (a second tab, a double click): show it claimed so the button goes away.
+        if (parser.resultCode === CLAIM_ALREADY_CLAIMED) {
+            setTracks((prevValue) => updateTrack(prevValue, parser.trackId, (current) => current.markPrizeClaimed(parser.rewardId)));
+        } else if (CLAIM_RESULTS_TO_REFRESH.has(parser.resultCode)) {
+            // The track, prize, points or premium state on screen differs from the server's: fetch them again.
+            requestTracks();
         }
 
         if (showSingleBubble) {
@@ -156,19 +185,15 @@ const useRewardTracksState = () => {
     useMessageEvent<RewardTrackProgressMessageEvent>(RewardTrackProgressMessageEvent, (event) => {
         const parser = event.getParser();
 
-        setTracks((prevValue) => {
-            const track = prevValue.find((existing) => existing.id === parser.trackId);
+        setTracks((prevValue) =>
+            updateTrack(prevValue, parser.trackId, (track) => {
+                const task = track.getTask(parser.taskId);
 
-            if (!track) return prevValue;
+                if (task) task.progressCount = parser.progressCount;
 
-            const task = track.getTask(parser.taskId);
-
-            if (task) task.progressCount = parser.progressCount;
-
-            track.points = parser.points;
-
-            return [...prevValue];
-        });
+                track.points = parser.points;
+            })
+        );
     });
 
     useMessageEvent<RewardTrackPremiumPurchaseResultMessageEvent>(RewardTrackPremiumPurchaseResultMessageEvent, (event) => {
@@ -177,13 +202,7 @@ const useRewardTracksState = () => {
         setPendingPurchase(null);
 
         if (parser.resultCode === 0) {
-            setTracks((prevValue) => {
-                const track = prevValue.find((existing) => existing.id === parser.trackId);
-
-                if (track) track.markPremiumPurchased(parser.points);
-
-                return [...prevValue];
-            });
+            setTracks((prevValue) => updateTrack(prevValue, parser.trackId, (track) => track.markPremiumPurchased(parser.points)));
 
             if (showSingleBubble) {
                 showSingleBubble(
@@ -196,6 +215,9 @@ const useRewardTracksState = () => {
 
             return;
         }
+
+        // Already owned (bought in another tab), gone or no longer on sale: the card on screen is out of date.
+        if (PREMIUM_RESULTS_TO_REFRESH.has(parser.resultCode)) requestTracks();
 
         if (simpleAlert) {
             simpleAlert(

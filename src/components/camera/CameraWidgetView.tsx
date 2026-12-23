@@ -137,7 +137,7 @@ export const CameraWidgetView: FC = () => {
         setMode(MODE_CHECKOUT);
     };
 
-    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, (event) => {
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
         setSelectedPictureIndex(-1);
         setMode(MODE_NONE);
     });
@@ -192,37 +192,31 @@ export const CameraWidgetView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {mode === MODE_CAPTURE && (
-                    <CameraWidgetCaptureView
-                        onClose={() => processAction('close')}
-                        onDelete={() => processAction('delete')}
-                        onEdit={() => processAction('edit')}
-                    />
-                )}
-                {mode === MODE_EDITOR && cameraRoll[selectedPictureIndex] && (
-                    <CameraWidgetEditorView
-                        availableEffects={availableEffects}
-                        myLevel={myLevel}
-                        picture={cameraRoll[selectedPictureIndex]}
-                        onCancel={() => processAction('editor_cancel')}
-                        onCheckout={checkoutPictureUrl}
-                        onClose={() => processAction('close')}
-                    />
-                )}
-                {mode === MODE_CHECKOUT && (
-                    <CameraWidgetCheckoutView
-                        availableEffects={availableEffects}
-                        base64Url={base64Url}
-                        effects={checkout?.effects}
-                        picture={checkout?.picture}
-                        zoom={checkout?.zoom}
-                        price={price}
-                        onCancelClick={() => processAction('editor_cancel')}
-                        onCloseClick={() => processAction('editor_cancel')}
-                    ></CameraWidgetCheckoutView>
-                )}
-            </>
+            {mode === MODE_CAPTURE && (
+                <CameraWidgetCaptureView onClose={() => processAction('close')} onDelete={() => processAction('delete')} onEdit={() => processAction('edit')} />
+            )}
+            {mode === MODE_EDITOR && cameraRoll[selectedPictureIndex] && (
+                <CameraWidgetEditorView
+                    availableEffects={availableEffects}
+                    myLevel={myLevel}
+                    picture={cameraRoll[selectedPictureIndex]}
+                    onCancel={() => processAction('editor_cancel')}
+                    onCheckout={checkoutPictureUrl}
+                    onClose={() => processAction('close')}
+                />
+            )}
+            {mode === MODE_CHECKOUT && (
+                <CameraWidgetCheckoutView
+                    availableEffects={availableEffects}
+                    base64Url={base64Url}
+                    effects={checkout?.effects}
+                    picture={checkout?.picture}
+                    zoom={checkout?.zoom}
+                    price={price}
+                    onCancelClick={() => processAction('editor_cancel')}
+                    onCloseClick={() => processAction('editor_cancel')}
+                ></CameraWidgetCheckoutView>
+            )}
         </NativeTextTree>
     );
 };

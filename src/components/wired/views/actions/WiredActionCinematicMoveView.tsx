@@ -24,7 +24,7 @@ import { CinematicNumberField, cinematicNumberText, cinematicText } from './Wire
  * Official wf_act_cine_move_camera (72, AIR `?_-C2r?`): the camera glides to the target. intParams `[duration ms,
  * easing 1-4, targetIsUser]`; merged target [furni 0, user 1]; user slot 0 the viewers.
  */
-export const WiredActionCinematicMoveView: FC<{}> = () => {
+export const WiredActionCinematicMoveView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

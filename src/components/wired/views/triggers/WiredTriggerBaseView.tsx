@@ -7,7 +7,7 @@ export interface WiredTriggerBaseViewProps {
     hasSpecialInput: boolean;
     requiresFurni: number;
     save: () => void;
-    validate?: () => boolean | string | void;
+    validate?: () => boolean | string | undefined;
     footer?: ReactNode;
     footerCollapsible?: boolean;
     selectionPreview?: ReactNode;
@@ -31,7 +31,7 @@ export const WiredTriggerBaseView: FC<PropsWithChildren<WiredTriggerBaseViewProp
         allowScrolling = false
     } = props;
 
-    const onSave = () => save && save();
+    const onSave = () => save?.();
 
     return (
         <NativeTextTree>

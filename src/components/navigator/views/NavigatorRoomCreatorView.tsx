@@ -96,7 +96,7 @@ export const NavigatorRoomCreatorView: FC = () => {
     const [selectedModelName, setSelectedModelName] = useState<string>(() => {
         const models = GetConfigurationValue<IRoomModel[]>('navigator.room.models');
 
-        return models && models.length ? models[0].name : '';
+        return models?.length ? models[0].name : '';
     });
 
     const visibleModels = useMemo(() => roomModels.filter((model) => model.clubLevel >= 0 || isNavigatorStaff), [roomModels, isNavigatorStaff]);

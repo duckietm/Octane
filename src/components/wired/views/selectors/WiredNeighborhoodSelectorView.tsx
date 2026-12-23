@@ -283,7 +283,7 @@ export const WiredNeighborhoodSelectorView: FC = () => {
         [drawMode]
     );
 
-    const clampRoot = (value: number) => Math.max(-NEIGHBORHOOD_MAX_ROOT, Math.min(NEIGHBORHOOD_MAX_ROOT, isNaN(value) ? 0 : value));
+    const clampRoot = (value: number) => Math.max(-NEIGHBORHOOD_MAX_ROOT, Math.min(NEIGHBORHOOD_MAX_ROOT, Number.isNaN(Number(value)) ? 0 : value));
 
     const save = useCallback(() => {
         setIntParams([isUser ? 1 : 0, root.x, root.y, ...encodeNeighborhood(tileList)]);
@@ -357,7 +357,7 @@ export const WiredNeighborhoodSelectorView: FC = () => {
                             min={-NEIGHBORHOOD_MAX_ROOT}
                             max={NEIGHBORHOOD_MAX_ROOT}
                             value={root.x}
-                            onChange={(event) => setRoot({ x: clampRoot(parseInt(event.target.value)), y: root.y })}
+                            onChange={(event) => setRoot({ x: clampRoot(parseInt(event.target.value, 10)), y: root.y })}
                         />
                         <Text small>y:</Text>
                         <NumberInput
@@ -366,7 +366,7 @@ export const WiredNeighborhoodSelectorView: FC = () => {
                             min={-NEIGHBORHOOD_MAX_ROOT}
                             max={NEIGHBORHOOD_MAX_ROOT}
                             value={root.y}
-                            onChange={(event) => setRoot({ x: root.x, y: clampRoot(parseInt(event.target.value)) })}
+                            onChange={(event) => setRoot({ x: root.x, y: clampRoot(parseInt(event.target.value, 10)) })}
                         />
                     </div>
 

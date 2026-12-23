@@ -44,7 +44,9 @@ describe('useUserChooserState (AIR UserChooserWidgetHandler)', () => {
             [2, 'Rover'],
             [3, 'Oldbot'],
             [4, 'Robo']
-        ].forEach(([type, name], roomIndex) => state.users.set(roomIndex, { roomIndex, type: type as number, name: name as string }));
+        ].forEach(([type, name], roomIndex) => {
+            state.users.set(roomIndex, { roomIndex, type: type as number, name: name as string });
+        });
 
         const { result } = renderHook(useUserChooserState);
 

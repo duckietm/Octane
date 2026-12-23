@@ -34,7 +34,7 @@ export const parseChatSubmission = (value: string, keywords: ChatModeKeywords, s
         case keywords.whisper:
             submission.chatType = ChatMessageTypeEnum.CHAT_WHISPER;
             submission.recipientName = parts[1];
-            submission.append = keywords.whisper + ' ' + submission.recipientName + ' ';
+            submission.append = `${keywords.whisper} ${submission.recipientName} `;
 
             parts.shift();
             parts.shift();

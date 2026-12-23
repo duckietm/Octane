@@ -1,10 +1,13 @@
-export class BuilderFurniPlaceableStatus {
-    public static OKAY: number = 0;
-    public static MISSING_OFFER: number = 1;
-    public static FURNI_LIMIT_REACHED: number = 2;
-    public static NOT_IN_ROOM: number = 3;
-    public static NOT_ROOM_OWNER: number = 4;
-    public static GUILD_ROOM: number = 5;
-    public static VISITORS_IN_ROOM: number = 6;
-    public static NOT_GROUP_ADMIN: number = 7;
-}
+export const BuilderFurniPlaceableStatus = {
+    OKAY: 0,
+    MISSING_OFFER: 1,
+    FURNI_LIMIT_REACHED: 2,
+    NOT_IN_ROOM: 3,
+    NOT_ROOM_OWNER: 4,
+    GUILD_ROOM: 5,
+    VISITORS_IN_ROOM: 6,
+    NOT_GROUP_ADMIN: 7
+} as const;
+
+/** One of the status codes above: what `getBuilderFurniPlaceableStatus` answers. */
+export type BuilderFurniPlaceableStatus = (typeof BuilderFurniPlaceableStatus)[keyof typeof BuilderFurniPlaceableStatus];

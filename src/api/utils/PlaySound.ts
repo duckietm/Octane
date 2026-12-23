@@ -12,11 +12,16 @@ export const PlaySound = (sampleCode: string) => {
 const eventTypes = [MouseEventType.MOUSE_CLICK];
 
 const startListening = () => {
-    const stopListening = () => eventTypes.forEach((type) => window.removeEventListener(type, onEvent));
+    const stopListening = () =>
+        eventTypes.forEach((type) => {
+            window.removeEventListener(type, onEvent);
+        });
 
-    const onEvent = (event: Event) => (canPlaySound = true) && stopListening();
+    const onEvent = () => (canPlaySound = true) && stopListening();
 
-    eventTypes.forEach((type) => window.addEventListener(type, onEvent));
+    eventTypes.forEach((type) => {
+        window.addEventListener(type, onEvent);
+    });
 };
 
 startListening();

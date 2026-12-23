@@ -1,5 +1,5 @@
 import { type ElementType, type FC, type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
-import { FaBolt, FaChartLine, FaCircle, FaCrown, FaExclamationTriangle, FaHome, FaPaperPlane, FaServer, FaSync, FaTicketAlt, FaUsers } from 'react-icons/fa';
+import { FaBolt, FaChartLine, FaCircle, FaCrown, FaExclamationTriangle, FaHome, FaPaperPlane, FaServer, FaSync, FaTicketAlt } from 'react-icons/fa';
 import {
     formatCompactNumber,
     formatRelativePast,
@@ -110,7 +110,7 @@ export const HousekeepingDashboardTab: FC = () => {
     const isStale = ageMs !== null && ageMs > STALE_AFTER_MS;
     const ageLabel = ageMs === null ? '-' : ageMs < 5_000 ? 'now' : `${Math.floor(ageMs / 1000)}s ago`;
 
-    const recentSanctions = useMemo(() => actionLog.filter((entry) => entry && entry.success && entry.targetType === 'user').slice(0, 5), [actionLog]);
+    const recentSanctions = useMemo(() => actionLog.filter((entry) => entry?.success && entry.targetType === 'user').slice(0, 5), [actionLog]);
 
     const trimmedAlert = alertMessage.trim();
     const canSendAlert = trimmedAlert.length > 0 && !isSendingAlert;
@@ -256,7 +256,7 @@ export const HousekeepingDashboardTab: FC = () => {
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter' && canSendAlert) {
                                             e.preventDefault();
-                                            onSubmitAlert(e as unknown as FormEvent);
+                                            void onSubmitAlert(e as unknown as FormEvent);
                                         }
                                     }}
                                     placeholder={LocalizeText('housekeeping.hotel.alert.placeholder')}
@@ -267,7 +267,13 @@ export const HousekeepingDashboardTab: FC = () => {
                                     size="sm"
                                     variant="primary"
                                     disabled={!canSendAlert}
-                                    onClick={() => onSubmitAlert({ preventDefault: () => {} } as FormEvent)}
+                                    onClick={() =>
+                                        onSubmitAlert({
+                                            preventDefault: () => {
+                                                // There is no real event to cancel.
+                                            }
+                                        } as FormEvent)
+                                    }
                                 >
                                     <FaPaperPlane size={9} className={isSendingAlert ? 'animate-pulse' : ''} />
                                     <span className="ml-1">{LocalizeText('housekeeping.hotel.alert.send')}</span>

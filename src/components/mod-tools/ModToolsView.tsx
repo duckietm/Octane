@@ -557,113 +557,109 @@ export const ModToolsView: FC = () => {
 
         return (
             <NativeTextTree>
-                <>
-                    {isVisible && settings && (
-                        <HandheldModToolsView
-                            activeId={activeId}
-                            pages={open.map((entry) => {
-                                const id = modPageId(entry.type, entry.key);
+                {isVisible && settings && (
+                    <HandheldModToolsView
+                        activeId={activeId}
+                        pages={open.map((entry) => {
+                            const id = modPageId(entry.type, entry.key);
 
-                                return { id, label: pageTitles[id] ?? '...' };
-                            })}
-                            sideBySide={sideBySide}
-                            start={{
-                                canUseChatlog: isInRoom && chatlogEnabled,
-                                canUseRoomTool: isInRoom,
-                                canUseTicketQueue: ticketQueueEnabled,
-                                canUseUserInfo: !!selectedUser,
-                                noResultsText: localizeWithFallback('generic.no_results_found', 'No results found'),
-                                noRoomHint: localizeWithFallback('modtools.window.no.room', 'Enter a room first'),
-                                openIssueCount,
-                                roomId: isInRoom ? currentRoomId : 0,
-                                searchPlaceholder: localizeWithFallback('generic.search', 'Search'),
-                                searchQuery: userQuery,
-                                searchResults: userResults,
-                                selectedUser: selectedUser ? { ...selectedUser, present: isSelectedUserPresent } : null,
-                                onChatlog: () => CreateLinkEvent(`mod-tools/toggle-room-chatlog/${currentRoomId}`),
-                                onClearUser: () => setSelectedUser(null),
-                                onPickUser: pickUser,
-                                onRoomTool: () => CreateLinkEvent(`mod-tools/toggle-room-info/${currentRoomId}`),
-                                onSearchQuery: setUserQuery,
-                                // the desktop button shows (or shows again) the browser; an open one is only brought to the front
-                                onTicketQueue: () =>
-                                    open.some((entry) => entry.type === 'issueBrowser')
-                                        ? activate(modPageId('issueBrowser', 'main'))
-                                        : showWindow({ type: 'issueBrowser', key: 'main', ...MOD_WINDOW_SIZE.issueBrowser, parent: null }),
-                                onUserInfo: () => selectedUser && CreateLinkEvent(`mod-tools/toggle-user-info/${selectedUser.userId}`)
-                            }}
-                            onActivate={activate}
-                            onClose={() => setIsVisible(false)}
-                            onClosePage={(id) => {
-                                const entry = open.find((candidate) => modPageId(candidate.type, candidate.key) === id);
+                            return { id, label: pageTitles[id] ?? '...' };
+                        })}
+                        sideBySide={sideBySide}
+                        start={{
+                            canUseChatlog: isInRoom && chatlogEnabled,
+                            canUseRoomTool: isInRoom,
+                            canUseTicketQueue: ticketQueueEnabled,
+                            canUseUserInfo: !!selectedUser,
+                            noResultsText: localizeWithFallback('generic.no_results_found', 'No results found'),
+                            noRoomHint: localizeWithFallback('modtools.window.no.room', 'Enter a room first'),
+                            openIssueCount,
+                            roomId: isInRoom ? currentRoomId : 0,
+                            searchPlaceholder: localizeWithFallback('generic.search', 'Search'),
+                            searchQuery: userQuery,
+                            searchResults: userResults,
+                            selectedUser: selectedUser ? { ...selectedUser, present: isSelectedUserPresent } : null,
+                            onChatlog: () => CreateLinkEvent(`mod-tools/toggle-room-chatlog/${currentRoomId}`),
+                            onClearUser: () => setSelectedUser(null),
+                            onPickUser: pickUser,
+                            onRoomTool: () => CreateLinkEvent(`mod-tools/toggle-room-info/${currentRoomId}`),
+                            onSearchQuery: setUserQuery,
+                            // the desktop button shows (or shows again) the browser; an open one is only brought to the front
+                            onTicketQueue: () =>
+                                open.some((entry) => entry.type === 'issueBrowser')
+                                    ? activate(modPageId('issueBrowser', 'main'))
+                                    : showWindow({ type: 'issueBrowser', key: 'main', ...MOD_WINDOW_SIZE.issueBrowser, parent: null }),
+                            onUserInfo: () => selectedUser && CreateLinkEvent(`mod-tools/toggle-user-info/${selectedUser.userId}`)
+                        }}
+                        onActivate={activate}
+                        onClose={() => setIsVisible(false)}
+                        onClosePage={(id) => {
+                            const entry = open.find((candidate) => modPageId(candidate.type, candidate.key) === id);
 
-                                // the issue browser's close only hides it, as on the desktop
-                                if (entry) (entry.type === 'issueBrowser' ? hideWindow : closeWindow)(entry.type, entry.key);
-                            }}
-                        >
-                            {open.map((entry) => {
-                                const id = modPageId(entry.type, entry.key);
+                            // the issue browser's close only hides it, as on the desktop
+                            if (entry) (entry.type === 'issueBrowser' ? hideWindow : closeWindow)(entry.type, entry.key);
+                        }}
+                    >
+                        {open.map((entry) => {
+                            const id = modPageId(entry.type, entry.key);
 
-                                return (
-                                    <HandheldModPageContext.Provider
-                                        key={id}
-                                        value={{ id, active: id === activeId, sideBySide, onBack: goBack, reportTitle: reportPageTitle }}
-                                    >
-                                        {renderWindow(entry)}
-                                    </HandheldModPageContext.Provider>
-                                );
-                            })}
-                        </HandheldModToolsView>
-                    )}
-                    <NativeAlertView />
-                </>
+                            return (
+                                <HandheldModPageContext.Provider
+                                    key={id}
+                                    value={{ id, active: id === activeId, sideBySide, onBack: goBack, reportTitle: reportPageTitle }}
+                                >
+                                    {renderWindow(entry)}
+                                </HandheldModPageContext.Provider>
+                            );
+                        })}
+                    </HandheldModToolsView>
+                )}
+                <NativeAlertView />
             </NativeTextTree>
         );
     }
 
     return (
         <NativeTextTree>
-            <>
-                {isVisible && settings && (
-                    <StartPanelView
-                        canUseChatlog={isInRoom && chatlogEnabled}
-                        canUseRoomTool={isInRoom}
-                        canUseTicketQueue={ticketQueueEnabled}
-                        canUseUserInfo={!!selectedUser}
-                        noResultsText={LocalizeText('generic.no_results_found')}
-                        noRoomHint={localizeWithFallback('modtools.window.no.room', 'Enter a room first')}
-                        openIssueCount={openIssueCount}
-                        searchPlaceholder={LocalizeText('generic.search')}
-                        searchQuery={userQuery}
-                        searchResults={userResults}
-                        selectedUser={selectedUser ? { ...selectedUser, present: isSelectedUserPresent } : null}
-                        userCaption={
-                            selectedUser
-                                ? localizeWithFallback(
-                                      'octane.mod_tools.user_info_username',
-                                      'User info: %username%',
-                                      ['username'],
-                                      [String(selectedUser.username)]
-                                  )
-                                : localizeWithFallback('octane.mod_tools.user_info_2', 'User info:')
-                        }
-                        x={startPanel.x}
-                        y={startPanel.y}
-                        onChatlog={() => CreateLinkEvent(`mod-tools/toggle-room-chatlog/${currentRoomId}`)}
-                        onClearUser={() => setSelectedUser(null)}
-                        onClose={() => setIsVisible(false)}
-                        onMove={(x, y) => setStartPanel({ ...startPanel, x, y })}
-                        onPickUser={pickUser}
-                        onRoomTool={() => CreateLinkEvent(`mod-tools/toggle-room-info/${currentRoomId}`)}
-                        onSearchQuery={setUserQuery}
-                        onTicketQueue={() => showWindow({ type: 'issueBrowser', key: 'main', ...MOD_WINDOW_SIZE.issueBrowser, parent: null })}
-                        onUserInfo={() => selectedUser && CreateLinkEvent(`mod-tools/toggle-user-info/${selectedUser.userId}`)}
-                    />
-                )}
-                {/* every window reads the moderator's permissions and templates: nothing opens before the init message */}
-                {settings && windows.map((entry) => renderWindow(entry))}
-                <NativeAlertView />
-            </>
+            {isVisible && settings && (
+                <StartPanelView
+                    canUseChatlog={isInRoom && chatlogEnabled}
+                    canUseRoomTool={isInRoom}
+                    canUseTicketQueue={ticketQueueEnabled}
+                    canUseUserInfo={!!selectedUser}
+                    noResultsText={LocalizeText('generic.no_results_found')}
+                    noRoomHint={localizeWithFallback('modtools.window.no.room', 'Enter a room first')}
+                    openIssueCount={openIssueCount}
+                    searchPlaceholder={LocalizeText('generic.search')}
+                    searchQuery={userQuery}
+                    searchResults={userResults}
+                    selectedUser={selectedUser ? { ...selectedUser, present: isSelectedUserPresent } : null}
+                    userCaption={
+                        selectedUser
+                            ? localizeWithFallback(
+                                  'octane.mod_tools.user_info_username',
+                                  'User info: %username%',
+                                  ['username'],
+                                  [String(selectedUser.username)]
+                              )
+                            : localizeWithFallback('octane.mod_tools.user_info_2', 'User info:')
+                    }
+                    x={startPanel.x}
+                    y={startPanel.y}
+                    onChatlog={() => CreateLinkEvent(`mod-tools/toggle-room-chatlog/${currentRoomId}`)}
+                    onClearUser={() => setSelectedUser(null)}
+                    onClose={() => setIsVisible(false)}
+                    onMove={(x, y) => setStartPanel({ ...startPanel, x, y })}
+                    onPickUser={pickUser}
+                    onRoomTool={() => CreateLinkEvent(`mod-tools/toggle-room-info/${currentRoomId}`)}
+                    onSearchQuery={setUserQuery}
+                    onTicketQueue={() => showWindow({ type: 'issueBrowser', key: 'main', ...MOD_WINDOW_SIZE.issueBrowser, parent: null })}
+                    onUserInfo={() => selectedUser && CreateLinkEvent(`mod-tools/toggle-user-info/${selectedUser.userId}`)}
+                />
+            )}
+            {/* every window reads the moderator's permissions and templates: nothing opens before the init message */}
+            {settings && windows.map((entry) => renderWindow(entry))}
+            <NativeAlertView />
         </NativeTextTree>
     );
 };

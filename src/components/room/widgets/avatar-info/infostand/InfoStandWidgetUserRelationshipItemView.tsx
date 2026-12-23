@@ -36,7 +36,7 @@ export const InfoStandWidgetUserRelationshipsRelationshipItemView: FC<InfoStandW
                 <BaseButton type="button" className="octane-infostand__relationship-name" onClick={() => GetUserProfile(relationship.randomFriendId)}>
                     {relationship.randomFriendName}
                 </BaseButton>
-                {others && <span className="octane-infostand__relationship-others">{' ' + others}</span>}
+                {others && <span className="octane-infostand__relationship-others">{` ${others}`}</span>}
             </div>
         </NativeTextTree>
     );

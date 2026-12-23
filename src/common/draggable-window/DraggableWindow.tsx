@@ -1,17 +1,4 @@
-import {
-    type CSSProperties,
-    type FC,
-    type Key,
-    type MouseEvent as ReactMouseEvent,
-    type ReactNode,
-    type TouchEvent as ReactTouchEvent,
-    useCallback,
-    useEffect,
-    useEffectEvent,
-    useLayoutEffect,
-    useRef,
-    useState
-} from 'react';
+import { type CSSProperties, type FC, type Key, type ReactNode, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetLocalStorage, SetLocalStorage, type WindowSaveOptions } from '../../api';
 import { type HandheldPeekOptions, resolveHandheldPeek } from '../../api/handheld/handheldPeek';
@@ -31,9 +18,7 @@ import { DraggableWindowPosition } from './DraggableWindowPosition';
 import { HandheldPeekControls } from './HandheldPeekControls';
 
 const CURRENT_WINDOWS: HTMLElement[] = [];
-const POS_MEMORY: Map<Key, { x: number; y: number }> = new Map();
 const BOUNDS_THRESHOLD_TOP: number = 0;
-const BOUNDS_THRESHOLD_LEFT: number = 0;
 const DRAG_OUTSIDE_PERCENT: number = 0.8;
 const DRAG_START_THRESHOLD_PX: number = 3;
 const CLOSE_BUTTON_SELECTOR: string = '.octane-card-close-button';
@@ -173,19 +158,13 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         bringToTop();
     }, [bringToTop]);
 
-    const onMouseDown = useCallback(
-        (event: ReactMouseEvent<HTMLDivElement>) => {
-            moveCurrentWindow();
-        },
-        [moveCurrentWindow]
-    );
+    const onMouseDown = useCallback(() => {
+        moveCurrentWindow();
+    }, [moveCurrentWindow]);
 
-    const onTouchStart = useCallback(
-        (event: ReactTouchEvent<HTMLDivElement>) => {
-            moveCurrentWindow();
-        },
-        [moveCurrentWindow]
-    );
+    const onTouchStart = useCallback(() => {
+        moveCurrentWindow();
+    }, [moveCurrentWindow]);
 
     const clampPosition = useCallback(
         (newX: number, newY: number) => {
@@ -395,7 +374,9 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
 
                 try {
                     dragHandler.setPointerCapture(event.pointerId);
-                } catch {}
+                } catch {
+                    // The pointer may already be gone: the gesture goes on without capture.
+                }
 
                 setIsDragging(true);
             }
@@ -417,7 +398,9 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
 
             try {
                 dragHandler.releasePointerCapture(event.pointerId);
-            } catch {}
+            } catch {
+                // The capture may already be released.
+            }
 
             const clampedPos = clampPosition(offsetRef.current.x + deltaRef.current.x, offsetRef.current.y + deltaRef.current.y);
 
@@ -511,7 +494,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
         if (!uniqueKey || hasInitialPosition || handheldActive) return;
 
         const localStorage = GetLocalStorage<WindowSaveOptions>(`nitro.windows.${uniqueKey}`);
-        if (!localStorage || !localStorage.offset) return;
+        if (!localStorage?.offset) return;
 
         const clampedPos = clampPosition(localStorage.offset.x, localStorage.offset.y);
         offsetRef.current = { x: clampedPos.x, y: clampedPos.y };

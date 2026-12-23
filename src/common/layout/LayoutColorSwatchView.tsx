@@ -1,5 +1,4 @@
 import type { FC } from 'react';
-import { BaseButton } from '../BaseButton';
 import { ToggleButton } from '../ToggleButton';
 import { Hint } from '../Tooltip';
 

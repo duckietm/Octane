@@ -10,15 +10,9 @@ vi.mock('@octane/renderer', async () => {
 
     return {
         ...actual,
-        NavigatorSearchCloseComposer: class {
-            constructor(_code?: string) {}
-        },
-        NavigatorSearchOpenComposer: class {
-            constructor(_code?: string) {}
-        },
-        NavigatorCategoryListModeComposer: class {
-            constructor(_code?: string, _mode?: number) {}
-        }
+        NavigatorSearchCloseComposer: class {},
+        NavigatorSearchOpenComposer: class {},
+        NavigatorCategoryListModeComposer: class {}
     };
 });
 

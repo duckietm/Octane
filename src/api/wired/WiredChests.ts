@@ -152,7 +152,7 @@ export const snapChestCapacityDraft = (digits: string, maxCapacity: number): str
     digits.length && parseInt(digits, 10) > maxCapacity ? String(maxCapacity) : digits;
 
 /** AIR WiredChestWrapperView.updateLayout. */
-export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, kind: WiredChestKind): IWiredChestLayout => {
+export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, _kind: WiredChestKind): IWiredChestLayout => {
     // AIR captions the button with the same text for coin and furni chests.
     const depositKey = 'wiredchests.start_deposit';
 

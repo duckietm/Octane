@@ -178,7 +178,7 @@ describe('WiredVariableFx helpers', () => {
         expect(wiredVariableFxColorLabel(102, (key, fallback) => (key.endsWith('metallic') ? '[Metal]' : key.endsWith('102') ? 'Gold' : fallback))).toBe(
             '[Metal] Gold'
         );
-        expect(wiredVariableFxColorLabel(1000, (key, fallback) => (key.endsWith('dynamic') ? '[Dyn]' : 'Red to green'))).toBe('[Dyn] Red to green');
+        expect(wiredVariableFxColorLabel(1000, (key) => (key.endsWith('dynamic') ? '[Dyn]' : 'Red to green'))).toBe('[Dyn] Red to green');
     });
 
     it('shows a value always, on hover, or for the show duration after a picked update', () => {

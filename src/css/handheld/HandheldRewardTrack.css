@@ -1483,3 +1483,55 @@
 :root[data-handheld] .octane-reward-track-admin-modal-body {
     overflow: auto;
 }
+
+/* A premium task or level: a pill in the premium colour; without the pass it carries the lock, is lighter and, on a
+   task card, says that it counts once the pass is bought (a level row has no room for that line). */
+:root[data-handheld] .octane-handheld-rt__premium-tag {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px var(--hh-space-1);
+    align-self: flex-start;
+    color: var(--hh-air-premium);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-xs);
+    font-weight: 700;
+    line-height: 14px;
+}
+
+:root[data-handheld] .octane-handheld-rt__premium-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 5px;
+    border-radius: 7px;
+    background: var(--hh-air-premium);
+    color: var(--hh-on-primary);
+}
+
+:root[data-handheld] .octane-handheld-rt__premium-tag[data-locked="true"] .octane-handheld-rt__premium-pill {
+    opacity: 0.6;
+}
+
+:root[data-handheld] .octane-handheld-rt__premium-pill > img {
+    height: 12px;
+}
+
+:root[data-handheld] .octane-handheld-rt__premium-tag-note {
+    font-family: var(--hh-font);
+    font-weight: 400;
+}
+
+:root[data-handheld] .octane-handheld-rt__level .octane-handheld-rt__premium-tag-note {
+    display: none;
+}
+
+:root[data-handheld] .octane-handheld-rt__level-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+:root[data-handheld] .octane-handheld-rt__level[data-premium="true"]:not([data-active="true"]) {
+    background: var(--hh-air-track-premium);
+}

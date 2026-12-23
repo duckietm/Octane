@@ -82,7 +82,7 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = (pr
                         ></textarea>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <Button fullWidth disabled={!newEventName || !newEventDescription} variant="secondary" onClick={(event) => updatePromote()}>
+                        <Button fullWidth disabled={!newEventName || !newEventDescription} variant="secondary" onClick={() => updatePromote()}>
                             {LocalizeText('navigator.eventsettings.edit')}
                         </Button>
                         <Button fullWidth variant="secondary" onClick={endPromote}>

@@ -384,86 +384,82 @@ export const InventoryView: FC = () => {
 
         return (
             <NativeTextTree>
-                <>
-                    <DraggableWindow handheldSheet uniqueKey="inventory">
-                        <HandheldSheetFrame
-                            activeTab={currentTab}
-                            className="octane-handheld-inv"
-                            icon="icon-inventory"
-                            tabs={wiredOnly ? [] : visibleTabs.map((name) => ({ id: name, label: tabLabel(name), count: getTabUnseenCount(name, getCount) }))}
-                            tabsLabel={LocalizeText('inventory.title')}
-                            title={LocalizeText('inventory.title')}
-                            onClose={onClose}
-                            onTab={setCurrentTab}
-                        >
-                            {browsing && (
-                                <>
-                                    {filterBar}
-                                    <div className="octane-handheld-inv__content">{tabContent}</div>
-                                </>
-                            )}
-                            {/* A trade keeps its AIR content (and the AIR inventory's rules) inside the sheet. */}
-                            {showTrade && (
-                                <div className="octane-inventory-window octane-handheld-inv__air is-trading">
-                                    <div className="octane-inventory-body is-trade">
-                                        <InventoryTradeView cancelTrade={onClose} />
-                                    </div>
+                <DraggableWindow handheldSheet uniqueKey="inventory">
+                    <HandheldSheetFrame
+                        activeTab={currentTab}
+                        className="octane-handheld-inv"
+                        icon="icon-inventory"
+                        tabs={wiredOnly ? [] : visibleTabs.map((name) => ({ id: name, label: tabLabel(name), count: getTabUnseenCount(name, getCount) }))}
+                        tabsLabel={LocalizeText('inventory.title')}
+                        title={LocalizeText('inventory.title')}
+                        onClose={onClose}
+                        onTab={setCurrentTab}
+                    >
+                        {browsing && (
+                            <>
+                                {filterBar}
+                                <div className="octane-handheld-inv__content">{tabContent}</div>
+                            </>
+                        )}
+                        {/* A trade keeps its AIR content (and the AIR inventory's rules) inside the sheet. */}
+                        {showTrade && (
+                            <div className="octane-inventory-window octane-handheld-inv__air is-trading">
+                                <div className="octane-inventory-body is-trade">
+                                    <InventoryTradeView cancelTrade={onClose} />
                                 </div>
-                            )}
-                            {tradeMinimized && <InventoryTradeMinimizedView onCancel={onClose} onContinue={() => setCurrentTab(TAB_FURNITURE)} />}
-                            {wiredOnly && (
-                                <div className="octane-inventory-window octane-handheld-inv__air is-wired-trading">
-                                    <div className="octane-inventory-body is-trade">
-                                        <InventoryWiredTradeView />
-                                    </div>
+                            </div>
+                        )}
+                        {tradeMinimized && <InventoryTradeMinimizedView onCancel={onClose} onContinue={() => setCurrentTab(TAB_FURNITURE)} />}
+                        {wiredOnly && (
+                            <div className="octane-inventory-window octane-handheld-inv__air is-wired-trading">
+                                <div className="octane-inventory-body is-trade">
+                                    <InventoryWiredTradeView />
                                 </div>
-                            )}
-                        </HandheldSheetFrame>
-                    </DraggableWindow>
-                    <InventoryFurnitureDeleteView />
-                    <InventoryTradeNameScamWarningView />
-                </>
+                            </div>
+                        )}
+                    </HandheldSheetFrame>
+                </DraggableWindow>
+                <InventoryFurnitureDeleteView />
+                <InventoryTradeNameScamWarningView />
             </NativeTextTree>
         );
     }
 
     return (
         <NativeTextTree>
-            <>
-                <OctaneCardView
-                    className={`octane-inventory-window max-w-[calc(100vw-16px)] ${showTrade ? 'is-trading' : !isTrading && isWiredTrading ? 'is-wired-trading' : currentTab === TAB_BADGES ? 'has-badge-controls' : currentTab === TAB_PETS ? 'has-pet-controls' : ''}`}
-                    frameStyle={3}
-                    resizeAxis="vertical"
-                    uniqueKey="inventory"
-                >
-                    <OctaneCardHeaderView headerText={LocalizeText('inventory.title')} onCloseClick={onClose} />
-                    {browsing && (
-                        <>
-                            {tabs}
-                            <div className="octane-inventory-body">
-                                {filterBar}
-                                <div className={`octane-inventory-content ${section ? 'is-furniture' : ''}`}>{tabContent}</div>
-                            </div>
-                        </>
-                    )}
-                    {showTrade && (
-                        <>
-                            {tabs}
-                            <div className="octane-inventory-body is-trade">
-                                <InventoryTradeView cancelTrade={onClose} />
-                            </div>
-                        </>
-                    )}
-                    {tradeMinimized && <InventoryTradeMinimizedView onCancel={onClose} onContinue={() => setCurrentTab(TAB_FURNITURE)} />}
-                    {!isTrading && isWiredTrading && (
-                        <div className="octane-inventory-body is-trade">
-                            <InventoryWiredTradeView />
+            <OctaneCardView
+                className={`octane-inventory-window max-w-[calc(100vw-16px)] ${showTrade ? 'is-trading' : !isTrading && isWiredTrading ? 'is-wired-trading' : currentTab === TAB_BADGES ? 'has-badge-controls' : currentTab === TAB_PETS ? 'has-pet-controls' : ''}`}
+                frameStyle={3}
+                resizeAxis="vertical"
+                uniqueKey="inventory"
+            >
+                <OctaneCardHeaderView headerText={LocalizeText('inventory.title')} onCloseClick={onClose} />
+                {browsing && (
+                    <>
+                        {tabs}
+                        <div className="octane-inventory-body">
+                            {filterBar}
+                            <div className={`octane-inventory-content ${section ? 'is-furniture' : ''}`}>{tabContent}</div>
                         </div>
-                    )}
-                </OctaneCardView>
-                <InventoryFurnitureDeleteView />
-                <InventoryTradeNameScamWarningView />
-            </>
+                    </>
+                )}
+                {showTrade && (
+                    <>
+                        {tabs}
+                        <div className="octane-inventory-body is-trade">
+                            <InventoryTradeView cancelTrade={onClose} />
+                        </div>
+                    </>
+                )}
+                {tradeMinimized && <InventoryTradeMinimizedView onCancel={onClose} onContinue={() => setCurrentTab(TAB_FURNITURE)} />}
+                {!isTrading && isWiredTrading && (
+                    <div className="octane-inventory-body is-trade">
+                        <InventoryWiredTradeView />
+                    </div>
+                )}
+            </OctaneCardView>
+            <InventoryFurnitureDeleteView />
+            <InventoryTradeNameScamWarningView />
         </NativeTextTree>
     );
 };

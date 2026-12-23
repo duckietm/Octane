@@ -26,7 +26,7 @@ const MIN_TILE_COUNT = 1;
 const MAX_TILE_COUNT = 10;
 
 const clampTileCount = (value: number) => {
-    if (isNaN(value)) return MIN_TILE_COUNT;
+    if (Number.isNaN(Number(value))) return MIN_TILE_COUNT;
 
     return Math.max(MIN_TILE_COUNT, Math.min(MAX_TILE_COUNT, Math.floor(value)));
 };
@@ -95,7 +95,7 @@ export const WiredActionMoveRotateUserView: FC = () => {
                             min={MIN_TILE_COUNT}
                             type="number"
                             value={tileCount}
-                            onChange={(event) => setTileCount(clampTileCount(parseInt(event.target.value)))}
+                            onChange={(event) => setTileCount(clampTileCount(parseInt(event.target.value, 10)))}
                         />
                     </div>
                 )}

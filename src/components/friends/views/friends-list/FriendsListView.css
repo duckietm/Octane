@@ -31,9 +31,14 @@
     border-radius: 6px;
     background: #418db0;
     color: #000;
-    font: 400 9px/1 Volter, Arial, sans-serif;
+    font:
+        400 9px / 1 Volter,
+        Arial,
+        sans-serif;
     image-rendering: var(--octane-pixel-art, pixelated);
-    box-shadow: 0 3px 5px rgba(0, 0, 0, .35), inset 0 1px 0 #8adcf2;
+    box-shadow:
+        0 3px 5px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 #8adcf2;
     text-shadow: none;
 }
 
@@ -89,7 +94,7 @@
     top: 7px;
     height: 8px;
     content: "";
-    background: repeating-linear-gradient(0deg, rgba(230, 251, 255, .85) 0 1px, rgba(71, 157, 187, .6) 1px 2px);
+    background: repeating-linear-gradient(0deg, rgba(230, 251, 255, 0.85) 0 1px, rgba(71, 157, 187, 0.6) 1px 2px);
 }
 
 .hfl-titlebar::before {
@@ -401,10 +406,18 @@
     background-repeat: no-repeat;
 }
 
-.hfl-relationship.heart { background-position: -5px -67px; }
-.hfl-relationship.smile { background-position: -57px -67px; }
-.hfl-relationship.bobba { background-position: -96px -5px; }
-.hfl-relationship.none { background-image: none; }
+.hfl-relationship.heart {
+    background-position: -5px -67px;
+}
+.hfl-relationship.smile {
+    background-position: -57px -67px;
+}
+.hfl-relationship.bobba {
+    background-position: -96px -5px;
+}
+.hfl-relationship.none {
+    background-image: none;
+}
 
 .hfl-relationship.none {
     width: 12px;
@@ -434,7 +447,7 @@
     padding: 2px;
     border: 1px solid #777;
     background: #fff;
-    box-shadow: 1px 1px 3px rgba(0, 0, 0, .45);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .hfl-relationship-menu button {
@@ -448,14 +461,29 @@
     background-repeat: no-repeat;
 }
 
-.hfl-relationship-menu button:nth-child(even) { margin-top: 2px; background-color: #fff; }
+.hfl-relationship-menu button:nth-child(even) {
+    margin-top: 2px;
+    background-color: #fff;
+}
 .hfl-relationship-menu button:nth-child(3),
-.hfl-relationship-menu button:nth-child(4) { margin-top: 2px; }
-.hfl-relationship-menu button:hover { background-color: #cdebf6; }
-.hfl-relationship-menu button.none { background-image: none; }
-.hfl-relationship-menu button.heart { background-position: -5px -67px; }
-.hfl-relationship-menu button.smile { background-position: -57px -67px; }
-.hfl-relationship-menu button.bobba { background-position: -96px -5px; }
+.hfl-relationship-menu button:nth-child(4) {
+    margin-top: 2px;
+}
+.hfl-relationship-menu button:hover {
+    background-color: #cdebf6;
+}
+.hfl-relationship-menu button.none {
+    background-image: none;
+}
+.hfl-relationship-menu button.heart {
+    background-position: -5px -67px;
+}
+.hfl-relationship-menu button.smile {
+    background-position: -57px -67px;
+}
+.hfl-relationship-menu button.bobba {
+    background-position: -96px -5px;
+}
 
 .hfl-footer {
     display: flex;
@@ -497,7 +525,7 @@
 }
 
 .hfl-footer-button:disabled {
-    opacity: .55;
+    opacity: 0.55;
 }
 
 .hfl-footer-button::before {
@@ -509,14 +537,39 @@
     background-repeat: no-repeat;
 }
 
-.hfl-footer-button.invite { width: 32px; }
-.hfl-footer-button.invite::before { width: 19px; height: 13px; background-image: url("@/assets/images/friends/swf/room_invite.png"); }
-.hfl-footer-button.home { width: 27px; }
-.hfl-footer-button.home::before { width: 13px; height: 11px; background-image: url("@/assets/images/friends/swf/open_homepage.png"); }
-.hfl-footer-button.search { width: 23px; margin-left: auto; }
-.hfl-footer-button.search::before { width: 12px; height: 12px; background-image: url("@/assets/images/friends/swf/search.png"); }
-.hfl-footer-button.delete { width: 23px; }
-.hfl-footer-button.delete::before { width: 13px; height: 13px; background-image: url("@/assets/images/friends/swf/remove_friend_bin.png"); }
+.hfl-footer-button.invite {
+    width: 32px;
+}
+.hfl-footer-button.invite::before {
+    width: 19px;
+    height: 13px;
+    background-image: url("@/assets/images/friends/swf/room_invite.png");
+}
+.hfl-footer-button.home {
+    width: 27px;
+}
+.hfl-footer-button.home::before {
+    width: 13px;
+    height: 11px;
+    background-image: url("@/assets/images/friends/swf/open_homepage.png");
+}
+.hfl-footer-button.search {
+    width: 23px;
+    margin-left: auto;
+}
+.hfl-footer-button.search::before {
+    width: 12px;
+    height: 12px;
+    background-image: url("@/assets/images/friends/swf/search.png");
+}
+.hfl-footer-button.delete {
+    width: 23px;
+}
+.hfl-footer-button.delete::before {
+    width: 13px;
+    height: 13px;
+    background-image: url("@/assets/images/friends/swf/remove_friend_bin.png");
+}
 
 .hfl-footer-search {
     position: relative;
@@ -559,8 +612,12 @@
     background: #777;
 }
 
-.hfl-footer-search button::before { transform: rotate(45deg); }
-.hfl-footer-search button::after { transform: rotate(-45deg); }
+.hfl-footer-search button::before {
+    transform: rotate(45deg);
+}
+.hfl-footer-search button::after {
+    transform: rotate(-45deg);
+}
 
 .hfl-search-strip {
     position: relative;
@@ -704,7 +761,7 @@
     width: 12px;
     height: 12px;
     content: "";
-    background: repeating-linear-gradient(135deg, transparent 0 2px, rgba(255, 255, 255, .35) 2px 3px);
+    background: repeating-linear-gradient(135deg, transparent 0 2px, rgba(255, 255, 255, 0.35) 2px 3px);
 }
 
 .hfl-search-results,
@@ -876,7 +933,7 @@
 }
 
 .hfl-request-footer button:disabled {
-    opacity: .55;
+    opacity: 0.55;
 }
 
 .hfl-request-footer-icon {

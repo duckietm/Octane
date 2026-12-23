@@ -1,8 +1,6 @@
 import {
     GetGuestRoomResultEvent,
     GetRoomEngine,
-    GetSessionDataManager,
-    PetFigureData,
     RoomChatSettings,
     RoomChatSettingsEvent,
     RoomDragEvent,
@@ -184,7 +182,6 @@ const useChatWidgetState = () => {
         const chatType = event.chatType;
         let styleId = event.style;
         let userType = 0;
-        let petType = -1;
         let text = event.message;
 
         if (userData) {
@@ -195,7 +192,6 @@ const useChatWidgetState = () => {
             switch (userType) {
                 case RoomObjectType.PET:
                     imageRequest = ChatBubbleUtilities.getPetImage(figure, 2, true, 64, roomObject.model.getValue<string>(RoomObjectVariable.FIGURE_POSTURE));
-                    petType = new PetFigureData(figure).typeId;
                     break;
                 case RoomObjectType.USER:
                     imageRequest = ChatBubbleUtilities.getUserImage(figure);
@@ -214,7 +210,7 @@ const useChatWidgetState = () => {
             case RoomSessionChatEvent.CHAT_TYPE_RESPECT:
                 text = LocalizeText('widgets.chatbubble.respect', ['username'], [username]);
 
-                if (GetConfigurationRecord('respect.options')['enabled']) PlaySound(GetConfigurationRecord('respect.options')['sound']);
+                if (GetConfigurationRecord('respect.options').enabled) PlaySound(GetConfigurationRecord('respect.options').sound);
 
                 break;
             case RoomSessionChatEvent.CHAT_TYPE_PETREVIVE:
@@ -248,7 +244,7 @@ const useChatWidgetState = () => {
                 text = LocalizeText('widget.chatbubble.pettreat', ['petname'], [username]);
                 break;
             case RoomSessionChatEvent.CHAT_TYPE_HAND_ITEM_RECEIVED:
-                text = LocalizeText('widget.chatbubble.handitem', ['username', 'handitem'], [username, LocalizeText('handitem' + event.extraParam)]);
+                text = LocalizeText('widget.chatbubble.handitem', ['username', 'handitem'], [username, LocalizeText(`handitem${event.extraParam}`)]);
                 break;
             case RoomSessionChatEvent.CHAT_TYPE_MUTE_REMAINING: {
                 const remainingSeconds = Math.max(0, event.extraParam);
@@ -268,7 +264,7 @@ const useChatWidgetState = () => {
         const outgoingTranslation = isTranslatableChatType && userData.webID === ownUserId ? consumeOutgoingTranslation(text) : null;
         const originalText = outgoingTranslation?.originalText || text;
         const formattedText = RoomChatFormatter(originalText);
-        const color = avatarColor && ('#' + avatarColor.toString(16).padStart(6, '0') || null);
+        const color = avatarColor && (`#${avatarColor.toString(16).padStart(6, '0')}` || null);
 
         const chatMessage = new ChatBubbleMessage(
             userData.roomIndex,
@@ -346,7 +342,7 @@ const useChatWidgetState = () => {
                   })
                 : -1;
 
-        if (imageRequest) {
+        if (imageRequest !== null) {
             const bubbleId = chatMessage.id;
 
             void imageRequest
@@ -475,7 +471,7 @@ const useChatWidgetState = () => {
     useEffect(() => {
         isDisposed.current = false;
 
-        if (GetConfigurationValue<boolean>('chat.emoji.enabled', true)) loadEmojiShortcodes();
+        if (GetConfigurationValue<boolean>('chat.emoji.enabled', true)) void loadEmojiShortcodes();
 
         return () => {
             isDisposed.current = true;

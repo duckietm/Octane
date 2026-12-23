@@ -7,7 +7,7 @@ import {
     CHRISTMAS_PIXEL,
     CHRISTMAS_PIXEL_COLORS,
     CHRISTMAS_TREE_PIXELS,
-    ChristmasPixelMap,
+    type ChristmasPixelMap,
     christmasAuroraColumn,
     christmasBulbBrightness,
     christmasDimColor,
@@ -26,8 +26,8 @@ import {
     christmasSwagDrop,
     createChristmasFlake,
     createChristmasGlitter,
-    IChristmasFlake,
-    IChristmasGlitter,
+    type IChristmasFlake,
+    type IChristmasGlitter,
     outlineChristmasPixels,
     stepChristmasFlake,
     stepChristmasGlitter
@@ -242,8 +242,12 @@ export const createHotelChristmasScene = async (host: HTMLElement, reducedMotion
         }
 
         // The string of lights: a wire of whole pixels, icicles under it, bulbs on short caps.
-        glowLayer.removeChildren().forEach((child) => child.destroy());
-        bulbLayer.removeChildren().forEach((child) => child.destroy());
+        glowLayer.removeChildren().forEach((child) => {
+            child.destroy();
+        });
+        bulbLayer.removeChildren().forEach((child) => {
+            child.destroy();
+        });
         bulbs = [];
         wire.clear();
 

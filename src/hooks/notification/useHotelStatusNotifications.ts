@@ -5,7 +5,7 @@ import { useMessageEvent } from '../events';
 type SimpleAlert = (message: string, type?: string, clickUrl?: string, clickUrlText?: string, title?: string) => void;
 
 const getTimeZeroPadded = (time: number) => {
-    const text = '0' + time;
+    const text = `0${time}`;
 
     return text.substr(text.length - 2, text.length);
 };
@@ -17,7 +17,7 @@ export const useHotelStatusNotifications = (simpleAlert: SimpleAlert) => {
 
         simpleAlert(
             LocalizeText(
-                'opening.hours.' + (parser.userThrowOutAtClose ? 'disconnected' : 'closed'),
+                `opening.hours.${parser.userThrowOutAtClose ? 'disconnected' : 'closed'}`,
                 ['h', 'm'],
                 [getTimeZeroPadded(parser.openHour), getTimeZeroPadded(parser.openMinute)]
             ),

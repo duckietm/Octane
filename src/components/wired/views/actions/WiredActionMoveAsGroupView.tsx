@@ -36,7 +36,7 @@ const TARGET_USER_SOURCES = sortWiredSourceOptions(
     'users'
 );
 
-const clampOffset = (value: number) => Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, isNaN(value) ? 0 : value));
+const clampOffset = (value: number) => Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, Number.isNaN(Number(value)) ? 0 : value));
 
 /**
  * The official "move as group" (MoveAsGroup, code 57): the furni of the group move together to a

@@ -17,7 +17,7 @@ const parseDateSeconds = (text: string): number | null => {
 
     const time = Date.parse(trimmed);
 
-    return isNaN(time) ? null : Math.floor(time / 1000);
+    return Number.isNaN(time) ? null : Math.floor(time / 1000);
 };
 
 /**

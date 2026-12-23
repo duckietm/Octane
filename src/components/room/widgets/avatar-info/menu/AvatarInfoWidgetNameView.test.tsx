@@ -34,7 +34,9 @@ const makeFakeDispatcher = () => {
             return () => bucket.delete(callback);
         },
         dispatch(type: string): void {
-            listeners.get(type)?.forEach((callback) => callback());
+            listeners.get(type)?.forEach((callback) => {
+                callback();
+            });
         }
     };
 };

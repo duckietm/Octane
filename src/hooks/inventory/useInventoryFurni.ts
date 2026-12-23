@@ -35,25 +35,25 @@ const useInventoryFurniState = () => {
     const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker('isUnseen', 'resetCategory');
 
     const getItemsByType = (type: number) => {
-        if (!groupItems || !groupItems.length) return;
+        if (!groupItems?.length) return;
 
         return groupItems.filter((i) => i.type === type);
     };
 
     const getWallItemById = (id: number) => {
-        if (!groupItems || !groupItems.length) return;
+        if (!groupItems?.length) return;
 
         for (const groupItem of groupItems) {
             const item = groupItem.getItemById(id);
 
-            if (item && item.isWallItem) return groupItem;
+            if (item?.isWallItem) return groupItem;
         }
 
         return null;
     };
 
     const getFloorItemById = (id: number) => {
-        if (!groupItems || !groupItems.length) return;
+        if (!groupItems?.length) return;
 
         for (const groupItem of groupItems) {
             const item = groupItem.getItemById(id);
@@ -125,7 +125,7 @@ const useInventoryFurniState = () => {
     });
 
     useEffect(() => {
-        if (!groupItems || !groupItems.length) return;
+        if (!groupItems?.length) return;
 
         setSelectedItem((prevValue) => {
             if (!prevValue) return groupItems[0];

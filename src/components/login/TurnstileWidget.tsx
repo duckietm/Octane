@@ -41,7 +41,7 @@ export const TurnstileWidget: FC<TurnstileWidgetProps> = (props) => {
         // Fetched here rather than from index.html, so a hotel with the check off never
         // loads Cloudflare's script at all - and a blocked one gives up instead of
         // polling for as long as the login screen is open.
-        loadTurnstileScript().then((loaded) => {
+        void loadTurnstileScript().then((loaded) => {
             if (cancelled) return;
 
             if (loaded) setScriptReady(true);
@@ -69,7 +69,9 @@ export const TurnstileWidget: FC<TurnstileWidgetProps> = (props) => {
             if (widgetIdRef.current && window.turnstile) {
                 try {
                     window.turnstile.remove(widgetIdRef.current);
-                } catch {}
+                } catch {
+                    // The widget may already be gone.
+                }
                 widgetIdRef.current = null;
             }
         };
@@ -80,7 +82,9 @@ export const TurnstileWidget: FC<TurnstileWidgetProps> = (props) => {
         if (widgetIdRef.current && window.turnstile) {
             try {
                 window.turnstile.reset(widgetIdRef.current);
-            } catch {}
+            } catch {
+                // The widget may already be gone.
+            }
         }
     }, [resetSignal]);
 

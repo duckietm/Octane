@@ -62,7 +62,7 @@ export const HotelViewCommunityGoalWidget: FC<{
         return () => cancelAnimationFrame(frame);
     }, [mode, receivedAt]);
 
-    if (!goal || !goal.goalCode) return <>{fallback}</>;
+    if (!goal?.goalCode) return <>{fallback}</>;
 
     const code = goal.goalCode;
     const target =

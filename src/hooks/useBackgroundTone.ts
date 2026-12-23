@@ -18,7 +18,7 @@ export const useBackgroundTone = (ref: RefObject<HTMLElement | null>, key: strin
 
         let cancelled = false;
 
-        measureBackground(element, fallback).then((color) => {
+        void measureBackground(element, fallback).then((color) => {
             if (!cancelled) setTone(toneOf(color));
         });
 

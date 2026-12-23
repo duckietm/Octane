@@ -30,7 +30,7 @@ const rowsOf = (stringParam: string | null | undefined): string[] => {
  * room's windows (`notification > primary`, `keyboard > key_space`, `cutscene > question1 > yes`), saved as the full
  * identifiers joined with a tab. Every row needs its own input; an empty list is left for the server to refuse.
  */
-export const WiredTriggerUIInputView: FC<{}> = () => {
+export const WiredTriggerUIInputView: FC = () => {
     const { trigger = null, setIntParams = null, setStringParam = null } = useWired('trigger', 'setIntParams', 'setStringParam');
     const [rows, setRows] = useState<string[]>(() => rowsOf(trigger?.stringData));
 

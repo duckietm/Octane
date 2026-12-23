@@ -55,7 +55,7 @@ export const GroupInvitationSettingsView: FC = () => {
                         className="octane-groups-select form-select form-select-sm w-full"
                         disabled={isDisabled}
                         value={mode ?? 0}
-                        onChange={(event) => choose(parseInt(event.target.value))}
+                        onChange={(event) => choose(parseInt(event.target.value, 10))}
                     >
                         {INVITATION_SETTINGS_MODES.map((value) => (
                             <option key={value} value={value}>

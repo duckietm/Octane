@@ -17,7 +17,7 @@ import {
 import { VariablesWebApiError, type WebApiVariable } from './variablesWebApi';
 
 const HOTELS = [{ name: 'Main', url: 'https://main.example' }];
-const KEY = 'A1_b-'.repeat(8) + 'xyz';
+const KEY = `${'A1_b-'.repeat(8)}xyz`;
 
 const memoryStorage = (): Storage => {
     const map = new Map<string, string>();

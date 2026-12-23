@@ -106,7 +106,12 @@ import { UserSettingsEvent, UserSettingsPrivacyComposer, UserSettingsSoundCompos
 import { UserSettingsView } from './UserSettingsView';
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
-const link = (url: string) => act(() => mocks.trackers.forEach((tracker) => url.startsWith(tracker.eventUrlPrefix) && tracker.linkReceived(url)));
+const link = (url: string) =>
+    act(() =>
+        mocks.trackers.forEach((tracker) => {
+            if (url.startsWith(tracker.eventUrlPrefix)) tracker.linkReceived(url);
+        })
+    );
 const receiveSettings = () =>
     act(() =>
         mocks.handlers.get(UserSettingsEvent)({
@@ -252,7 +257,7 @@ describe('UserSettingsView on the desktop', () => {
         openSettings('audio');
 
         expect(screen.getByText('WIRED')).toBeTruthy();
-        expect(document.querySelector('#volumeWired')).toBeTruthy();
+        expect(document.querySelector('[id$="-volumeWired"]')).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'WIRED: Mute' }));
 
@@ -278,6 +283,6 @@ describe('UserSettingsView sound settings on a phone', () => {
         phone();
         openSettings('audio');
 
-        expect(screen.getByTestId('handheld-settings-page').querySelector('#volumeWired')).toBeTruthy();
+        expect(screen.getByTestId('handheld-settings-page').querySelector('[id$="-volumeWired"]')).toBeTruthy();
     });
 });

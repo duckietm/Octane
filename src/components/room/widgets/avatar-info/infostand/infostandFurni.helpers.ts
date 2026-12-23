@@ -86,7 +86,7 @@ export const INTERNAL_LINK_VARIABLE = 'internalLink';
  * link furni (room_noob_exit), whose file declares none but whose data carries it.
  */
 export const infostandCustomVariables = (declared: string[] | null | undefined, data: { [key: string]: string } | null | undefined): string[] => {
-    if (declared && declared.length) return declared;
+    if (declared?.length) return declared;
 
     return data && Object.hasOwn(data, INTERNAL_LINK_VARIABLE) ? [INTERNAL_LINK_VARIABLE] : [];
 };
@@ -100,7 +100,7 @@ export const customVariablesSaveMap = (keys: string[], values: string[]): Map<st
     const map = new Map<string, string>();
 
     keys.forEach((key, index) => {
-        if (key && key.length) map.set(key, values[index] ?? '');
+        if (key?.length) map.set(key, values[index] ?? '');
     });
 
     return map;

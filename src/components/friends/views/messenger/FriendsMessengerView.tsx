@@ -71,7 +71,7 @@ export const FriendsMessengerView: FC = () => {
             typingTimeoutRef.current = null;
         }
 
-        if (isTypingRef.current && activeThread && activeThread.participant && activeThread.participant.id > 0) {
+        if (isTypingRef.current && activeThread?.participant && activeThread.participant.id > 0) {
             sendTypingStatus(activeThread.participant.id, false);
         }
 
@@ -81,7 +81,7 @@ export const FriendsMessengerView: FC = () => {
     const handleInputChange = (value: string) => {
         setMessageText(value);
 
-        const peerId = activeThread && activeThread.participant ? activeThread.participant.id : 0;
+        const peerId = activeThread?.participant ? activeThread.participant.id : 0;
 
         if (peerId <= 0) return;
 
@@ -99,8 +99,8 @@ export const FriendsMessengerView: FC = () => {
         typingTimeoutRef.current = setTimeout(() => stopTyping(), 4000);
     };
 
-    const followFriend = () => activeThread && activeThread.participant && SendMessageComposer(new FollowFriendMessageComposer(activeThread.participant.id));
-    const openProfile = () => activeThread && activeThread.participant && GetUserProfile(activeThread.participant.id);
+    const followFriend = () => activeThread?.participant && SendMessageComposer(new FollowFriendMessageComposer(activeThread.participant.id));
+    const openProfile = () => activeThread?.participant && GetUserProfile(activeThread.participant.id);
 
     const send = async () => {
         if (!activeThread || !messageText.trim().length || sendingRef.current) return;
@@ -133,7 +133,7 @@ export const FriendsMessengerView: FC = () => {
             sendingRef.current = false;
         }
 
-        if (translation && translation.translatedText?.length && translation.translatedText.length <= 255) {
+        if (translation?.translatedText?.length && translation.translatedText.length <= 255) {
             sendMessage(activeThread, GetSessionDataManager().userId, translation.translatedText, 0, null, undefined, translation);
             return;
         }
@@ -172,7 +172,7 @@ export const FriendsMessengerView: FC = () => {
                         return;
                     }
 
-                    const participantId = parseInt(parts[1]);
+                    const participantId = parseInt(parts[1], 10);
                     const friend = getFriend(participantId);
                     if (!friend) return;
 
@@ -313,165 +313,161 @@ export const FriendsMessengerView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <DraggableWindow
-                    uniqueKey="messenger"
-                    handheldSheet
-                    handleSelector=".messenger-drag"
-                    windowPosition={DraggableWindowPosition.TOP_CENTER}
-                    offsetTop={8}
-                >
-                    <div className="messenger-window">
-                        <div className="messenger-drag" />
-                        <BaseButton className="messenger-minimize" onClick={() => setIsVisible(false)} />
-                        <div className="messenger-open-title">
-                            {LocalizeText('messenger.window.title', ['OPEN_CHAT_COUNT'], [visibleThreads.length.toString()])}
-                        </div>
-                        <div ref={navigationRef} className="messenger-avatar-navigation">
-                            <BaseButton
-                                type="button"
-                                className="messenger-avatar-scroll left"
-                                data-action="scroll-left"
-                                aria-label={LocalizeText('generic.previous')}
-                                disabled={avatarStartIndex === 0}
-                                onClick={() => scrollAvatars(-1)}
-                            />
-                            <TabBar className="messenger-avatar-bar" value={activeThread?.threadId ?? null}>
-                                {displayedThreads.map((thread) => {
-                                    const isStaff = isStaffChatIdentity(thread.participant);
-                                    const liveFriend = thread.participant.id > 0 ? getFriend(thread.participant.id) : null;
-                                    const figure = resolveAvatarFigure(
-                                        liveFriend?.figure || thread.participant.figure,
-                                        liveFriend?.gender ?? thread.participant.gender
-                                    );
+            <DraggableWindow
+                uniqueKey="messenger"
+                handheldSheet
+                handleSelector=".messenger-drag"
+                windowPosition={DraggableWindowPosition.TOP_CENTER}
+                offsetTop={8}
+            >
+                <div className="messenger-window">
+                    <div className="messenger-drag" />
+                    <BaseButton className="messenger-minimize" onClick={() => setIsVisible(false)} />
+                    <div className="messenger-open-title">
+                        {LocalizeText('messenger.window.title', ['OPEN_CHAT_COUNT'], [visibleThreads.length.toString()])}
+                    </div>
+                    <div ref={navigationRef} className="messenger-avatar-navigation">
+                        <BaseButton
+                            type="button"
+                            className="messenger-avatar-scroll left"
+                            data-action="scroll-left"
+                            aria-label={LocalizeText('generic.previous')}
+                            disabled={avatarStartIndex === 0}
+                            onClick={() => scrollAvatars(-1)}
+                        />
+                        <TabBar className="messenger-avatar-bar" value={activeThread?.threadId ?? null}>
+                            {displayedThreads.map((thread) => {
+                                const isStaff = isStaffChatIdentity(thread.participant);
+                                const liveFriend = thread.participant.id > 0 ? getFriend(thread.participant.id) : null;
+                                const figure = resolveAvatarFigure(
+                                    liveFriend?.figure || thread.participant.figure,
+                                    liveFriend?.gender ?? thread.participant.gender
+                                );
 
-                                    // AIR MainView: hovering a head shows the friend's name.
-                                    return (
-                                        <Hint key={thread.threadId} content={thread.participant.name}>
-                                            <TabBarTab
-                                                value={thread.threadId}
-                                                data-participant-id={thread.participant.id}
-                                                className={
-                                                    'messenger-avatar-tab' + (activeThread === thread ? ' active' : '') + (thread.unread ? ' unread' : '')
-                                                }
-                                                aria-label={thread.participant.name}
-                                                onClick={() => setActiveThreadId(thread.threadId)}
-                                            >
-                                                {isStaff ? (
-                                                    <StaffChatFrankIconView size={35} className="staff-chat-frank" />
-                                                ) : (
-                                                    <LayoutAvatarImageView
-                                                        figure={figure}
-                                                        headOnly={true}
-                                                        compactHead={true}
-                                                        compactHeadSize={35}
-                                                        compactHeadPadding={0}
-                                                        direction={thread.participant.id < 0 ? 3 : 2}
-                                                    />
-                                                )}
-                                            </TabBarTab>
-                                        </Hint>
-                                    );
-                                })}
-                            </TabBar>
-                            <BaseButton
-                                type="button"
-                                className="messenger-avatar-scroll right"
-                                data-action="scroll-right"
-                                aria-label={LocalizeText('generic.next')}
-                                disabled={avatarStartIndex >= maximumAvatarStart}
-                                onClick={() => scrollAvatars(1)}
-                            />
-                        </div>
+                                // AIR MainView: hovering a head shows the friend's name.
+                                return (
+                                    <Hint key={thread.threadId} content={thread.participant.name}>
+                                        <TabBarTab
+                                            value={thread.threadId}
+                                            data-participant-id={thread.participant.id}
+                                            className={`messenger-avatar-tab${activeThread === thread ? ' active' : ''}${thread.unread ? ' unread' : ''}`}
+                                            aria-label={thread.participant.name}
+                                            onClick={() => setActiveThreadId(thread.threadId)}
+                                        >
+                                            {isStaff ? (
+                                                <StaffChatFrankIconView size={35} className="staff-chat-frank" />
+                                            ) : (
+                                                <LayoutAvatarImageView
+                                                    figure={figure}
+                                                    headOnly={true}
+                                                    compactHead={true}
+                                                    compactHeadSize={35}
+                                                    compactHeadPadding={0}
+                                                    direction={thread.participant.id < 0 ? 3 : 2}
+                                                />
+                                            )}
+                                        </TabBarTab>
+                                    </Hint>
+                                );
+                            })}
+                        </TabBar>
+                        <BaseButton
+                            type="button"
+                            className="messenger-avatar-scroll right"
+                            data-action="scroll-right"
+                            aria-label={LocalizeText('generic.next')}
+                            disabled={avatarStartIndex >= maximumAvatarStart}
+                            onClick={() => scrollAvatars(1)}
+                        />
+                    </div>
 
-                        {activeThread && (
-                            <>
-                                <div className="messenger-thread-header">
-                                    <span className="messenger-thread-name">
-                                        {LocalizeText('messenger.window.separator', ['FRIEND_NAME'], [activeThread.participant.name])}
-                                    </span>
-                                    <div className="messenger-actions">
-                                        {activeThread.participant.id > 0 && (
-                                            <>
-                                                <Hint content={LocalizeText('messenger.followfriend.tooltip')}>
-                                                    <BaseButton
-                                                        className="messenger-btn icon-btn follow"
-                                                        aria-label={LocalizeText('messenger.followfriend.tooltip')}
-                                                        onClick={followFriend}
-                                                    />
-                                                </Hint>
-                                                <Hint content={LocalizeText('infostand.profile.link.tooltip')}>
-                                                    <BaseButton
-                                                        className="messenger-btn icon-btn profile"
-                                                        aria-label={LocalizeText('infostand.profile.link.tooltip')}
-                                                        onClick={openProfile}
-                                                    />
-                                                </Hint>
-                                                <Hint content={LocalizeText('messenger.window.button.report.tooltip')}>
-                                                    <BaseButton
-                                                        className="messenger-btn danger"
-                                                        onClick={() => report(ReportType.IM, { reportedUserId: activeThread.participant.id })}
-                                                    >
-                                                        {LocalizeText('messenger.window.button.report')}
-                                                    </BaseButton>
-                                                </Hint>
-                                            </>
-                                        )}
-                                        <BaseButton className="messenger-btn close-btn" onClick={(event) => closeThread(activeThread.threadId)}>
-                                            <FaTimes />
-                                        </BaseButton>
-                                    </div>
-                                </div>
-
-                                <div ref={messagesBox} className="chat-messages" onScroll={onMessagesScroll}>
-                                    <FriendsMessengerThreadView thread={activeThread} />
-                                </div>
-
-                                {activeThread.participant && activeThread.participant.id > 0 && typingUserIds.indexOf(activeThread.participant.id) >= 0 && (
-                                    <div className="messenger-typing-indicator">
-                                        {LocalizeText('messenger.typing', ['FRIEND_NAME'], [activeThread.participant.name])}
-                                    </div>
-                                )}
-
-                                <div className="messenger-input-row">
-                                    {/* AIR illumina_input: the Say button sits inside the input's border, on its right. */}
-                                    <div className="messenger-input-box">
-                                        <input
-                                            maxLength={120}
-                                            placeholder={LocalizeText('messenger.window.input.default', ['FRIEND_NAME'], [activeThread.participant.name])}
-                                            type="text"
-                                            value={messageText}
-                                            onChange={(event) => handleInputChange(event.target.value)}
-                                            onKeyDown={onKeyDown}
-                                        />
-                                        <BaseButton className="messenger-btn send" onClick={() => void send()}>
-                                            {LocalizeText('widgets.chatinput.say')}
-                                        </BaseButton>
-                                    </div>
-                                    <BaseButton
-                                        className="messenger-btn habbicon"
-                                        aria-label={LocalizeText('messenger.habbicons.tooltip')}
-                                        onMouseDown={(event) => event.stopPropagation()}
-                                        onClick={() => setIsHabbiconPickerVisible((value) => !value)}
-                                    >
-                                        <img alt="" src={HabbiconsDmIcon} />
+                    {activeThread && (
+                        <>
+                            <div className="messenger-thread-header">
+                                <span className="messenger-thread-name">
+                                    {LocalizeText('messenger.window.separator', ['FRIEND_NAME'], [activeThread.participant.name])}
+                                </span>
+                                <div className="messenger-actions">
+                                    {activeThread.participant.id > 0 && (
+                                        <>
+                                            <Hint content={LocalizeText('messenger.followfriend.tooltip')}>
+                                                <BaseButton
+                                                    className="messenger-btn icon-btn follow"
+                                                    aria-label={LocalizeText('messenger.followfriend.tooltip')}
+                                                    onClick={followFriend}
+                                                />
+                                            </Hint>
+                                            <Hint content={LocalizeText('infostand.profile.link.tooltip')}>
+                                                <BaseButton
+                                                    className="messenger-btn icon-btn profile"
+                                                    aria-label={LocalizeText('infostand.profile.link.tooltip')}
+                                                    onClick={openProfile}
+                                                />
+                                            </Hint>
+                                            <Hint content={LocalizeText('messenger.window.button.report.tooltip')}>
+                                                <BaseButton
+                                                    className="messenger-btn danger"
+                                                    onClick={() => report(ReportType.IM, { reportedUserId: activeThread.participant.id })}
+                                                >
+                                                    {LocalizeText('messenger.window.button.report')}
+                                                </BaseButton>
+                                            </Hint>
+                                        </>
+                                    )}
+                                    <BaseButton className="messenger-btn close-btn" onClick={() => closeThread(activeThread.threadId)}>
+                                        <FaTimes />
                                     </BaseButton>
                                 </div>
-                                {isHabbiconPickerVisible && (
-                                    <FriendsMessengerHabbiconPickerView
-                                        onClose={() => setIsHabbiconPickerVisible(false)}
-                                        onOpenHub={() => {
-                                            setIsHabbiconPickerVisible(false);
-                                            habbiconCatalog.setBookVisible(true);
-                                        }}
-                                        onSelect={sendHabbicon}
+                            </div>
+
+                            <div ref={messagesBox} className="chat-messages" onScroll={onMessagesScroll}>
+                                <FriendsMessengerThreadView thread={activeThread} />
+                            </div>
+
+                            {activeThread.participant && activeThread.participant.id > 0 && typingUserIds.indexOf(activeThread.participant.id) >= 0 && (
+                                <div className="messenger-typing-indicator">
+                                    {LocalizeText('messenger.typing', ['FRIEND_NAME'], [activeThread.participant.name])}
+                                </div>
+                            )}
+
+                            <div className="messenger-input-row">
+                                {/* AIR illumina_input: the Say button sits inside the input's border, on its right. */}
+                                <div className="messenger-input-box">
+                                    <input
+                                        maxLength={120}
+                                        placeholder={LocalizeText('messenger.window.input.default', ['FRIEND_NAME'], [activeThread.participant.name])}
+                                        type="text"
+                                        value={messageText}
+                                        onChange={(event) => handleInputChange(event.target.value)}
+                                        onKeyDown={onKeyDown}
                                     />
-                                )}
-                            </>
-                        )}
-                    </div>
-                </DraggableWindow>
-            </>
+                                    <BaseButton className="messenger-btn send" onClick={() => void send()}>
+                                        {LocalizeText('widgets.chatinput.say')}
+                                    </BaseButton>
+                                </div>
+                                <BaseButton
+                                    className="messenger-btn habbicon"
+                                    aria-label={LocalizeText('messenger.habbicons.tooltip')}
+                                    onMouseDown={(event) => event.stopPropagation()}
+                                    onClick={() => setIsHabbiconPickerVisible((value) => !value)}
+                                >
+                                    <img alt="" src={HabbiconsDmIcon} />
+                                </BaseButton>
+                            </div>
+                            {isHabbiconPickerVisible && (
+                                <FriendsMessengerHabbiconPickerView
+                                    onClose={() => setIsHabbiconPickerVisible(false)}
+                                    onOpenHub={() => {
+                                        setIsHabbiconPickerVisible(false);
+                                        habbiconCatalog.setBookVisible(true);
+                                    }}
+                                    onSelect={sendHabbicon}
+                                />
+                            )}
+                        </>
+                    )}
+                </div>
+            </DraggableWindow>
         </NativeTextTree>
     );
 };

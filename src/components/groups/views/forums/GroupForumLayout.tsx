@@ -40,15 +40,15 @@ export const forumQuote = (message: MessageData): string => {
         if (QUOTE_LINE.test(line)) {
             if (!skipping) {
                 skipping = true;
-                lines.push('> ' + LocalizeText('groupforum.compose.skipped_quote'));
+                lines.push(`> ${LocalizeText('groupforum.compose.skipped_quote')}`);
             }
         } else {
-            lines.push('> ' + line);
+            lines.push(`> ${line}`);
             skipping = false;
         }
     }
 
-    return lines.join('\n') + '\n\n';
+    return `${lines.join('\n')}\n\n`;
 };
 
 interface ForumFrameProps {
@@ -93,10 +93,10 @@ export const ForumFrame: FC<ForumFrameProps> = ({
         role="dialog"
         style={
             {
-                '--forum-width': width + 'px',
-                '--forum-height': height + 'px',
-                '--forum-min-width': minWidth + 'px',
-                '--forum-min-height': minHeight + 'px'
+                '--forum-width': `${width}px`,
+                '--forum-height': `${height}px`,
+                '--forum-min-width': `${minWidth}px`,
+                '--forum-min-height': `${minHeight}px`
             } as CSSProperties
         }
         uniqueKey={uniqueKey}

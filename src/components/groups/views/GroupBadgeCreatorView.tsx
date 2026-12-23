@@ -26,7 +26,7 @@ const LIST_Y = 29;
 const ROW_PITCH = 51;
 
 export const GroupColorChip: FC<{ color: string; selected: boolean; onSelect: () => void }> = ({ color, selected, onSelect }) => (
-    <BaseButton className="octane-group-native__color" style={{ '--group-color': '#' + color } as CSSProperties} type="button" onClick={onSelect}>
+    <BaseButton className="octane-group-native__color" style={{ '--group-color': `#${color}` } as CSSProperties} type="button" onClick={onSelect}>
         <img alt="" draggable={false} src={colorChooserBg} />
         <span className="octane-group-native__color-fill" />
         {selected && <img alt="" draggable={false} src={colorChooserSelected} />}
@@ -66,7 +66,7 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
     // symbols from most slots.
     const getAvailableSymbols = () => groupCustomize?.badgeSymbols || [];
 
-    if (!groupCustomize || !badgeParts || !badgeParts.length) return null;
+    if (!groupCustomize || !badgeParts?.length) return null;
 
     if (isHandheld) return <HandheldGroupBadgeEditor badgeParts={badgeParts} customize={groupCustomize} onPart={setPartProperty} />;
 

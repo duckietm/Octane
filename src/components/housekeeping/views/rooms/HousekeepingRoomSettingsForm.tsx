@@ -89,7 +89,7 @@ export const HousekeepingRoomSettingsForm: FC<HousekeepingRoomSettingsFormProps>
                         <Select
                             className={HOUSEKEEPING_INPUT_CLASS}
                             value={draft.categoryId}
-                            onChange={(event) => update('categoryId', parseInt(event.target.value) || 0)}
+                            onChange={(event) => update('categoryId', parseInt(event.target.value, 10) || 0)}
                         >
                             {!categoryKnown && (
                                 <option value={draft.categoryId}>
@@ -109,14 +109,14 @@ export const HousekeepingRoomSettingsForm: FC<HousekeepingRoomSettingsFormProps>
                             max={HK_ROOM_MAX_USERS}
                             min={HK_ROOM_MIN_USERS}
                             value={draft.maxUsers || ''}
-                            onChange={(event) => update('maxUsers', parseInt(event.target.value) || 0)}
+                            onChange={(event) => update('maxUsers', parseInt(event.target.value, 10) || 0)}
                         />
                     </HousekeepingField>
                     <HousekeepingField label={LocalizeText('navigator.tradesettings')}>
                         <Select
                             className={HOUSEKEEPING_INPUT_CLASS}
                             value={draft.tradeMode}
-                            onChange={(event) => update('tradeMode', parseInt(event.target.value) || 0)}
+                            onChange={(event) => update('tradeMode', parseInt(event.target.value, 10) || 0)}
                         >
                             <option value={0}>{LocalizeText('navigator.roomsettings.trade_not_allowed')}</option>
                             <option value={1}>{LocalizeText('navigator.roomsettings.trade_not_with_Controller')}</option>

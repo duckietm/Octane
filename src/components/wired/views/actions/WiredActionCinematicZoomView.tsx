@@ -14,7 +14,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 import { CinematicNumberField, CinematicViewersSelector, cinematicNumberText, cinematicText } from './WiredCinematicParts';
 
 /** Official wf_act_cine_zoom_camera (74, AIR `?_-F2Q?`): intParams `[duration ms, zoom ×100]`; user slot 0 the viewers. */
-export const WiredActionCinematicZoomView: FC<{}> = () => {
+export const WiredActionCinematicZoomView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

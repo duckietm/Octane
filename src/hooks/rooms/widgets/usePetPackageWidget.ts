@@ -22,9 +22,7 @@ interface PetPackageState {
 }
 
 type PetPackageAction =
-    | { type: 'open'; objectId: number; objectType: string; figure: PetPackageFigure | null }
-    | { type: 'close' }
-    | { type: 'set-name'; petName: string };
+    { type: 'open'; objectId: number; objectType: string; figure: PetPackageFigure | null } | { type: 'close' } | { type: 'set-name'; petName: string };
 
 const INITIAL_STATE: PetPackageState = {
     isVisible: false,
@@ -82,7 +80,7 @@ const usePetPackageWidgetState = () => {
     const onConfirm = () => {
         if (pendingRef.current || state.objectId === -1) return;
 
-        if (!state.petName || !state.petName.length) {
+        if (!state.petName?.length) {
             alertName(LocalizeText('catalog.alert.petname.short'));
 
             return;

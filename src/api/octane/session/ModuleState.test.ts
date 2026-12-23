@@ -20,7 +20,6 @@ const ALLOWED: Record<string, string> = {
     'src/components/mod-tools/views/EvidenceChatlogList.tsx': 'an id counter',
     'src/hooks/catalog/useCatalogProductMetadata.ts': 'an id counter',
     'src/hooks/chat-history/useChatHistory.ts': 'id counters',
-    'src/hooks/game-center/useSnowWar.ts': 'an id counter',
     'src/hooks/notification/hotelAlertToastStore.ts': 'an id counter',
     'src/hooks/mod-tools/modAlertStore.ts': 'an id counter',
     'src/api/notification/SimpleAlertCounter.ts': 'a counter callers compare before and after a check',

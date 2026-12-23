@@ -91,32 +91,30 @@ export const ChestAppearanceFields: FC<ChestAppearanceFieldsProps> = (props) => 
 
     return (
         <NativeTextTree>
-            <>
-                <Text bold>{stateLabel}</Text>
-                <ChestSelect label={stateLabel} value={state} options={numberedOptions(`${APPEARANCE_KEY}.state`, STATE_COUNT)} onSelect={onStateChange} />
-                {isFurni && (
-                    <>
-                        <Text bold>{previewLabel}</Text>
+            <Text bold>{stateLabel}</Text>
+            <ChestSelect label={stateLabel} value={state} options={numberedOptions(`${APPEARANCE_KEY}.state`, STATE_COUNT)} onSelect={onStateChange} />
+            {isFurni && (
+                <>
+                    <Text bold>{previewLabel}</Text>
+                    <ChestSelect
+                        label={previewLabel}
+                        value={previewMode}
+                        options={numberedOptions(`${APPEARANCE_KEY}.preview`, PREVIEW_MODE_COUNT)}
+                        onSelect={onPreviewModeChange}
+                    />
+                    <span className="octane-chest-settings__note">{LocalizeText(`${APPEARANCE_KEY}.preview.note`)}</span>
+                    <div className={`octane-chest-settings__amount${previewOff ? ' is-off' : ''}`} aria-disabled={previewOff}>
+                        <Text bold>{amountLabel}</Text>
                         <ChestSelect
-                            label={previewLabel}
-                            value={previewMode}
-                            options={numberedOptions(`${APPEARANCE_KEY}.preview`, PREVIEW_MODE_COUNT)}
-                            onSelect={onPreviewModeChange}
+                            label={amountLabel}
+                            value={previewAmount}
+                            disabled={previewOff}
+                            options={PREVIEW_AMOUNTS.map((amount) => ({ value: amount, label: String(amount) }))}
+                            onSelect={onPreviewAmountChange}
                         />
-                        <span className="octane-chest-settings__note">{LocalizeText(`${APPEARANCE_KEY}.preview.note`)}</span>
-                        <div className={`octane-chest-settings__amount${previewOff ? ' is-off' : ''}`} aria-disabled={previewOff}>
-                            <Text bold>{amountLabel}</Text>
-                            <ChestSelect
-                                label={amountLabel}
-                                value={previewAmount}
-                                disabled={previewOff}
-                                options={PREVIEW_AMOUNTS.map((amount) => ({ value: amount, label: String(amount) }))}
-                                onSelect={onPreviewAmountChange}
-                            />
-                        </div>
-                    </>
-                )}
-            </>
+                    </div>
+                </>
+            )}
         </NativeTextTree>
     );
 };

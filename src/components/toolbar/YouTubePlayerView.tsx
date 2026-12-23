@@ -72,7 +72,9 @@ const YOUTUBE_PLAYLIST_KEY = 'youtube_playlist';
 const writeStoredIds = (key: string, ids: string[]) => {
     try {
         localStorage.setItem(key, JSON.stringify(ids));
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };
 
 export const YouTubePlayerView: FC = () => {
@@ -134,12 +136,16 @@ export const YouTubePlayerView: FC = () => {
         if (isOpen && hasVideo && !sentWatchingRef.current) {
             try {
                 SendMessageComposer(new YouTubeRoomWatchingComposer(true));
-            } catch {}
+            } catch {
+                // Not connected: there is nobody to tell.
+            }
             sentWatchingRef.current = true;
         } else if ((!isOpen || !hasVideo) && sentWatchingRef.current) {
             try {
                 SendMessageComposer(new YouTubeRoomWatchingComposer(false));
-            } catch {}
+            } catch {
+                // Not connected: there is nobody to tell.
+            }
             sentWatchingRef.current = false;
         }
     }, [isOpen, hasVideo]);
@@ -161,7 +167,9 @@ export const YouTubePlayerView: FC = () => {
 
             try {
                 SendMessageComposer(new YouTubeRoomWatchingComposer(false));
-            } catch {}
+            } catch {
+                // Not connected: there is nobody to tell.
+            }
             sentWatchingRef.current = false;
         },
         []
@@ -401,7 +409,9 @@ export const YouTubePlayerView: FC = () => {
                                         onClick={() => {
                                             try {
                                                 SendMessageComposer(new YouTubeRoomPlayComposer('', []));
-                                            } catch {}
+                                            } catch {
+                                                // Not connected: there is nobody to tell.
+                                            }
                                             setBroadcastVideo('');
                                             setBroadcastSender('');
                                             setBroadcastPlaylist([]);
@@ -436,7 +446,9 @@ export const YouTubePlayerView: FC = () => {
                                         onClick={() => {
                                             try {
                                                 SendMessageComposer(new YouTubeRoomPlayComposer(videoId, playlist));
-                                            } catch {}
+                                            } catch {
+                                                // Not connected: there is nobody to tell.
+                                            }
                                         }}
                                         className="px-3 bg-purple-600 rounded text-white text-sm whitespace-nowrap"
                                     >

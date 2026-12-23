@@ -17,7 +17,7 @@ const blobEntry = (blob: Blob): ThumbnailUrlEntry => {
 };
 
 export const canvasToThumbnailUrl = async (canvas: HTMLCanvasElement): Promise<ThumbnailUrlEntry | null> => {
-    if (!canvas || !canvas.width || !canvas.height) return null;
+    if (!canvas?.width || !canvas.height) return null;
 
     if (canUseObjectUrls() && typeof canvas.toBlob === 'function') {
         const blob = await new Promise<Blob | null>((resolve) => {

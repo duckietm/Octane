@@ -14,7 +14,7 @@ export const getGuildFurniType = (spriteId: number, stuffData: IObjectData) => {
     let i = 1;
 
     while (i < 5) {
-        type = type + (',' + stuffData.getValue(i));
+        type = `${type},${stuffData.getValue(i)}`;
 
         i++;
     }

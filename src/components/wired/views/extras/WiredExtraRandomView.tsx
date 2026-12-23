@@ -11,7 +11,7 @@ const MIN_SKIP_EXECUTIONS = 0;
 const MAX_RANDOM_VALUE = 100;
 
 const clampSlider = (value: number, min: number) => {
-    if (isNaN(value)) return min;
+    if (Number.isNaN(Number(value))) return min;
 
     return Math.max(min, Math.min(MAX_RANDOM_VALUE, Math.floor(value)));
 };

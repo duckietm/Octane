@@ -1,9 +1,9 @@
-import { GetRoomEngine, SellablePetPaletteData } from '@octane/renderer';
+import { GetRoomEngine, type SellablePetPaletteData } from '@octane/renderer';
 import { getAvatarEffectIconUrl } from '../avatar/AvatarEditorEffects';
 import { GetConfigurationValue } from '../octane';
-import { ICatalogNode } from './ICatalogNode';
-import { IProduct } from './IProduct';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { ICatalogNode } from './ICatalogNode';
+import type { IProduct } from './IProduct';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 import { ProductTypeEnum } from './ProductTypeEnum';
 
 // Official getPixelEffectIcon: the fx_icon of the effect.
@@ -32,7 +32,7 @@ export const GetProductIconUrl = (product: IProduct, offer: IPurchasableOffer = 
     return typeof product.getIconUrl === 'function' ? (product.getIconUrl(offer) ?? null) : null;
 };
 
-export const GetSubscriptionProductIcon = (id: number) => {
+export const GetSubscriptionProductIcon = (_id: number) => {
     return '';
 };
 
@@ -42,12 +42,12 @@ export function GetPetIndexFromLocalization(localization: string) {
     let index = localization.length - 1;
 
     while (index >= 0) {
-        if (isNaN(parseInt(localization.charAt(index)))) break;
+        if (Number.isNaN(parseInt(localization.charAt(index), 10))) break;
 
         index--;
     }
 
-    if (index > 0) return parseInt(localization.substring(index + 1));
+    if (index > 0) return parseInt(localization.substring(index + 1), 10);
 
     return -1;
 }

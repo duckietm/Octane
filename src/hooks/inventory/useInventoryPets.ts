@@ -73,7 +73,7 @@ const useInventoryPetsState = () => {
     });
 
     useEffect(() => {
-        if (!petItems || !petItems.length) {
+        if (!petItems?.length) {
             setSelectedPet(null);
 
             return;

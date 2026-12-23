@@ -90,7 +90,7 @@ export const NavigatorDoorStateView: FC = () => {
                 <OctaneCardHeaderView headerText={LocalizeText(isDoorbell ? 'navigator.doorbell.title' : 'navigator.password.title')} onCloseClick={onClose} />
                 <OctaneCardContentView className="octane-navigator-air__door-state">
                     <div className="flex flex-col gap-1">
-                        <Text bold>{snapshot.roomInfo && snapshot.roomInfo.roomName}</Text>
+                        <Text bold>{snapshot.roomInfo?.roomName}</Text>
                         {snapshot.state === DoorStateType.START_DOORBELL && <Text>{LocalizeText('navigator.doorbell.info')}</Text>}
                         {snapshot.state === DoorStateType.STATE_WAITING && <Text>{LocalizeText('navigator.doorbell.waiting')}</Text>}
                         {snapshot.state === DoorStateType.STATE_NO_ANSWER && <Text>{LocalizeText('navigator.doorbell.no.answer')}</Text>}

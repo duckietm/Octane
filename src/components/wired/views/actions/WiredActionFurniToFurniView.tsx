@@ -23,7 +23,7 @@ const TARGET_FURNI_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
 type SelectionMode = 'move' | 'target';
 
 const parseIds = (data: string): number[] => {
-    if (!data || !data.length) return [];
+    if (!data?.length) return [];
 
     const ids = new Set<number>();
 
@@ -32,7 +32,7 @@ const parseIds = (data: string): number[] => {
         if (!trimmed.length) continue;
 
         const value = parseInt(trimmed, 10);
-        if (!isNaN(value) && value > 0) ids.add(value);
+        if (!Number.isNaN(value) && value > 0) ids.add(value);
     }
 
     return Array.from(ids);

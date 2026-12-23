@@ -114,7 +114,9 @@ const resetRoom = (): void => {
     if (state.controlled && state.roomId >= 0) {
         try {
             GetRoomEngine()?.setCinematicCameraControl(state.roomId, false);
-        } catch {}
+        } catch {
+            // The engine may already be torn down: there is no camera to give back.
+        }
     }
 
     state.reset();

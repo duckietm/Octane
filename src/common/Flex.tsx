@@ -36,13 +36,13 @@ export const Flex: FC<FlexProps> = (props) => {
             if (reverse) newClassNames.push('flex-row-reverse');
         }
 
-        if (gap) newClassNames.push('gap-' + gap);
+        if (gap) newClassNames.push(`gap-${gap}`);
 
-        if (alignSelf) newClassNames.push('self-' + alignSelf);
+        if (alignSelf) newClassNames.push(`self-${alignSelf}`);
 
-        if (alignItems) newClassNames.push('items-' + alignItems);
+        if (alignItems) newClassNames.push(`items-${alignItems}`);
 
-        if (justifyContent) newClassNames.push('justify-' + justifyContent);
+        if (justifyContent) newClassNames.push(`justify-${justifyContent}`);
 
         if (!alignItems && !justifyContent && center) newClassNames.push('items-center', 'justify-center');
 

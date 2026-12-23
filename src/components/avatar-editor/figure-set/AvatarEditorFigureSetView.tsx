@@ -22,7 +22,7 @@ export const AvatarEditorFigureSetView: FC<{
     const isHandheld = useIsHandheld();
 
     const isPartItemSelected = (partItem: IAvatarEditorCategoryPartItem) => {
-        if (!category || !category.setType || !selectedParts) return false;
+        if (!category?.setType || !selectedParts) return false;
 
         if (!selectedParts[category.setType]) {
             if (partItem.isClear) return true;
@@ -51,7 +51,7 @@ export const AvatarEditorFigureSetView: FC<{
                             isSelected={isPartItemSelected(item)}
                             partItem={item}
                             setType={category.setType}
-                            onClick={(event) => selectEditorPart(category.setType, item.partSet?.id ?? -1)}
+                            onClick={() => selectEditorPart(category.setType, item.partSet?.id ?? -1)}
                         />
                     );
                 }}

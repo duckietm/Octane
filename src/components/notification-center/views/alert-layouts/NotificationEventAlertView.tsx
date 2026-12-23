@@ -20,20 +20,20 @@ export const getEventDetails = (item: NotificationAlertItem) => {
     // fall back. Only a notification that carries no placeholders at all - an older
     // emulator, or a replayed one - falls back to the paragraph the localised text
     // produced.
-    const hasPlaceholders = !!(data && data.size);
+    const hasPlaceholders = !!data?.size;
 
     return {
         closed,
-        look: (data && data.get('LOOK')) || '',
-        username: (data && data.get('USERNAME')) || '',
-        roomName: (data && data.get('ROOMNAME')) || '',
-        time: (data && data.get('TIME')) || '',
+        look: data?.get('LOOK') || '',
+        username: data?.get('USERNAME') || '',
+        roomName: data?.get('ROOMNAME') || '',
+        time: data?.get('TIME') || '',
         message: hasPlaceholders ? data.get('MESSAGE') || '' : item.messages.join(' ')
     };
 };
 
 export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (props) => {
-    const { item = null, title = (props.item && props.item.title) || '', onClose = null, classNames = [], ...rest } = props;
+    const { item = null, title = props.item?.title || '', onClose = null, classNames = [], ...rest } = props;
     const [imageFailed, setImageFailed] = useState<boolean>(false);
 
     const details = useMemo(() => getEventDetails(item), [item]);
@@ -62,9 +62,9 @@ export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (
                         )}
                     </div>
                     <div className="hotel-event-details">
-                        <div className="hotel-event-headline">{LocalizeText(prefix + '.headline')}</div>
+                        <div className="hotel-event-headline">{LocalizeText(`${prefix}.headline`)}</div>
                         <div className="hotel-event-intro">
-                            <span className="hotel-event-host">{details.username}</span> {LocalizeText(prefix + '.intro')}
+                            <span className="hotel-event-host">{details.username}</span> {LocalizeText(`${prefix}.intro`)}
                         </div>
                         {details.roomName.length > 0 && (
                             <div className="hotel-event-room">
@@ -78,7 +78,7 @@ export const NotificationEventAlertView: FC<NotificationEventAlertViewProps> = (
                         <div className="hotel-event-footer">
                             {/* The host is already named in the line above, so the signature
                                 carries the time instead of repeating it. */}
-                            {details.time.length > 0 && <span className="hotel-event-at">{LocalizeText(prefix + '.at', ['TIME'], [details.time])}</span>}
+                            {details.time.length > 0 && <span className="hotel-event-at">{LocalizeText(`${prefix}.at`, ['TIME'], [details.time])}</span>}
                             <span className="hotel-event-moderated">{LocalizeText('notification.hotel.event.moderated')}</span>
                         </div>
                     </div>

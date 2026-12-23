@@ -30,5 +30,7 @@ export const readLock = (): AttemptState => {
 export const writeLock = (state: AttemptState) => {
     try {
         sessionStorage.setItem(LOCK_KEY, JSON.stringify(state));
-    } catch {}
+    } catch {
+        // Storage may be blocked or full: the value is simply not kept.
+    }
 };

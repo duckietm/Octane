@@ -34,7 +34,7 @@ export const WiredLabelSettingsView: FC<WiredLabelSettingsViewProps> = ({ label,
     const onLabelChange = useEffectEvent(() => {
         const index = WIRED_LABEL_COLORS.indexOf(label.color);
 
-        setColorIndex(index < 0 ? 0 : index);
+        setColorIndex(Math.max(index, 0));
         setVisibility(label.visibility === WIRED_LABEL_VISIBILITY_EVERYONE ? WIRED_LABEL_VISIBILITY_EVERYONE : WIRED_LABEL_VISIBILITY_WIRED_INSPECTORS);
         setAlwaysOpen(label.alwaysOpen);
     });

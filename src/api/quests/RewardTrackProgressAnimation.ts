@@ -283,7 +283,7 @@ export class RewardTrackProgressBarStepper {
 
     /** RewardTrackProgressBarViewBase.isUpdating. */
     public get isUpdating(): boolean {
-        return this._mover.needsUpdate(this._time, this._maxWidth) || (this._completionColor !== null && this._completionColor.needsUpdate(this._time));
+        return this._mover.needsUpdate(this._time, this._maxWidth) || (this._completionColor?.needsUpdate(this._time) ?? false);
     }
 
     /** True while frames are still needed. */

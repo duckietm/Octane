@@ -9,7 +9,9 @@ const toStudioCatalogType = (catalogType: string): CatalogStudioCatalogType =>
 const collectLiveNodes = (node: ICatalogNode | null, result: Map<number, ICatalogNode>) => {
     if (!node) return;
     result.set(node.pageId, node);
-    node.children.forEach((child) => collectLiveNodes(child, result));
+    node.children.forEach((child) => {
+        collectLiveNodes(child, result);
+    });
 };
 
 const nodeData = (page: CatalogStudioPageSnapshot, liveNode: ICatalogNode | undefined): NodeData =>
@@ -146,7 +148,9 @@ export const buildCatalogAdminDraftTree = (liveRoot: ICatalogNode | null, pages:
         return node;
     };
 
-    roots.forEach((page) => append(page, draftRoot, 1));
+    roots.forEach((page) => {
+        append(page, draftRoot, 1);
+    });
     scopedPages.forEach((page) => {
         if (!visited.has(page.pageId)) append(page, draftRoot, 1);
     });

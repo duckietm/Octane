@@ -107,7 +107,10 @@ const applyKeyboard = (root: HTMLElement, inset: number): void => {
  */
 export const startHandheldWatcher = (): (() => void) => {
     if (stopWatching) return stopWatching;
-    if (typeof window === 'undefined' || typeof document === 'undefined') return () => {};
+    if (typeof window === 'undefined' || typeof document === 'undefined')
+        return () => {
+            // Nothing was subscribed, so there is nothing to undo.
+        };
 
     const root = document.documentElement;
     const enabled = readEnabled();

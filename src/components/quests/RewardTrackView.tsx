@@ -16,6 +16,8 @@ import {
     countRewardTrackUnclaimed,
     filterRewardTrackTasks,
     GetConfigurationValue,
+    getRewardTrackClaimOnlyText,
+    getRewardTrackEmptyText,
     getRewardTrackLevelProgress,
     getRewardTrackMainBarFillWidth,
     getRewardTrackMainBarRatio,
@@ -111,6 +113,21 @@ const RewardTrackMainBar: FC<{ x: number; snapKey: string }> = ({ x, snapKey }) 
         </NativeTextTree>
     );
 };
+
+/**
+ * Octane: tags a premium task or level. Without the pass (`locked`) it carries the lock and says it needs the pass:
+ * a premium task does not move and a premium level pays nothing until the pass is bought.
+ */
+const RewardTrackPremiumTag: FC<{ locked: boolean; className: string }> = ({ locked, className }) => (
+    <NativeTextTree>
+        <Hint content={locked ? localizeWithFallback('octane.quests.premium_pass_needed', 'Counts once you have the premium pass') : undefined}>
+            <span className={`octane-reward-track-premium-tag ${className}`} data-locked={locked}>
+                {locked && <img src={lockedRewardIcon} alt="" draggable={false} />}
+                <span>{localizeWithFallback('reward_track.rewards.premium', 'Premium')}</span>
+            </span>
+        </Hint>
+    </NativeTextTree>
+);
 
 /** The points value with the small points icon (track_reward_txt / level_reward_txt). */
 const RewardTrackPointsReward: FC<{ value: number }> = ({ value }) => (
@@ -288,6 +305,7 @@ export const RewardTrackView: FC = () => {
     const [editMode, setEditMode] = useState(false);
     const {
         tracks = [],
+        disabled = false,
         reloadCount = 0,
         tracksVersion = 0,
         pendingPurchase = null,
@@ -298,6 +316,7 @@ export const RewardTrackView: FC = () => {
         copyTaskId = null
     } = useRewardTracks(
         'tracks',
+        'disabled',
         'reloadCount',
         'tracksVersion',
         'pendingPurchase',
@@ -322,7 +341,7 @@ export const RewardTrackView: FC = () => {
             setFilter('all');
             setSelectedTaskId(null);
             setPage(null);
-            requestTracks && requestTracks();
+            requestTracks?.();
         },
         [requestTracks]
     );
@@ -415,8 +434,8 @@ export const RewardTrackView: FC = () => {
 
     if (!trackId) return null;
 
-    const onClaim = (prize: RewardTrackPrizeData) => track && claimPrize && claimPrize(track.id, prize.id);
-    const onPremium = () => track && track.hasPremiumConfig && !track.premium && setPremiumConfirm(true);
+    const onClaim = (prize: RewardTrackPrizeData) => track && claimPrize?.(track.id, prize.id);
+    const onPremium = () => track?.hasPremiumConfig && !track.premium && !track.claimOnly && setPremiumConfirm(true);
 
     const hintLink =
         track && selectedTask
@@ -439,13 +458,14 @@ export const RewardTrackView: FC = () => {
                 selectedTaskId={selectedTaskId}
                 track={track}
                 tracks={tracks}
+                disabled={disabled}
                 tracksVersion={tracksVersion}
                 onCancelPremium={() => setPremiumConfirm(false)}
                 onClaim={onClaim}
                 onClose={() => setTrackId(null)}
-                onConfirmPremium={() => track && purchasePremium && purchasePremium(track.id)}
-                onCopyTaskId={(id) => copyTaskId && copyTaskId(id)}
-                onCopyTrackId={(id) => copyTrackId && copyTrackId(id)}
+                onConfirmPremium={() => track && purchasePremium?.(track.id)}
+                onCopyTaskId={(id) => copyTaskId?.(id)}
+                onCopyTrackId={(id) => copyTrackId?.(id)}
                 onEditMode={setEditMode}
                 onFilter={setFilter}
                 onPremium={onPremium}
@@ -461,353 +481,358 @@ export const RewardTrackView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                <OctaneCard
-                    className="octane-reward-track resize-none"
-                    uniqueKey="reward-track"
-                    windowPosition={DraggableWindowPosition.TOP_CENTER}
-                    style={themeStyle}
-                >
-                    <OctaneCard.Header headerText={localizeWithFallback('reward_track.title', 'Reward Track')} onCloseClick={() => setTrackId(null)} />
-                    <OctaneCard.Content className="octane-reward-track-content">
-                        {isEditor && !editMode && track && (
-                            <Hint content={localizeWithFallback('reward_track.admin.open', 'Edit the reward tracks')}>
-                                <BaseButton
-                                    aria-label={localizeWithFallback('reward_track.admin.open', 'Edit the reward tracks')}
-                                    type="button"
-                                    className="octane-reward-track-admin-toggle"
-                                    data-testid="reward-track-admin-toggle"
-                                    onClick={() => setEditMode(true)}
-                                >
-                                    <FaCog />
-                                </BaseButton>
-                            </Hint>
-                        )}
-                        {editMode && isEditor && (
-                            <div className="octane-reward-track-admin-host">
-                                <RewardTrackAdminView
-                                    onClose={() => setEditMode(false)}
-                                    onPreview={(id) => {
-                                        setEditMode(false);
-                                        open(id);
-                                    }}
-                                />
-                            </div>
-                        )}
-                        {!editMode && !track && (
-                            <Text center className="octane-reward-track-loading">
-                                {localizeWithFallback('reward_track.loading', 'Loading the reward track...')}
-                            </Text>
-                        )}
-                        {!editMode && track && (
-                            <div className="octane-reward-track-stage">
-                                <div className="octane-reward-track-header">
-                                    <div className="octane-reward-track-rewards">
-                                        <span className="octane-reward-track-rewards-background" />
-                                        <span className="octane-reward-track-rewards-sky" />
-                                        <img src={prizesStarsImage} alt="" draggable={false} className="octane-reward-track-rewards-stars" />
-                                        <RewardTrackBandView premium={false} />
-                                        {/* AIR 1.0.31: no premium band on a track without a premium pass. */}
-                                        {track.hasPremiumConfig && <RewardTrackBandView premium />}
-                                        <RewardTrackMainBar x={layout.xFor(points, currentPage)} snapKey={`${tracksVersion}:${track.id}:${currentPage}`} />
-                                        <div className="octane-reward-track-points-band" />
-                                        <div className="octane-reward-track-indicators">
-                                            {pageData.points.map((value) => (
-                                                <RewardTrackPointIndicatorView
-                                                    key={value}
-                                                    left={getRewardTrackSlotLeft(layout.xFor(value, currentPage))}
-                                                    points={value}
-                                                    reached={points >= value}
-                                                />
-                                            ))}
-                                        </div>
-                                        <div className="octane-reward-track-prizes">
-                                            {[...pageData.free, ...pageData.premium].map((prize) => (
-                                                <RewardTrackPrizeView
-                                                    key={prize.id}
-                                                    left={getRewardTrackSlotLeft(layout.xFor(prize.requiredPoints, currentPage))}
-                                                    track={track}
-                                                    prize={prize}
-                                                    onClaim={onClaim}
-                                                    onPremium={onPremium}
-                                                />
-                                            ))}
-                                        </div>
-                                        <BaseButton
-                                            type="button"
-                                            className="octane-reward-track-page"
-                                            data-side="previous"
-                                            disabled={currentPage <= 0}
-                                            onClick={() => setPage(Math.max(0, currentPage - 1))}
-                                            aria-label={localizeWithFallback('reward_track.rewards.previous', 'Previous rewards')}
-                                        >
-                                            <img src={pagePreviousIcon} alt="" draggable={false} />
-                                        </BaseButton>
-                                        <BaseButton
-                                            type="button"
-                                            className="octane-reward-track-page"
-                                            data-side="next"
-                                            disabled={currentPage >= layout.pageCount - 1}
-                                            onClick={() => setPage(Math.min(layout.pageCount - 1, currentPage + 1))}
-                                            aria-label={localizeWithFallback('reward_track.rewards.next', 'Next rewards')}
-                                        >
-                                            <img src={pageNextIcon} alt="" draggable={false} />
-                                        </BaseButton>
-                                        {unclaimed.previous > 0 && (
-                                            <span className="octane-reward-track-unclaimed" data-side="previous">
-                                                {unclaimed.previous}
-                                            </span>
-                                        )}
-                                        {unclaimed.next > 0 && (
-                                            <span className="octane-reward-track-unclaimed" data-side="next">
-                                                {unclaimed.next}
-                                            </span>
-                                        )}
+            <OctaneCard
+                className="octane-reward-track resize-none"
+                uniqueKey="reward-track"
+                windowPosition={DraggableWindowPosition.TOP_CENTER}
+                style={themeStyle}
+            >
+                <OctaneCard.Header headerText={localizeWithFallback('reward_track.title', 'Reward Track')} onCloseClick={() => setTrackId(null)} />
+                <OctaneCard.Content className="octane-reward-track-content">
+                    {isEditor && !editMode && track && (
+                        <Hint content={localizeWithFallback('reward_track.admin.open', 'Edit the reward tracks')}>
+                            <BaseButton
+                                aria-label={localizeWithFallback('reward_track.admin.open', 'Edit the reward tracks')}
+                                type="button"
+                                className="octane-reward-track-admin-toggle"
+                                data-testid="reward-track-admin-toggle"
+                                onClick={() => setEditMode(true)}
+                            >
+                                <FaCog />
+                            </BaseButton>
+                        </Hint>
+                    )}
+                    {editMode && isEditor && (
+                        <div className="octane-reward-track-admin-host">
+                            <RewardTrackAdminView
+                                onClose={() => setEditMode(false)}
+                                onPreview={(id) => {
+                                    setEditMode(false);
+                                    open(id);
+                                }}
+                            />
+                        </div>
+                    )}
+                    {!editMode && !track && (
+                        <Text center className="octane-reward-track-loading">
+                            {getRewardTrackEmptyText(disabled, tracksVersion)}
+                        </Text>
+                    )}
+                    {!editMode && track && (
+                        <div className="octane-reward-track-stage">
+                            <div className="octane-reward-track-header">
+                                <div className="octane-reward-track-rewards">
+                                    <span className="octane-reward-track-rewards-background" />
+                                    <span className="octane-reward-track-rewards-sky" />
+                                    <img src={prizesStarsImage} alt="" draggable={false} className="octane-reward-track-rewards-stars" />
+                                    <RewardTrackBandView premium={false} />
+                                    {/* AIR 1.0.31: no premium band on a track without a premium pass. */}
+                                    {track.hasPremiumConfig && <RewardTrackBandView premium />}
+                                    <RewardTrackMainBar x={layout.xFor(points, currentPage)} snapKey={`${tracksVersion}:${track.id}:${currentPage}`} />
+                                    <div className="octane-reward-track-points-band" />
+                                    <div className="octane-reward-track-indicators">
+                                        {pageData.points.map((value) => (
+                                            <RewardTrackPointIndicatorView
+                                                key={value}
+                                                left={getRewardTrackSlotLeft(layout.xFor(value, currentPage))}
+                                                points={value}
+                                                reached={points >= value}
+                                            />
+                                        ))}
                                     </div>
-                                    <div className="octane-reward-track-cutout">
-                                        <span className="octane-reward-track-bulge" />
-                                        <div className="octane-reward-track-profile">
-                                            <LayoutAvatarImageView figure={figure} direction={2} className="octane-reward-track-avatar" />
-                                            <div className="octane-reward-track-info">
-                                                {canCopyIds ? (
-                                                    <BaseButton
-                                                        type="button"
-                                                        className="octane-reward-track-title octane-reward-track-copy-region"
-                                                        onClick={() => copyTrackId && copyTrackId(track.id)}
-                                                    >
-                                                        {getRewardTrackText(track.id, 'name', track.id)}
-                                                    </BaseButton>
-                                                ) : (
-                                                    <div className="octane-reward-track-title">{getRewardTrackText(track.id, 'name', track.id)}</div>
-                                                )}
-                                                <div className="octane-reward-track-desc">{getRewardTrackText(track.id, 'desc', '')}</div>
-                                                <div className="octane-reward-track-instructions">{getRewardTrackText(track.id, 'info', '')}</div>
-                                            </div>
-                                            <div className="octane-reward-track-points">
-                                                <span className="octane-reward-track-points-value">
-                                                    <img src={pointLargeIcon} alt="" draggable={false} />
-                                                    <span>{track.points}</span>
-                                                </span>
-                                                <span className="octane-reward-track-points-label">
-                                                    {localizeWithFallback('reward_track.profile.points_collected', 'Points collected')}
-                                                </span>
-                                            </div>
-                                            <span className="octane-reward-track-splitter" />
-                                            <div className="octane-reward-track-collected">
-                                                <img src={checkmarkIcon} alt="" draggable={false} />
-                                                <span>
-                                                    {localizeWithFallback(
-                                                        'reward_track.profile.rewards_collected',
-                                                        '%progress% / %total% rewards collected',
-                                                        ['progress', 'total'],
-                                                        [String(track.claimedPrizeCount), String(track.totalPrizeCount)]
-                                                    )}
-                                                </span>
-                                            </div>
-                                        </div>
+                                    <div className="octane-reward-track-prizes">
+                                        {[...pageData.free, ...pageData.premium].map((prize) => (
+                                            <RewardTrackPrizeView
+                                                key={prize.id}
+                                                left={getRewardTrackSlotLeft(layout.xFor(prize.requiredPoints, currentPage))}
+                                                track={track}
+                                                prize={prize}
+                                                onClaim={onClaim}
+                                                onPremium={onPremium}
+                                            />
+                                        ))}
                                     </div>
-                                </div>
-                                <div className="octane-reward-track-body">
-                                    <div className="octane-reward-track-tasks">
-                                        <img src={taskListIcon} alt="" draggable={false} className="octane-reward-track-tasks-icon" />
-                                        <span className="octane-reward-track-tasks-title">{localizeWithFallback('reward_track.tasks', 'Track Tasks')}</span>
-                                        <span className="octane-reward-track-tasks-progress">
-                                            {localizeWithFallback(
-                                                'reward_track.tasks.progress',
-                                                '%progress% / %total% completed',
-                                                ['progress', 'total'],
-                                                [String(track.completedTaskCount), String(track.totalTaskCount)]
-                                            )}
+                                    <BaseButton
+                                        type="button"
+                                        className="octane-reward-track-page"
+                                        data-side="previous"
+                                        disabled={currentPage <= 0}
+                                        onClick={() => setPage(Math.max(0, currentPage - 1))}
+                                        aria-label={localizeWithFallback('reward_track.rewards.previous', 'Previous rewards')}
+                                    >
+                                        <img src={pagePreviousIcon} alt="" draggable={false} />
+                                    </BaseButton>
+                                    <BaseButton
+                                        type="button"
+                                        className="octane-reward-track-page"
+                                        data-side="next"
+                                        disabled={currentPage >= layout.pageCount - 1}
+                                        onClick={() => setPage(Math.min(layout.pageCount - 1, currentPage + 1))}
+                                        aria-label={localizeWithFallback('reward_track.rewards.next', 'Next rewards')}
+                                    >
+                                        <img src={pageNextIcon} alt="" draggable={false} />
+                                    </BaseButton>
+                                    {unclaimed.previous > 0 && (
+                                        <span className="octane-reward-track-unclaimed" data-side="previous">
+                                            {unclaimed.previous}
                                         </span>
-                                        <div className="octane-reward-track-filters">
-                                            {FILTERS.map((value) => (
+                                    )}
+                                    {unclaimed.next > 0 && (
+                                        <span className="octane-reward-track-unclaimed" data-side="next">
+                                            {unclaimed.next}
+                                        </span>
+                                    )}
+                                </div>
+                                <div className="octane-reward-track-cutout">
+                                    <span className="octane-reward-track-bulge" />
+                                    <div className="octane-reward-track-profile">
+                                        <LayoutAvatarImageView figure={figure} direction={2} className="octane-reward-track-avatar" />
+                                        <div className="octane-reward-track-info">
+                                            {canCopyIds ? (
                                                 <BaseButton
-                                                    key={value}
                                                     type="button"
-                                                    className="octane-reward-track-filter"
-                                                    data-active={filter === value}
-                                                    onClick={() => setFilter(value)}
+                                                    className="octane-reward-track-title octane-reward-track-copy-region"
+                                                    onClick={() => copyTrackId?.(track.id)}
                                                 >
-                                                    {localizeWithFallback(FILTER_KEYS[value][0], FILTER_KEYS[value][1])}
+                                                    {getRewardTrackText(track.id, 'name', track.id)}
                                                 </BaseButton>
-                                            ))}
+                                            ) : (
+                                                <div className="octane-reward-track-title">{getRewardTrackText(track.id, 'name', track.id)}</div>
+                                            )}
+                                            <div className="octane-reward-track-desc">{getRewardTrackText(track.id, 'desc', '')}</div>
+                                            <div className="octane-reward-track-instructions">{getRewardTrackText(track.id, 'info', '')}</div>
                                         </div>
-                                        <RewardTrackScrollList
-                                            key={`${track.id}:${filter}`}
-                                            className="octane-reward-track-task-list"
-                                            contentClassName="octane-reward-track-task-list-content"
-                                            height={TASK_LIST_HEIGHT}
-                                        >
-                                            {filteredTasks.map((task) => {
-                                                const level = task.activeLevel;
-
-                                                return (
-                                                    <BaseButton
-                                                        key={task.id}
-                                                        className="octane-reward-track-task"
-                                                        data-selected={selectedTask?.id === task.id}
-                                                        data-complete={task.isComplete}
-                                                        onClick={() => setSelectedTaskId(task.id)}
-                                                    >
-                                                        <RewardTrackTaskGlyph actionType={task.actionType} />
-                                                        <span className="octane-reward-track-task-name">
-                                                            {getRewardTrackTaskText(track.id, task.id, 'name', task.id)}
-                                                        </span>
-                                                        <span className="octane-reward-track-task-desc">
-                                                            {getRewardTrackTaskText(track.id, task.id, 'desc', '')}
-                                                        </span>
-                                                        <span className="octane-reward-track-task-bar">
-                                                            <RewardTrackMiniBar
-                                                                ratio={task.progressRatioFor(level)}
-                                                                width={TASK_BAR_WIDTH}
-                                                                snapKey={`${tracksVersion}:${track.id}`}
-                                                                levelIndex={task.activeLevelIndex}
-                                                            />
-                                                        </span>
-                                                        <span className="octane-reward-track-task-count">
-                                                            {level ? getRewardTrackLevelProgress(task.progressCount, level.requiredCount) : 0} /{' '}
-                                                            {level ? level.requiredCount : 0}
-                                                        </span>
-                                                        <span className="octane-reward-track-task-reward">
-                                                            <RewardTrackPointsReward value={level ? level.pointsReward : 0} />
-                                                        </span>
-                                                    </BaseButton>
-                                                );
-                                            })}
-                                        </RewardTrackScrollList>
-                                        {(!track.hasPremiumConfig || track.premium) && (
-                                            <div className="octane-reward-track-tip">
-                                                <img src={rewardGiftIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
-                                                <span className="octane-reward-track-tip-text">
-                                                    {localizeWithFallback('reward_track.tasks.tip', 'Complete tasks to earn points and unlock rewards')}
-                                                </span>
-                                                <img src={frankAndPiccoloImage} alt="" draggable={false} className="octane-reward-track-tip-frank" />
-                                            </div>
-                                        )}
-                                        {track.hasPremiumConfig && !track.premium && (
-                                            <div className="octane-reward-track-tip octane-reward-track-tip-premium">
-                                                <img src={rewardGiftPremiumIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
-                                                <span className="octane-reward-track-tip-text">
-                                                    {localizeWithFallback(
-                                                        'reward_track.tasks.tip_upgrade',
-                                                        'Upgrade now for premium rewards and faster progress!'
-                                                    )}
-                                                </span>
-                                                <BaseButton
-                                                    type="button"
-                                                    className="octane-reward-track-button octane-reward-track-get-premium"
-                                                    onClick={onPremium}
-                                                >
-                                                    {localizeWithFallback('reward_track.tasks.tip_upgrade.button', 'Get Premium')}
-                                                </BaseButton>
-                                            </div>
-                                        )}
-                                    </div>
-                                    <div className="octane-reward-track-task-info">
-                                        {selectedTask && (
-                                            <>
-                                                <RewardTrackTaskGlyph actionType={selectedTask.actionType} large />
-                                                {canCopyIds ? (
-                                                    <BaseButton
-                                                        type="button"
-                                                        className="octane-reward-track-task-info-name octane-reward-track-copy-region"
-                                                        onClick={() => copyTaskId && copyTaskId(selectedTask.id)}
-                                                    >
-                                                        {getRewardTrackTaskText(track.id, selectedTask.id, 'name', selectedTask.id)}
-                                                    </BaseButton>
-                                                ) : (
-                                                    <div className="octane-reward-track-task-info-name">
-                                                        {getRewardTrackTaskText(track.id, selectedTask.id, 'name', selectedTask.id)}
-                                                    </div>
+                                        <div className="octane-reward-track-points">
+                                            <span className="octane-reward-track-points-value">
+                                                <img src={pointLargeIcon} alt="" draggable={false} />
+                                                <span>{track.points}</span>
+                                            </span>
+                                            <span className="octane-reward-track-points-label">
+                                                {localizeWithFallback('reward_track.profile.points_collected', 'Points collected')}
+                                            </span>
+                                        </div>
+                                        <span className="octane-reward-track-splitter" />
+                                        <div className="octane-reward-track-collected">
+                                            <img src={checkmarkIcon} alt="" draggable={false} />
+                                            <span>
+                                                {localizeWithFallback(
+                                                    'reward_track.profile.rewards_collected',
+                                                    '%progress% / %total% rewards collected',
+                                                    ['progress', 'total'],
+                                                    [String(track.claimedPrizeCount), String(track.totalPrizeCount)]
                                                 )}
-                                                <div className="octane-reward-track-task-info-desc">
-                                                    {getRewardTrackTaskText(track.id, selectedTask.id, 'desc', '')}
-                                                </div>
-                                                <span className="octane-reward-track-levels-rule" />
-                                                <span className="octane-reward-track-levels-title">
-                                                    {localizeWithFallback('reward_track.levels.title', 'Levels')}
-                                                </span>
-                                                <div className="octane-reward-track-levels">
-                                                    {selectedTask.levels.map((level, index) => {
-                                                        const ratio = selectedTask.progressRatioFor(level);
-
-                                                        return (
-                                                            <div
-                                                                key={index}
-                                                                className="octane-reward-track-level"
-                                                                data-active={index === selectedTask.activeLevelIndex}
-                                                            >
-                                                                <span className="octane-reward-track-level-name">
-                                                                    {localizeWithFallback(
-                                                                        'reward_track.levels.level',
-                                                                        'Level %level%',
-                                                                        ['level'],
-                                                                        [String(index + 1)]
-                                                                    )}
-                                                                </span>
-                                                                <span className="octane-reward-track-level-bar">
-                                                                    <RewardTrackMiniBar
-                                                                        ratio={ratio}
-                                                                        width={LEVEL_BAR_WIDTH}
-                                                                        snapKey={`${tracksVersion}:${track.id}:${selectedTask.id}`}
-                                                                    />
-                                                                </span>
-                                                                <span className="octane-reward-track-level-count">
-                                                                    {getRewardTrackLevelProgress(selectedTask.progressCount, level.requiredCount)} /{' '}
-                                                                    {level.requiredCount}
-                                                                </span>
-                                                                <span className="octane-reward-track-level-end">
-                                                                    {ratio >= 1 && (
-                                                                        <img
-                                                                            src={checkmarkIcon}
-                                                                            alt=""
-                                                                            draggable={false}
-                                                                            className="octane-reward-track-level-check"
-                                                                        />
-                                                                    )}
-                                                                    <RewardTrackPointsReward value={level.pointsReward} />
-                                                                </span>
-                                                            </div>
-                                                        );
-                                                    })}
-                                                </div>
-                                                <div className="octane-reward-track-hint">
-                                                    <span className="octane-reward-track-hint-frank">
-                                                        <img src={frankTipsImage} alt="" draggable={false} />
-                                                    </span>
-                                                    <span className="octane-reward-track-hint-title">
-                                                        {localizeWithFallback('reward_track.levels.tip', 'Tip!')}
-                                                    </span>
-                                                    <span className="octane-reward-track-hint-text">
-                                                        {getRewardTrackTaskText(track.id, selectedTask.id, 'hint.desc', '')}
-                                                    </span>
-                                                    {hintLink && (
-                                                        <BaseButton
-                                                            type="button"
-                                                            className="octane-reward-track-button octane-reward-track-hint-button"
-                                                            onClick={() => CreateLinkEvent(hintLink.link)}
-                                                        >
-                                                            {getRewardTrackTaskText(track.id, selectedTask.id, 'hint.button_text', hintLink.fallbackText)}
-                                                        </BaseButton>
-                                                    )}
-                                                </div>
-                                            </>
-                                        )}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        )}
-                    </OctaneCard.Content>
-                </OctaneCard>
-                {premiumConfirm && track && (
-                    <RewardTrackPremiumConfirmView
-                        track={track}
-                        pending={pendingPurchase === track.id}
-                        onConfirm={() => purchasePremium && purchasePremium(track.id)}
-                        onCancel={() => setPremiumConfirm(false)}
-                    />
-                )}
-            </>
+                            <div className="octane-reward-track-body">
+                                <div className="octane-reward-track-tasks">
+                                    <img src={taskListIcon} alt="" draggable={false} className="octane-reward-track-tasks-icon" />
+                                    <span className="octane-reward-track-tasks-title">{localizeWithFallback('reward_track.tasks', 'Track Tasks')}</span>
+                                    <span className="octane-reward-track-tasks-progress">
+                                        {localizeWithFallback(
+                                            'reward_track.tasks.progress',
+                                            '%progress% / %total% completed',
+                                            ['progress', 'total'],
+                                            [String(track.completedTaskCount), String(track.totalTaskCount)]
+                                        )}
+                                    </span>
+                                    <div className="octane-reward-track-filters">
+                                        {FILTERS.map((value) => (
+                                            <BaseButton
+                                                key={value}
+                                                type="button"
+                                                className="octane-reward-track-filter"
+                                                data-active={filter === value}
+                                                onClick={() => setFilter(value)}
+                                            >
+                                                {localizeWithFallback(FILTER_KEYS[value][0], FILTER_KEYS[value][1])}
+                                            </BaseButton>
+                                        ))}
+                                    </div>
+                                    <RewardTrackScrollList
+                                        key={`${track.id}:${filter}`}
+                                        className="octane-reward-track-task-list"
+                                        contentClassName="octane-reward-track-task-list-content"
+                                        height={TASK_LIST_HEIGHT}
+                                    >
+                                        {filteredTasks.map((task) => {
+                                            const level = task.activeLevel;
+
+                                            return (
+                                                <BaseButton
+                                                    key={task.id}
+                                                    className="octane-reward-track-task"
+                                                    data-selected={selectedTask?.id === task.id}
+                                                    data-complete={task.isComplete}
+                                                    data-premium={task.premium}
+                                                    onClick={() => setSelectedTaskId(task.id)}
+                                                >
+                                                    {task.premium && <RewardTrackPremiumTag locked={!track.premium} className="is-task" />}
+                                                    <RewardTrackTaskGlyph actionType={task.actionType} />
+                                                    <span className="octane-reward-track-task-name">
+                                                        {getRewardTrackTaskText(track.id, task.id, 'name', task.id)}
+                                                    </span>
+                                                    <span className="octane-reward-track-task-desc">
+                                                        {getRewardTrackTaskText(track.id, task.id, 'desc', '')}
+                                                    </span>
+                                                    <span className="octane-reward-track-task-bar">
+                                                        <RewardTrackMiniBar
+                                                            ratio={task.progressRatioFor(level)}
+                                                            width={TASK_BAR_WIDTH}
+                                                            snapKey={`${tracksVersion}:${track.id}`}
+                                                            levelIndex={task.activeLevelIndex}
+                                                        />
+                                                    </span>
+                                                    <span className="octane-reward-track-task-count">
+                                                        {level ? getRewardTrackLevelProgress(task.progressCount, level.requiredCount) : 0} /{' '}
+                                                        {level ? level.requiredCount : 0}
+                                                    </span>
+                                                    <span className="octane-reward-track-task-reward">
+                                                        <RewardTrackPointsReward value={level ? level.pointsReward : 0} />
+                                                    </span>
+                                                </BaseButton>
+                                            );
+                                        })}
+                                    </RewardTrackScrollList>
+                                    {track.claimOnly && (
+                                        <div className="octane-reward-track-tip" data-testid="reward-track-claim-only">
+                                            <img src={rewardGiftIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
+                                            <span className="octane-reward-track-tip-text">{getRewardTrackClaimOnlyText(track.claimOnlyUntil)}</span>
+                                        </div>
+                                    )}
+                                    {!track.claimOnly && (!track.hasPremiumConfig || track.premium) && (
+                                        <div className="octane-reward-track-tip">
+                                            <img src={rewardGiftIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
+                                            <span className="octane-reward-track-tip-text">
+                                                {localizeWithFallback('reward_track.tasks.tip', 'Complete tasks to earn points and unlock rewards')}
+                                            </span>
+                                            <img src={frankAndPiccoloImage} alt="" draggable={false} className="octane-reward-track-tip-frank" />
+                                        </div>
+                                    )}
+                                    {!track.claimOnly && track.hasPremiumConfig && !track.premium && (
+                                        <div className="octane-reward-track-tip octane-reward-track-tip-premium">
+                                            <img src={rewardGiftPremiumIcon} alt="" draggable={false} className="octane-reward-track-tip-gift" />
+                                            <span className="octane-reward-track-tip-text">
+                                                {localizeWithFallback('reward_track.tasks.tip_upgrade', 'Upgrade now for premium rewards and faster progress!')}
+                                            </span>
+                                            <BaseButton
+                                                type="button"
+                                                className="octane-reward-track-button octane-reward-track-get-premium"
+                                                onClick={onPremium}
+                                            >
+                                                {localizeWithFallback('reward_track.tasks.tip_upgrade.button', 'Get Premium')}
+                                            </BaseButton>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="octane-reward-track-task-info">
+                                    {selectedTask && (
+                                        <>
+                                            <RewardTrackTaskGlyph actionType={selectedTask.actionType} large />
+                                            {canCopyIds ? (
+                                                <BaseButton
+                                                    type="button"
+                                                    className="octane-reward-track-task-info-name octane-reward-track-copy-region"
+                                                    onClick={() => copyTaskId?.(selectedTask.id)}
+                                                >
+                                                    {getRewardTrackTaskText(track.id, selectedTask.id, 'name', selectedTask.id)}
+                                                </BaseButton>
+                                            ) : (
+                                                <div className="octane-reward-track-task-info-name">
+                                                    {getRewardTrackTaskText(track.id, selectedTask.id, 'name', selectedTask.id)}
+                                                </div>
+                                            )}
+                                            <div className="octane-reward-track-task-info-desc">
+                                                {getRewardTrackTaskText(track.id, selectedTask.id, 'desc', '')}
+                                            </div>
+                                            <span className="octane-reward-track-levels-rule" />
+                                            <span className="octane-reward-track-levels-title">
+                                                {localizeWithFallback('reward_track.levels.title', 'Levels')}
+                                            </span>
+                                            <div className="octane-reward-track-levels">
+                                                {selectedTask.levels.map((level, index) => {
+                                                    const ratio = selectedTask.progressRatioFor(level);
+
+                                                    return (
+                                                        <div
+                                                            key={index}
+                                                            className="octane-reward-track-level"
+                                                            data-active={index === selectedTask.activeLevelIndex}
+                                                            data-premium={level.premium}
+                                                        >
+                                                            {level.premium && <RewardTrackPremiumTag locked={!track.premium} className="is-level" />}
+                                                            <span className="octane-reward-track-level-name">
+                                                                {localizeWithFallback(
+                                                                    'reward_track.levels.level',
+                                                                    'Level %level%',
+                                                                    ['level'],
+                                                                    [String(index + 1)]
+                                                                )}
+                                                            </span>
+                                                            <span className="octane-reward-track-level-bar">
+                                                                <RewardTrackMiniBar
+                                                                    ratio={ratio}
+                                                                    width={LEVEL_BAR_WIDTH}
+                                                                    snapKey={`${tracksVersion}:${track.id}:${selectedTask.id}`}
+                                                                />
+                                                            </span>
+                                                            <span className="octane-reward-track-level-count">
+                                                                {getRewardTrackLevelProgress(selectedTask.progressCount, level.requiredCount)} /{' '}
+                                                                {level.requiredCount}
+                                                            </span>
+                                                            <span className="octane-reward-track-level-end">
+                                                                {ratio >= 1 && (
+                                                                    <img
+                                                                        src={checkmarkIcon}
+                                                                        alt=""
+                                                                        draggable={false}
+                                                                        className="octane-reward-track-level-check"
+                                                                    />
+                                                                )}
+                                                                <RewardTrackPointsReward value={level.pointsReward} />
+                                                            </span>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                            <div className="octane-reward-track-hint">
+                                                <span className="octane-reward-track-hint-frank">
+                                                    <img src={frankTipsImage} alt="" draggable={false} />
+                                                </span>
+                                                <span className="octane-reward-track-hint-title">
+                                                    {localizeWithFallback('reward_track.levels.tip', 'Tip!')}
+                                                </span>
+                                                <span className="octane-reward-track-hint-text">
+                                                    {getRewardTrackTaskText(track.id, selectedTask.id, 'hint.desc', '')}
+                                                </span>
+                                                {hintLink && (
+                                                    <BaseButton
+                                                        type="button"
+                                                        className="octane-reward-track-button octane-reward-track-hint-button"
+                                                        onClick={() => CreateLinkEvent(hintLink.link)}
+                                                    >
+                                                        {getRewardTrackTaskText(track.id, selectedTask.id, 'hint.button_text', hintLink.fallbackText)}
+                                                    </BaseButton>
+                                                )}
+                                            </div>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </OctaneCard.Content>
+            </OctaneCard>
+            {premiumConfirm && track && (
+                <RewardTrackPremiumConfirmView
+                    track={track}
+                    pending={pendingPurchase === track.id}
+                    onConfirm={() => purchasePremium?.(track.id)}
+                    onCancel={() => setPremiumConfirm(false)}
+                />
+            )}
         </NativeTextTree>
     );
 };

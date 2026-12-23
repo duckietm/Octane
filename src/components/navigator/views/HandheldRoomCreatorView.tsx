@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useId } from 'react';
 import { type IRoomModel, LocalizeText, localizeWithFallback } from '../../../api';
 import vipIconBig from '../../../assets/images/navigator/air/icon-vip-big.png';
 import vipIconSmall from '../../../assets/images/navigator/air/icon-vip-small.png';
@@ -50,6 +50,7 @@ interface HandheldRoomCreatorViewProps {
  * NavigatorRoomCreatorView keeps the fields, the checks and the packet.
  */
 export const HandheldRoomCreatorView: FC<HandheldRoomCreatorViewProps> = (props) => {
+    const uid = useId();
     const { categories, visitors, trades, models, selectedModelName, clubLevel } = props;
     const tileSize = LocalizeText('navigator.createroom.tilesize');
 
@@ -65,12 +66,12 @@ export const HandheldRoomCreatorView: FC<HandheldRoomCreatorViewProps> = (props)
                     <div className="octane-handheld-rs__creator" data-testid="room-creator">
                         <div className="octane-handheld-rs__page octane-handheld-rs__creator-fields">
                             <div className="octane-handheld-rs__card">
-                                <HandheldRsField htmlFor="octane-rc-name" label={LocalizeText('navigator.roomname')}>
+                                <HandheldRsField htmlFor={`${uid}-octane-rc-name`} label={LocalizeText('navigator.roomname')}>
                                     <input
                                         aria-invalid={!!props.nameError}
                                         className="octane-handheld-rs__input"
                                         enterKeyHint="next"
-                                        id="octane-rc-name"
+                                        id={`${uid}-octane-rc-name`}
                                         maxLength={props.nameMaxLength}
                                         placeholder={props.namePlaceholder}
                                         type="text"
@@ -80,10 +81,10 @@ export const HandheldRoomCreatorView: FC<HandheldRoomCreatorViewProps> = (props)
                                     />
                                     <HandheldRsError>{props.nameError}</HandheldRsError>
                                 </HandheldRsField>
-                                <HandheldRsField htmlFor="octane-rc-desc" label={LocalizeText('navigator.roomdesc')}>
+                                <HandheldRsField htmlFor={`${uid}-octane-rc-desc`} label={LocalizeText('navigator.roomdesc')}>
                                     <textarea
                                         className="octane-handheld-rs__input is-area"
-                                        id="octane-rc-desc"
+                                        id={`${uid}-octane-rc-desc`}
                                         maxLength={props.descriptionMaxLength}
                                         placeholder={props.descriptionPlaceholder}
                                         value={props.description}

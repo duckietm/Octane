@@ -1,4 +1,4 @@
-import { type FC, useActionState, useCallback, useState } from 'react';
+import { type FC, useActionState, useCallback, useId, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -27,6 +27,7 @@ export const ResetSubmitButton: FC = () => {
 
 /** Opened from the link of a reset mail: the new password, twice. */
 export const ResetDialog: FC<ResetDialogProps> = (props) => {
+    const uid = useId();
     const { onCancel, onSubmit, error, info, turnstileEnabled, turnstileSiteKey } = props;
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
@@ -74,9 +75,9 @@ export const ResetDialog: FC<ResetDialogProps> = (props) => {
             >
                 <form className="card-body octane-card-content-shell" action={submitResetAction} autoComplete="on">
                     <div className="field">
-                        <label htmlFor="reset-new-password">{t('nitro.login.reset.new_password.label', 'New password')}</label>
+                        <label htmlFor={`${uid}-reset-new-password`}>{t('nitro.login.reset.new_password.label', 'New password')}</label>
                         <input
-                            id="reset-new-password"
+                            id={`${uid}-reset-new-password`}
                             name="newPassword"
                             type="password"
                             maxLength={256}
@@ -86,9 +87,9 @@ export const ResetDialog: FC<ResetDialogProps> = (props) => {
                         />
                     </div>
                     <div className="field">
-                        <label htmlFor="reset-confirm-password">{t('nitro.login.reset.confirm_password.label', 'Repeat new password')}</label>
+                        <label htmlFor={`${uid}-reset-confirm-password`}>{t('nitro.login.reset.confirm_password.label', 'Repeat new password')}</label>
                         <input
-                            id="reset-confirm-password"
+                            id={`${uid}-reset-confirm-password`}
                             name="confirmPassword"
                             type="password"
                             maxLength={256}

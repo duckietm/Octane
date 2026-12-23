@@ -18,11 +18,11 @@ export const parseTradeItems = (items: ItemDataStructure[]) => {
             let name = item.furniType + spriteId;
 
             if (!item.isGroupable || isExternalImage(spriteId)) {
-                name = 'itemid' + item.itemId;
+                name = `itemid${item.itemId}`;
             }
 
             if (item.category === FurniCategory.POSTER) {
-                name = item.itemId + 'poster' + item.stuffData.getLegacyString();
+                name = `${item.itemId}poster${item.stuffData.getLegacyString()}`;
             } else if (item.category === FurniCategory.GUILD_FURNI) {
                 name = '';
             }

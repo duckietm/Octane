@@ -27,7 +27,7 @@ interface GuideToolOngoingViewProps {
 export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     const scrollDiv = useRef<HTMLDivElement>(null);
 
-    const { isGuide = false, userId = 0, userName = null, userFigure = null, isTyping = false, messageGroups = [], onReport = null } = props;
+    const { isGuide = false, userName = null, userFigure = null, isTyping = false, messageGroups = [], onReport = null } = props;
 
     const [messageText, setMessageText] = useState<string>('');
     const lastSentAtRef = useRef<number | null>(null);
@@ -58,7 +58,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
     });
 
     const sendMessage = useCallback(() => {
-        if (!messageText || !messageText.length) return;
+        if (!messageText?.length) return;
 
         // The server drops a line sent within half a second of the last one; it stays in the field to send again.
         const now = Date.now();
@@ -108,7 +108,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                 messageText={messageText}
                 partnerName={userName}
                 placeholder={LocalizeText('guide.help.request.guide.ongoing.input.empty', ['name'], [userName])}
-                resolveLabel={LocalizeText('guide.help.request.' + (isGuide ? 'guide' : 'user') + '.ongoing.close.link')}
+                resolveLabel={LocalizeText(`guide.help.request.${isGuide ? 'guide' : 'user'}.ongoing.close.link`)}
                 onInvite={invite}
                 onKeyDown={onKeyDown}
                 onMessageText={setMessageText}
@@ -202,7 +202,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     {isTyping && <Text className="octane-guide-tool__typing">{LocalizeText('guide.help.common.typing')}</Text>}
                 </div>
                 <Button fullWidth variant="success" onClick={resolve}>
-                    {LocalizeText('guide.help.request.' + (isGuide ? 'guide' : 'user') + '.ongoing.close.link')}
+                    {LocalizeText(`guide.help.request.${isGuide ? 'guide' : 'user'}.ongoing.close.link`)}
                 </Button>
             </Column>
         </NativeTextTree>

@@ -59,7 +59,7 @@ export const FurnitureCraftingView: FC = () => {
     }, [objectId, roomSession]);
 
     const canCraft = useMemo(() => {
-        if (!requiredIngredients || !requiredIngredients.length) return false;
+        if (!requiredIngredients?.length) return false;
 
         for (const ingredient of requiredIngredients) {
             const ingredientData = ingredients.find((data) => data.name === ingredient.itemName);
@@ -305,7 +305,7 @@ export const FurnitureCraftingView: FC = () => {
                                                         elements.push(
                                                             <LayoutGridItem
                                                                 key={i}
-                                                                className={(ingredientData.count - i <= 0 ? 'opacity-50 ' : '') + 'cursor-default'}
+                                                                className={`${ingredientData.count - i <= 0 ? 'opacity-50 ' : ''}cursor-default`}
                                                                 itemImage={ingredientData.iconUrl}
                                                             />
                                                         );

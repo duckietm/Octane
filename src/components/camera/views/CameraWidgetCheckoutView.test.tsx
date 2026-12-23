@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
     saveBase64AsScreenshot: vi.fn(),
     sendMessageComposer: vi.fn(),
     simpleAlert: vi.fn(),
-    finishCameraRenderMessage: vi.fn((composer: unknown, effects: string, zoom: number) => !!composer),
+    finishCameraRenderMessage: vi.fn((composer: unknown) => !!composer),
     getCameraEffectDataJson: vi.fn(() => '[{"name":"dark_sepia","alpha":127},{"name":"frame_gold"}]')
 }));
 

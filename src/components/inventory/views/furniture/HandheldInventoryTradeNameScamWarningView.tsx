@@ -1,4 +1,4 @@
-import type { CSSProperties, FC } from 'react';
+import { type CSSProperties, type FC, useId } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { DraggableWindow } from '../../../../common/draggable-window';
@@ -36,6 +36,7 @@ const NameChips: FC<{ label: string; names: ReadonlyArray<string> }> = ({ label,
  * locked while the countdown bar runs out. InventoryTradeNameScamWarningView keeps the check and the lock.
  */
 export const HandheldInventoryTradeNameScamWarningView: FC<HandheldInventoryTradeNameScamWarningViewProps> = (props) => {
+    const uid = useId();
     const { userName, figure, similarInRoom, similarInFriends, lockSeconds, lockTotal, onOpenProfile, onClose } = props;
     const locked = lockSeconds > 0;
     const fill = lockTotal > 0 ? Math.max(0, Math.min(1, lockSeconds / lockTotal)) : 0;
@@ -44,7 +45,7 @@ export const HandheldInventoryTradeNameScamWarningView: FC<HandheldInventoryTrad
         <NativeTextTree>
             <DraggableWindow uniqueKey="trade-name-scam">
                 <div
-                    aria-labelledby="octane-handheld-invdlg-scam-title"
+                    aria-labelledby={`${uid}-octane-handheld-invdlg-scam-title`}
                     className="octane-handheld-invdlg is-warning"
                     data-testid="trade-name-scam-card"
                     role="alertdialog"
@@ -56,7 +57,7 @@ export const HandheldInventoryTradeNameScamWarningView: FC<HandheldInventoryTrad
                                 <circle cx="8" cy="11.4" r="0.5" />
                             </svg>
                         </span>
-                        <h3 className="octane-handheld-invdlg__title" id="octane-handheld-invdlg-scam-title">
+                        <h3 className="octane-handheld-invdlg__title" id={`${uid}-octane-handheld-invdlg-scam-title`}>
                             {localizeWithFallback('inventory.trading.namescam.title', 'Check who you are trading with')}
                         </h3>
                         <BaseButton aria-label={LocalizeText('generic.close')} className="octane-handheld-invdlg__close" disabled={locked} onClick={onClose}>

@@ -109,7 +109,7 @@ export class Purse implements IPurse {
     public get minutesUntilExpiration(): number {
         var k: number = (GetTickerTime() - this._lastUpdated) / (1000 * 60);
         var _local_2: number = this._minutesUntilExpiration - k;
-        return _local_2 > 0 ? _local_2 : 0;
+        return Math.max(_local_2, 0);
     }
 
     public set minutesUntilExpiration(k: number) {

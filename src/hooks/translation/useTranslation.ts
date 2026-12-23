@@ -52,7 +52,7 @@ interface IQueuedOutgoingTranslation extends IResolvedTranslation {
 }
 
 const normalizeLanguageCode = (value: string) => {
-    if (!value || !value.trim().length) return '';
+    if (!value?.trim().length) return '';
 
     const normalized = value.trim().replace('_', '-');
     const parts = normalized.split('-');
@@ -93,7 +93,7 @@ const resolveTextTranslationLocale = (value: string) => {
 };
 
 const interpolateTranslationUrl = (template: string, file: string) => {
-    if (!template || !template.length) return '';
+    if (!template?.length) return '';
 
     return GetConfiguration().interpolate(template.replace(/%locale%/gi, file).replace(/%timestamp%/gi, Date.now().toString()));
 };
@@ -209,7 +209,9 @@ export const applyTextTranslationLocale = async (languageCode: string): Promise<
     const data = await loadTextTranslationData(selectedLocale.file, textUrl);
     const overrideValues = new Map<string, string>();
 
-    Object.keys(data || {}).forEach((key) => overrideValues.set(key, data[key]));
+    Object.keys(data || {}).forEach((key) => {
+        overrideValues.set(key, data[key]);
+    });
     localizationManager.setOverrideValues(overrideValues);
 
     dispatchLocalizationUpdated();
@@ -569,7 +571,7 @@ const useTranslationStore = () => {
             }
         };
 
-        applyLocalizationOverride();
+        void applyLocalizationOverride();
 
         return () => {
             disposed = true;
@@ -580,7 +582,9 @@ const useTranslationStore = () => {
         return () => {
             clearLanguagesTimeout();
 
-            pendingRequestsRef.current.forEach((pendingRequest) => window.clearTimeout(pendingRequest.timeoutId));
+            pendingRequestsRef.current.forEach((pendingRequest) => {
+                window.clearTimeout(pendingRequest.timeoutId);
+            });
             pendingRequestsRef.current.clear();
             outgoingQueueRef.current.clear();
         };

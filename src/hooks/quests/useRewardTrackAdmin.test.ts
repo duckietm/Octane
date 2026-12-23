@@ -87,4 +87,49 @@ describe('useRewardTrackAdmin', () => {
 
         expect(result.current.lastResult.sequence).toBe(2);
     });
+
+    // The server drops a second packet of one kind inside 500 ms, without an answer: a reorder lost its saves.
+    it('waits between two writes of the same kind, however fast the first is answered', async () => {
+        const { RewardTrackAdminResultMessageEvent } = await import('@octane/renderer');
+
+        vi.useFakeTimers();
+        try {
+            const { result } = renderHook(() => useRewardTrackAdmin());
+            const prize = (id: string) => ({
+                trackId: 'season_1',
+                id,
+                requiredPoints: 10,
+                productItemTypeId: 0,
+                rewardType: 'duckets',
+                extraParams: '',
+                rewardAmount: 5,
+                premium: false,
+                sortOrder: 1
+            });
+
+            act(() => {
+                result.current.savePrize(prize('p1'));
+                result.current.savePrize(prize('p2'));
+            });
+            expect(mocks.send).toHaveBeenCalledTimes(1);
+
+            await dispatch(RewardTrackAdminResultMessageEvent, { success: true, message: '', entity: 'prize', trackId: 'season_1', id: 'p1' });
+            expect(mocks.send).toHaveBeenCalledTimes(1);
+            expect(result.current.pending).toBe(true);
+
+            act(() => vi.advanceTimersByTime(549));
+            expect(mocks.send).toHaveBeenCalledTimes(1);
+
+            act(() => vi.advanceTimersByTime(1));
+            expect(mocks.send).toHaveBeenCalledTimes(2);
+            expect(mocks.send.mock.calls[1][0].getMessageArray()[1]).toBe('p2');
+
+            // Another kind is not held back.
+            await dispatch(RewardTrackAdminResultMessageEvent, { success: true, message: '', entity: 'prize', trackId: 'season_1', id: 'p2' });
+            act(() => result.current.deleteEntity('task', 'season_1', 't1'));
+            expect(mocks.send).toHaveBeenCalledTimes(3);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
 });

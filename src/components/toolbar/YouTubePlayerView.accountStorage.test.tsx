@@ -1,12 +1,12 @@
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const { handlers, on, sent } = vi.hoisted(() => {
+const { on, sent } = vi.hoisted(() => {
     const handlers = new Map<unknown, (event: any) => void>();
     const on = (type: unknown, handler: (event: any) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) handlers.set(key, handler);
     };
-    return { handlers, on, sent: [] as unknown[] };
+    return { on, sent: [] as unknown[] };
 });
 
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -29,7 +29,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
     };
     return new Proxy(real, {
         get: (target, prop: string) => (prop in target || prop === 'then' ? target[prop] : stub(prop)),
-        has: (target, prop) => prop !== 'then'
+        has: (_target, prop) => prop !== 'then'
     });
 });
 vi.mock('../../hooks', () => ({

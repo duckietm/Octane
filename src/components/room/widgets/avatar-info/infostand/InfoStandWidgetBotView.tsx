@@ -46,7 +46,7 @@ export const InfoStandWidgetBotView: FC<InfoStandWidgetBotViewProps> = (props) =
                         <div className="flex flex-col gap-1">
                             <div className="octane-infostand__rule" />
                             <Text small wrap variant="white">
-                                {LocalizeText('infostand.text.handitem', ['item'], [LocalizeText('handitem' + avatarInfo.carryItem)])}
+                                {LocalizeText('infostand.text.handitem', ['item'], [LocalizeText(`handitem${avatarInfo.carryItem}`)])}
                             </Text>
                         </div>
                     )}

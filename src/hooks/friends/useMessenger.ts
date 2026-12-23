@@ -161,7 +161,7 @@ const useMessengerState = () => {
         messageType: number = MessengerThreadChat.CHAT,
         translation: IResolvedTranslation = null
     ) => {
-        if (!thread || !messageText || !messageText.length) return;
+        if (!thread || !messageText?.length) return;
 
         const ownMessage = senderId === GetSessionDataManager().userId;
 

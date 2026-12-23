@@ -66,7 +66,9 @@ export class GroupItem {
         this.setDescription();
     }
 
-    public dispose(): void {}
+    public dispose(): void {
+        // Part of the interface: a group holds nothing to release.
+    }
 
     public getItemByIndex(index: number): FurnitureItem {
         return this._items[index];
@@ -190,7 +192,7 @@ export class GroupItem {
             while (index < this._items.length) {
                 const item = this.getItemByIndex(index);
 
-                count = count + parseInt(item.stuffData.getLegacyString());
+                count = count + parseInt(item.stuffData.getLegacyString(), 10);
 
                 index++;
             }
@@ -305,16 +307,16 @@ export class GroupItem {
 
         switch (this._category) {
             case FurniCategory.POSTER:
-                key = 'poster_' + k.stuffData.getLegacyString() + '_name';
+                key = `poster_${k.stuffData.getLegacyString()}_name`;
                 break;
             case FurniCategory.TRAX_SONG:
                 this._name = 'SONG_NAME';
                 return;
             default:
                 if (this.isWallItem) {
-                    key = 'wallItem.name.' + k.type;
+                    key = `wallItem.name.${k.type}`;
                 } else {
-                    key = 'roomItem.name.' + k.type;
+                    key = `roomItem.name.${k.type}`;
                 }
         }
 

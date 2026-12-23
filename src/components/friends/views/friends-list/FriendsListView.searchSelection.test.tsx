@@ -11,7 +11,7 @@ vi.mock('../../../../hooks', () => ({ useFriends: vi.fn(), useMessageEvent: vi.f
 vi.mock('./FriendsListSearchView', () => ({
     FriendsSearchView: ({ friendResults, onSearchSent }: { friendResults: unknown[]; onSearchSent: () => void }) => (
         <div data-testid="friend-search">
-            <button data-testid="send-search" onClick={onSearchSent} />
+            <button type="button" data-testid="send-search" onClick={onSearchSent} />
             <span data-testid="search-count">{friendResults ? friendResults.length : 'none'}</span>
         </div>
     )
@@ -21,7 +21,7 @@ vi.mock('./friends-list-group/FriendsListGroupView', () => ({
     FriendsListGroupView: ({ list, selectFriend }: { list: { id: number }[]; selectFriend: (id: number) => void }) => (
         <div data-testid="friend-group">
             {list.map((friend) => (
-                <button key={friend.id} data-testid={`select-${friend.id}`} onClick={() => selectFriend(friend.id)} />
+                <button type="button" key={friend.id} data-testid={`select-${friend.id}`} onClick={() => selectFriend(friend.id)} />
             ))}
         </div>
     )

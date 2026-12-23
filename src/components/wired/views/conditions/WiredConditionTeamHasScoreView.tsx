@@ -21,7 +21,7 @@ const MAX_AMOUNT = 1_000_000;
 const SCORE_PATTERN = /^\d*$/;
 
 const clampScore = (value: number, max: number) => {
-    if (isNaN(value)) return MIN_SCORE;
+    if (Number.isNaN(Number(value))) return MIN_SCORE;
 
     return Math.max(MIN_SCORE, Math.min(max, Math.floor(value)));
 };
@@ -79,7 +79,7 @@ export const WiredConditionTeamHasScoreView: FC<WiredConditionTeamHasScoreViewPr
             return;
         }
 
-        updateScore(parseInt(value));
+        updateScore(parseInt(value, 10));
     };
 
     const save = () => {

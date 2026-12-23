@@ -39,7 +39,7 @@ export const FurnitureStackHeightView: FC = () => {
 
         const newValue = parseFloat(value);
 
-        if (isNaN(newValue) || newValue === height) return;
+        if (Number.isNaN(newValue) || newValue === height) return;
 
         updateHeight(newValue);
     };
@@ -123,10 +123,10 @@ export const FurnitureStackHeightView: FC = () => {
                         />
                     </div>
                     <div className="flex gap-2">
-                        <Button className="grow" onClick={(event) => SendMessageComposer(new FurnitureStackHeightComposer(objectId, -100))}>
+                        <Button className="grow" onClick={() => SendMessageComposer(new FurnitureStackHeightComposer(objectId, -100))}>
                             {LocalizeText('furniture.above.stack')}
                         </Button>
-                        <Button className="grow" onClick={(event) => SendMessageComposer(new FurnitureStackHeightComposer(objectId, 0))}>
+                        <Button className="grow" onClick={() => SendMessageComposer(new FurnitureStackHeightComposer(objectId, 0))}>
                             {LocalizeText('furniture.floor.level')}
                         </Button>
                     </div>

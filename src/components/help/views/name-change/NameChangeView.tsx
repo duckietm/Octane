@@ -48,7 +48,7 @@ export const NameChangeView: FC = () => {
         }
     }, [layout]);
 
-    useUiEvent<HelpNameChangeEvent>(HelpNameChangeEvent.INIT, (event) => {
+    useUiEvent<HelpNameChangeEvent>(HelpNameChangeEvent.INIT, () => {
         setLayout(INIT);
         setIsVisible(true);
     });

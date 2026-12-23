@@ -143,71 +143,66 @@ const MonsterplantStats: FC<{
 // Sub-component: Regular Pet Stats
 const RegularPetStats: FC<{ avatarInfo: AvatarInfoPet }> = ({ avatarInfo }) => (
     <NativeTextTree>
-        <>
-            <div className="flex flex-col gap-1">
-                <div className="flex gap-1">
-                    <Column fullWidth className="body-image pet p-1" overflow="hidden">
-                        <LayoutPetImageView direction={4} figure={avatarInfo.petFigure} posture={avatarInfo.posture} />
-                    </Column>
-                    <Column grow gap={1}>
-                        <Text center small wrap variant="white">
-                            {LocalizeText('pet.level', ['level', 'maxlevel'], [avatarInfo.level.toString(), avatarInfo.maximumLevel.toString()])}
+        <div className="flex flex-col gap-1">
+            <div className="flex gap-1">
+                <Column fullWidth className="body-image pet p-1" overflow="hidden">
+                    <LayoutPetImageView direction={4} figure={avatarInfo.petFigure} posture={avatarInfo.posture} />
+                </Column>
+                <Column grow gap={1}>
+                    <Text center small wrap variant="white">
+                        {LocalizeText('pet.level', ['level', 'maxlevel'], [avatarInfo.level.toString(), avatarInfo.maximumLevel.toString()])}
+                    </Text>
+                    <Column alignItems="center" gap={1}>
+                        <Text small truncate variant="white">
+                            {LocalizeText('infostand.pet.text.happiness')}
                         </Text>
-                        <Column alignItems="center" gap={1}>
-                            <Text small truncate variant="white">
-                                {LocalizeText('infostand.pet.text.happiness')}
-                            </Text>
-                            <div className="bg-light-dark rounded relative overflow-hidden w-full">
-                                <div className="flex justify-center items-center size-full absolute">
-                                    <Text small variant="white">
-                                        {avatarInfo.happyness + '/' + avatarInfo.maximumHappyness}
-                                    </Text>
-                                </div>
-                                <div
-                                    className="bg-info rounded pet-stats"
-                                    style={{ width: (avatarInfo.happyness / avatarInfo.maximumHappyness) * 100 + '%' }}
-                                />
+                        <div className="bg-light-dark rounded relative overflow-hidden w-full">
+                            <div className="flex justify-center items-center size-full absolute">
+                                <Text small variant="white">
+                                    {`${avatarInfo.happyness}/${avatarInfo.maximumHappyness}`}
+                                </Text>
                             </div>
-                        </Column>
-                        <Column alignItems="center" gap={1}>
-                            <Text small truncate variant="white">
-                                {LocalizeText('infostand.pet.text.experience')}
-                            </Text>
-                            <div className="bg-light-dark rounded relative overflow-hidden w-full">
-                                <div className="flex justify-center items-center size-full absolute">
-                                    <Text small variant="white">
-                                        {avatarInfo.experience + '/' + avatarInfo.levelExperienceGoal}
-                                    </Text>
-                                </div>
-                                <div
-                                    className="bg-purple rounded pet-stats"
-                                    style={{ width: (avatarInfo.experience / avatarInfo.levelExperienceGoal) * 100 + '%' }}
-                                />
-                            </div>
-                        </Column>
-                        <Column alignItems="center" gap={1}>
-                            <Text small truncate variant="white">
-                                {LocalizeText('infostand.pet.text.energy')}
-                            </Text>
-                            <div className="bg-light-dark rounded relative overflow-hidden w-full">
-                                <div className="flex justify-center items-center size-full absolute">
-                                    <Text small variant="white">
-                                        {avatarInfo.energy + '/' + avatarInfo.maximumEnergy}
-                                    </Text>
-                                </div>
-                                <div className="bg-success rounded pet-stats" style={{ width: (avatarInfo.energy / avatarInfo.maximumEnergy) * 100 + '%' }} />
-                            </div>
-                        </Column>
+                            <div className="bg-info rounded pet-stats" style={{ width: `${(avatarInfo.happyness / avatarInfo.maximumHappyness) * 100}%` }} />
+                        </div>
                     </Column>
-                </div>
-                <div className="octane-infostand__rule" />
+                    <Column alignItems="center" gap={1}>
+                        <Text small truncate variant="white">
+                            {LocalizeText('infostand.pet.text.experience')}
+                        </Text>
+                        <div className="bg-light-dark rounded relative overflow-hidden w-full">
+                            <div className="flex justify-center items-center size-full absolute">
+                                <Text small variant="white">
+                                    {`${avatarInfo.experience}/${avatarInfo.levelExperienceGoal}`}
+                                </Text>
+                            </div>
+                            <div
+                                className="bg-purple rounded pet-stats"
+                                style={{ width: `${(avatarInfo.experience / avatarInfo.levelExperienceGoal) * 100}%` }}
+                            />
+                        </div>
+                    </Column>
+                    <Column alignItems="center" gap={1}>
+                        <Text small truncate variant="white">
+                            {LocalizeText('infostand.pet.text.energy')}
+                        </Text>
+                        <div className="bg-light-dark rounded relative overflow-hidden w-full">
+                            <div className="flex justify-center items-center size-full absolute">
+                                <Text small variant="white">
+                                    {`${avatarInfo.energy}/${avatarInfo.maximumEnergy}`}
+                                </Text>
+                            </div>
+                            <div className="bg-success rounded pet-stats" style={{ width: `${(avatarInfo.energy / avatarInfo.maximumEnergy) * 100}%` }} />
+                        </div>
+                    </Column>
+                </Column>
             </div>
-            <div className="flex flex-col gap-1">
-                <div className="octane-infostand__score">{LocalizeText('infostand.text.petrespect', ['count'], [avatarInfo.respect.toString()])}</div>
-                <div className="octane-infostand__score">{LocalizeText('pet.age', ['age'], [avatarInfo.age.toString()])}</div>
-                <div className="octane-infostand__rule" />
-            </div>
-        </>
+            <div className="octane-infostand__rule" />
+        </div>
+        <div className="flex flex-col gap-1">
+            <div className="octane-infostand__score">{LocalizeText('infostand.text.petrespect', ['count'], [avatarInfo.respect.toString()])}</div>
+            <div className="octane-infostand__score">{LocalizeText('pet.age', ['age'], [avatarInfo.age.toString()])}</div>
+            <div className="octane-infostand__rule" />
+        </div>
     </NativeTextTree>
 );
 
@@ -247,7 +242,7 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
                         if (petRespectRemaining - 1 >= 1) hideMenu = false;
                         break;
                     case 'buyfood':
-                        CreateLinkEvent('catalog/open/' + GetConfigurationRecord('catalog.links')['pets.buy_food']);
+                        CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['pets.buy_food']}`);
                         break;
                     case 'train':
                         roomSession?.requestPetCommands(avatarInfo.id);

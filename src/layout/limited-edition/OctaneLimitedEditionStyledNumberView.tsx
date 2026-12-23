@@ -11,7 +11,7 @@ export const OctaneLimitedEditionStyledNumberView: FC<{
                 .toString()
                 .split('')
                 .map((number, index) => (
-                    <i key={index} className={'limited-edition-number n-' + number} />
+                    <i key={index} className={`limited-edition-number n-${number}`} />
                 ))}
         </>
     );

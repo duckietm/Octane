@@ -97,7 +97,7 @@ const usePurseState = () => {
             newValue.isVip = parser.isVip;
             newValue.pastClubDays = parser.pastClubDays;
             newValue.pastVipDays = parser.pastVipDays;
-            newValue.isExpiring = parser.responseType === UserSubscriptionParser.RESPONSE_TYPE_DISCOUNT_AVAILABLE ? true : false;
+            newValue.isExpiring = parser.responseType === UserSubscriptionParser.RESPONSE_TYPE_DISCOUNT_AVAILABLE;
             newValue.minutesUntilExpiration = parser.minutesUntilExpiration;
             newValue.minutesSinceLastModified = parser.minutesSinceLastModified;
 

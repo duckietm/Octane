@@ -75,7 +75,7 @@ export const CatalogGuildSelectorWidgetView: FC<CatalogGuildSelectorWidgetViewPr
             const newValue = { ...prevValue };
 
             newValue.extraParamRequired = true;
-            newValue.extraData = (previewStuffData && previewStuffData.getValue(1)) || null;
+            newValue.extraData = previewStuffData?.getValue(1) || null;
             newValue.previewStuffData = previewStuffData;
 
             return newValue;
@@ -84,7 +84,7 @@ export const CatalogGuildSelectorWidgetView: FC<CatalogGuildSelectorWidgetViewPr
 
     // The members-only note only replaces the selector when the user is in no group at all; a forum selector whose filter
     // leaves nothing shows an empty drop menu, and the purchase waits for a group.
-    if (!allGroups || !allGroups.length) {
+    if (!allGroups?.length) {
         return (
             <NativeTextTree>
                 <div className="bg-[#5da0aa] rounded-lg p-2 text-black text-center">
@@ -109,11 +109,11 @@ export const CatalogGuildSelectorWidgetView: FC<CatalogGuildSelectorWidgetViewPr
             <div className="flex gap-1">
                 {!!selectedGroup && (
                     <Flex className="rounded border" overflow="hidden">
-                        <div className="h-full" style={{ width: '20px', backgroundColor: '#' + selectedGroup.colorA }} />
-                        <div className="h-full" style={{ width: '20px', backgroundColor: '#' + selectedGroup.colorB }} />
+                        <div className="h-full" style={{ width: '20px', backgroundColor: `#${selectedGroup.colorA}` }} />
+                        <div className="h-full" style={{ width: '20px', backgroundColor: `#${selectedGroup.colorB}` }} />
                     </Flex>
                 )}
-                <Select className="form-select form-select-sm" value={selectedIndex} onChange={(event) => setPickedIndex(parseInt(event.target.value))}>
+                <Select className="form-select form-select-sm" value={selectedIndex} onChange={(event) => setPickedIndex(parseInt(event.target.value, 10))}>
                     {groups.map((group, index) => (
                         <option key={group.groupId} value={index}>
                             {group.groupName}

@@ -1,7 +1,7 @@
 import { GetFurnitureData, GetProductDataForLocalization, LocalizeText, ProductTypeEnum } from '..';
-import { ICatalogPage } from './ICatalogPage';
-import { IProduct } from './IProduct';
-import { IPurchasableOffer } from './IPurchasableOffer';
+import type { ICatalogPage } from './ICatalogPage';
+import type { IProduct } from './IProduct';
+import type { IPurchasableOffer } from './IPurchasableOffer';
 import { Product } from './Product';
 
 export class Offer implements IPurchasableOffer {
@@ -97,7 +97,9 @@ export class Offer implements IPurchasableOffer {
         return false;
     }
 
-    public activate(): void {}
+    public activate(): void {
+        // Part of the interface: this offer has nothing to activate.
+    }
 
     public get clubLevel(): number {
         return this._clubLevel;
@@ -136,7 +138,7 @@ export class Offer implements IPurchasableOffer {
     }
 
     public get product(): IProduct {
-        if (!this._products || !this._products.length) return null;
+        if (!this._products?.length) return null;
 
         if (this._products.length === 1) return this._products[0];
 

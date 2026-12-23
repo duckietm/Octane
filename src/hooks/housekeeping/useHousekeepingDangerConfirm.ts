@@ -11,7 +11,7 @@ export const useHousekeepingDangerConfirm = () => {
     const { setDangerRequest } = useHousekeepingStore('setDangerRequest');
 
     return useCallback(
-        (message: string, expected: string, onConfirm: () => void, confirmLabel?: string) =>
+        (message: string, expected: string, onConfirm: () => unknown, confirmLabel?: string) =>
             setDangerRequest({ message, expected, onConfirm, confirmLabel: confirmLabel ?? LocalizeText('housekeeping.confirm.proceed') }),
         [setDangerRequest]
     );

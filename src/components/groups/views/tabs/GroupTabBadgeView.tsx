@@ -20,24 +20,26 @@ interface GroupTabBadgeViewProps {
 const STEP_Y = 110;
 
 export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
-    const { groupData = null, setGroupData = null, setCloseAction = null, skipDefault = null } = props;
+    const { groupData = null, setGroupData = null, setCloseAction = null } = props;
     const [badgeParts, setBadgeParts] = useState<GroupBadgePart[]>(null);
     const { groupCustomize = null } = useGroup('groupCustomize');
     const showAlert = useGroupAlert();
     const isHandheld = useIsHandheld();
 
     const getModifiedBadgeCode = () => {
-        if (!badgeParts || !badgeParts.length) return '';
+        if (!badgeParts?.length) return '';
 
         let badgeCode = '';
 
-        badgeParts.forEach((part) => part.previewCode && (badgeCode += part.previewCode));
+        badgeParts.forEach((part) => {
+            if (part.previewCode) badgeCode += part.previewCode;
+        });
 
         return badgeCode;
     };
 
     const saveBadge = useCallback(() => {
-        if (!groupData || !badgeParts || !badgeParts.length) return false;
+        if (!groupData || !badgeParts?.length) return false;
 
         // A badge needs its base: without one the server would read the first symbol as the base.
         if (!GroupBadgePart.serialize(badgeParts)) {
@@ -73,7 +75,7 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
     }, [groupData, badgeParts, setGroupData, showAlert]);
 
     useEffect(() => {
-        if (groupData.groupBadgeParts && groupData.groupBadgeParts.length) return;
+        if (groupData.groupBadgeParts?.length) return;
 
         if (!groupCustomize?.badgeBases?.length || !groupCustomize?.badgePartColors?.length) return;
 

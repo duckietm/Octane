@@ -14,7 +14,7 @@ const MAX_FILTER = 1000;
 const TARGET_USER = 1;
 
 const clampValue = (value: number) => {
-    if (isNaN(value)) return MIN_FILTER;
+    if (Number.isNaN(Number(value))) return MIN_FILTER;
 
     return Math.max(MIN_FILTER, Math.min(MAX_FILTER, Math.floor(value)));
 };

@@ -27,7 +27,7 @@ export const HousekeepingDangerConfirmView: FC = () => {
         const run = dangerRequest.onConfirm;
 
         close();
-        run();
+        void run();
     };
 
     return (

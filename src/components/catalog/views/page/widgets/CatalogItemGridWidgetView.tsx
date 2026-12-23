@@ -297,7 +297,7 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
                         reveal={revealIndex >= 0 ? { index: revealIndex, nonce: revealNonce } : null}
                         rowGap={isAirStandardDensity ? 0 : 3}
                         onColumnCountChange={isAirStandardDensity ? setAirColumnCount : undefined}
-                        itemRender={(offer, index) => (offer ? renderOfferTile(offer, index) : <></>)}
+                        itemRender={(offer, index) => (offer ? renderOfferTile(offer, index) : null)}
                     />
                     {children}
                 </div>

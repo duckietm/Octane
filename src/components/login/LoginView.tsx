@@ -1,4 +1,4 @@
-import { type FC, useActionState, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useActionState, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
     ClearRememberLogin,
@@ -61,6 +61,7 @@ export interface LoginViewProps {
 }
 
 export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = false }) => {
+    const uid = useId();
     // Opened from a password reset link: the new password is asked for straight away.
     const [mode, setMode] = useState<DialogMode>(() => (getPendingPasswordResetToken() ? 'reset' : 'login'));
     const [username, setUsername] = useState('');
@@ -83,10 +84,10 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
     const submitTimeRef = useRef(0);
     const preloadedLoginImagesRef = useRef<Set<string>>(new Set());
 
-    const configuredLoginImages = useMemo<Record<string, string>>(() => (loginViewConfig?.['images'] as Record<string, string>) ?? {}, [loginViewConfig]);
+    const configuredLoginImages = useMemo<Record<string, string>>(() => (loginViewConfig?.images as Record<string, string>) ?? {}, [loginViewConfig]);
     const loginImages = useMemo<Record<string, string>>(() => ({ ...getDefaultLoginImages(), ...configuredLoginImages }), [configuredLoginImages]);
 
-    const configuredLoginWidgets = useMemo<Record<string, unknown>>(() => (loginViewConfig?.['widgets'] as Record<string, unknown>) ?? {}, [loginViewConfig]);
+    const configuredLoginWidgets = useMemo<Record<string, unknown>>(() => (loginViewConfig?.widgets as Record<string, unknown>) ?? {}, [loginViewConfig]);
 
     const loginWidgetSlots = useMemo(() => {
         return Object.entries(configuredLoginWidgets)
@@ -104,12 +105,12 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
     // getDefaultLoginImages() always sets background.colour; the AIR blue is only for a hotel that blanks it in loginview.images.
     const backgroundColor = loginImages['background.colour'] || '#6eadc8';
     // The flat login_* keys are the older names of loginview.images.
-    const background = interpolate(loginImages['background'] || GetOptionalConfigurationValue<string>('login_background', ''));
-    const sun = interpolate(loginImages['sun'] || GetOptionalConfigurationValue<string>('login_sun', ''));
-    const drape = interpolate(loginImages['drape'] || GetOptionalConfigurationValue<string>('login_drape', ''));
-    const left = interpolate(loginImages['left'] || GetOptionalConfigurationValue<string>('login_left', ''));
+    const background = interpolate(loginImages.background || GetOptionalConfigurationValue<string>('login_background', ''));
+    const sun = interpolate(loginImages.sun || GetOptionalConfigurationValue<string>('login_sun', ''));
+    const drape = interpolate(loginImages.drape || GetOptionalConfigurationValue<string>('login_drape', ''));
+    const left = interpolate(loginImages.left || GetOptionalConfigurationValue<string>('login_left', ''));
     const rightRepeat = interpolate(loginImages['right.repeat'] || GetOptionalConfigurationValue<string>('login_right.repeat', ''));
-    const right = interpolate(loginImages['right'] || GetOptionalConfigurationValue<string>('login_right', ''));
+    const right = interpolate(loginImages.right || GetOptionalConfigurationValue<string>('login_right', ''));
     const widgetImageUrls = useMemo(
         () => loginWidgetSlots.map((slot) => (typeof slot.conf.image === 'string' ? interpolate(slot.conf.image) : '')).filter(Boolean),
         [loginWidgetSlots]
@@ -192,7 +193,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
 
         return () => {
             cancelled = true;
-            timers.forEach((timer) => window.clearTimeout(timer));
+            timers.forEach((timer) => {
+                window.clearTimeout(timer);
+            });
         };
     }, []);
 
@@ -297,7 +300,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
         let payload: Record<string, unknown> = {};
         try {
             payload = await response.json();
-        } catch {}
+        } catch {
+            // A body that is not JSON leaves the payload empty.
+        }
 
         return { ok: response.ok, status: response.status, payload };
     }, []);
@@ -343,7 +348,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
             );
         };
 
-        (async () => {
+        void (async () => {
             try {
                 const response = await fetch(url, { credentials: 'omit', signal: controller.signal });
 
@@ -377,7 +382,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
 
         const controller = new AbortController();
 
-        (async () => {
+        void (async () => {
             try {
                 const response = await fetch(address.url, { credentials: 'omit', signal: controller.signal });
 
@@ -391,7 +396,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                     enabled: payload.turnstile.enabled === true,
                     sitekey: typeof payload.turnstile.sitekey === 'string' ? payload.turnstile.sitekey : ''
                 });
-            } catch {}
+            } catch {
+                // The check is optional: without an answer the configured value stays.
+            }
         })();
 
         return () => controller.abort();
@@ -486,7 +493,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
         [isEntering, turnstileEnabled, loginTurnstileToken, loginUrl, postJson, clearLock, recordFailure, onAuthenticated, resetLoginTurnstile]
     );
 
-    const [, submitLoginAction, isLoginPending] = useActionState<null, FormData>(loginAction, null);
+    const [, submitLoginAction] = useActionState<null, FormData>(loginAction, null);
 
     const checkEmailUrl = GetConfigurationValue<string>('login.check-email.endpoint', '/api/auth/check-email');
     const checkUsernameUrl = GetConfigurationValue<string>('login.check-username.endpoint', '/api/auth/check-username');
@@ -737,7 +744,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                     style={languageWindow.style}
                 >
                     <div className="login-language-header octane-card-header-shell login-drag-handle" title={dragHint} {...languageWindow.handleProps}>
-                        <label className="octane-card-title" htmlFor="login-language-select">
+                        <label className="octane-card-title" htmlFor={`${uid}-login-language-select`}>
                             {localeApplying ? t('nitro.login.language.loading', 'Loading...') : t('nitro.login.language.title', 'Language')}
                         </label>
                     </div>
@@ -745,7 +752,7 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                         <div className="login-language-select-wrap">
                             <img src={selectedLocale.flag} alt="" draggable={false} />
                             <Select
-                                id="login-language-select"
+                                id={`${uid}-login-language-select`}
                                 className="form-select"
                                 value={selectedLocale.code}
                                 disabled={localeApplying}
@@ -774,9 +781,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                         </div>
                         <form className="card-body octane-card-content-shell" action={submitLoginAction} autoComplete="on">
                             <div className="field">
-                                <label htmlFor="login-username">{t('login.username', 'Name of your Habbo')}</label>
+                                <label htmlFor={`${uid}-login-username`}>{t('login.username', 'Name of your Habbo')}</label>
                                 <input
-                                    id="login-username"
+                                    id={`${uid}-login-username`}
                                     name="username"
                                     autoComplete="username"
                                     type="text"
@@ -786,9 +793,9 @@ export const LoginView: FC<LoginViewProps> = ({ onAuthenticated, isEntering = fa
                                 />
                             </div>
                             <div className="field">
-                                <label htmlFor="login-password">{t('generic.password', 'Password')}</label>
+                                <label htmlFor={`${uid}-login-password`}>{t('generic.password', 'Password')}</label>
                                 <input
-                                    id="login-password"
+                                    id={`${uid}-login-password`}
                                     name="password"
                                     autoComplete="current-password"
                                     type="password"

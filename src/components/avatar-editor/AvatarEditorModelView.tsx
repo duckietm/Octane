@@ -59,7 +59,7 @@ export const AvatarEditorModelView: FC<{
         (setType: string) => {
             const selectedPalettes = selectedColorParts?.[setType];
 
-            if (!selectedPalettes || !selectedPalettes.length) selectEditorColor?.(setType, 0, getFirstSelectableColor?.(setType));
+            if (!selectedPalettes?.length) selectEditorColor?.(setType, 0, getFirstSelectableColor?.(setType));
 
             setActiveSetType(setType);
         },

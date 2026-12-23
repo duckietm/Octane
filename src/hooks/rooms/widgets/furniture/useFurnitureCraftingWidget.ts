@@ -151,7 +151,7 @@ const useFurnitureCraftingWidgetState = () => {
             return;
         }
 
-        setRecipes((prevValue) => {
+        setRecipes(() => {
             const newValue: ICraftingRecipe[] = [];
 
             for (const recipe of parser.recipes) {
@@ -160,7 +160,7 @@ const useFurnitureCraftingWidgetState = () => {
 
                 newValue.push({
                     name: recipe.recipeName,
-                    localizedName: LocalizeText('roomItem.name.' + itemId),
+                    localizedName: LocalizeText(`roomItem.name.${itemId}`),
                     iconUrl
                 });
             }
@@ -232,9 +232,9 @@ const useFurnitureCraftingWidgetState = () => {
     });
 
     useEffect(() => {
-        if (!ingredientNames || !ingredientNames.length) return;
+        if (!ingredientNames?.length) return;
 
-        setIngredients((prevValue) => {
+        setIngredients(() => {
             const newValue: ICraftingIngredient[] = [];
 
             for (const name of ingredientNames) {

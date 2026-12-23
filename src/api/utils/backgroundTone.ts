@@ -72,7 +72,7 @@ const imageAverages = new Map<string, Promise<(Rgb & { a: number }) | null>>();
 export const averageImageColor = (url: string): Promise<(Rgb & { a: number }) | null> => {
     const cached = imageAverages.get(url);
 
-    if (cached) return cached;
+    if (cached !== undefined) return cached;
 
     const result = new Promise<(Rgb & { a: number }) | null>((resolve) => {
         const image = new Image();

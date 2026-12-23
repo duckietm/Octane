@@ -21,23 +21,21 @@ export const RoomPromoteMyOwnEventWidgetView: FC<RoomPromoteMyOwnEventWidgetView
 
     return (
         <NativeTextTree>
-            <>
-                <Flex alignItems="center" gap={2} style={{ overflowWrap: 'anywhere' }}>
-                    <Text variant="white">{eventDescription}</Text>
-                </Flex>
-                <Flex className="mt-2" gap={2}>
-                    <Button
-                        classNames={['flex-1', 'bg-[#9dd3ec]!', 'border-[#63a9c9]!', 'hover:bg-[#8ecae6]!', 'hover:border-[#63a9c9]!']}
-                        variant="secondary"
-                        onClick={() => setIsEditingPromote(true)}
-                    >
-                        {LocalizeText('navigator.roominfo.editevent')}
-                    </Button>
-                    <Button classNames={['flex-1']} variant="success" onClick={() => extendPromote()}>
-                        {LocalizeText('roomad.extend.event')}
-                    </Button>
-                </Flex>
-            </>
+            <Flex alignItems="center" gap={2} style={{ overflowWrap: 'anywhere' }}>
+                <Text variant="white">{eventDescription}</Text>
+            </Flex>
+            <Flex className="mt-2" gap={2}>
+                <Button
+                    classNames={['flex-1', 'bg-[#9dd3ec]!', 'border-[#63a9c9]!', 'hover:bg-[#8ecae6]!', 'hover:border-[#63a9c9]!']}
+                    variant="secondary"
+                    onClick={() => setIsEditingPromote(true)}
+                >
+                    {LocalizeText('navigator.roominfo.editevent')}
+                </Button>
+                <Button classNames={['flex-1']} variant="success" onClick={() => extendPromote()}>
+                    {LocalizeText('roomad.extend.event')}
+                </Button>
+            </Flex>
         </NativeTextTree>
     );
 };

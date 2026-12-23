@@ -15,29 +15,20 @@ const processAction = (tag: string) => {
 export const InfoStandWidgetUserTagsView: FC<InfoStandWidgetUserTagsViewProps> = (props) => {
     const { tags = null } = props;
 
-    if (!tags || !tags.length) return null;
+    if (!tags?.length) return null;
 
     return (
         <NativeTextTree>
-            <>
-                <hr className="m-0" />
-                <Flex className="flex-tags">
-                    {tags &&
-                        tags.length > 0 &&
-                        tags.map((tag, index) => (
-                            <Text
-                                component={BaseButton}
-                                type="button"
-                                key={index}
-                                className="text-tags"
-                                variant="white"
-                                onClick={(event) => processAction(tag)}
-                            >
-                                {tag}
-                            </Text>
-                        ))}
-                </Flex>
-            </>
+            <hr className="m-0" />
+            <Flex className="flex-tags">
+                {tags &&
+                    tags.length > 0 &&
+                    tags.map((tag, index) => (
+                        <Text component={BaseButton} type="button" key={index} className="text-tags" variant="white" onClick={() => processAction(tag)}>
+                            {tag}
+                        </Text>
+                    ))}
+            </Flex>
         </NativeTextTree>
     );
 };

@@ -12,7 +12,7 @@ const STEP_DURATION = 50;
 const DEFAULT_DURATION = 500;
 
 const normalizeDuration = (value: number) => {
-    if (isNaN(value)) return DEFAULT_DURATION;
+    if (Number.isNaN(Number(value))) return DEFAULT_DURATION;
 
     return Math.max(MIN_DURATION, Math.min(MAX_DURATION, Math.round(value / STEP_DURATION) * STEP_DURATION));
 };

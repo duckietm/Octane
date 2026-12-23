@@ -398,7 +398,7 @@ export const CatalogAdminOfferEditView: FC = () => {
                                             className={inputClass}
                                             min={1}
                                             value={amount}
-                                            onChange={(e) => setAmount(parseInt(e.target.value) || 1)}
+                                            onChange={(e) => setAmount(parseInt(e.target.value, 10) || 1)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
@@ -406,14 +406,18 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         <NumberInput
                                             className={inputClass}
                                             value={orderNumber}
-                                            onChange={(e) => setOrderNumber(parseInt(e.target.value) || 0)}
+                                            onChange={(e) => setOrderNumber(parseInt(e.target.value, 10) || 0)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.offer.id', 'Offer ID')}
                                         </label>
-                                        <NumberInput className={inputClass} value={offerId} onChange={(e) => setOfferIdGroup(parseInt(e.target.value) || -1)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            value={offerId}
+                                            onChange={(e) => setOfferIdGroup(parseInt(e.target.value, 10) || -1)}
+                                        />
                                     </div>
                                 </div>
                             </section>
@@ -427,7 +431,7 @@ export const CatalogAdminOfferEditView: FC = () => {
                                             className={inputClass}
                                             min={0}
                                             value={costCredits}
-                                            onChange={(e) => setCostCredits(parseInt(e.target.value) || 0)}
+                                            onChange={(e) => setCostCredits(parseInt(e.target.value, 10) || 0)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
@@ -436,12 +440,12 @@ export const CatalogAdminOfferEditView: FC = () => {
                                             className={inputClass}
                                             min={0}
                                             value={costPoints}
-                                            onChange={(e) => setCostPoints(parseInt(e.target.value) || 0)}
+                                            onChange={(e) => setCostPoints(parseInt(e.target.value, 10) || 0)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
                                         <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.points.type')}</label>
-                                        <Select className={inputClass} value={pointsType} onChange={(e) => setPointsType(parseInt(e.target.value))}>
+                                        <Select className={inputClass} value={pointsType} onChange={(e) => setPointsType(parseInt(e.target.value, 10))}>
                                             {currencyTypes.map((type) => (
                                                 <option key={type} value={type}>
                                                     {localizeWithFallback(`purse.seasonal.currency.${type}`, `Currency ${type}`)} ({type})
@@ -470,7 +474,7 @@ export const CatalogAdminOfferEditView: FC = () => {
                                             className={inputClass}
                                             min={0}
                                             value={limitedStack}
-                                            onChange={(e) => setLimitedStack(parseInt(e.target.value) || 0)}
+                                            onChange={(e) => setLimitedStack(parseInt(e.target.value, 10) || 0)}
                                         />
                                         {smartSave.fieldErrors.limitedStack && (
                                             <span className="octane-catalog-admin-field-error">{smartSave.fieldErrors.limitedStack}</span>
@@ -498,15 +502,16 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.offer.song.id', 'Song ID')}
                                         </label>
-                                        <NumberInput className={inputClass} min={0} value={songId} onChange={(e) => setSongId(parseInt(e.target.value) || 0)} />
+                                        <NumberInput
+                                            className={inputClass}
+                                            min={0}
+                                            value={songId}
+                                            onChange={(e) => setSongId(parseInt(e.target.value, 10) || 0)}
+                                        />
                                     </div>
                                 </div>
                                 <label className="octane-catalog-admin-form-toggle">
-                                    <Checkbox
-                                        checked={haveOffer === '1'}
-                                        id="haveOffer"
-                                        onCheckedChange={(nextChecked) => setHaveOffer(nextChecked ? '1' : '0')}
-                                    />
+                                    <Checkbox checked={haveOffer === '1'} onCheckedChange={(nextChecked) => setHaveOffer(nextChecked ? '1' : '0')} />
                                     <span>{LocalizeText('catalog.admin.offer.have.offer')}</span>
                                 </label>
                             </section>

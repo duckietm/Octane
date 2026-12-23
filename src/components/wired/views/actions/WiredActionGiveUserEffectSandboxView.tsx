@@ -13,7 +13,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
  * Official wf_act_give_user_effect_sandbox (84, AIR GiveUserEffectSandbox): any effect id 0..int max, 0 removes the
  * WIRED effect. intParams `[effectId]`; the server refuses ids on its blocked list.
  */
-export const WiredActionGiveUserEffectSandboxView: FC<{}> = () => {
+export const WiredActionGiveUserEffectSandboxView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

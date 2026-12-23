@@ -46,7 +46,11 @@ vi.mock('../../common', () => {
     );
 
     return {
-        Button: ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => <button onClick={onClick}>{children}</button>,
+        Button: ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => (
+            <button type="button" onClick={onClick}>
+                {children}
+            </button>
+        ),
         Column: Box,
         Flex: Box,
         OctaneCardContentView: Box,
@@ -67,7 +71,9 @@ const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => 
 const open = async () => {
     render(<BadgeCreatorView />);
     await act(async () => {
-        mocks.trackers.forEach((tracker) => tracker.linkReceived('badge-creator/show'));
+        mocks.trackers.forEach((tracker) => {
+            tracker.linkReceived('badge-creator/show');
+        });
         await Promise.resolve();
     });
 };

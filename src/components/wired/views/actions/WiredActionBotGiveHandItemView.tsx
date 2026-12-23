@@ -93,7 +93,6 @@ export const WiredActionBotGiveHandItemView: FC = () => {
                     <label className="flex items-center gap-1 cursor-pointer">
                         <Checkbox
                             checked={useBotName}
-                            id="botGiveHandItemUseNamedBot"
                             onCheckedChange={(nextChecked) => {
                                 setUseBotName(nextChecked);
                                 // Ours: the named bot is bot source 100.

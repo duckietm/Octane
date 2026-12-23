@@ -337,7 +337,7 @@ export class WiredSelectionVisualizer {
         let changed = false;
 
         for (const sprite of visualization.sprites) {
-            if (!sprite.filters || !sprite.filters.includes(filter)) continue;
+            if (!sprite.filters?.includes(filter)) continue;
 
             sprite.filters = sprite.filters.filter((current) => current !== filter);
             changed = true;

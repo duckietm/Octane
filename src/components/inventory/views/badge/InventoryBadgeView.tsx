@@ -59,7 +59,7 @@ const ActiveBadgeSlot: FC<{
                     setIsDragOver(false);
                     const droppedBadgeCode = event.dataTransfer.getData('badgeCode');
                     const sourceSlotStr = event.dataTransfer.getData('activeSlot');
-                    const sourceSlot = sourceSlotStr !== '' ? parseInt(sourceSlotStr) : undefined;
+                    const sourceSlot = sourceSlotStr !== '' ? parseInt(sourceSlotStr, 10) : undefined;
                     if (droppedBadgeCode) onDropBadge(droppedBadgeCode, slotIndex, sourceSlot);
                 }}
                 onMouseDown={() => badgeCode && onSelectBadge(badgeCode)}
@@ -123,9 +123,11 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
     }, []);
 
     useEffect(() => {
-        refreshOwnCustomBadges();
-        ensureCustomBadgeTexts();
-        ensureBadgeLeaderboardLoaded().catch(() => {});
+        void refreshOwnCustomBadges();
+        void ensureCustomBadgeTexts();
+        ensureBadgeLeaderboardLoaded().catch(() => {
+            // Best effort: without the leaderboard the rank is simply not shown.
+        });
     }, [refreshOwnCustomBadges]);
 
     useEffect(() => {
@@ -136,7 +138,9 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         setRarityStat(getCachedBadgeRarityStat(selectedBadgeCode));
         ensureBadgeLeaderboardLoaded()
             .then(() => setRarityStat(getCachedBadgeRarityStat(selectedBadgeCode)))
-            .catch(() => {});
+            .catch(() => {
+                // Best effort: without the leaderboard the rank is simply not shown.
+            });
     }, [selectedBadgeCode]);
 
     const baseCodes = filteredBadgeCodes !== null ? filteredBadgeCodes : badgeCodes;
@@ -164,7 +168,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                 try {
                     await deleteCustomBadge(target);
                     await refreshOwnCustomBadges();
-                    refreshCustomBadgeTexts();
+                    void refreshCustomBadgeTexts();
                 } catch {
                     /* server surfaces errors */
                 }

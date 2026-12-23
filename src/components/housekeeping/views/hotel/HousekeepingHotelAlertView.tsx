@@ -43,7 +43,7 @@ export const HousekeepingHotelAlertView: FC = () => {
             return;
         }
 
-        dispatch();
+        void dispatch();
     };
 
     return (

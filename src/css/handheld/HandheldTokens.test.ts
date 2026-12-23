@@ -49,7 +49,6 @@ const SHEETS = [
     'HandheldRoomTools.css',
     'HandheldStaffTools.css',
     'HandheldAbout.css',
-    'HandheldSnowWar.css',
     'HandheldWiredUI.css'
 ];
 
@@ -93,7 +92,6 @@ const PHONE_ONLY = [
     'HandheldRoomTools.css',
     'HandheldStaffTools.css',
     'HandheldAbout.css',
-    'HandheldSnowWar.css',
     'HandheldWiredUI.css'
 ];
 

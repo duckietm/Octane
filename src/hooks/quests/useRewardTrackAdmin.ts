@@ -78,6 +78,13 @@ type QueuedComposer = Parameters<typeof SendMessageComposer>[0];
 const WRITE_TIMEOUT_MS = 4000;
 
 /**
+ * The server drops (without an answer) a packet of the same kind that comes within 500 ms of the last one
+ * (RewardTrackAdminEvent.getRatelimit, counted per packet handler). A save answered quickly and followed by
+ * another of the same kind, as a reorder or a duplicate sends, was lost that way; the queue waits this long.
+ */
+export const REWARD_TRACK_ADMIN_SAME_KIND_GAP_MS = 550;
+
+/**
  * The staff editor's side of the reward track: every stored track (disabled ones included), the
  * choices the server offers, and the writes. Each successful write makes the server reload the
  * tracks for everyone and send this list again. Writes go one at a time: the server takes at most
@@ -94,6 +101,7 @@ export const useRewardTrackAdmin = () => {
     const queue = useRef<QueuedComposer[]>([]);
     const inFlight = useRef(false);
     const timeout = useRef<ReturnType<typeof setTimeout>>(null);
+    const lastSentAt = useRef(new Map<unknown, number>());
 
     const sendNext = useCallback(() => {
         if (timeout.current) clearTimeout(timeout.current);
@@ -109,8 +117,23 @@ export const useRewardTrackAdmin = () => {
 
         inFlight.current = true;
         setPending(true);
-        SendMessageComposer(next);
-        timeout.current = setTimeout(() => sendNext(), WRITE_TIMEOUT_MS);
+
+        const kind = next.constructor;
+        const wait = (lastSentAt.current.get(kind) ?? -Infinity) + REWARD_TRACK_ADMIN_SAME_KIND_GAP_MS - Date.now();
+
+        const send = () => {
+            lastSentAt.current.set(kind, Date.now());
+            SendMessageComposer(next);
+            timeout.current = setTimeout(() => sendNext(), WRITE_TIMEOUT_MS);
+        };
+
+        if (wait > 0) {
+            timeout.current = setTimeout(send, wait);
+
+            return;
+        }
+
+        send();
     }, []);
 
     const write = useCallback(

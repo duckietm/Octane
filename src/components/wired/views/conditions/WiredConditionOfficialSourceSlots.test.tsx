@@ -16,7 +16,7 @@ let trigger: {
 
 vi.mock('../../../../api', () => ({
     LocalizeText: (key: string) => key,
-    localizeWithFallback: (key: string, fallback: string) => fallback,
+    localizeWithFallback: (_key: string, fallback: string) => fallback,
     WiredFurniType: { STUFF_SELECTION_OPTION_NONE: 0, STUFF_SELECTION_OPTION_BY_ID: 1 }
 }));
 

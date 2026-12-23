@@ -241,7 +241,7 @@ let inflight: Promise<ProfileCustomizationData> | null = null;
 /** The lists the profile customiser offers, read from the same infostand_backgrounds.json as the infostand picker. */
 export const loadProfileCustomizationData = (): Promise<ProfileCustomizationData> => {
     if (cachedData) return Promise.resolve(cachedData);
-    if (inflight) return inflight;
+    if (inflight !== null) return inflight;
 
     inflight = fetch(configFileUrl('infostand_backgrounds.json'), { credentials: 'omit' })
         .then((response) => (response.ok ? response.json() : null))

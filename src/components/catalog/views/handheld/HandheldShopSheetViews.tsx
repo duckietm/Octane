@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react';
+import { type FC, type ReactNode, useId } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { NumberInput } from '../../../../common/NumberInput';
 import { HandheldShopButton, HandheldShopPrice, type HandheldShopPricePart, HandheldShopSection, HandheldShopSheet } from './HandheldShopDialogParts';
@@ -37,6 +37,7 @@ export interface HandheldMarketplacePostOfferViewProps {
  * Cancel / Post offer at the bottom. The price check and the confirmation are the desktop's.
  */
 export const HandheldMarketplacePostOfferView: FC<HandheldMarketplacePostOfferViewProps> = (props) => {
+    const uid = useId();
     const {
         title,
         picture,
@@ -93,13 +94,13 @@ export const HandheldMarketplacePostOfferView: FC<HandheldMarketplacePostOfferVi
                 </div>
             </HandheldShopSection>
             <HandheldShopSection className="octane-handheld-shop-market__fields">
-                <label className="octane-handheld-shop-sheet__label" htmlFor="handheld-marketplace-price">
+                <label className="octane-handheld-shop-sheet__label" htmlFor={`${uid}-handheld-marketplace-price`}>
                     {price.label}
                 </label>
                 <input
                     autoComplete="off"
                     className={`octane-handheld-shop-sheet__field${price.value && !price.valid ? ' is-invalid' : ''}`}
-                    id="handheld-marketplace-price"
+                    id={`${uid}-handheld-marketplace-price`}
                     inputMode="numeric"
                     type="text"
                     value={price.value}
@@ -107,7 +108,7 @@ export const HandheldMarketplacePostOfferView: FC<HandheldMarketplacePostOfferVi
                 />
                 {amount && (
                     <>
-                        <label className="octane-handheld-shop-sheet__label" htmlFor="handheld-marketplace-amount">
+                        <label className="octane-handheld-shop-sheet__label" htmlFor={`${uid}-handheld-marketplace-amount`}>
                             {amount.label}
                         </label>
                         <div className="octane-handheld-shop-sheet__stepper">
@@ -122,7 +123,7 @@ export const HandheldMarketplacePostOfferView: FC<HandheldMarketplacePostOfferVi
                             <input
                                 autoComplete="off"
                                 className="octane-handheld-shop-sheet__field is-amount"
-                                id="handheld-marketplace-amount"
+                                id={`${uid}-handheld-marketplace-amount`}
                                 inputMode="numeric"
                                 type="text"
                                 value={amount.value}
@@ -295,7 +296,7 @@ export const HandheldOfferWindowView: FC<HandheldOfferWindowViewProps> = (props)
                                     max={quantity.max}
                                     min={1}
                                     value={quantity.value}
-                                    onChange={(event) => quantity.onChange(parseInt(event.target.value))}
+                                    onChange={(event) => quantity.onChange(parseInt(event.target.value, 10))}
                                 />
                                 <HandheldShopButton
                                     aria-label={localizeWithFallback('octane.handheld.shop_dialogs.more', 'More')}

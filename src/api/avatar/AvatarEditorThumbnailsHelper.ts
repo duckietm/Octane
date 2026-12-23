@@ -88,7 +88,7 @@ export class AvatarEditorThumbnailsHelper {
 
         if (!entry) return null;
 
-        this.THUMBNAIL_CACHE.set(key, entry);
+        AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.set(key, entry);
 
         return entry.url;
     }
@@ -103,7 +103,7 @@ export class AvatarEditorThumbnailsHelper {
         let key = `${setType}-${part.partSet.id}${framing === 'drawing' ? '-t' : ''}`;
 
         if (partColors?.length) {
-            key += '-' + partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',');
+            key += `-${partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',')}`;
         }
 
         if (isDisabled) key += '-d';
@@ -112,7 +112,7 @@ export class AvatarEditorThumbnailsHelper {
     }
 
     public static clearCache(): void {
-        this.THUMBNAIL_CACHE.clear();
+        AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.clear();
     }
 
     public static async build(
@@ -124,21 +124,21 @@ export class AvatarEditorThumbnailsHelper {
         /** 'box': centred in the grid's square cell; 'drawing': cropped to the drawing, for slots that scale it to fit. */
         framing: 'box' | 'drawing' = 'box'
     ): Promise<string> {
-        if (!setType || !setType.length || !part || !part.partSet || !part.partSet.parts || !part.partSet.parts.length) return null;
+        if (!setType?.length || !part?.partSet?.parts?.length) return null;
 
-        const thumbnailKey = this.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
-        const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);
+        const thumbnailKey = AvatarEditorThumbnailsHelper.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
+        const cached = AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
 
-        const pending = this.PENDING_THUMBNAILS.get(thumbnailKey);
+        const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
 
-        if (pending) return pending;
+        if (pending !== undefined) return pending;
 
         const buildContainer = (part: IAvatarEditorCategoryPartItem, useColors: boolean, partColors: IPartColor[], isDisabled: boolean = false) => {
             const container = new OctaneContainer();
             const sourceParts = part.partSet.parts;
-            const parts = sourceParts.concat().sort(this.sortByDrawOrder);
+            const parts = sourceParts.concat().sort(AvatarEditorThumbnailsHelper.sortByDrawOrder);
             let renderedCount = 0;
             let directionIndex = -1;
 
@@ -186,7 +186,7 @@ export class AvatarEditorThumbnailsHelper {
 
                 sprite.position.set(dest.x, dest.y);
 
-                if (useColors && figurePart.colorLayerIndex > 0 && partColors && partColors.length) {
+                if (useColors && figurePart.colorLayerIndex > 0 && partColors?.length) {
                     const color = partColors[figurePart.colorLayerIndex - 1];
 
                     if (color) sprite.tint = color.rgb;
@@ -204,20 +204,25 @@ export class AvatarEditorThumbnailsHelper {
         const promise = new Promise<string>((resolve) => {
             let completed = false;
 
-            const resetFigure = async (figure: string) => {
+            const resetFigure = async (_figure: string) => {
                 if (completed) return;
 
-                const { container, renderedCount } = buildContainer(part, useColors, partColors, isDisabled);
-
-                if (renderedCount === 0) {
-                    completed = true;
-                    container.destroy({ children: true });
-                    resolve(null);
-
-                    return;
-                }
+                // Building the container reads assets and textures: a throw there has to settle the promise too,
+                // or the key stays pending and every later request for this thumbnail waits on it.
+                let container: OctaneContainer | null = null;
 
                 try {
+                    const built = buildContainer(part, useColors, partColors, isDisabled);
+
+                    container = built.container;
+
+                    if (built.renderedCount === 0) {
+                        completed = true;
+                        resolve(null);
+
+                        return;
+                    }
+
                     const rendered = TextureUtils.generateCanvas({ target: container, resolution: 1 }) as HTMLCanvasElement;
                     const imageUrl = rendered
                         ? await AvatarEditorThumbnailsHelper.cacheCanvas(
@@ -239,7 +244,7 @@ export class AvatarEditorThumbnailsHelper {
                         resolve(null);
                     }
                 } finally {
-                    container.destroy({ children: true });
+                    container?.destroy({ children: true });
                 }
             };
 
@@ -252,29 +257,30 @@ export class AvatarEditorThumbnailsHelper {
                     disposed: false
                 });
             } else {
-                resetFigure(null);
+                void resetFigure(null);
             }
         });
 
-        this.PENDING_THUMBNAILS.set(thumbnailKey, promise);
+        AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);
         void promise.finally(() => {
-            if (this.PENDING_THUMBNAILS.get(thumbnailKey) === promise) this.PENDING_THUMBNAILS.delete(thumbnailKey);
+            if (AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey) === promise)
+                AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.delete(thumbnailKey);
         });
 
         return promise;
     }
 
     public static async buildForFace(figureString: string, isDisabled: boolean = false): Promise<string> {
-        if (!figureString || !figureString.length) return null;
+        if (!figureString?.length) return null;
 
         const thumbnailKey = `face:${figureString}${isDisabled ? '-d' : ''}`;
-        const cached = this.THUMBNAIL_CACHE.get(thumbnailKey);
+        const cached = AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
 
-        const pending = this.PENDING_THUMBNAILS.get(thumbnailKey);
+        const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
 
-        if (pending) return pending;
+        if (pending !== undefined) return pending;
 
         const promise = new Promise<string>((resolve) => {
             let completed = false;
@@ -325,12 +331,13 @@ export class AvatarEditorThumbnailsHelper {
                 }
             };
 
-            resetFigure(figureString);
+            void resetFigure(figureString);
         });
 
-        this.PENDING_THUMBNAILS.set(thumbnailKey, promise);
+        AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);
         void promise.finally(() => {
-            if (this.PENDING_THUMBNAILS.get(thumbnailKey) === promise) this.PENDING_THUMBNAILS.delete(thumbnailKey);
+            if (AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey) === promise)
+                AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.delete(thumbnailKey);
         });
 
         return promise;

@@ -1,4 +1,4 @@
-import { GetRoomEngine, GetSessionDataManager, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
+import { GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
 import { GetRoomSession, IsAnyRoomController, IsOwnerOfFurniture } from '../../../../api';
 import { clampStickieText } from '../../../../api/room/stickieText';

@@ -150,12 +150,10 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
         if (status === 'error' && mentions.length === 0) {
             return (
                 <NativeTextTree>
-                    <>
-                        <span className="mentions-empty-text">{localizeWithFallback('mentions.window.error', 'The mentions could not be loaded.')}</span>
-                        <BaseButton type="button" className="mentions-filter is-active" onClick={requestMentions}>
-                            {localizeWithFallback('mentions.window.retry', 'Try again')}
-                        </BaseButton>
-                    </>
+                    <span className="mentions-empty-text">{localizeWithFallback('mentions.window.error', 'The mentions could not be loaded.')}</span>
+                    <BaseButton type="button" className="mentions-filter is-active" onClick={requestMentions}>
+                        {localizeWithFallback('mentions.window.retry', 'Try again')}
+                    </BaseButton>
                 </NativeTextTree>
             );
         }
@@ -163,12 +161,10 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
         if (mentions.length > 0 && isFiltering) {
             return (
                 <NativeTextTree>
-                    <>
-                        <span className="mentions-empty-text">{localizeWithFallback('mentions.window.noresults', 'No mention matches.')}</span>
-                        <BaseButton type="button" className="mentions-filter is-active" onClick={clearFilters}>
-                            {localizeWithFallback('mentions.filter.clear', 'Clear the filters')}
-                        </BaseButton>
-                    </>
+                    <span className="mentions-empty-text">{localizeWithFallback('mentions.window.noresults', 'No mention matches.')}</span>
+                    <BaseButton type="button" className="mentions-filter is-active" onClick={clearFilters}>
+                        {localizeWithFallback('mentions.filter.clear', 'Clear the filters')}
+                    </BaseButton>
                 </NativeTextTree>
             );
         }

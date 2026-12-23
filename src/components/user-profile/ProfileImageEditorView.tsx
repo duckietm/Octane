@@ -87,7 +87,7 @@ export const ProfileImageEditorView: FC<ProfileImageEditorViewProps> = ({
     const frameRatio = () => {
         const bounds = canvas.current?.getBoundingClientRect();
 
-        return bounds && bounds.width ? frame.width / bounds.width : 1;
+        return bounds?.width ? frame.width / bounds.width : 1;
     };
 
     const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => {

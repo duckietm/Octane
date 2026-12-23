@@ -55,7 +55,7 @@ export const WiredConditionActorIsWearingEffectView: FC<WiredConditionActorIsWea
                             title={LocalizeText('wiredfurni.tooltip.effectid')}
                             type="number"
                             value={effect}
-                            onChange={(event) => setEffect(clampEffectId(parseInt(event.target.value)))}
+                            onChange={(event) => setEffect(clampEffectId(parseInt(event.target.value, 10)))}
                         />
                     </div>
                 )}

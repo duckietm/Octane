@@ -58,7 +58,7 @@ export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
         const roomObject = GetOwnRoomObject();
         const copiedHandItem = roomObject?.model?.getValue<number>(RoomObjectVariable.FIGURE_CARRY_OBJECT) || 0;
 
-        onChange && onChange(copiedHandItem);
+        onChange?.(copiedHandItem);
     };
 
     // Official: the dropdown and the capture button stacked in the hand item section.
@@ -70,7 +70,7 @@ export const WiredHandItemField: FC<WiredHandItemFieldProps> = (props) => {
                     className="form-select form-select-sm w-full"
                     title={LocalizeText(tooltipKey)}
                     value={Math.max(0, handItemId)}
-                    onChange={(event) => onChange(parseInt(event.target.value))}
+                    onChange={(event) => onChange(parseInt(event.target.value, 10))}
                 >
                     {options.map((value) => (
                         <option key={value} value={value}>

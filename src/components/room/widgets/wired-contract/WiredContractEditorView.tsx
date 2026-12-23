@@ -214,8 +214,8 @@ export const ContractRuleView: FC<ContractRuleViewProps> = ({ title, rule, onEdi
                     <BaseButton
                         type="button"
                         className="wired-contract__remove-node"
-                        aria-label={LocalizeText('wiredcontracts.edit_element.title') + ' x'}
-                        onClick={() => onChange({ nodes: rule.nodes.filter((unused, position) => position !== index) })}
+                        aria-label={`${LocalizeText('wiredcontracts.edit_element.title')} x`}
+                        onClick={() => onChange({ nodes: rule.nodes.filter((_, position) => position !== index) })}
                     >
                         <CloseIcon />
                     </BaseButton>
@@ -287,7 +287,7 @@ export const WiredContractEditorView: FC<WiredContractEditorViewProps> = ({ cont
                     rule={rule}
                     onEdit={(node) => setEditing({ side: 'give', rule: index, node })}
                     onChange={(next) => setRule('give', index, next)}
-                    onRemove={index > 0 ? () => setGive(give.filter((unused, position) => position !== index)) : undefined}
+                    onRemove={index > 0 ? () => setGive(give.filter((_, position) => position !== index)) : undefined}
                 />
             ))}
             <BaseButton

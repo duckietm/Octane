@@ -80,7 +80,7 @@ export const readNewFeatureConfig = (key: string, property: NewFeaturePropertyRe
  * is visible.
  */
 export const getNewFeatureConditionState = (condition: string, tracks: ReadonlyArray<NewFeatureRewardTrackLookup> | null): NewFeatureConditionState => {
-    if (!condition || !condition.length) return NewFeatureConditionState.VISIBLE;
+    if (!condition?.length) return NewFeatureConditionState.VISIBLE;
 
     const parts = condition.split(':');
 

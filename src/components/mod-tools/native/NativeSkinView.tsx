@@ -1,3 +1,4 @@
+import { OctaneLogger } from '@octane/renderer';
 import { type CSSProperties, type FC, useEffect, useRef } from 'react';
 import { type NativeSkin, type NativeSkinRect, planNativeSkin } from './NativeSkin';
 
@@ -11,7 +12,11 @@ const loadImage = (url: string): Promise<HTMLImageElement> => {
             const element = new Image();
 
             element.onload = () => resolve(element);
-            element.onerror = reject;
+            // A failed load is not kept: the next mount asks for the atlas again.
+            element.onerror = () => {
+                images.delete(url);
+                reject(new Error(`skin atlas failed to load: ${url}`));
+            };
             element.src = url;
         });
         images.set(url, image);
@@ -76,65 +81,67 @@ export const NativeSkinView: FC<NativeSkinViewProps> = ({ skin, layout, state = 
     useEffect(() => {
         let disposed = false;
 
-        loadImage(atlas).then((image) => {
-            const canvas = canvasRef.current;
+        loadImage(atlas)
+            .then((image) => {
+                const canvas = canvasRef.current;
 
-            if (disposed || !canvas) return;
+                if (disposed || !canvas) return;
 
-            const context = canvas.getContext('2d');
-            const plan = planNativeSkin(skin, layout, state, width, height);
-            const useColor = color !== undefined && color !== null && (color & 0xffffff) < 0xffffff;
+                const context = canvas.getContext('2d');
+                const plan = planNativeSkin(skin, layout, state, width, height);
+                const useColor = color !== undefined && color !== null && (color & 0xffffff) < 0xffffff;
 
-            context.clearRect(0, 0, width, height);
+                context.clearRect(0, 0, width, height);
 
-            if (fill !== undefined) {
-                context.fillStyle = `#${(fill & 0xffffff).toString(16).padStart(6, '0')}`;
-                context.fillRect(0, 0, width, height);
-            }
-            context.imageSmoothingEnabled = false;
-
-            for (const draw of plan.draws) {
-                const { source, destination } = draw;
-                const surface: CanvasImageSource = useColor && draw.colorize ? tint(image, atlas, source, color) : image;
-                const sx = useColor && draw.colorize ? 0 : source.x;
-                const sy = useColor && draw.colorize ? 0 : source.y;
-                const x = Math.floor(destination.x);
-                const y = Math.floor(destination.y);
-
-                if (draw.mode === 'copy') {
-                    context.drawImage(surface, sx, sy, source.width, source.height, x, y, source.width, source.height);
-                } else if (draw.mode === 'tile') {
-                    const w = Math.floor(destination.width);
-                    const h = Math.floor(destination.height);
-
-                    for (let ty = 0; ty < h; ty += source.height)
-                        for (let tx = 0; tx < w; tx += source.width)
-                            context.drawImage(
-                                surface,
-                                sx,
-                                sy,
-                                Math.min(source.width, w - tx),
-                                Math.min(source.height, h - ty),
-                                x + tx,
-                                y + ty,
-                                Math.min(source.width, w - tx),
-                                Math.min(source.height, h - ty)
-                            );
-                } else {
-                    context.drawImage(
-                        surface,
-                        sx,
-                        sy,
-                        source.width,
-                        source.height,
-                        x,
-                        y,
-                        Math.max(1, Math.floor(destination.width)),
-                        Math.max(1, Math.floor(destination.height))
-                    );
+                if (fill !== undefined) {
+                    context.fillStyle = `#${(fill & 0xffffff).toString(16).padStart(6, '0')}`;
+                    context.fillRect(0, 0, width, height);
                 }
-            }
-        });
+                context.imageSmoothingEnabled = false;
+
+                for (const draw of plan.draws) {
+                    const { source, destination } = draw;
+                    const surface: CanvasImageSource = useColor && draw.colorize ? tint(image, atlas, source, color) : image;
+                    const sx = useColor && draw.colorize ? 0 : source.x;
+                    const sy = useColor && draw.colorize ? 0 : source.y;
+                    const x = Math.floor(destination.x);
+                    const y = Math.floor(destination.y);
+
+                    if (draw.mode === 'copy') {
+                        context.drawImage(surface, sx, sy, source.width, source.height, x, y, source.width, source.height);
+                    } else if (draw.mode === 'tile') {
+                        const w = Math.floor(destination.width);
+                        const h = Math.floor(destination.height);
+
+                        for (let ty = 0; ty < h; ty += source.height)
+                            for (let tx = 0; tx < w; tx += source.width)
+                                context.drawImage(
+                                    surface,
+                                    sx,
+                                    sy,
+                                    Math.min(source.width, w - tx),
+                                    Math.min(source.height, h - ty),
+                                    x + tx,
+                                    y + ty,
+                                    Math.min(source.width, w - tx),
+                                    Math.min(source.height, h - ty)
+                                );
+                    } else {
+                        context.drawImage(
+                            surface,
+                            sx,
+                            sy,
+                            source.width,
+                            source.height,
+                            x,
+                            y,
+                            Math.max(1, Math.floor(destination.width)),
+                            Math.max(1, Math.floor(destination.height))
+                        );
+                    }
+                }
+            })
+            .catch((error) => OctaneLogger.error('Native skin not drawn', error));
 
         return () => {
             disposed = true;

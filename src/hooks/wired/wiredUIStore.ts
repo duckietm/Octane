@@ -153,7 +153,7 @@ export const useWiredUIStore = createOctaneStore<WiredUIState & WiredUIActions>(
         set((state) => {
             const window = state.windows[furniId];
 
-            if (!window || !window.visible) return state;
+            if (!window?.visible) return state;
 
             return { windows: withWindow(state.windows, furniId, { ...window, visible: false, pendingRequestId: 0 }) };
         }),
@@ -166,7 +166,7 @@ export const useWiredUIStore = createOctaneStore<WiredUIState & WiredUIActions>(
         const state = get();
         const window = state.windows[furniId];
 
-        if (!window || !window.visible) return null;
+        if (!window?.visible) return null;
 
         const keyboard = window.data.type === WIRED_UI_TYPE.KEYBOARD;
 

@@ -68,7 +68,7 @@ export const WiredActionBotChangeFigureView: FC = () => {
                 <Text bold>{LocalizeText('wiredfurni.params.capture.figure')}</Text>
                 <div className="flex items-center justify-center">
                     {figure && <LayoutAvatarImageView direction={4} figure={figure} />}
-                    <Button onClick={(event) => setFigure(GetSessionDataManager().figure)}>{LocalizeText('wiredfurni.params.capture.figure')}</Button>
+                    <Button onClick={() => setFigure(GetSessionDataManager().figure)}>{LocalizeText('wiredfurni.params.capture.figure')}</Button>
                 </div>
             </WiredActionBaseView>
         </NativeTextTree>

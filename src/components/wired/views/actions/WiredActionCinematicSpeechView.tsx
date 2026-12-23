@@ -70,7 +70,7 @@ export const writeWiredCinematicSpeechSources = (sources: IWiredCinematicSpeechS
  * right side, completion reasons]`; variableIds `[user variable, operand variable]`; merged [furni 0, user 1] the
  * speakers, [furni 1, user 2] the operand's holder; user slot 0 the viewers.
  */
-export const WiredActionCinematicSpeechView: FC<{}> = () => {
+export const WiredActionCinematicSpeechView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

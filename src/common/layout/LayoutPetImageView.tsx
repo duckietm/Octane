@@ -40,7 +40,7 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
     const getStyle = useMemo(() => {
         let newStyle: CSSProperties = {};
 
-        if (petUrl && petUrl.length) newStyle.backgroundImage = `url(${petUrl})`;
+        if (petUrl?.length) newStyle.backgroundImage = `url(${petUrl})`;
 
         if (scale !== 1) {
             newStyle.transform = `scale(${scale})`;
@@ -66,7 +66,7 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
         let petCustomParts: IPetCustomPart[] = customParts;
         let petHeadOnly = headOnly;
 
-        if (figure && figure.length) {
+        if (figure?.length) {
             const petFigureData = new PetFigureData(figure);
 
             petTypeId = petFigureData.typeId;
@@ -119,7 +119,7 @@ export const LayoutPetImageView: FC<LayoutPetImageViewProps> = (props) => {
         );
 
         if (imageResult) {
-            (async () => {
+            void (async () => {
                 const image = await imageResult.getImage();
 
                 if (image && isCurrentRequest()) {

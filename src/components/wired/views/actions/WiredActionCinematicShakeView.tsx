@@ -8,7 +8,7 @@ import { WiredActionBaseView } from './WiredActionBaseView';
 import { CinematicNumberField, CinematicViewersSelector, cinematicNumberText, cinematicText } from './WiredCinematicParts';
 
 /** Official wf_act_cine_camera_shake (71, AIR `?_-l2h?`): intParams `[duration ms, strength px]`; user slot 0 the viewers. */
-export const WiredActionCinematicShakeView: FC<{}> = () => {
+export const WiredActionCinematicShakeView: FC = () => {
     const {
         trigger = null,
         setIntParams = null,

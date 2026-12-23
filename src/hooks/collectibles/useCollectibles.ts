@@ -125,7 +125,7 @@ const useCollectiblesStore = () => {
     }, [isVisible]);
     const { simpleAlert = null, showSingleBubble = null, showConfirm = null } = useNotificationActions();
 
-    const activeWallet = wallets && wallets.length ? wallets[0] : null;
+    const activeWallet = wallets?.length ? wallets[0] : null;
 
     const notify = useCallback((message: string) => showSingleBubble?.(message, NotificationBubbleType.INFO, curatorStampLarge), [showSingleBubble]);
 

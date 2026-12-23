@@ -24,12 +24,16 @@ const getDeployBaseUrl = (): string => {
     try {
         const loaderBase = (window as any).__octaneLoaderBase;
         if (typeof loaderBase === 'string' && loaderBase.length) return new URL('..', loaderBase).toString();
-    } catch {}
+    } catch {
+        // No usable loader base: the next source is tried.
+    }
 
     try {
         const moduleUrl = (import.meta as any).url;
         if (typeof moduleUrl === 'string' && moduleUrl.length) return new URL('..', new URL('.', moduleUrl)).toString();
-    } catch {}
+    } catch {
+        // No usable module URL: the next source is tried.
+    }
 
     try {
         const base = (import.meta as any).env?.BASE_URL;
@@ -37,7 +41,9 @@ const getDeployBaseUrl = (): string => {
             const trimmed = base.replace(/^\/+/, '').replace(/\/+$/, '');
             return trimmed ? `${window.location.origin}/${trimmed}/` : `${window.location.origin}/`;
         }
-    } catch {}
+    } catch {
+        // No usable base: the code below falls back.
+    }
 
     return `${window.location.origin}/`;
 };
@@ -84,7 +90,9 @@ const setDebugState = (message: string): void => {
         node.style.pointerEvents = 'none';
         node.textContent = (window as any).__octaneSecureDebugLog.slice(-8).join('\n');
         document.body.appendChild(node);
-    } catch {}
+    } catch {
+        // Debug output only: never worth failing a request.
+    }
 };
 
 const textEncoder = new TextEncoder();
@@ -115,7 +123,9 @@ export const setRekeyEndpoints = (addresses: string[]): void => {
 
         try {
             REKEY_ENDPOINTS.add(new URL(address, window.location.href).pathname);
-        } catch {}
+        } catch {
+            // Not a valid address: it names no endpoint.
+        }
     }
 };
 
@@ -139,7 +149,9 @@ export const getClientMode = (): OctaneClientMode => {
 
             return clientModeCache;
         }
-    } catch {}
+    } catch {
+        // Unreadable client mode: the defaults below are used.
+    }
 
     return CLIENT_MODE_DEFAULTS;
 };
@@ -577,7 +589,9 @@ export const installSecureFetch = (): void => {
                         setDebugState(`secure: rekey after ${pathname}`);
                         scheduleSecureRekey();
                     }
-                } catch {}
+                } catch {
+                    // Rekeying is best effort: the response is returned either way.
+                }
 
                 return decrypted;
             }

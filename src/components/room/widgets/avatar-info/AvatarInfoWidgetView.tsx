@@ -107,11 +107,11 @@ export const AvatarInfoWidgetView: FC = () => {
         Object.assign(globalScope.__octaneAvatarClickControl, updates);
     }, []);
 
-    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, (event) => {
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.NORMAL_MODE, () => {
         if (isGameMode) setGameMode(false);
     });
 
-    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.GAME_MODE, (event) => {
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.GAME_MODE, () => {
         if (!isGameMode) setGameMode(true);
     });
 
@@ -455,68 +455,84 @@ export const AvatarInfoWidgetView: FC = () => {
 
     return (
         <NativeTextTree>
-            <>
-                {isDecorating && (
-                    <AvatarInfoWidgetDecorateView
-                        roomIndex={roomSession.ownRoomIndex}
-                        setIsDecorating={setIsDecorating}
-                        userId={sessionUserId}
-                        userName={sessionUserName}
-                    />
-                )}
-                {getMenuView()}
-                {avatarInfo && isHandheld && getHandheldDrawer()}
-                {!avatarInfo && isHandheld && getWiredUnitOnlyDrawer()}
-                {avatarInfo && !isHandheld && (
-                    <Column alignItems="end" className="octane-infostand-area absolute right-2.5 bottom-16.25 pointer-events-none z-30 text-white">
-                        {getInfostandView()}
-                    </Column>
-                )}
-                {nameBubbles.length > 0 &&
-                    nameBubbles.map((name) => (
-                        // Keyed by the avatar, not the position: removing one bubble made the next take over its faded instance.
-                        <AvatarInfoWidgetNameView key={name.roomIndex} nameInfo={name} onClose={() => removeNameBubble(nameBubbles.indexOf(name))} />
-                    ))}
-                {productBubbles.length > 0 &&
-                    productBubbles.map((item, index) => {
-                        return (
-                            <AvatarInfoUseProductView
-                                key={item.id}
-                                item={item}
-                                updateConfirmingProduct={updateConfirmingProduct}
-                                onClose={() => removeProductBubble(index)}
-                            />
-                        );
-                    })}
-                {rentableBotChatEvent && (
-                    <AvatarInfoRentableBotChatView
-                        // The form seeds its fields from the event once: a new bot needs a new form, or Save writes
-                        // the previous bot's chat onto it.
-                        key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}
-                        chatEvent={rentableBotChatEvent}
-                        onBack={backToOrigin && (() => (setRentableBotChatEvent(null), backToOrigin(rentableBotChatEvent.botId)))}
-                        onClose={() => setRentableBotChatEvent(null)}
-                    />
-                )}
-                {rentableBotTextSkillEvent && (
-                    <AvatarInfoRentableBotTextSkillView
-                        key={`${rentableBotTextSkillEvent.botId}:${rentableBotTextSkillEvent.skillType}:${rentableBotTextSkillEvent.text}`}
-                        skillEvent={rentableBotTextSkillEvent}
-                        onBack={backToOrigin && (() => (setRentableBotTextSkillEvent(null), backToOrigin(rentableBotTextSkillEvent.botId)))}
-                        onClose={() => setRentableBotTextSkillEvent(null)}
-                    />
-                )}
-                {renamingPet && (
-                    <AvatarInfoPetRenameView
-                        key={renamingPet.id}
-                        pet={renamingPet}
-                        onBack={backToOrigin && (() => (setRenamingPet(null), backToOrigin(renamingPet.id)))}
-                        onClose={() => setRenamingPet(null)}
-                    />
-                )}
-                {confirmingProduct && <AvatarInfoUseProductConfirmView item={confirmingProduct} onClose={() => updateConfirmingProduct(null)} />}
-                <AvatarInfoPetTrainingPanelView onBack={backToOrigin} />
-            </>
+            {isDecorating && (
+                <AvatarInfoWidgetDecorateView
+                    roomIndex={roomSession.ownRoomIndex}
+                    setIsDecorating={setIsDecorating}
+                    userId={sessionUserId}
+                    userName={sessionUserName}
+                />
+            )}
+            {getMenuView()}
+            {avatarInfo && isHandheld && getHandheldDrawer()}
+            {!avatarInfo && isHandheld && getWiredUnitOnlyDrawer()}
+            {avatarInfo && !isHandheld && (
+                <Column alignItems="end" className="octane-infostand-area absolute right-2.5 bottom-16.25 pointer-events-none z-30 text-white">
+                    {getInfostandView()}
+                </Column>
+            )}
+            {nameBubbles.length > 0 &&
+                nameBubbles.map((name) => (
+                    // Keyed by the avatar, not the position: removing one bubble made the next take over its faded instance.
+                    <AvatarInfoWidgetNameView key={name.roomIndex} nameInfo={name} onClose={() => removeNameBubble(nameBubbles.indexOf(name))} />
+                ))}
+            {productBubbles.length > 0 &&
+                productBubbles.map((item, index) => {
+                    return (
+                        <AvatarInfoUseProductView
+                            key={item.id}
+                            item={item}
+                            updateConfirmingProduct={updateConfirmingProduct}
+                            onClose={() => removeProductBubble(index)}
+                        />
+                    );
+                })}
+            {rentableBotChatEvent && (
+                <AvatarInfoRentableBotChatView
+                    // The form seeds its fields from the event once: a new bot needs a new form, or Save writes
+                    // the previous bot's chat onto it.
+                    key={`${rentableBotChatEvent.botId}:${rentableBotChatEvent.chat}`}
+                    chatEvent={rentableBotChatEvent}
+                    onBack={
+                        backToOrigin &&
+                        (() => {
+                            setRentableBotChatEvent(null);
+                            backToOrigin(rentableBotChatEvent.botId);
+                        })
+                    }
+                    onClose={() => setRentableBotChatEvent(null)}
+                />
+            )}
+            {rentableBotTextSkillEvent && (
+                <AvatarInfoRentableBotTextSkillView
+                    key={`${rentableBotTextSkillEvent.botId}:${rentableBotTextSkillEvent.skillType}:${rentableBotTextSkillEvent.text}`}
+                    skillEvent={rentableBotTextSkillEvent}
+                    onBack={
+                        backToOrigin &&
+                        (() => {
+                            setRentableBotTextSkillEvent(null);
+                            backToOrigin(rentableBotTextSkillEvent.botId);
+                        })
+                    }
+                    onClose={() => setRentableBotTextSkillEvent(null)}
+                />
+            )}
+            {renamingPet && (
+                <AvatarInfoPetRenameView
+                    key={renamingPet.id}
+                    pet={renamingPet}
+                    onBack={
+                        backToOrigin &&
+                        (() => {
+                            setRenamingPet(null);
+                            backToOrigin(renamingPet.id);
+                        })
+                    }
+                    onClose={() => setRenamingPet(null)}
+                />
+            )}
+            {confirmingProduct && <AvatarInfoUseProductConfirmView item={confirmingProduct} onClose={() => updateConfirmingProduct(null)} />}
+            <AvatarInfoPetTrainingPanelView onBack={backToOrigin} />
         </NativeTextTree>
     );
 };

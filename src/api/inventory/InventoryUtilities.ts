@@ -41,7 +41,7 @@ export const cancelRoomObjectPlacement = () => {
     setObjectMoverRequested(false);
 };
 
-export const attemptPetPlacement = (petItem: IPetItem, flag: boolean = false) => {
+export const attemptPetPlacement = (petItem: IPetItem) => {
     const petData = petItem.petData;
 
     if (!petData) return false;
@@ -78,7 +78,7 @@ export const attemptPetPlacement = (petItem: IPetItem, flag: boolean = false) =>
 };
 
 export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false) => {
-    if (!groupItem || !groupItem.getUnlockedCount()) return false;
+    if (!groupItem?.getUnlockedCount()) return false;
 
     // Playtest: nothing is placed from the inventory (the hotel's own rule beyond AIR), as the server refuses it.
     if (IsPlayTestRestricted(GetRoomSessionManager().getSession(-1))) return false;
@@ -132,14 +132,14 @@ export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false
     return true;
 };
 
-export const attemptBotPlacement = (botItem: IBotItem, flag: boolean = false) => {
+export const attemptBotPlacement = (botItem: IBotItem) => {
     const botData = botItem.botData;
 
     if (!botData) return false;
 
     const session = GetRoomSessionManager().getSession(1);
 
-    if (!session || !session.isRoomOwner || IsPlayTestRestricted(session)) return false;
+    if (!session?.isRoomOwner || IsPlayTestRestricted(session)) return false;
 
     CreateLinkEvent('inventory/hide');
 

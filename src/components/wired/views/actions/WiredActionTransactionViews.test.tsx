@@ -81,7 +81,9 @@ describe('transaction wired actions', () => {
     afterEach(cleanup);
 
     beforeEach(() => {
-        [setIntParams, setStringParam, setSourceTypes, setVariableIds, setFurniIds, setFurniIds2, setAllowsFurni].forEach((mock) => mock.mockClear());
+        [setIntParams, setStringParam, setSourceTypes, setVariableIds, setFurniIds, setFurniIds2, setAllowsFurni].forEach((mock) => {
+            mock.mockClear();
+        });
         baseProps = null;
         picks = [];
     });

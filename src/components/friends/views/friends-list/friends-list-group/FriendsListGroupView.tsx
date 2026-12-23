@@ -14,21 +14,19 @@ interface FriendsListGroupViewProps {
 export const FriendsListGroupView: FC<FriendsListGroupViewProps> = (props) => {
     const { list = null, selectedFriendsIds = null, selectFriend = null, firstRowIndex = 1 } = props;
 
-    if (!list || !list.length) return null;
+    if (!list?.length) return null;
 
     return (
         <NativeTextTree>
-            <>
-                {list.map((item, index) => (
-                    <FriendsListGroupItemView
-                        key={item.id}
-                        friend={item}
-                        odd={(firstRowIndex + index) % 2 === 1}
-                        selected={selectedFriendsIds && selectedFriendsIds.indexOf(item.id) >= 0}
-                        selectFriend={selectFriend}
-                    />
-                ))}
-            </>
+            {list.map((item, index) => (
+                <FriendsListGroupItemView
+                    key={item.id}
+                    friend={item}
+                    odd={(firstRowIndex + index) % 2 === 1}
+                    selected={selectedFriendsIds && selectedFriendsIds.indexOf(item.id) >= 0}
+                    selectFriend={selectFriend}
+                />
+            ))}
         </NativeTextTree>
     );
 };

@@ -15,7 +15,7 @@ import {
     UserSettingsRoomInvitesComposer,
     UserSettingsSoundComposer
 } from '@octane/renderer';
-import { type FC, type ReactNode, useCallback, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useId, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
 import { DispatchMainEvent, DispatchUiEvent, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -112,6 +112,7 @@ const AirSettingsFrame: FC<AirSettingsFrameProps> = ({ backLabel, children, onBa
 const clampVolume = (value: number) => Math.max(0, Math.min(100, Number(value)));
 
 export const UserSettingsView: FC = () => {
+    const uid = useId();
     const [isVisible, setIsVisible] = useState(false);
     const [section, setSection] = useState<SettingsSection>(null);
     const [returnToMenu, setReturnToMenu] = useState(false);
@@ -412,7 +413,7 @@ export const UserSettingsView: FC = () => {
                     <div className="air-settings-audio__heading">{localizeWithFallback('widget.memenu.settings.volume', 'Adjust the sound volume')}</div>
                     <div className="air-settings-audio__rows">
                         <AirSettingsVolumeRow
-                            id="volumeSystem"
+                            id={`${uid}-volumeSystem`}
                             label={localizeWithFallback('widget.memenu.settings.volume.ui', 'System')}
                             maximumLabel={maximumLabel}
                             muteLabel={muteLabel}
@@ -421,7 +422,7 @@ export const UserSettingsView: FC = () => {
                             onCommit={(value) => saveVolume('system_volume', value)}
                         />
                         <AirSettingsVolumeRow
-                            id="volumeFurni"
+                            id={`${uid}-volumeFurni`}
                             label={localizeWithFallback('widget.memenu.settings.volume.furni', 'Furni')}
                             maximumLabel={maximumLabel}
                             muteLabel={muteLabel}
@@ -430,7 +431,7 @@ export const UserSettingsView: FC = () => {
                             onCommit={(value) => saveVolume('furni_volume', value)}
                         />
                         <AirSettingsVolumeRow
-                            id="volumeTrax"
+                            id={`${uid}-volumeTrax`}
                             label={localizeWithFallback('widget.memenu.settings.volume.trax', 'Trax')}
                             maximumLabel={maximumLabel}
                             muteLabel={muteLabel}
@@ -439,7 +440,7 @@ export const UserSettingsView: FC = () => {
                             onCommit={(value) => saveVolume('trax_volume', value)}
                         />
                         <AirSettingsVolumeRow
-                            id="volumeWired"
+                            id={`${uid}-volumeWired`}
                             label={localizeWithFallback('widget.memenu.settings.volume.wired', 'WIRED')}
                             maximumLabel={maximumLabel}
                             muteLabel={muteLabel}

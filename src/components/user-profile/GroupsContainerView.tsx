@@ -62,7 +62,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
     }, [selectedGroupId]);
 
     useEffect(() => {
-        if (!groups || !groups.length) {
+        if (!groups?.length) {
             setGroupInformation(null);
             return;
         }
@@ -83,7 +83,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
         setSelectedGroupId(target);
     }, [groups]);
 
-    if (!groups || !groups.length) return <NoGroupsView itsMe={!!itsMe} />;
+    if (!groups?.length) return <NoGroupsView itsMe={!!itsMe} />;
 
     return (
         <NativeTextTree>
@@ -105,9 +105,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
                                 >
                                     {itsMe && (
                                         <i
-                                            className={
-                                                'absolute inset-e-0 top-0 z-20 octane-icon icon-group-' + (group.favourite ? 'favorite' : 'not-favorite')
-                                            }
+                                            className={`absolute inset-e-0 top-0 z-20 octane-icon icon-group-${group.favourite ? 'favorite' : 'not-favorite'}`}
                                             onClick={(event) => {
                                                 event.stopPropagation();
                                                 ToggleFavoriteGroup(group);

@@ -80,7 +80,7 @@ const useFurniturePresentWidgetState = () => {
     // present was opened (its asset still downloading) is dropped instead of replacing that present's picture.
     const createImageListener = (request: number): IGetImageListener => ({
         imageReady: (result) => {
-            (async () => {
+            void (async () => {
                 const image = await result.getImage();
 
                 if (image && request === imageRequestRef.current) setImageUrl(image.src);
@@ -114,8 +114,6 @@ const useFurniturePresentWidgetState = () => {
             if (roomObject) isOwnerOfFurni = IsOwnerOfFurniture(roomObject);
         }
 
-        const giftImage: string = null;
-
         switch (event.itemType) {
             case ProductTypeEnum.WALL: {
                 if (furniData) {
@@ -123,22 +121,17 @@ const useFurniturePresentWidgetState = () => {
                         case FLOOR:
                         case LANDSCAPE:
                         case WALLPAPER: {
-                            let imageType = null;
                             let message = null;
 
                             if (furniData.className === FLOOR) {
-                                imageType = 'packagecard_icon_floor';
                                 message = LocalizeText('inventory.furni.item.floor.name');
                             } else if (furniData.className === LANDSCAPE) {
-                                imageType = 'packagecard_icon_landscape';
                                 message = LocalizeText('inventory.furni.item.landscape.name');
                             } else {
-                                imageType = 'packagecard_icon_wallpaper';
                                 message = LocalizeText('inventory.furni.item.wallpaper.name');
                             }
 
                             setText(message);
-                            //setImageUrl(getGiftImageUrl(imageType));
                             break;
                         }
                         case POSTER: {
@@ -182,10 +175,10 @@ const useFurniturePresentWidgetState = () => {
                 if (event.placedItemType === ProductTypeEnum.PET) {
                     const petfigureString = event.petFigureString;
 
-                    if (petfigureString && petfigureString.length) {
+                    if (petfigureString?.length) {
                         const petFigureData = new PetFigureData(petfigureString);
 
-                        (async () => {
+                        void (async () => {
                             const petImage = GetRoomEngine().getRoomObjectPetImage(
                                 petFigureData.typeId,
                                 petFigureData.paletteId,
@@ -204,7 +197,7 @@ const useFurniturePresentWidgetState = () => {
                         })();
                     }
                 } else {
-                    (async () => {
+                    void (async () => {
                         const furniImage = GetRoomEngine().getFurnitureFloorImage(event.classId, new Vector3d(90), 64, imageListener);
 
                         const image = furniImage ? await furniImage.getImage() : null;
@@ -215,7 +208,7 @@ const useFurniturePresentWidgetState = () => {
                 const productData = GetSessionDataManager().getProductData(event.productCode);
 
                 // A class missing from the furnidata (a known state after bulk imports) threw and left the widget open.
-                setText((productData && productData.name) || furniData?.name || null);
+                setText(productData?.name || furniData?.name || null);
                 break;
             }
         }

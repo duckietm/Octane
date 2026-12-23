@@ -70,12 +70,12 @@ export const SuggestInput: FC<SuggestInputProps> = ({ value, options, onChange, 
             />
             <Autocomplete.Portal>
                 <Autocomplete.Positioner align="start" className="octane-select-positioner" sideOffset={2}>
-                    <Autocomplete.Popup className="w-[var(--anchor-width)] min-w-32 max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-[#ffffff] shadow-lg text-[11px] py-0.5">
+                    <Autocomplete.Popup className="w-(--anchor-width) min-w-32 max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-[#ffffff] shadow-lg text-[11px] py-0.5">
                         <Autocomplete.List>
                             {(option: string) => (
                                 <Autocomplete.Item
                                     key={option}
-                                    className="px-2 py-1 cursor-pointer text-slate-700 data-[highlighted]:bg-slate-100"
+                                    className="px-2 py-1 cursor-pointer text-slate-700 data-highlighted:bg-slate-100"
                                     value={option}
                                 >
                                     {option}

@@ -223,7 +223,9 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
     const auditionSample = useCallback((sampleId: number) => {
         void GetSoundManager()
             .musicController?.previewSample(sampleId)
-            .catch(() => {});
+            .catch(() => {
+                // A preview that cannot play stays silent.
+            });
     }, []);
 
     const loadCartridge = useCallback(

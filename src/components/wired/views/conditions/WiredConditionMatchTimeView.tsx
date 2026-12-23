@@ -11,12 +11,11 @@ import { resolveConditionTimezone, useWiredRoomTimezone, WiredConditionTimezoneS
 const MODE_SKIP = 0;
 const MODE_EXACT = 1;
 const MODE_RANGE = 2;
-const MODE_OPTIONS = [MODE_SKIP, MODE_EXACT, MODE_RANGE];
 /** An official "use" flag and range as the editor's mode: off, a single value, or a range. */
 const toMode = (use: boolean, from: number, to: number) => (!use ? MODE_SKIP : from === to ? MODE_EXACT : MODE_RANGE);
 
 const clampValue = (value: number, min: number, max: number) => {
-    if (isNaN(value)) return min;
+    if (Number.isNaN(Number(value))) return min;
 
     return Math.max(min, Math.min(max, Math.floor(value)));
 };

@@ -10,7 +10,7 @@ const useFigureDataState = () => {
         const parse = (figure: string) => {
             const sets = figure.split('.');
 
-            if (!sets || !sets.length) return;
+            if (!sets?.length) return;
 
             const partSets: { [index: string]: number } = {};
             const colorSets: { [index: string]: number[] } = {};
@@ -21,13 +21,13 @@ const useFigureDataState = () => {
                 if (!parts.length) continue;
 
                 const setType = parts[0];
-                const partId = parseInt(parts[1]);
+                const partId = parseInt(parts[1], 10);
                 const colorIds: number[] = [];
 
                 let offset = 2;
 
                 while (offset < parts.length) {
-                    colorIds.push(parseInt(parts[offset]));
+                    colorIds.push(parseInt(parts[offset], 10));
 
                     offset++;
                 }
@@ -50,7 +50,7 @@ const useFigureDataState = () => {
     }, []);
 
     const selectPart = useCallback((setType: string, partId: number) => {
-        if (!setType || !setType.length) return;
+        if (!setType?.length) return;
 
         setSelectedParts((prevValue) => {
             const newValue = { ...prevValue };
@@ -63,7 +63,7 @@ const useFigureDataState = () => {
     }, []);
 
     const selectColor = useCallback((setType: string, paletteId: number, colorId: number) => {
-        if (!setType || !setType.length) return;
+        if (!setType?.length) return;
 
         setSelectedColors((prevValue) => {
             const newValue = { ...prevValue };
@@ -91,7 +91,7 @@ const useFigureDataState = () => {
 
             let setPart = `${setType}-${partId}`;
 
-            if (selectedColors[setType] && selectedColors[setType].length) {
+            if (selectedColors[setType]?.length) {
                 let i = 0;
 
                 while (i < selectedColors[setType].length) {

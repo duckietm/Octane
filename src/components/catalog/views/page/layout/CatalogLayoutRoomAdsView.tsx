@@ -5,7 +5,7 @@ import {
     RoomAdPurchaseInfoEvent,
     type RoomEntryData
 } from '@octane/renderer';
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useId, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -16,6 +16,7 @@ import { CatalogPriceDisplayWidgetView } from '../widgets/CatalogPriceDisplayWid
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
+    const uid = useId();
     const { page = null } = props;
     const { simpleAlert = null } = useNotificationActions();
     const [eventName, setEventName] = useState<string>('');
@@ -125,33 +126,32 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         className="form-select form-select-sm"
                         disabled={extended}
                         value={categoryId}
-                        onChange={(event) => setCategoryId(parseInt(event.target.value))}
+                        onChange={(event) => setCategoryId(parseInt(event.target.value, 10))}
                     >
-                        {categories &&
-                            categories.map((cat, index) => (
-                                <option key={index} value={cat.id}>
-                                    {localizeWithFallback(cat.name, cat.name)}
-                                </option>
-                            ))}
+                        {categories?.map((cat, index) => (
+                            <option key={index} value={cat.id}>
+                                {localizeWithFallback(cat.name, cat.name)}
+                            </option>
+                        ))}
                     </Select>
                 </div>
-                <label className="octane-catalog-air-roomads__label is-name" htmlFor="octane-roomad-name">
+                <label className="octane-catalog-air-roomads__label is-name" htmlFor={`${uid}-octane-roomad-name`}>
                     {LocalizeText('roomad.catalog_name')}
                 </label>
                 <div className="octane-catalog-air-roomads__name">
                     <OctaneInput
-                        id="octane-roomad-name"
+                        id={`${uid}-octane-roomad-name`}
                         maxLength={64}
                         readOnly={extended}
                         value={eventName}
                         onChange={(event) => setEventName(event.target.value)}
                     />
                 </div>
-                <label className="octane-catalog-air-roomads__label is-description" htmlFor="octane-roomad-description">
+                <label className="octane-catalog-air-roomads__label is-description" htmlFor={`${uid}-octane-roomad-description`}>
                     {LocalizeText('roomad.catalog_description')}
                 </label>
                 <textarea
-                    id="octane-roomad-description"
+                    id={`${uid}-octane-roomad-description`}
                     className="octane-catalog-air-roomads__description"
                     maxLength={64}
                     readOnly={extended}
@@ -165,17 +165,16 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         className="form-select form-select-sm"
                         disabled={extended}
                         value={roomId}
-                        onChange={(event) => setRoomId(parseInt(event.target.value))}
+                        onChange={(event) => setRoomId(parseInt(event.target.value, 10))}
                     >
                         <option disabled value={-1}>
                             {LocalizeText('roomad.catalog_roomname')}
                         </option>
-                        {availableRooms &&
-                            availableRooms.map((room, index) => (
-                                <option key={index} value={room.roomId}>
-                                    {room.roomName}
-                                </option>
-                            ))}
+                        {availableRooms?.map((room, index) => (
+                            <option key={index} value={room.roomId}>
+                                {room.roomName}
+                            </option>
+                        ))}
                     </Select>
                 </div>
                 {!!offer && (
@@ -192,9 +191,3 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
         </NativeTextTree>
     );
 };
-
-interface INavigatorCategory {
-    id: number;
-    name: string;
-    visible: boolean;
-}
