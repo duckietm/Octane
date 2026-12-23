@@ -14,6 +14,7 @@ const engine = {
     getRoomInstanceGeometry: () => ({ scale: 64 }),
     getRoomInstanceRenderingCanvasScale: () => 2,
     setRoomObjectLight: vi.fn<(...args: unknown[]) => boolean>(),
+    setCinematicEffectOffset: vi.fn<(...args: unknown[]) => void>(),
     swayCinematicCamera: vi.fn<(...args: unknown[]) => boolean>()
 };
 
@@ -21,6 +22,11 @@ const context = {
     clearRect: vi.fn(),
     fillRect: vi.fn(),
     createRadialGradient: vi.fn(() => ({ addColorStop: () => {} })),
+    createLinearGradient: vi.fn(() => ({ addColorStop: () => {} })),
+    setTransform: () => {},
+    moveTo: () => {},
+    lineTo: vi.fn(),
+    stroke: () => {},
     save: () => {},
     restore: () => {},
     translate: () => {},
@@ -42,6 +48,19 @@ const darkness = (overrides: Partial<ICinematicDarkness> = {}): ICinematicDarkne
     targetCategory: 10,
     targetId: 5,
     disabling: false,
+    ...overrides
+});
+
+const effect = (overrides: Partial<ICinematicFx>): ICinematicFx => ({
+    type: CINEMATIC_FX.DAMAGE,
+    strength: 1,
+    durationMs: 0,
+    fadeInMs: 0,
+    startedAt: 0,
+    fromStrength: 0,
+    bornAt: 0,
+    shake: false,
+    fadeOut: null,
     ...overrides
 });
 
@@ -125,21 +144,38 @@ describe('wired cinematic effect views', () => {
     });
 
     it('sways the room camera while dizzy and stops it after', () => {
-        const dizzy: ICinematicFx = {
-            type: CINEMATIC_FX.DIZZINESS,
-            strength: 0.5,
-            durationMs: 0,
-            fadeInMs: 0,
-            startedAt: 0,
-            shake: false,
-            fadeOut: null
-        };
+        const dizzy = effect({ type: CINEMATIC_FX.DIZZINESS, strength: 0.5 });
         const view = render(<WiredCinematicFxView fx={[dizzy]} roomId={5} />);
 
         expect(engine.swayCinematicCamera).toHaveBeenLastCalledWith(5, 0.5);
 
+        engine.swayCinematicCamera.mockClear();
+        view.rerender(<WiredCinematicFxView fx={[dizzy, effect({ type: CINEMATIC_FX.HEAL })]} roomId={5} />);
+
+        expect(engine.swayCinematicCamera.mock.calls.some((call) => call[1] === 0)).toBe(false);
+
         view.unmount();
 
         expect(engine.swayCinematicCamera).toHaveBeenLastCalledWith(5, 0);
+    });
+
+    it('draws a shock and shakes the room with it, and puts the room back after', () => {
+        const shock = effect({ type: CINEMATIC_FX.SHOCK, shake: true, startedAt: Date.now(), bornAt: Date.now() });
+        const view = render(<WiredCinematicFxView fx={[shock]} roomId={5} />);
+
+        frame();
+
+        expect(context.lineTo).toHaveBeenCalled();
+        expect(engine.setCinematicEffectOffset.mock.calls.some((call) => call[1] !== 0)).toBe(true);
+
+        view.rerender(<WiredCinematicFxView fx={[]} roomId={5} />);
+
+        expect(engine.setCinematicEffectOffset).toHaveBeenLastCalledWith(5, 0, 0);
+    });
+
+    it('blurs with the spread of the AIR box', () => {
+        const view = render(<WiredCinematicFxView fx={[effect({ type: CINEMATIC_FX.BLUR })]} roomId={5} />);
+
+        expect(view.getByTestId('wired-cinematic-blur').style.backdropFilter).toBe('blur(8.16px)');
     });
 });

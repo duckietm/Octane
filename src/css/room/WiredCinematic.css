@@ -1,7 +1,7 @@
 /*
  * Wired cinematic camera (AIR CinematicView): the letterbox bars, the WIRED-CAMERA sign, the skip button, the camera
  * effects, the darkness and the speech bubbles. The layer sits under the purse and the windows and lets every click
- * through except on its own controls. The effects are CSS approximations of AIR's bitmaps (no assets).
+ * through except on its own controls.
  */
 
 .octane-wired-cinematic {
@@ -120,8 +120,10 @@
 
 /* ---------------------------------------------------------------- effects */
 
+/* The fx are drawn on a canvas each frame (WiredCinematicFxPainter); the blur is a backdrop-filter set by the view. */
 .octane-wired-cinematic__fx,
-.octane-wired-cinematic__fx-layer,
+.octane-wired-cinematic__fx-canvas,
+.octane-wired-cinematic__fx-blur,
 .octane-wired-cinematic__darkness {
     position: absolute;
     inset: 0;
@@ -130,93 +132,9 @@
     pointer-events: none;
 }
 
-.octane-wired-cinematic__fx-layer {
-    opacity: 0;
-}
-
-/* 0 damage: red vignette. */
-.octane-wired-cinematic__fx-layer.is-type-0 {
-    background: radial-gradient(ellipse at center, transparent 45%, rgba(212, 15, 16, 0.75) 100%);
-}
-
-/* 1 poison: green tint and a green vignette. */
-.octane-wired-cinematic__fx-layer.is-type-1 {
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(48, 175, 36, 0.7) 100%), rgba(104, 165, 35, 0.15);
-}
-
-/* 2 dizziness: the room camera sways (WiredCinematicFxView); no layer of its own. */
-
-/* 3 flash: white. */
-.octane-wired-cinematic__fx-layer.is-type-3 {
-    background: #ffffff;
-}
-
-/* 4 heal: soft pink glow. */
-.octane-wired-cinematic__fx-layer.is-type-4 {
-    background: radial-gradient(ellipse at center, rgba(255, 128, 192, 0.12) 40%, rgba(255, 92, 170, 0.7) 100%);
-}
-
-/* 5 shock: blue tint with flickering edges. */
-.octane-wired-cinematic__fx-layer.is-type-5 {
-    background: radial-gradient(ellipse at center, transparent 50%, rgba(80, 160, 255, 0.75) 100%), rgba(60, 120, 255, 0.12);
-    animation: octane-wired-cinematic-flicker 120ms steps(2, end) infinite;
-}
-
-/* The electric edges of the shock: a crackling line down both sides, moved in steps of its own pattern. */
-.octane-wired-cinematic__fx-layer.is-type-5::before,
-.octane-wired-cinematic__fx-layer.is-type-5::after {
-    content: "";
-    position: absolute;
-    top: -128px;
-    bottom: 0;
-    width: 28px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='128'%3E%3Cpath d='M14 0L22 19 7 37 18 55 5 78 24 96 10 113 14 128' fill='none' stroke='%23d2f4ff' stroke-width='2'/%3E%3C/svg%3E")
-        repeat-y;
-    animation: octane-wired-cinematic-crackle 240ms steps(1, end) infinite;
-}
-
-.octane-wired-cinematic__fx-layer.is-type-5::before {
-    left: 0;
-}
-
-.octane-wired-cinematic__fx-layer.is-type-5::after {
-    right: 0;
-    animation-direction: reverse;
-}
-
-/* 6 low health: dark red vignette. */
-.octane-wired-cinematic__fx-layer.is-type-6 {
-    background: radial-gradient(ellipse at center, transparent 35%, rgba(155, 0, 20, 0.85) 100%);
-}
-
-/* 9 blur: backdrop-filter set per frame by the view. */
-
-@keyframes octane-wired-cinematic-flicker {
-    0% {
-        filter: brightness(1);
-    }
-
-    50% {
-        filter: brightness(1.6);
-    }
-}
-
-@keyframes octane-wired-cinematic-crackle {
-    0% {
-        transform: translateY(0);
-    }
-
-    25% {
-        transform: translateY(83px);
-    }
-
-    50% {
-        transform: translateY(29px);
-    }
-
-    75% {
-        transform: translateY(112px);
-    }
+/* The blur is of the room alone: under the darkness. */
+.octane-wired-cinematic__fx-blur {
+    z-index: -1;
 }
 
 /* ---------------------------------------------------------------- speech bubbles */
@@ -338,10 +256,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .octane-wired-cinematic__bubble,
-    .octane-wired-cinematic__fx-layer.is-type-5,
-    .octane-wired-cinematic__fx-layer.is-type-5::before,
-    .octane-wired-cinematic__fx-layer.is-type-5::after {
+    .octane-wired-cinematic__bubble {
         animation: none;
     }
 }

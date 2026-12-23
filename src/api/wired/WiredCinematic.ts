@@ -78,6 +78,10 @@ export interface ICinematicFx {
     durationMs: number;
     fadeInMs: number;
     startedAt: number;
+    /** The strength it had at `startedAt`: an fx started again goes on from where it was. */
+    fromStrength: number;
+    /** When it first appeared; its pulse, flicker and shake run on from there. */
+    bornAt: number;
     shake: boolean;
     /** A fade out to 0 that started at `at`, from the level the fx had then. */
     fadeOut: { at: number; ms: number; from: number } | null;
@@ -238,56 +242,60 @@ export const cinematicFxFadeIn = (type: number, durationMs: number): number => {
 
 const FADING_OUT_TYPES = new Set<number>([CINEMATIC_FX.DAMAGE, CINEMATIC_FX.FLASH, CINEMATIC_FX.SHOCK]);
 
-/** The level of an fx without its own fade out, 0-1 times its strength; null once a timed one is over. */
-const cinematicFxEnvelope = (fx: ICinematicFx, now: number): number | null => {
-    const elapsed = Math.max(0, now - fx.startedAt);
+/** How much of its strength an fx shows at `elapsed`, after AIR's curve per type. */
+const cinematicFxCurve = (fx: ICinematicFx, elapsed: number): number => {
     const duration = fx.durationMs;
 
-    if (duration > 0 && elapsed >= duration) return null;
+    if (duration === 0) return 1;
 
-    let level: number;
-
-    if (fx.type === CINEMATIC_FX.HEAL && duration > 0) {
+    if (fx.type === CINEMATIC_FX.HEAL) {
         const k = elapsed / duration;
 
-        level = k < 0.5 ? k * 2 : Math.sin(Math.PI * k);
-    } else if (fx.fadeInMs > 0 && elapsed < fx.fadeInMs) {
-        level = elapsed / fx.fadeInMs;
-    } else if (duration === 0) {
-        level = 1;
-    } else if (FADING_OUT_TYPES.has(fx.type)) {
-        const rest = duration - fx.fadeInMs;
-        const k = rest > 0 ? (elapsed - fx.fadeInMs) / rest : 1;
-
-        level = (1 - k) * (1 - k);
-    } else {
-        const remaining = duration - elapsed;
-
-        level = remaining < 200 ? remaining / 200 : 1;
+        return k < 0.5 ? 1 : Math.sin(Math.PI * k);
     }
 
-    return clamp(level, 0, 1) * fx.strength;
+    if (FADING_OUT_TYPES.has(fx.type)) {
+        const rest = duration - fx.fadeInMs;
+        const k = rest > 0 ? Math.max(0, elapsed - fx.fadeInMs) / rest : 1;
+
+        return (1 - k) * (1 - k);
+    }
+
+    return (duration - elapsed) / 200;
 };
 
 /** The level (0-1) an fx shows at `now`; null once it is over. */
 export const cinematicFxLevel = (fx: ICinematicFx, now: number): number | null => {
-    const level = cinematicFxEnvelope(fx, now);
+    if (fx.fadeOut) {
+        const left = fx.fadeOut.ms > 0 ? 1 - (now - fx.fadeOut.at) / fx.fadeOut.ms : 0;
 
-    if (level === null) return null;
-    if (!fx.fadeOut) return level;
+        return left > 0 ? fx.fadeOut.from * Math.min(1, left) : null;
+    }
 
-    const left = fx.fadeOut.ms > 0 ? 1 - (now - fx.fadeOut.at) / fx.fadeOut.ms : 0;
+    const elapsed = Math.max(0, now - fx.startedAt);
 
-    if (left <= 0) return null;
+    if (fx.durationMs > 0 && elapsed >= fx.durationMs) return null;
 
-    return Math.min(level, fx.fadeOut.from * left);
+    const faded = fx.fadeInMs > 0 ? Math.min(1, elapsed / fx.fadeInMs) : 1;
+
+    return (fx.fromStrength + (fx.strength - fx.fromStrength) * faded) * clamp(cinematicFxCurve(fx, elapsed), 0, 1);
 };
 
-const fadeOutFx = (fx: ICinematicFx, now: number, ms: number): ICinematicFx => {
-    if (fx.fadeOut) return fx;
+/** How far an fx pushes the drawn room off its place, in screen pixels: only a shock with its shake does. */
+export const cinematicFxShake = (fx: ICinematicFx, now: number): { x: number; y: number } => {
+    const level = fx.type === CINEMATIC_FX.SHOCK && fx.shake ? (cinematicFxLevel(fx, now) ?? 0) : 0;
 
-    return { ...fx, fadeOut: { at: now, ms, from: cinematicFxLevel(fx, now) ?? 0 } };
+    if (level === 0) return { x: 0, y: 0 };
+
+    const age = now - fx.bornAt;
+
+    return { x: Math.sin(age * 0.13) * 12 * level, y: Math.sin(age * 0.17) * 12 * level };
 };
+
+const fadeOutFx = (fx: ICinematicFx, now: number, ms: number): ICinematicFx => ({
+    ...fx,
+    fadeOut: { at: now, ms, from: cinematicFxLevel(fx, now) ?? 0 }
+});
 
 /** The fx still showing at `now`. */
 export const liveCinematicFx = (fx: readonly ICinematicFx[], now: number): ICinematicFx[] => fx.filter((entry) => cinematicFxLevel(entry, now) !== null);
@@ -457,7 +465,7 @@ const stopFx = (state: ICinematicState, now: number, stopEffects: boolean): ICin
     return stopEffects ? kept.map((fx) => fadeOutFx(fx, now, 1000)) : kept;
 };
 
-const applyFx = (state: ICinematicState, params: readonly number[], now: number, calls: CinematicEngineCall[]): ICinematicState => {
+const applyFx = (state: ICinematicState, params: readonly number[], now: number): ICinematicState => {
     const type = int(params, 0);
 
     if (!isCinematicFxType(type)) return state;
@@ -470,22 +478,34 @@ const applyFx = (state: ICinematicState, params: readonly number[], now: number,
     }
 
     const strength = clamp(int(params, 2), 0, 100) / 100;
-    const others = state.fx.filter((fx) => fx.type !== type);
+    const durationMs = cinematicFxDuration(type, int(params, 1));
+    const found = state.fx.find((fx) => fx.type === type);
+    const current = found && cinematicFxLevel(found, now) !== null ? found : null;
 
     if (strength <= 0) {
-        const current = state.fx.find((fx) => fx.type === type);
+        if (!current) return state;
 
-        return current ? { ...state, fx: [...others, fadeOutFx(current, now, 200)] } : state;
+        const faded = fadeOutFx(current, now, Math.max(200, durationMs));
+
+        return { ...state, fx: state.fx.map((fx) => (fx.type === type ? faded : fx)) };
     }
 
-    const durationMs = cinematicFxDuration(type, int(params, 1));
     const shake = type === CINEMATIC_FX.SHOCK && flag(params, 3);
-
-    if (shake && state.controlled) calls.push({ kind: 'shake', strength: 12, durationMs: durationMs || 1000 });
+    const next: ICinematicFx = {
+        type,
+        strength,
+        durationMs,
+        fadeInMs: cinematicFxFadeIn(type, durationMs),
+        startedAt: now,
+        fromStrength: current ? (cinematicFxLevel(current, now) ?? 0) : 0,
+        bornAt: current ? current.bornAt : now,
+        shake,
+        fadeOut: null
+    };
 
     return {
         ...state,
-        fx: [...others, { type, strength, durationMs, fadeInMs: cinematicFxFadeIn(type, durationMs), startedAt: now, shake, fadeOut: null }]
+        fx: current ? state.fx.map((fx) => (fx.type === type ? next : fx)) : [...state.fx.filter((fx) => fx.type !== type), next]
     };
 };
 
@@ -582,7 +602,7 @@ export const applyCinematicOperation = (
             calls.push({ kind: 'zoom', scale: clamp(int(params, 1), 50, 1600) / 100, durationMs: Math.max(0, int(params, 0)) });
             break;
         case CINEMATIC_OP.FX:
-            next = applyFx(state, params, now, calls);
+            next = applyFx(state, params, now);
             break;
         case CINEMATIC_OP.DARKNESS:
             next = applyDarkness(state, params, now);

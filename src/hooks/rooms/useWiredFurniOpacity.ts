@@ -1,4 +1,13 @@
-import { GetRoomEngine, RoomEngineObjectEvent, RoomObjectCategory, WiredFeatureCapabilitiesComposer, WiredFurniOpacityEvent } from '@octane/renderer';
+import {
+    GetRoomEngine,
+    OctaneEventType,
+    RoomEngineObjectEvent,
+    RoomEntryInfoMessageEvent,
+    RoomObjectCategory,
+    type SocketReauthenticatedEvent,
+    WiredFeatureCapabilitiesComposer,
+    WiredFurniOpacityEvent
+} from '@octane/renderer';
 import { useEffect, useRef } from 'react';
 import { SendMessageComposer } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
@@ -9,6 +18,16 @@ const WIRED_FEATURE_OPACITY = 1;
 const WIRED_FEATURE_MOVE_STYLE = 2;
 const WIRED_FEATURE_TRAJECTORY = 4;
 
+const announceCapabilities = () =>
+    SendMessageComposer(
+        new WiredFeatureCapabilitiesComposer(WIRED_FEATURE_PROTOCOL_VERSION, WIRED_FEATURE_OPACITY | WIRED_FEATURE_MOVE_STYLE | WIRED_FEATURE_TRAJECTORY)
+    );
+
+/**
+ * Applies the furni opacity wired sets, and tells the server which wired features this client draws. The server keeps
+ * that per connection, so it is said on every room entry, also of the same room, and after a reconnect that kept the
+ * room open (no entry follows then).
+ */
 export const useWiredFurniOpacity = (roomId: number): void => {
     const controllerRef = useRef<WiredFurniOpacityController>(null);
 
@@ -43,17 +62,14 @@ export const useWiredFurniOpacity = (roomId: number): void => {
         }
     });
 
+    useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, () => announceCapabilities());
+
+    useOctaneEvent<SocketReauthenticatedEvent>(OctaneEventType.SOCKET_REAUTHENTICATED, (event) => {
+        if (event.sessionResumed && roomId > 0) announceCapabilities();
+    });
+
     useEffect(() => {
         controllerRef.current.setRoom(roomId);
-
-        if (roomId > 0) {
-            SendMessageComposer(
-                new WiredFeatureCapabilitiesComposer(
-                    WIRED_FEATURE_PROTOCOL_VERSION,
-                    WIRED_FEATURE_OPACITY | WIRED_FEATURE_MOVE_STYLE | WIRED_FEATURE_TRAJECTORY
-                )
-            );
-        }
     }, [roomId]);
 
     useEffect(() => () => controllerRef.current.dispose(), []);
