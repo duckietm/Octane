@@ -5,7 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const STATIONS = [{ id: 'kink', name: 'KINK FM', url: 'https://example.test/KINK.mp3' }];
 
-vi.mock('@octane/renderer', () => ({ loadGamedata: vi.fn(async () => ({ stations: STATIONS })) }));
+vi.mock('@octane/renderer', () => ({
+    loadGamedata: vi.fn(async () => ({ stations: STATIONS })),
+    OctaneLogger: { warn: () => {} }
+}));
 vi.mock('../../api', () => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (key === 'radio_ui.enabled' ? true : fallback),
     GetRenamedConfigurationValue: () => '',
@@ -95,15 +98,20 @@ describe('useRadioState', () => {
         expect(loads).toBe(2);
     });
 
-    it('does not count a play() that a newer load replaced as a failure', async () => {
-        playResult = () => Promise.reject(domError('AbortError'));
+    it('retries a play() that something else aborted, but not one its own reload replaced', async () => {
+        let calls = 0;
+        playResult = () => {
+            calls += 1;
+            // The first play is aborted from outside; the retry is left pending (still buffering).
+            return calls === 1 ? Promise.reject(domError('AbortError')) : new Promise<void>(() => {});
+        };
         await start();
 
         await act(async () => {
             await vi.advanceTimersByTimeAsync(1_000);
         });
 
-        expect(loads).toBe(1);
+        expect(loads).toBe(2);
     });
 
     it('waits for a click when autoplay is refused, even one whose propagation is stopped', async () => {

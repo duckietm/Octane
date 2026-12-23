@@ -16,8 +16,7 @@ const STABLE_PLAYBACK_RESET_MS = 10_000;
 /** A stream that has not started yet is buffering, not frozen: it gets this long before a reload. */
 const START_TIMEOUT_MS = 20_000;
 
-/** play() rejects with AbortError when a newer load() replaced it: that load carries on, nothing failed. */
-const isReplacedPlay = (error: unknown): boolean => (error as DOMException)?.name === 'AbortError';
+const errorName = (error: unknown): string => (error as DOMException)?.name ?? String(error);
 const isAutoplayRefused = (error: unknown): boolean => (error as DOMException)?.name === 'NotAllowedError';
 
 export const useRadioState = () => {
@@ -37,15 +36,22 @@ export const useRadioState = () => {
     const watchdogTimeRef = useRef({ time: -1, stuckTicks: 0 });
     const startedRef = useRef(false);
     const loadRequestedAtRef = useRef(0);
+    /** Counts our loads: a play() whose load is no longer the latest was replaced by us, not refused. */
+    const loadGenerationRef = useRef(0);
+    const awaitingGestureRef = useRef(false);
 
-    const loadStream = useCallback((audio: HTMLAudioElement, station: RadioStation): Promise<void> => {
+    const loadStream = useCallback((audio: HTMLAudioElement, station: RadioStation): { generation: number; playing: Promise<void> } => {
+        const generation = ++loadGenerationRef.current;
+
         startedRef.current = false;
+        awaitingGestureRef.current = false;
         loadRequestedAtRef.current = Date.now();
         watchdogTimeRef.current = { time: -1, stuckTicks: 0 };
         audio.src = station.url;
         audio.load();
+        console.info(`[Radio] load ${generation}: ${station.url}`);
 
-        return audio.play();
+        return { generation, playing: audio.play() };
     }, []);
 
     useEffect(() => {
@@ -66,16 +72,21 @@ export const useRadioState = () => {
     }, []);
 
     const armResumeOnGesture = useCallback(() => {
+        awaitingGestureRef.current = true;
+
         const resume = () => {
             window.removeEventListener('pointerdown', resume, { capture: true });
             window.removeEventListener('keydown', resume, { capture: true });
-            if (audioRef.current && intentRef.current)
-                void audioRef.current
-                    .play()
-                    .then(() => setIsPlaying(true))
-                    .catch(() => {
-                        // Autoplay still refused: the next gesture tries again.
-                    });
+            if (!audioRef.current || !intentRef.current || !awaitingGestureRef.current) return;
+
+            awaitingGestureRef.current = false;
+            void audioRef.current
+                .play()
+                .then(() => setIsPlaying(true))
+                .catch((error: unknown) => {
+                    console.warn('[Radio] play after a click failed:', errorName(error));
+                    armResumeOnGesture();
+                });
         };
         // Capture phase: a window that stops the event's propagation must not swallow the gesture.
         window.addEventListener('pointerdown', resume, { once: true, capture: true });
@@ -101,6 +112,7 @@ export const useRadioState = () => {
         const attempt = reconnectAttemptRef.current;
 
         if (attempt >= RECONNECT_DELAYS_MS.length) {
+            console.warn('[Radio] the stream did not come back, giving up until the station is picked again');
             setIsPlaying(false);
             return;
         }
@@ -114,10 +126,13 @@ export const useRadioState = () => {
 
             if (!station || !element) return;
 
-            void loadStream(element, station)
+            const { generation, playing } = loadStream(element, station);
+
+            void playing
                 .then(() => setIsPlaying(true))
                 .catch((error: unknown) => {
-                    if (isReplacedPlay(error)) return;
+                    if (generation !== loadGenerationRef.current || !intentRef.current) return;
+                    console.warn('[Radio] reconnect could not play:', errorName(error));
                     if (isAutoplayRefused(error)) {
                         setIsPlaying(false);
                         armResumeOnGesture();
@@ -141,13 +156,18 @@ export const useRadioState = () => {
         document.body.appendChild(audio);
 
         audio.addEventListener('playing', () => {
+            if (!startedRef.current)
+                console.info(`[Radio] load ${loadGenerationRef.current} playing after ${((Date.now() - loadRequestedAtRef.current) / 1000).toFixed(1)} s`);
             startedRef.current = true;
             lastPlayingStartRef.current = Date.now();
             if (intentRef.current) setIsPlaying(true);
         });
 
         audio.addEventListener('ended', scheduleReconnect);
-        audio.addEventListener('error', scheduleReconnect);
+        audio.addEventListener('error', () => {
+            console.warn('[Radio] stream error:', audio.error?.code ?? 'unknown', audio.error?.message ?? '');
+            scheduleReconnect();
+        });
         audio.addEventListener('pause', () => {
             if (!intentRef.current) return;
             if (reconnectTimerRef.current !== null) return;
@@ -162,15 +182,25 @@ export const useRadioState = () => {
             const audio = audioRef.current;
             const watch = watchdogTimeRef.current;
 
-            if (!audio || !intentRef.current || audio.paused || reconnectTimerRef.current !== null) {
+            if (!audio || !intentRef.current || awaitingGestureRef.current || reconnectTimerRef.current !== null) {
                 watch.time = -1;
                 watch.stuckTicks = 0;
                 return;
             }
 
             if (!startedRef.current) {
-                // Still buffering the first seconds: currentTime stays 0 until it plays.
-                if (Date.now() - loadRequestedAtRef.current >= START_TIMEOUT_MS) scheduleReconnect();
+                // Still buffering the first seconds (currentTime stays 0), or a start that nothing will finish.
+                if (Date.now() - loadRequestedAtRef.current >= START_TIMEOUT_MS) {
+                    console.warn('[Radio] the stream did not start in time, reloading');
+                    scheduleReconnect();
+                }
+                return;
+            }
+
+            if (audio.paused) {
+                // Paused after it played (media keys, the browser): not frozen, leave it be.
+                watch.time = -1;
+                watch.stuckTicks = 0;
                 return;
             }
 
@@ -234,10 +264,13 @@ export const useRadioState = () => {
                 intentRef.current = station;
                 audio.volume = volumeRef.current;
                 setCurrentId(station.id);
-                void loadStream(audio, station)
+                const { generation, playing } = loadStream(audio, station);
+
+                void playing
                     .then(() => setIsPlaying(true))
                     .catch((error: unknown) => {
-                        if (isReplacedPlay(error)) return;
+                        if (generation !== loadGenerationRef.current || !intentRef.current) return;
+                        console.warn('[Radio] could not play:', errorName(error));
                         setIsPlaying(false);
                         if (isAutoplayRefused(error)) armResumeOnGesture();
                         else scheduleReconnect();
