@@ -76,20 +76,36 @@ export const useRadioState = () => {
         })();
     }, []);
 
+    /**
+     * The browser refused to start the stream without a click. The stream is let go (a paused live stream stops
+     * receiving and never picks up again) and the next click or key press opens it again, live.
+     */
     const armResumeOnGesture = useCallback(() => {
         awaitingGestureRef.current = true;
+        loadGenerationRef.current += 1; // whatever the abandoned load still settles is no longer ours
+
+        const audio = audioRef.current;
+
+        if (audio) {
+            audio.removeAttribute('src');
+            audio.load();
+        }
 
         const resume = () => {
             window.removeEventListener('pointerdown', resume, { capture: true });
             window.removeEventListener('keydown', resume, { capture: true });
-            if (!audioRef.current || !intentRef.current || !awaitingGestureRef.current) return;
 
-            awaitingGestureRef.current = false;
-            lastProgressAtRef.current = Date.now();
-            void audioRef.current
-                .play()
+            const element = audioRef.current;
+            const station = intentRef.current;
+
+            if (!element || !station || !awaitingGestureRef.current) return;
+
+            const { generation, playing } = loadStream(element, station);
+
+            void playing
                 .then(() => setIsPlaying(true))
                 .catch((error: unknown) => {
+                    if (generation !== loadGenerationRef.current || !intentRef.current) return;
                     console.warn('[Radio] play after a click failed:', errorName(error));
                     armResumeOnGesture();
                 });
@@ -97,7 +113,7 @@ export const useRadioState = () => {
         // Capture phase: a window that stops the event's propagation must not swallow the gesture.
         window.addEventListener('pointerdown', resume, { once: true, capture: true });
         window.addEventListener('keydown', resume, { once: true, capture: true });
-    }, []);
+    }, [loadStream]);
 
     const clearReconnectTimer = useCallback(() => {
         if (reconnectTimerRef.current !== null) {
@@ -174,6 +190,7 @@ export const useRadioState = () => {
         });
         audio.addEventListener('ended', scheduleReconnect);
         audio.addEventListener('error', () => {
+            if (awaitingGestureRef.current) return; // released until the click, nothing to reload
             console.warn('[Radio] stream error:', audio.error?.code ?? 'unknown', audio.error?.message ?? '');
             scheduleReconnect();
         });

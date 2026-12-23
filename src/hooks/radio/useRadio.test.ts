@@ -28,8 +28,9 @@ describe('useRadioState', () => {
         vi.useFakeTimers();
         loads = 0;
         playResult = () => new Promise<void>(() => {}); // a live stream still buffering
-        vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {
-            loads += 1;
+        vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(function (this: HTMLMediaElement) {
+            // Only loads of a stream count: a load without a source is the radio letting the stream go.
+            if (this.getAttribute('src')) loads += 1;
         });
         vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (this: HTMLMediaElement) {
             Object.defineProperty(this, 'paused', { configurable: true, value: false });
@@ -103,13 +104,18 @@ describe('useRadioState', () => {
         expect(result.current.isPlaying).toBe(true);
     });
 
-    it('does not reload the stream right after the click that let it play', async () => {
+    it('lets a refused stream go and opens it live on the click, without reloading it again', async () => {
         playResult = () => Promise.reject(domError('NotAllowedError'));
         await start();
+
+        const audio = document.querySelector('audio') as HTMLAudioElement;
 
         await act(async () => {
             await vi.advanceTimersByTimeAsync(30_000);
         });
+
+        expect(audio.getAttribute('src')).toBeNull();
+        expect(loads).toBe(1);
 
         playResult = () => new Promise<void>(() => {});
         await act(async () => {
@@ -117,7 +123,8 @@ describe('useRadioState', () => {
             await vi.advanceTimersByTimeAsync(5_000);
         });
 
-        expect(loads).toBe(1);
+        expect(audio.getAttribute('src')).toBe(STATIONS[0].url);
+        expect(loads).toBe(2);
     });
 
     it('reloads a stream that froze after it was playing', async () => {
@@ -168,6 +175,6 @@ describe('useRadioState', () => {
         });
 
         expect(result.current.isPlaying).toBe(true);
-        expect(loads).toBe(1);
+        expect(loads).toBe(2);
     });
 });
