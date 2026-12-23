@@ -31,14 +31,6 @@ import { FloorplanOptionsPanel } from './views/FloorplanOptionsPanel';
 import { FloorplanToolbar } from './views/FloorplanToolbar';
 import { FloorplanWallHeightSlider } from './views/FloorplanWallHeightSlider';
 
-export type FloorplanEditorExternalSession = {
-    tilemap: string;
-    occupiedTiles?: boolean[][];
-    title?: string;
-    onClose: () => void;
-    onSave: (tilemap: string) => void;
-};
-
 /** The room's floor plan as the server last sent it (`FloorHeightMapEvent`). */
 export type FloorplanRoomHeightMap = {
     model: string;
@@ -52,7 +44,6 @@ export type FloorplanRoomVisualization = {
 };
 
 type Props = {
-    externalSession?: FloorplanEditorExternalSession;
     /** Kept by the shell, which is mounted before the room is entered; null until the server sent it. */
     heightMap?: FloorplanRoomHeightMap | null;
     visualization?: FloorplanRoomVisualization | null;
@@ -71,12 +62,11 @@ const clampThickness = (v: number): ThicknessLevel => {
  * `FloorplanEditorView` mounts it the first time the editor is opened, so a player who never edits
  * a floor plan never downloads it.
  */
-export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = null, visualization = null, onHide }) => {
+export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualization = null, onHide }) => {
     const [importExportVisible, setImportExportVisible] = useState(false);
     const [liveSync, setLiveSync] = useState(true);
     const [panMode, setPanMode] = useState(false);
     const { state, dispatch, loadFromServer, undo, redo, canUndo, canRedo } = useFloorplanReducer();
-    const isExternal = !!externalSession;
     const originalRef = useRef<{
         tilemap: string;
         entryPoint: [number, number];
@@ -88,49 +78,18 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
 
     const area = useMemo(() => areaCount(state.tiles), [state.tiles]);
 
-    const { setBaseline, mergeBaseline, revert: revertLivePreview } = useFloorplanLiveSync({ enabled: !isExternal && liveSync, state });
-
-    const loadExternalSession = useEffectEvent(() => {
-        if (!externalSession) return;
-
-        const rows = externalSession.tilemap.split(/\r\n|\r|\n/).filter((row) => row.length > 0);
-        let entryPoint: [number, number] = [0, 0];
-        outer: for (let y = 0; y < rows.length; y++) {
-            for (let x = 0; x < rows[y].length; x++) {
-                if (rows[y].charAt(x).toLowerCase() === 'x') continue;
-                entryPoint = [x, y];
-                break outer;
-            }
-        }
-
-        const settings = {
-            tilemap: externalSession.tilemap,
-            entryPoint,
-            entryPointDir: 2,
-            thicknessWall: 1 as ThicknessLevel,
-            thicknessFloor: 1 as ThicknessLevel,
-            wallHeight: MIN_WALL_HEIGHT
-        };
-        originalRef.current = settings;
-        loadFromServer(settings);
-        if (externalSession.occupiedTiles) dispatch({ type: 'SET_OCCUPIED_TILES', map: externalSession.occupiedTiles });
-    });
-
-    useEffect(() => loadExternalSession(), [dispatch, externalSession?.occupiedTiles, externalSession?.tilemap, loadFromServer]);
+    const { setBaseline, mergeBaseline, revert: revertLivePreview } = useFloorplanLiveSync({ enabled: liveSync, state });
 
     useEffect(() => {
-        if (isExternal) return;
         SendMessageComposer(new GetRoomEntryTileMessageComposer());
         SendMessageComposer(new GetOccupiedTilesMessageComposer());
-    }, [isExternal]);
+    }, []);
 
     useMessageEvent<RoomOccupiedTilesMessageEvent>(RoomOccupiedTilesMessageEvent, (event) => {
-        if (isExternal) return;
         dispatch({ type: 'SET_OCCUPIED_TILES', map: event.getParser().blockedTilesMap });
     });
 
     useMessageEvent<RoomEntryTileMessageEvent>(RoomEntryTileMessageEvent, (event) => {
-        if (isExternal) return;
         const parser = event.getParser();
         originalRef.current = {
             tilemap: originalRef.current?.tilemap ?? '',
@@ -162,9 +121,9 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
     });
 
     useEffect(() => {
-        if (isExternal || !visualization) return;
+        if (!visualization) return;
         applyVisualization(visualization);
-    }, [isExternal, visualization]);
+    }, [visualization]);
 
     const applyHeightMap = useEffectEvent((map: FloorplanRoomHeightMap) => {
         const wallHeight = map.wallHeight + 1;
@@ -190,9 +149,9 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
     });
 
     useEffect(() => {
-        if (isExternal || !heightMap) return;
+        if (!heightMap) return;
         applyHeightMap(heightMap);
-    }, [isExternal, heightMap]);
+    }, [heightMap]);
 
     useEffect(() => {
         const handler = (e: KeyboardEvent) => {
@@ -218,12 +177,6 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
     };
 
     const saveFloorChanges = () => {
-        if (externalSession) {
-            externalSession.onSave(serializeTilemap(state.tiles));
-            externalSession.onClose();
-            return;
-        }
-
         SendMessageComposer(
             new UpdateFloorPropertiesMessageComposer(
                 serializeTilemap(state.tiles),
@@ -242,13 +195,12 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
         const o = originalRef.current;
         if (!o) return;
         loadFromServer(o);
-        if (!isExternal && liveSync) revertLivePreview();
+        if (liveSync) revertLivePreview();
     };
 
     const closeEditor = () => {
         setImportExportVisible(false);
-        if (externalSession) externalSession.onClose();
-        else onHide();
+        onHide();
     };
 
     return (
@@ -259,13 +211,13 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
                 // right and the reload / import-export / cancel / save buttons at the bottom.
                 <OctaneCardView
                     handheldSheet
-                    handheldPeek={{ label: externalSession?.title ?? LocalizeText('floor.plan.editor.title') }}
+                    handheldPeek={{ label: LocalizeText('floor.plan.editor.title') }}
                     uniqueKey="floorpan-editor"
                     className="w-165.5 h-150 min-w-165.5 min-h-150 max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                     classNames={['octane-floorplan-window']}
                     theme="primary-slim"
                 >
-                    <OctaneCardHeaderView headerText={externalSession?.title ?? LocalizeText('floor.plan.editor.title')} onCloseClick={closeEditor}>
+                    <OctaneCardHeaderView headerText={LocalizeText('floor.plan.editor.title')} onCloseClick={closeEditor}>
                         {/* AIR's floor plan editor frame has a help button beside the close button: the Builders Club info page. */}
                         <Hint content={localizeWithFallback('help.button.tooltip', 'Help')}>
                             <BaseButton
@@ -290,46 +242,44 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
                                         )
                                     )}
                                 </span>
-                                {!isExternal && (
-                                    <div className="fp-banner-toggles">
-                                        <Base
-                                            component={BaseButton}
-                                            type="button"
-                                            pointer
-                                            data-testid="floorplan-live-sync"
-                                            data-active={liveSync ? 'true' : 'false'}
-                                            className={`fp-toggle ${liveSync ? 'is-on' : ''}`}
-                                            onClick={() => setLiveSync((v) => !v)}
-                                            title={localizeWithFallback(
-                                                'octane.floorplan_editor.local_in_room_preview_while_drawing',
-                                                'Local in-room preview while drawing (does not save to server)'
-                                            )}
-                                        >
-                                            <span className="fp-toggle-dot" />
-                                            {liveSync
-                                                ? localizeWithFallback('octane.floorplan_editor.live_preview_on', 'Live preview ON')
-                                                : localizeWithFallback('octane.floorplan_editor.live_preview_off', 'Live preview OFF')}
-                                        </Base>
-                                        <Base
-                                            component={BaseButton}
-                                            type="button"
-                                            pointer
-                                            data-testid="floorplan-auto-pickup"
-                                            data-active={state.pickUpBlocking ? 'true' : 'false'}
-                                            className={`fp-toggle is-warm ${state.pickUpBlocking ? 'is-on' : ''}`}
-                                            onClick={() => dispatch({ type: 'SET_PICK_UP_BLOCKING', value: !state.pickUpBlocking })}
-                                            title={localizeWithFallback(
-                                                'octane.floorplan_editor.on_save_pick_up_furniture_blocking',
-                                                "On save: pick up furniture blocking the new floor plan and return it to its owner's inventory"
-                                            )}
-                                        >
-                                            <span className="fp-toggle-dot" />
-                                            {state.pickUpBlocking
-                                                ? localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_on', 'Pick up blocking furni ON')
-                                                : localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_off', 'Pick up blocking furni OFF')}
-                                        </Base>
-                                    </div>
-                                )}
+                                <div className="fp-banner-toggles">
+                                    <Base
+                                        component={BaseButton}
+                                        type="button"
+                                        pointer
+                                        data-testid="floorplan-live-sync"
+                                        data-active={liveSync ? 'true' : 'false'}
+                                        className={`fp-toggle ${liveSync ? 'is-on' : ''}`}
+                                        onClick={() => setLiveSync((v) => !v)}
+                                        title={localizeWithFallback(
+                                            'octane.floorplan_editor.local_in_room_preview_while_drawing',
+                                            'Local in-room preview while drawing (does not save to server)'
+                                        )}
+                                    >
+                                        <span className="fp-toggle-dot" />
+                                        {liveSync
+                                            ? localizeWithFallback('octane.floorplan_editor.live_preview_on', 'Live preview ON')
+                                            : localizeWithFallback('octane.floorplan_editor.live_preview_off', 'Live preview OFF')}
+                                    </Base>
+                                    <Base
+                                        component={BaseButton}
+                                        type="button"
+                                        pointer
+                                        data-testid="floorplan-auto-pickup"
+                                        data-active={state.pickUpBlocking ? 'true' : 'false'}
+                                        className={`fp-toggle is-warm ${state.pickUpBlocking ? 'is-on' : ''}`}
+                                        onClick={() => dispatch({ type: 'SET_PICK_UP_BLOCKING', value: !state.pickUpBlocking })}
+                                        title={localizeWithFallback(
+                                            'octane.floorplan_editor.on_save_pick_up_furniture_blocking',
+                                            "On save: pick up furniture blocking the new floor plan and return it to its owner's inventory"
+                                        )}
+                                    >
+                                        <span className="fp-toggle-dot" />
+                                        {state.pickUpBlocking
+                                            ? localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_on', 'Pick up blocking furni ON')
+                                            : localizeWithFallback('octane.floorplan_editor.pick_up_blocking_furni_off', 'Pick up blocking furni OFF')}
+                                    </Base>
+                                </div>
                             </div>
                             <div className="fp-panels">
                                 <div className="fp-panel is-plan" data-testid="floorplan-plan-panel">
@@ -342,7 +292,6 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
                                         onRedo={redo}
                                         panMode={panMode}
                                         setPanMode={setPanMode}
-                                        includeDoor={!isExternal}
                                     />
                                     <div className="fp-panel-head">
                                         <span className="fp-panel-title">
@@ -386,11 +335,9 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
                                     </div>
                                 </div>
                                 <div className="fp-panel is-preview" data-testid="floorplan-preview-panel">
-                                    {!isExternal && (
-                                        <div className="fp-options">
-                                            <FloorplanOptionsPanel state={state} dispatch={dispatch} />
-                                        </div>
-                                    )}
+                                    <div className="fp-options">
+                                        <FloorplanOptionsPanel state={state} dispatch={dispatch} />
+                                    </div>
                                     <div className="fp-panel-head">
                                         <span className="fp-panel-title">{LocalizeText('floor.editor.wall.height')}</span>
                                         <Hint content={localizeWithFallback('octane.floorplan_editor.wall_height', 'Wall height')}>
@@ -455,12 +402,6 @@ export const FloorplanEditorPanel: FC<Props> = ({ externalSession, heightMap = n
                     dispatch={dispatch}
                     onClose={() => setImportExportVisible(false)}
                     onSaveFromText={(raw) => {
-                        if (externalSession) {
-                            externalSession.onSave(raw);
-                            setImportExportVisible(false);
-                            externalSession.onClose();
-                            return;
-                        }
                         SendMessageComposer(
                             new UpdateFloorPropertiesMessageComposer(
                                 raw,

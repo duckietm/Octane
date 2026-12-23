@@ -1,2 +1,1 @@
-export * from './useGameCenter';
-export * from './useSnowWar';
+export * from './useCmsGames';

@@ -328,7 +328,7 @@ reads shallowly (zustand `useShallow`). Without a selector that is the whole
 source output, so the consumer re-renders on every change of any field.
 Hooks built with `createSharedFieldsHook` (useWired, useRoom, usePurse,
 useFriends, useHelp, useInventory*, useHousekeepingStore, useAvatarEditor,
-useCollectibles, useSnowWar, useModTools, ...) and `useWiredTools` /
+useCollectibles, useModTools, ...) and `useWiredTools` /
 `useTranslation` take the names of the fields a caller reads:
 `const { roomSession } = useRoom('roomSession');`. **Always name the fields**
 when destructuring; a bare `useFoo()` is for callers that really need the
@@ -376,7 +376,7 @@ onSessionReset(() => {
 
 `src/api/octane/session/ModuleState.test.ts` fails on any new module-level `let` that neither registers with the
 lifecycle nor is listed there with its reason (id counters, lazy loaders, pointer input state, auth). Registered so far:
-inventory placement, pet inventory fragments, SnowWar return room, the camera's full-roll alert, the moderation
+inventory placement, pet inventory fragments, the camera's full-roll alert, the moderation
 disclaimer timer, the badge leaderboard and the emulator stats caches.
 
 ### `WidgetErrorBoundary`
@@ -766,19 +766,20 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   and the wired contract editor in `HandheldStaffTools.css`. The :about / :info (server statistics) and :octane / :client
   alerts are centred cards (`HandheldOctane*AlertView`, `HandheldAbout.css`); their texts and the server text parser are in
   `src/api/octane/OctaneAbout.ts`, shared with the desktop alerts. All six sheets are in `HandheldTokens.test.ts`.
-- Phone SnowStorm (`src/css/handheld/HandheldSnowWar.css`): on a phone `SnowWarArenaView` renders
-  `game-center/views/snowwar/HandheldSnowWarHudView.tsx` instead of AIR's HUD (top strip: leave, team scores or the cooperative
-  wave / snowman, clock; bottom: energy, score, chat, the tap chips and the snowball button). A phone has no Shift / Alt: the
-  chips choose what a tap does (`SnowWarTouchThrowMode`, `getTouchTrajectory` in `SnowWarArenaInput.ts`: walk, quick, short
-  lob, long lob). The desktop chat box and the key help are not drawn there; the chat bubbles sit under the top strip. Lobby,
-  loading and results keep their markup and are reflowed by the sheet (44 px choices, Cancel / Rematch / Leave as real
-  buttons at the bottom). The arena editor stays desktop-only.
+- Games (SnowStorm and the rest) live on the CMS, not in the client: the CMS page that embeds the client (iframe `#nitro`
+  on `/game/nitro`) shows a games overlay over it. The toolbar button (`game.center.enabled`), the hotel view and the friend
+  bar still fire `games/toggle` / `games/show` (`games/hide` closes); `components/game-center/CmsGamesView.tsx` (renders
+  nothing, mounted in `MainView`) runs `hooks/game-center/useCmsGames.ts`, which posts `octane:games-hello` to the parent once
+  (the only message to `'*'`), remembers the origin of a parent that answers `octane:games-available` (messages from anything
+  but `window.parent` are ignored) and posts `octane:games-toggle` / `-open` / `-close` to that origin only; the parent's
+  `octane:games-state` says whether the overlay is open. Without such a parent the links open `game.center.url` (http(s),
+  resolved against the client's address; empty does nothing) in a new tab. Message names and checks are in
+  `src/api/game-center/CmsGames.ts`. The friend bar's game notifications stay (generic friend activity).
 - Split giant views (behaviour unchanged, each piece tested). Wired creator tools: inspection value helpers
   `WiredInspectionDisplay.helpers.ts`, the typed-value commit `WiredInspectionEdit.ts`, the inspection lists
   `WiredInspectionVariables.ts`, the monitor numbers `WiredMonitorDisplay.helpers.ts`, the Manage panel
   `WiredVariableManage.helpers.ts`; hooks `useWiredInspectionSelection`, `useWiredMonitorFeed`, `useWiredCreatorToolsLinks`
-  (src/hooks/wired-tools). SnowWar arena: `SnowWarArenaScene` / `SnowWarArenaEditor` / `SnowWarArenaInput` (module code),
-  `SnowWarClassicPropSprite`, `SnowWarArenaPanels` (HUDs, workshop panel). Login: `components/RegisterDialog`,
+  (src/hooks/wired-tools). Login: `components/RegisterDialog`,
   `ResetDialog`, `ForgotDialog`, `LoginDialogShared`, `utils/loginLocale`. Furni editor: `FurniEditorEditForm`,
   `FurniEditorEditParts`. Infostand: `InfoStandFurniParts`; wired chest: `FurnitureChest.helpers`. A component moved
   out of a view wraps its own JSX in `NativeTextTree` (the parent's tree does not reach into another component's

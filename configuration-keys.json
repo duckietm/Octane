@@ -291,9 +291,8 @@
     "quests": [
         {"title":"Quests, games, talents and help","about":"Quests and daily tasks, achievements, talents and citizenship, the game center, guides and help, new users."},
         {"key":"toolbar.quests.enabled","comment":"Shows the quests entry of the toolbar progression menu.","value":true,"example":false,"runtime":true,"replaces":[{"key":"toolbar.hide.quests","inverted":true}]},
-        {"key":"game.center.enabled","comment":"Shows the game center button on the toolbar.","value":false},
-        {"key":"game.center.allowed.hosts","comment":"Hosts a game center game may load from; empty allows any http(s) host.","value":[],"runtime":true},
-        {"key":"games.highscores.enabled","comment":"Shows the leaderboard on game center tiles.","value":true,"runtime":true},
+        {"key":"game.center.enabled","comment":"Shows the game center button on the toolbar. It opens the games overlay of the CMS page the client is embedded in.","value":false},
+        {"key":"game.center.url","comment":"Games page opened in a new tab when the client is not inside a CMS page with a games overlay, e.g. https://your-cms.example/games; empty does nothing.","value":"","runtime":true},
         {"key":"dailytasks.enabled","comment":"Shows the daily tasks entry of the toolbar progression menu.","value":true,"runtime":true},
         {"key":"guides.enabled","comment":"Guide help: the guide tool in the Me menu, the help request button and tour requests.","value":false,"runtime":true},
         {"key":"guide.help.alpha.groupid","comment":"Group id of the guides group, opened from the guide tool and the talent track; 0: none.","value":0,"runtime":true},

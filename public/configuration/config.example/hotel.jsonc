@@ -598,14 +598,11 @@
     // Older name, still read: toolbar.hide.quests (inverted).
     "toolbar.quests.enabled": false,
 
-    // Shows the game center button on the toolbar.
+    // Shows the game center button on the toolbar. It opens the games overlay of the CMS page the client is embedded in.
     "game.center.enabled": false,
 
-    // Hosts a game center game may load from; empty allows any http(s) host.
-    "game.center.allowed.hosts": [],
-
-    // Shows the leaderboard on game center tiles.
-    "games.highscores.enabled": true,
+    // Games page opened in a new tab when the client is not inside a CMS page with a games overlay, e.g. https://your-cms.example/games; empty does nothing.
+    "game.center.url": "",
 
     // Shows the daily tasks entry of the toolbar progression menu.
     "dailytasks.enabled": true,
