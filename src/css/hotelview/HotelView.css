@@ -10,12 +10,12 @@
 }
 
 /* A solid toolbar (`toolbar.transparent: false`) shows nothing behind it, so the view ends on top of the 46 px bar
-   (and its 1 px top line): background and artwork stand there, and the scene keeps its distance from the bar.
+   (its 1 px top line included): background and artwork stand there, and the scene keeps its distance from the bar.
    Only where that bar is drawn: a touch layout has a floating bar instead. */
 @media not ((pointer: coarse) or (hover: none)) {
     .octane-hotel-view.is-toolbar-opaque {
-        height: calc(100% - 47px) !important;
-        --hotel-view-scene-bottom: 8px !important;
+        height: calc(100% - 46px) !important;
+        --hotel-view-scene-bottom: 9px !important;
     }
 
     /* The scene's own "no background under the toolbar": the see-through bar then stands on the solid bar colour,
@@ -26,7 +26,7 @@
         bottom: 0;
         left: 0;
         z-index: 0;
-        height: 47px;
+        height: 46px;
         background: rgb(43, 42, 44);
         pointer-events: none;
     }

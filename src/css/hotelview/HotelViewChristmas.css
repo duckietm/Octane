@@ -4,7 +4,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    /* It ends where the scene stands (above the toolbar), so the snow drift is the scene's ground and not behind the bar. */
+    /* It ends where the scene stands; with the desktop toolbar it goes down to the bar itself (below). */
     bottom: var(--hotel-view-scene-bottom, 55px);
     left: 0;
     z-index: 4;
@@ -18,6 +18,19 @@
     image-rendering: pixelated;
     width: 100%;
     height: 100%;
+}
+
+/* The scene stands 55 px up, 9 px above the 46 px toolbar: the snow lies on the bar, without a strip of picture between
+   them. Where the view itself ends on top of the bar (a solid toolbar, or no background under it) that is its own bottom.
+   Only where that bar is drawn, as in HotelView.css: a touch layout has a floating bar instead. */
+@media not ((pointer: coarse) or (hover: none)) {
+    .hotelview-christmas {
+        bottom: 46px;
+    }
+
+    .octane-hotel-view.is-toolbar-opaque > .hotelview-christmas {
+        bottom: 0;
+    }
 }
 
 /* On a phone it covers the scene's picture, under the fade into the card list. */
