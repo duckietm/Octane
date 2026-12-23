@@ -13,8 +13,14 @@ export type RadioStation = {
 
 const RECONNECT_DELAYS_MS = [250, 1000, 3000, 8000];
 const STABLE_PLAYBACK_RESET_MS = 10_000;
+/** A stream that has not started yet is buffering, not frozen: it gets this long before a reload. */
+const START_TIMEOUT_MS = 20_000;
 
-const useRadioState = () => {
+/** play() rejects with AbortError when a newer load() replaced it: that load carries on, nothing failed. */
+const isReplacedPlay = (error: unknown): boolean => (error as DOMException)?.name === 'AbortError';
+const isAutoplayRefused = (error: unknown): boolean => (error as DOMException)?.name === 'NotAllowedError';
+
+export const useRadioState = () => {
     const [stations, setStations] = useState<RadioStation[]>([]);
     const [currentId, setCurrentId] = useState<string | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -29,6 +35,18 @@ const useRadioState = () => {
     const autoStartedRef = useRef(false);
     const lastPlayingStartRef = useRef(0);
     const watchdogTimeRef = useRef({ time: -1, stuckTicks: 0 });
+    const startedRef = useRef(false);
+    const loadRequestedAtRef = useRef(0);
+
+    const loadStream = useCallback((audio: HTMLAudioElement, station: RadioStation): Promise<void> => {
+        startedRef.current = false;
+        loadRequestedAtRef.current = Date.now();
+        watchdogTimeRef.current = { time: -1, stuckTicks: 0 };
+        audio.src = station.url;
+        audio.load();
+
+        return audio.play();
+    }, []);
 
     useEffect(() => {
         if (loadStartedRef.current || IsTouchDevice() || !GetConfigurationValue<boolean>('radio_ui.enabled', false)) return;
@@ -45,6 +63,23 @@ const useRadioState = () => {
                 setLoadError(String((error as Error)?.message ?? error));
             }
         })();
+    }, []);
+
+    const armResumeOnGesture = useCallback(() => {
+        const resume = () => {
+            window.removeEventListener('pointerdown', resume, { capture: true });
+            window.removeEventListener('keydown', resume, { capture: true });
+            if (audioRef.current && intentRef.current)
+                void audioRef.current
+                    .play()
+                    .then(() => setIsPlaying(true))
+                    .catch(() => {
+                        // Autoplay still refused: the next gesture tries again.
+                    });
+        };
+        // Capture phase: a window that stops the event's propagation must not swallow the gesture.
+        window.addEventListener('pointerdown', resume, { once: true, capture: true });
+        window.addEventListener('keydown', resume, { once: true, capture: true });
     }, []);
 
     const clearReconnectTimer = useCallback(() => {
@@ -79,14 +114,19 @@ const useRadioState = () => {
 
             if (!station || !element) return;
 
-            element.src = station.url;
-            element.load();
-            void element
-                .play()
+            void loadStream(element, station)
                 .then(() => setIsPlaying(true))
-                .catch(() => scheduleReconnect());
+                .catch((error: unknown) => {
+                    if (isReplacedPlay(error)) return;
+                    if (isAutoplayRefused(error)) {
+                        setIsPlaying(false);
+                        armResumeOnGesture();
+                        return;
+                    }
+                    scheduleReconnect();
+                });
         }, RECONNECT_DELAYS_MS[attempt]);
-    }, []);
+    }, [loadStream, armResumeOnGesture]);
 
     const ensureAudio = useCallback(() => {
         let audio = audioRef.current;
@@ -101,6 +141,7 @@ const useRadioState = () => {
         document.body.appendChild(audio);
 
         audio.addEventListener('playing', () => {
+            startedRef.current = true;
             lastPlayingStartRef.current = Date.now();
             if (intentRef.current) setIsPlaying(true);
         });
@@ -124,6 +165,12 @@ const useRadioState = () => {
             if (!audio || !intentRef.current || audio.paused || reconnectTimerRef.current !== null) {
                 watch.time = -1;
                 watch.stuckTicks = 0;
+                return;
+            }
+
+            if (!startedRef.current) {
+                // Still buffering the first seconds: currentTime stays 0 until it plays.
+                if (Date.now() - loadRequestedAtRef.current >= START_TIMEOUT_MS) scheduleReconnect();
                 return;
             }
 
@@ -174,22 +221,6 @@ const useRadioState = () => {
         setCurrentId(null);
     }, [clearReconnectTimer]);
 
-    const armResumeOnGesture = useCallback(() => {
-        const resume = () => {
-            window.removeEventListener('pointerdown', resume);
-            window.removeEventListener('keydown', resume);
-            if (audioRef.current && intentRef.current)
-                void audioRef.current
-                    .play()
-                    .then(() => setIsPlaying(true))
-                    .catch(() => {
-                        // Autoplay still refused: the next gesture tries again.
-                    });
-        };
-        window.addEventListener('pointerdown', resume, { once: true });
-        window.addEventListener('keydown', resume, { once: true });
-    }, []);
-
     const play = useCallback(
         (station: RadioStation) => {
             if (!station?.url || IsTouchDevice()) return;
@@ -201,16 +232,15 @@ const useRadioState = () => {
                 const audio = ensureAudio();
 
                 intentRef.current = station;
-                audio.src = station.url;
                 audio.volume = volumeRef.current;
-                audio.load();
                 setCurrentId(station.id);
-                void audio
-                    .play()
+                void loadStream(audio, station)
                     .then(() => setIsPlaying(true))
-                    .catch(() => {
+                    .catch((error: unknown) => {
+                        if (isReplacedPlay(error)) return;
                         setIsPlaying(false);
-                        armResumeOnGesture();
+                        if (isAutoplayRefused(error)) armResumeOnGesture();
+                        else scheduleReconnect();
                     });
             } catch {
                 intentRef.current = null;
@@ -218,7 +248,7 @@ const useRadioState = () => {
                 setCurrentId(null);
             }
         },
-        [ensureAudio, clearReconnectTimer, armResumeOnGesture]
+        [ensureAudio, clearReconnectTimer, armResumeOnGesture, loadStream, scheduleReconnect]
     );
 
     useEffect(() => {
