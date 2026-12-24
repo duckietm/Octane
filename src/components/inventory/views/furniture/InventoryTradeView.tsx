@@ -1,12 +1,11 @@
-import { type IObjectData, TradingListAddItemComposer, TradingListAddItemsComposer } from '@octane/renderer';
+import { TradingListAddItemComposer, TradingListAddItemsComposer } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaLock, FaUnlock } from 'react-icons/fa';
 import {
-    FurniCategory,
     GetConfigurationValue,
     type GroupItem,
     getGroupItemKey,
-    getGuildFurniType,
+    getTradeItemKey,
     getTradeOfferSummary,
     type IFurnitureItem,
     isTradeOfferingCredits,
@@ -16,12 +15,21 @@ import {
     SendMessageComposer,
     TradeState
 } from '../../../../api';
+import { isPhotoItem } from '../../../../api/inventory/InventoryPhoto';
+import { getTradeInfoText, otherOfferText, ownOfferTitle } from '../../../../api/inventory/TradeDisplay';
 import { clampTradeQuantity } from '../../../../api/inventory/TradeQuantity';
+import coinsIcon from '../../../../assets/images/catalog/air/currency-credit-big.png';
 import { AutoGrid, BaseButton, Button, Column, Flex, Grid, LayoutGridItem, Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryTrade, useNotificationActions } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
+import { InventoryItemPlaquesView } from './InventoryItemPlaquesView';
+import { TradeCoinsPopupView, TradeItemPopupView } from './TradeItemPopupView';
+
+/** What a stack can still put on the table: an untradeable furni shows, greyed out. */
+const tradableCount = (group: GroupItem | null): number => group?.getTradeItems(Number.MAX_SAFE_INTEGER).length ?? 0;
 
 interface InventoryTradeViewProps {
     cancelTrade: () => void;
@@ -29,8 +37,8 @@ interface InventoryTradeViewProps {
 
 const MAX_ITEMS_TO_TRADE: number = 9;
 
-/** The most items one side can offer in a trade (the server's RoomTrade.MAX_OFFERED_ITEMS). */
-const MAX_OFFERED_ITEMS = 100;
+/** The most items one side can offer in a trade (the server's RoomTrade.MAX_OFFERED_ITEMS, as in AIR). */
+const MAX_OFFERED_ITEMS = 1500;
 
 export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
     const { cancelTrade = null } = props;
@@ -38,7 +46,6 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
     const [ownGroupItem, setOwnGroupItem] = useState<GroupItem>(null);
     const [otherGroupItem, setOtherGroupItem] = useState<GroupItem>(null);
     const [filteredGroupItems, setFilteredGroupItems] = useState<GroupItem[]>(null);
-    const [countdownTick, setCountdownTick] = useState(3);
     const [quantity, setQuantity] = useState<number>(1);
     const {
         ownUser = null,
@@ -47,30 +54,17 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
         tradeState = TradeState.TRADING_STATE_READY,
         progressTrade = null,
         removeItem = null,
-        setTradeState = null
-    } = useInventoryTrade('ownUser', 'otherUser', 'groupItems', 'tradeState', 'progressTrade', 'removeItem', 'setTradeState');
+        countdown = 0
+    } = useInventoryTrade('ownUser', 'otherUser', 'groupItems', 'tradeState', 'progressTrade', 'removeItem', 'countdown');
+    const isHandheld = useIsHandheld();
     const { simpleAlert = null } = useNotificationActions();
 
-    const canTradeItem = (isWallItem: boolean, spriteId: number, category: number, groupable: boolean, stuffData: IObjectData) => {
+    const canTradeItem = (item: IFurnitureItem) => {
         if (!ownUser || ownUser.accepts || !ownUser.userItems) return false;
 
         if (ownUser.userItems.length < MAX_ITEMS_TO_TRADE) return true;
 
-        if (!groupable) return false;
-
-        let type = spriteId.toString();
-
-        if (category === FurniCategory.POSTER) {
-            type = `${type}poster${stuffData.getLegacyString()}`;
-        } else {
-            if (category === FurniCategory.GUILD_FURNI) {
-                type = getGuildFurniType(spriteId, stuffData);
-            } else {
-                type = (isWallItem ? 'I' : 'S') + type;
-            }
-        }
-
-        return !!ownUser.userItems.getValue(type);
+        return !!ownUser.userItems.getValue(getTradeItemKey(item, isPhotoItem(item)));
     };
 
     // The stack to offer from is passed in by a double-click: the selection may still be another stack.
@@ -90,19 +84,19 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
             if (!coreItem) coreItem = item;
         }
 
-        // The server takes at most 100 items in one offer (RoomTrade.MAX_OFFERED_ITEMS) and drops a larger batch without a
+        // The server takes at most 1500 items in one offer (RoomTrade.MAX_OFFERED_ITEMS) and drops a larger batch without a
         // word; the count is of items, not of the different stacks.
         if ((ownUser.itemCount ?? 0) + itemIds.length <= MAX_OFFERED_ITEMS) {
             if (!coreItem.isGroupable && itemIds.length) {
                 // The same check as a stack: no change after accepting, and the cap on different item types.
-                if (!canTradeItem(coreItem.isWallItem, coreItem.type, coreItem.category, coreItem.isGroupable, coreItem.stuffData)) return;
+                if (!canTradeItem(coreItem)) return;
 
                 SendMessageComposer(new TradingListAddItemComposer(itemIds.pop()));
             } else {
                 const tradeIds: number[] = [];
 
                 for (const itemId of itemIds) {
-                    if (canTradeItem(coreItem.isWallItem, coreItem.type, coreItem.category, coreItem.isGroupable, coreItem.stuffData)) {
+                    if (canTradeItem(coreItem)) {
                         tradeIds.push(itemId);
                     }
                 }
@@ -160,30 +154,6 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
         });
     }, [groupItems]);
 
-    useEffect(() => {
-        if (tradeState !== TradeState.TRADING_STATE_COUNTDOWN) return;
-
-        setCountdownTick(3);
-
-        const interval = setInterval(() => {
-            setCountdownTick((prevValue) => {
-                const newValue = prevValue - 1;
-
-                if (newValue === 0) clearInterval(interval);
-
-                return newValue;
-            });
-        }, 1000);
-
-        return () => clearInterval(interval);
-    }, [tradeState, setTradeState]);
-
-    useEffect(() => {
-        if (countdownTick !== 0) return;
-
-        setTradeState(TradeState.TRADING_STATE_CONFIRMING);
-    }, [countdownTick, setTradeState]);
-
     if (tradeState === TradeState.TRADING_STATE_READY || !ownUser || !otherUser) return null;
 
     // The server says when an account may not trade; without this the trade just never completes.
@@ -218,6 +188,8 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
             </NativeTextTree>
         );
     };
+    const ownTitle = ownOfferTitle(LocalizeText('inventory.trading.you'), LocalizeText('inventory.trading.areoffering'));
+    const showsCoins = tradeWarningEnabled && otherUser.creditsCount > 0;
     const creditWarning =
         tradeWarningEnabled && isTradeOfferingCredits(ownUser, otherUser)
             ? localizeWithFallback('inventory.trading.warning.credits', 'Credit furni will be converted to credits in your purse')
@@ -234,7 +206,8 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                             {filteredGroupItems &&
                                 filteredGroupItems.length > 0 &&
                                 filteredGroupItems.map((item, index) => {
-                                    const count = item.getUnlockedCount();
+                                    const count = tradableCount(item);
+                                    const unlocked = item.getUnlockedCount();
 
                                     return (
                                         <LayoutGridItem
@@ -242,7 +215,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                             className={!count ? 'opacity-50 ' : ''}
                                             component="div"
                                             itemActive={groupItem === item}
-                                            itemCount={count}
+                                            itemCount={unlocked}
                                             itemImage={item.iconUrl}
                                             itemUniqueNumber={item.stuffData.uniqueNumber}
                                             onClick={() => count && setGroupItem(item)}
@@ -273,7 +246,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 <Column overflow="hidden" size={6}>
                                     <NumberInput
                                         className="w-12.25 min-h-[calc(1.5em+ .5rem+2px)] px-2 py-1 rounded-[.2rem] form-control-sm"
-                                        disabled={!groupItem}
+                                        disabled={!tradableCount(groupItem)}
                                         placeholder={LocalizeText('catalog.bundlewidget.spinner.select.amount')}
                                         value={quantity}
                                         onChange={(event) => setQuantity(event.target.valueAsNumber)}
@@ -282,11 +255,11 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 <Column overflow="hidden" size={6}>
                                     <Button
                                         className="octane-trade-button"
-                                        disabled={!groupItem}
+                                        disabled={!tradableCount(groupItem)}
                                         variant="secondary"
-                                        onClick={() => changeCount(groupItem.getUnlockedCount())}
+                                        onClick={() => changeCount(tradableCount(groupItem))}
                                     >
-                                        {LocalizeText('inventory.trading.areoffering')}
+                                        {localizeWithFallback('inventory.trading.offer', 'Offer')}
                                     </Button>
                                 </Column>
                             </Grid>
@@ -299,8 +272,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                         <Column overflow="hidden" size={6}>
                             <div className="flex justify-between items-center">
                                 <Text className="octane-trade-offer-title">
-                                    <span className="octane-trade-offer-user">{LocalizeText('inventory.trading.you')}</span>{' '}
-                                    {LocalizeText('inventory.trading.areoffering')}:
+                                    <span className="octane-trade-offer-user">{ownTitle.user}</span> {ownTitle.text}
                                 </Text>
                                 {getLockIcon(ownUser.accepts)}
                             </div>
@@ -311,37 +283,42 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                     if (!item) return <LayoutGridItem key={i} />;
 
                                     return (
-                                        <LayoutGridItem
-                                            key={i}
-                                            component="div"
-                                            itemActive={ownGroupItem === item}
-                                            itemCount={item.getTotalCount()}
-                                            itemImage={item.iconUrl}
-                                            itemUniqueNumber={item.stuffData.uniqueNumber}
-                                            onClick={() => setOwnGroupItem(item)}
-                                            onDoubleClick={() => removeItem(item)}
-                                        >
-                                            {ownGroupItem === item && (
-                                                <Button
-                                                    className="bottom-1 inset-s-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
-                                                    position="absolute"
-                                                    variant="danger"
-                                                    onClick={() => removeItem(item)}
-                                                >
-                                                    <FaChevronLeft className="fa-icon" />
-                                                </Button>
-                                            )}
-                                        </LayoutGridItem>
+                                        <TradeItemPopupView key={i} group={item}>
+                                            <LayoutGridItem
+                                                component="div"
+                                                itemActive={isHandheld && ownGroupItem === item}
+                                                itemCount={item.getTotalCount()}
+                                                itemImage={item.iconUrl}
+                                                itemUniqueNumber={item.stuffData.uniqueNumber}
+                                                onClick={() => (isHandheld ? setOwnGroupItem(item) : removeItem(item))}
+                                                onDoubleClick={() => isHandheld && removeItem(item)}
+                                            >
+                                                <InventoryItemPlaquesView groupItem={item} />
+                                                {isHandheld && ownGroupItem === item && (
+                                                    <Button
+                                                        className="bottom-1 inset-s-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
+                                                        position="absolute"
+                                                        variant="danger"
+                                                        onClick={() => removeItem(item)}
+                                                    >
+                                                        <FaChevronLeft className="fa-icon" />
+                                                    </Button>
+                                                )}
+                                            </LayoutGridItem>
+                                        </TradeItemPopupView>
                                     );
                                 })}
                             </AutoGrid>
-                            <div className="badge bg-muted w-full">{ownGroupItem ? ownGroupItem.name : LocalizeText('catalog_selectproduct')}</div>
+                            {isHandheld && (
+                                <div className="badge bg-muted w-full">{ownGroupItem ? ownGroupItem.name : LocalizeText('catalog_selectproduct')}</div>
+                            )}
                             {offerSummary(ownUser)}
                         </Column>
                         <Column overflow="hidden" size={6}>
                             <div className="flex justify-between items-center">
                                 <Text className="octane-trade-offer-title">
-                                    <span className="octane-trade-offer-user">{otherUser.userName}</span> {LocalizeText('inventory.trading.isoffering')}:
+                                    <span className="octane-trade-offer-user">{otherUser.userName}</span>{' '}
+                                    {otherOfferText(LocalizeText('inventory.trading.isoffering'))}
                                 </Text>
                                 {getLockIcon(otherUser.accepts)}
                             </div>
@@ -349,19 +326,30 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 {Array.from(Array(MAX_ITEMS_TO_TRADE), (_, i) => {
                                     const item = otherUser.userItems.getWithIndex(i) || null;
 
+                                    if (!item && showsCoins && i === otherUser.userItems.length) {
+                                        return (
+                                            <TradeCoinsPopupView key={i}>
+                                                <LayoutGridItem itemCount={otherUser.creditsCount} itemCountMinimum={0} itemImage={coinsIcon} />
+                                            </TradeCoinsPopupView>
+                                        );
+                                    }
+
                                     if (!item) return <LayoutGridItem key={i} />;
 
                                     return (
-                                        <LayoutGridItem
-                                            key={i}
-                                            aria-pressed={otherGroupItem === item}
-                                            component={BaseButton}
-                                            itemActive={otherGroupItem === item}
-                                            itemCount={item.getTotalCount()}
-                                            itemImage={item.iconUrl}
-                                            itemUniqueNumber={item.stuffData.uniqueNumber}
-                                            onClick={() => setOtherGroupItem(item)}
-                                        />
+                                        <TradeItemPopupView key={i} group={item}>
+                                            <LayoutGridItem
+                                                aria-pressed={otherGroupItem === item}
+                                                component={BaseButton}
+                                                itemActive={otherGroupItem === item}
+                                                itemCount={item.getTotalCount()}
+                                                itemImage={item.iconUrl}
+                                                itemUniqueNumber={item.stuffData.uniqueNumber}
+                                                onClick={() => setOtherGroupItem(item)}
+                                            >
+                                                <InventoryItemPlaquesView groupItem={item} />
+                                            </LayoutGridItem>
+                                        </TradeItemPopupView>
                                     );
                                 })}
                             </AutoGrid>
@@ -377,6 +365,9 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                             {creditWarning}
                         </div>
                     )}
+                    <div className="octane-trade-info-text" role="status">
+                        {getTradeInfoText(tradeState)}
+                    </div>
                     <div className="flex grow! justify-between">
                         <Button className="octane-trade-button" variant="secondary" onClick={cancelTrade}>
                             {LocalizeText('generic.cancel')}
@@ -403,17 +394,17 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                         )}
                         {tradeState === TradeState.TRADING_STATE_COUNTDOWN && (
                             <Button className="octane-trade-button" disabled variant="secondary">
-                                {LocalizeText('inventory.trading.countdown', ['counter'], [countdownTick.toString()])}
+                                {LocalizeText('inventory.trading.countdown', ['counter'], [countdown.toString()])}
                             </Button>
                         )}
                         {tradeState === TradeState.TRADING_STATE_CONFIRMING && (
                             <Button className="octane-trade-button" variant="secondary" onClick={progressTrade}>
-                                {LocalizeText('inventory.trading.button.restore')}
+                                {LocalizeText('inventory.trading.confirm')}
                             </Button>
                         )}
                         {tradeState === TradeState.TRADING_STATE_CONFIRMED && (
-                            <Button className="octane-trade-button" variant="secondary">
-                                {LocalizeText('inventory.trading.info.waiting')}
+                            <Button className="octane-trade-button" disabled variant="secondary">
+                                {LocalizeText('inventory.trading.confirm')}
                             </Button>
                         )}
                     </div>

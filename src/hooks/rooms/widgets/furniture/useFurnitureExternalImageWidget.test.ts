@@ -1,6 +1,7 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { getPhotoCreator, parsePhotoData } from './useFurnitureExternalImageWidget';
+import { parsePhotoData } from '../../../../api/inventory/InventoryPhoto';
+import { getPhotoCreator } from './useFurnitureExternalImageWidget';
 
 describe('parsePhotoData', () => {
     it('reads a photo item', () => {

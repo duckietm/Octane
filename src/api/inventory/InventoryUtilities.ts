@@ -3,6 +3,7 @@ import {
     FurniturePlacePaintComposer,
     GetRoomEngine,
     GetRoomSessionManager,
+    PetPlaceComposer,
     PetType,
     RoomObjectCategory,
     RoomObjectPlacementSource,
@@ -11,6 +12,7 @@ import {
 import { IsPlayTestRestricted, SendMessageComposer } from '../octane';
 import { onSessionReset } from '../octane/session/SessionLifecycle';
 import { FurniCategory } from './FurniCategory';
+import type { FurnitureItem } from './FurnitureItem';
 import type { GroupItem } from './GroupItem';
 import type { IBotItem } from './IBotItem';
 import type { IPetItem } from './IPetItem';
@@ -41,6 +43,37 @@ export const cancelRoomObjectPlacement = () => {
     setObjectMoverRequested(false);
 };
 
+/** The room engine holds the object: only then does the inventory make way for it. */
+const startPlacing = (id: number) => {
+    setPlacingItemId(id);
+    setObjectMoverRequested(true);
+    CreateLinkEvent('inventory/hide');
+};
+
+/** The server has this long to take a placed object out of the inventory; after that it refused the spot. */
+export const PLACEMENT_ANSWER_MS = 1500;
+
+/**
+ * An object was put down. A spot outside the room brings the inventory back at once (`onReturn`); inside the room it
+ * comes back when the server did not take the object out of the inventory, so a refused spot no longer leaves it closed.
+ */
+export const settlePlacement = (placedInRoom: boolean, onReturn: () => void) => {
+    if (!isObjectMoverRequested()) return;
+
+    const placedId = getPlacingItemId();
+    const giveBack = () => {
+        if (isObjectMoverRequested() || getPlacingItemId() !== placedId) return;
+
+        setPlacingItemId(-1);
+        onReturn();
+    };
+
+    setObjectMoverRequested(false);
+
+    if (placedInRoom) window.setTimeout(giveBack, PLACEMENT_ANSWER_MS);
+    else giveBack();
+};
+
 export const attemptPetPlacement = (petItem: IPetItem) => {
     const petData = petItem.petData;
 
@@ -50,9 +83,11 @@ export const attemptPetPlacement = (petItem: IPetItem) => {
 
     if (!session || IsPlayTestRestricted(session)) return false;
 
-    if (!session.isRoomOwner && !session.allowPets) return false;
+    if (!session.isRoomOwner) {
+        if (session.allowPets) SendMessageComposer(new PetPlaceComposer(petData.id, 0, 0));
 
-    CreateLinkEvent('inventory/hide');
+        return session.allowPets;
+    }
 
     // A monster plant previews at its own growth stage instead of fully grown.
     const posture = petData.typeId === PetType.MONSTERPLANT ? (petData.level >= 7 ? 'std' : `grw${petData.level}`) : null;
@@ -70,21 +105,23 @@ export const attemptPetPlacement = (petItem: IPetItem) => {
             posture
         )
     ) {
-        setPlacingItemId(petData.id);
-        setObjectMoverRequested(true);
+        startPlacing(petData.id);
+
+        return true;
     }
 
-    return true;
+    return false;
 };
 
-export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false) => {
+/** Places one of a stack: the one shown (`shown`, a photo looked at) when it is free, else the last free one. */
+export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false, shown: FurnitureItem | null = null) => {
     if (!groupItem?.getUnlockedCount()) return false;
 
     // Playtest: nothing is placed from the inventory (the hotel's own rule beyond AIR), as the server refuses it.
     if (IsPlayTestRestricted(GetRoomSessionManager().getSession(-1))) return false;
 
     // The last item may be locked (the recycler holds the one dragged onto it): place one that is free.
-    const item = groupItem.getLastUnlockedItem();
+    const item = shown && !shown.locked ? shown : groupItem.getLastUnlockedItem();
 
     if (!item) return false;
 
@@ -95,8 +132,6 @@ export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false
 
         return false;
     } else {
-        CreateLinkEvent('inventory/hide');
-
         let category = 0;
         let isMoving = false;
 
@@ -124,12 +159,11 @@ export const attemptItemPlacement = (groupItem: GroupItem, flag: boolean = false
         }
 
         if (isMoving) {
-            setPlacingItemId(item.ref);
-            setObjectMoverRequested(true);
+            startPlacing(item.ref);
         }
-    }
 
-    return true;
+        return isMoving;
+    }
 };
 
 export const attemptBotPlacement = (botItem: IBotItem) => {
@@ -141,8 +175,6 @@ export const attemptBotPlacement = (botItem: IBotItem) => {
 
     if (!session?.isRoomOwner || IsPlayTestRestricted(session)) return false;
 
-    CreateLinkEvent('inventory/hide');
-
     if (
         GetRoomEngine().processRoomObjectPlacement(
             RoomObjectPlacementSource.INVENTORY,
@@ -152,11 +184,12 @@ export const attemptBotPlacement = (botItem: IBotItem) => {
             botData.figure
         )
     ) {
-        setPlacingItemId(botData.id);
-        setObjectMoverRequested(true);
+        startPlacing(botData.id);
+
+        return true;
     }
 
-    return true;
+    return false;
 };
 
 /** The emulator deletes at most this many of one furni per request and refuses a larger amount (RequestInventoryItemsDelete). */

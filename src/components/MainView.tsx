@@ -58,6 +58,7 @@ import { RareValuesView } from './rare-values/RareValuesView';
 import { RightSideView } from './right-side/RightSideView';
 import { RoomView } from './room/RoomView';
 import { HabbiconHubView } from './room/widgets/chat-input/HabbiconHubView';
+import { FurniRentConfirmView } from './room/widgets/rent/FurniRentConfirmView';
 import { RoomQueueWidgetView } from './room/widgets/room-queue/RoomQueueWidgetView';
 import { SoundboardView } from './soundboard/SoundboardView';
 import { TalentView } from './talent/TalentView';
@@ -250,6 +251,9 @@ export const MainView: FC = () => {
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="InventoryView">
                 <InventoryView />
+            </WidgetErrorBoundary>
+            <WidgetErrorBoundary name="FurniRentConfirm">
+                <FurniRentConfirmView />
             </WidgetErrorBoundary>
             <WidgetErrorBoundary name="CatalogView">
                 <CatalogView />

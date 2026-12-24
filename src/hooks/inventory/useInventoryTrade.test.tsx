@@ -72,7 +72,8 @@ vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: 
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn(), showTradeAlert: vi.fn() }) }));
 vi.mock('./useInventoryFurni', () => ({ useInventoryFurni: () => ({ groupItems: [], setGroupItems: vi.fn(), activate: vi.fn(), deactivate: vi.fn() }) }));
 
-import { TradingListItemEvent, TradingOpenEvent } from '@octane/renderer';
+import { TradingConfirmationEvent, TradingListItemEvent, TradingOpenEvent } from '@octane/renderer';
+import { TradeState } from '../../api/inventory/TradeState';
 import { useInventoryTrade } from './useInventoryTrade';
 
 const listItems = {
@@ -107,5 +108,23 @@ describe('useInventoryTrade', () => {
         expect(result.current.ownUser).toMatchObject({ userId: 1, userName: 'me' });
         expect(result.current.otherUser).toMatchObject({ userId: 2, userName: '' });
         expect(result.current.isTrading).toBe(true);
+    });
+
+    it('counts down by itself, whether or not the trade window is on screen', () => {
+        vi.useFakeTimers();
+
+        const { result } = renderHook(() => useInventoryTrade());
+
+        act(() => handlers.get(TradingConfirmationEvent)({}));
+        expect(result.current.countdown).toBe(3);
+
+        act(() => vi.advanceTimersByTime(1000));
+        expect(result.current.countdown).toBe(2);
+
+        act(() => vi.advanceTimersByTime(1000));
+        act(() => vi.advanceTimersByTime(1000));
+        expect(result.current.tradeState).toBe(TradeState.TRADING_STATE_CONFIRMING);
+
+        vi.useRealTimers();
     });
 });

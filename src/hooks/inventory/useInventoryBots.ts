@@ -86,7 +86,7 @@ const useInventoryBotsState = () => {
         if (placingRemoved) {
             cancelRoomObjectPlacement();
 
-            CreateLinkEvent('inventory/open');
+            CreateLinkEvent('inventory/show');
         }
     });
 

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
-import { effectEndsAt, effectSecondsLeft, mergeAddedEffect, needsActivation, type OwnedAvatarEffect } from './useAvatarEffects';
+import { effectEndsAt, effectSecondsLeft, expireEffect, mergeAddedEffect, needsActivation, type OwnedAvatarEffect, ownedEffect } from './useAvatarEffects';
 
 const effect = (overrides: Partial<OwnedAvatarEffect> = {}): OwnedAvatarEffect => ({
     type: 10,
@@ -58,5 +58,29 @@ describe('effect time left', () => {
     it('keeps the stored time when there is no end time', () => {
         expect(effectEndsAt(0)).toBe(0);
         expect(effectSecondsLeft(effect({ secondsLeft: 90 }))).toBe(90);
+    });
+});
+
+describe('an effect that runs out', () => {
+    it('takes one of the stack and stops the clock', () => {
+        expect(expireEffect([effect({ inactiveCount: 3, secondsLeft: 60, endsAt: 5 })], 10)).toEqual([effect({ inactiveCount: 2, secondsLeft: 0, endsAt: 0 })]);
+    });
+
+    it('leaves the list with its last copy, and other effects alone', () => {
+        const other = effect({ type: 11 });
+
+        expect(expireEffect([effect(), other], 10)).toEqual([other]);
+    });
+});
+
+describe('ownedEffect', () => {
+    const listed = { type: 10, subType: 0, duration: 3600, inactiveEffectsInInventory: 1, secondsLeftIfActive: -1, isPermanent: false };
+
+    it('counts the running copy too', () => {
+        expect(ownedEffect({ ...listed, secondsLeftIfActive: 90 }, 1000)).toMatchObject({ inactiveCount: 2, secondsLeft: 90, endsAt: 91_000 });
+    });
+
+    it('is not running at -1 seconds', () => {
+        expect(ownedEffect(listed)).toMatchObject({ inactiveCount: 1, secondsLeft: 0, endsAt: 0 });
     });
 });

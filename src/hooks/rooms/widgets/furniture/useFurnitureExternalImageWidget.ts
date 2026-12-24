@@ -1,22 +1,10 @@
 import { GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
 import { getCameraPhotoCreatorId, type IPhotoData } from '../../../../api';
+import { parsePhotoData } from '../../../../api/inventory/InventoryPhoto';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
-
-/** A photo's stored data, or null when it is not valid JSON (a broken item must not stop the viewer). */
-export const parsePhotoData = (data: string): IPhotoData | null => {
-    if (!data) return null;
-
-    try {
-        const parsed = JSON.parse(data);
-
-        return parsed && typeof parsed === 'object' ? (parsed as IPhotoData) : null;
-    } catch {
-        return null;
-    }
-};
 
 export interface IPhotoCreator {
     id: number;

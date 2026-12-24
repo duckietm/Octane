@@ -205,6 +205,9 @@ export class RoomObjectCategory {
 // Doorbell event class
 // ---------------------------------------------------------------------------
 
+export class SongInfoReceivedEvent {
+    static SIR_TRAX_SONG_INFO_RECEIVED = 'SIR_TRAX_SONG_INFO_RECEIVED';
+}
 export class RoomSessionDoorbellEvent {
     // Wire strings copied from the real class so any consumer that
     // ignores the indirection through the `.DOORBELL` static still

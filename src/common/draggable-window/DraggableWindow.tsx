@@ -53,6 +53,15 @@ const closeTopWindowOnEscape = (event: KeyboardEvent): void => {
     }, 0);
 };
 
+const stackWindows = (): void => {
+    let zIndex = 400;
+
+    for (const existingWindow of CURRENT_WINDOWS) {
+        zIndex += 1;
+        existingWindow.style.zIndex = zIndex.toString();
+    }
+};
+
 const trackWindow = (element: HTMLElement): void => {
     if (!CURRENT_WINDOWS.length) window.addEventListener('keydown', closeTopWindowOnEscape);
 
@@ -64,6 +73,38 @@ const untrackWindow = (element: HTMLElement): void => {
 
     if (index >= 0) CURRENT_WINDOWS.splice(index, 1);
     if (!CURRENT_WINDOWS.length) window.removeEventListener('keydown', closeTopWindowOnEscape);
+};
+
+const overlaps = (first: DOMRect, second: DOMRect): boolean =>
+    first.left < second.right && second.left < first.right && first.top < second.bottom && second.top < first.bottom;
+
+/**
+ * AIR WindowToggle: a window another window lies over comes to the front; false when it was in full view (or is not
+ * open), so its toolbar button may close it.
+ */
+export const raiseCoveredWindow = (uniqueKey: string): boolean => {
+    const index = CURRENT_WINDOWS.findIndex((element) => element.dataset.windowKey === uniqueKey);
+
+    if (index === -1) return false;
+
+    const element = CURRENT_WINDOWS[index];
+    const area = element.getBoundingClientRect();
+
+    if (!CURRENT_WINDOWS.slice(index + 1).some((other) => overlaps(area, other.getBoundingClientRect()))) return false;
+
+    raiseWindow(uniqueKey);
+
+    return true;
+};
+
+/** Puts an open window over the others. */
+export const raiseWindow = (uniqueKey: string): void => {
+    const index = CURRENT_WINDOWS.findIndex((element) => element.dataset.windowKey === uniqueKey);
+
+    if (index === -1) return;
+
+    CURRENT_WINDOWS.push(...CURRENT_WINDOWS.splice(index, 1));
+    stackWindows();
 };
 
 export interface DraggableWindowProps {
@@ -138,13 +179,7 @@ export const DraggableWindow: FC<DraggableWindowProps> = (props) => {
     const scaledFit = handheldScale !== undefined && handheldScale > 0 && !handheldSheet;
     // A placed full-screen phone sheet that is not put aside hides the whole room: the room canvas is not drawn under it.
     useHandheldRoomCover(elementRef, handheldActive && handheldSheet && handheldMode === 'sheet' && isPositioned && !peek.hidden);
-    const bringToTop = useCallback(() => {
-        let zIndex = 400;
-        for (const existingWindow of CURRENT_WINDOWS) {
-            zIndex += 1;
-            existingWindow.style.zIndex = zIndex.toString();
-        }
-    }, []);
+    const bringToTop = useCallback(() => stackWindows(), []);
 
     const moveCurrentWindow = useCallback(() => {
         const index = CURRENT_WINDOWS.indexOf(elementRef.current);

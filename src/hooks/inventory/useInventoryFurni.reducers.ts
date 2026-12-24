@@ -8,6 +8,11 @@ import {
     type GroupItem,
     getAllItemIds,
     getPlacingItemId,
+    isObjectMoverRequested,
+    isRoomObjectPlacementActive,
+    setObjectMoverRequested,
+    setPlacingItemId,
+    stacksWithGroup,
     UnseenItemCategory
 } from '../../api';
 
@@ -15,6 +20,27 @@ export interface FurniReducerContext {
     isUnseen: (category: number, id: number) => boolean;
     dispatchAdded: (id: number, type: number, category: number) => void;
 }
+
+/**
+ * The furni being placed left the inventory: the room took it, so the next copy of the stack goes in the hand, or the
+ * inventory comes back. An id left over from a placement that was given up is only forgotten.
+ */
+const finishPlacing = (group: GroupItem, item: FurnitureItem | null) => {
+    if (!item || getPlacingItemId() !== item.ref) return;
+
+    queueMicrotask(() => {
+        if (isObjectMoverRequested() && !isRoomObjectPlacementActive()) {
+            setPlacingItemId(-1);
+            setObjectMoverRequested(false);
+
+            return;
+        }
+
+        cancelRoomObjectPlacement();
+
+        if (!attemptItemPlacement(group)) CreateLinkEvent('inventory/show');
+    });
+};
 
 export const applyFurnitureListAddOrUpdate = (state: GroupItem[], event: FurnitureListAddOrUpdateEvent, ctx: FurniReducerContext): GroupItem[] => {
     const parser = event.getParser();
@@ -41,6 +67,17 @@ export const applyFurnitureListAddOrUpdate = (state: GroupItem[], event: Furnitu
                     const clonedFurniture = furniture.clone();
 
                     clonedFurniture.update(item);
+
+                    if (group.items.length > 1 && !stacksWithGroup(group, clonedFurniture)) {
+                        clonedGroup.remove(item.itemId);
+                        newValue[i] = clonedGroup;
+                        addFurnitureItem(newValue, clonedFurniture, true);
+                        matched = true;
+
+                        break;
+                    }
+
+                    if (group.items.length === 1) clonedGroup.stuffData = clonedFurniture.stuffData;
 
                     const newFurniture = [...clonedGroup.items];
 
@@ -104,15 +141,7 @@ export const applyMergedFurnitureList = (state: GroupItem[], fragment: Map<numbe
             const group = originalGroup.clone();
             const item = group.remove(existingId);
 
-            if (item && getPlacingItemId() === item.ref) {
-                queueMicrotask(() => {
-                    cancelRoomObjectPlacement();
-
-                    if (!attemptItemPlacement(group)) {
-                        CreateLinkEvent('inventory/show');
-                    }
-                });
-            }
+            finishPlacing(group, item);
 
             if (group.getTotalCount() <= 0) {
                 newValue.splice(index, 1);
@@ -175,13 +204,7 @@ const removeFurnitureItem = (state: GroupItem[], itemId: number): GroupItem[] =>
         const group = CloneObject(originalGroup);
         const item = group.remove(itemId);
 
-        if (item && getPlacingItemId() === item.ref) {
-            queueMicrotask(() => {
-                cancelRoomObjectPlacement();
-
-                if (!attemptItemPlacement(group)) CreateLinkEvent('inventory/show');
-            });
-        }
+        finishPlacing(group, item);
 
         if (group.getTotalCount() <= 0) {
             newValue.splice(index, 1);

@@ -76,6 +76,9 @@ export const lockTradeOfferedItems = (groupItems: GroupItem[], tradeRefs: readon
     return changed ? next : groupItems;
 };
 
+/** How long both sides look at the offers before they can confirm; it runs on when the window is minimised. */
+const TRADE_COUNTDOWN_SECONDS = 3;
+
 const useInventoryTradeState = () => {
     const [ownUser, setOwnUser] = useState<TradeUserData>(null);
     const ownUserRef = useRef<TradeUserData>(null);
@@ -84,6 +87,7 @@ const useInventoryTradeState = () => {
     ownUserRef.current = ownUser;
     const [otherUser, setOtherUser] = useState<TradeUserData>(null);
     const [tradeState, setTradeState] = useState(TradeState.TRADING_STATE_READY);
+    const [countdown, setCountdown] = useState(0);
     const {
         groupItems = [],
         setGroupItems = null,
@@ -194,8 +198,20 @@ const useInventoryTradeState = () => {
     });
 
     useMessageEvent<TradingConfirmationEvent>(TradingConfirmationEvent, () => {
+        setCountdown(TRADE_COUNTDOWN_SECONDS);
         setTradeState(TradeState.TRADING_STATE_COUNTDOWN);
     });
+
+    useEffect(() => {
+        if (tradeState !== TradeState.TRADING_STATE_COUNTDOWN) return;
+
+        const handle = window.setTimeout(() => {
+            setCountdown((value) => value - 1);
+            if (countdown <= 1) setTradeState(TradeState.TRADING_STATE_CONFIRMING);
+        }, 1000);
+
+        return () => window.clearTimeout(handle);
+    }, [tradeState, countdown]);
 
     useMessageEvent<TradingListItemEvent>(TradingListItemEvent, (event) => {
         const parser = event.getParser();
@@ -230,15 +246,7 @@ const useInventoryTradeState = () => {
         const tradeIds: number[] = [];
 
         for (const groupItem of ownItems.getValues()) {
-            let i = 0;
-
-            while (i < groupItem.getTotalCount()) {
-                const item = groupItem.getItemByIndex(i);
-
-                if (item) tradeIds.push(item.ref);
-
-                i++;
-            }
+            for (const item of groupItem.items) tradeIds.push(item.ref);
         }
 
         const previousTradeRefs = tradeLockedRefsRef.current;
@@ -336,7 +344,7 @@ const useInventoryTradeState = () => {
         return () => deactivate(id);
     }, [tradeState, activate, deactivate]);
 
-    return { ownUser, otherUser, tradeState, setTradeState, isTrading, groupItems, progressTrade, removeItem, stopTrading };
+    return { ownUser, otherUser, tradeState, countdown, isTrading, groupItems, progressTrade, removeItem, stopTrading };
 };
 
 export const useInventoryTrade = createSharedFieldsHook(useInventoryTradeState);

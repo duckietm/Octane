@@ -8,7 +8,7 @@ import {
     MarketplaceCanMakeOfferResult,
     NotEnoughBalanceMessageEvent
 } from '@octane/renderer';
-import { type FC, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import {
     checkMarketplaceOfferPrice,
     collectiblesMarketplaceText,
@@ -45,9 +45,11 @@ import {
     OctaneCardView
 } from '../../../../../../common';
 import { BaseButton } from '../../../../../../common/BaseButton';
+import { raiseWindow } from '../../../../../../common/draggable-window/DraggableWindow';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { CatalogPostMarketplaceOfferEvent } from '../../../../../../events';
 import {
+    useInventoryFurni,
     useMarketplaceConfiguration,
     useMarketplaceItemStats,
     useMessageEvent,
@@ -56,10 +58,13 @@ import {
     useUiEvent
 } from '../../../../../../hooks';
 import { useIsHandheld } from '../../../../../../hooks/handheld/useHandheldLayout';
+import { lockTradeOfferedItems } from '../../../../../../hooks/inventory/useInventoryTrade';
 import { HandheldMarketplacePostOfferView } from '../../../handheld/HandheldShopSheetViews';
 import { MarketplaceBuyTokensView, MarketplaceNoCreditsView } from './MarketplaceTokenDialogsView';
 
 let isPostingMarketplaceOffer = false;
+
+const OFFER_WINDOW_KEY = 'marketplace-post-offer';
 
 /** Can-make-offer answer 4: no selling tokens left, so AIR offers to buy a batch (MarketplaceView.showBuyTokens). */
 const CAN_MAKE_OFFER_NO_TOKENS = 4;
@@ -134,6 +139,25 @@ export const MarketplacePostOfferView: FC = () => {
     const answerRequestRef = useRef(0);
     const { data: configuration = null } = useMarketplaceConfiguration({ enabled: !!item || !!tokenDialog || !!collectibleCandidate });
     const { showConfirm = null, simpleAlert = null } = useNotificationActions();
+    const { setGroupItems = null } = useInventoryFurni('setGroupItems');
+    const reservedRefsRef = useRef<ReadonlySet<number>>(new Set());
+
+    /** AIR MarketplaceModel: the furni of an offer being made are locked, so they are not placed or traded meanwhile. */
+    const reserveItems = useCallback(
+        (reserved: readonly FurnitureItem[]) => {
+            const refs = reserved.map((value) => value.ref);
+            const previous = reservedRefsRef.current;
+
+            if (!refs.length && !previous.size) return;
+
+            reservedRefsRef.current = new Set(refs);
+            setGroupItems?.((groupItems) => lockTradeOfferedItems(groupItems, refs, previous));
+        },
+        [setGroupItems]
+    );
+
+    useEffect(() => () => reserveItems([]), [reserveItems]);
+
     const maxAmount = Math.max(1, Math.min(items.length, MARKETPLACE_MAX_OFFER_AMOUNT));
     const uniqueNumber = item?.stuffData?.uniqueNumber ?? 0;
     const furniStats = useMarketplaceItemStats(
@@ -172,6 +196,7 @@ export const MarketplacePostOfferView: FC = () => {
         setAmountText('1');
         setProductCode(candidate.productCode);
         setItem(candidate.item);
+        reserveItems([candidate.item]);
     });
 
     useEffect(() => openCandidateOffer(), [collectibleCandidate, configuration]);
@@ -179,6 +204,12 @@ export const MarketplacePostOfferView: FC = () => {
     // Ask the server first, like Habbo: the window only opens when selling is allowed.
     useUiEvent<CatalogPostMarketplaceOfferEvent>(CatalogPostMarketplaceOfferEvent.POST_MARKETPLACE, (event) => {
         if (!event.item || pendingOfferRef.current || collectibleCandidate) return;
+
+        if (item) {
+            raiseWindow(OFFER_WINDOW_KEY);
+
+            return;
+        }
 
         const className = getMarketplaceFurniClassName(event.item.isWallItem, event.item.type);
 
@@ -211,7 +242,10 @@ export const MarketplacePostOfferView: FC = () => {
 
         if (parser.resultCode === 1) {
             setProductCode(null);
-            setItems(pending.items.filter((value) => value.type === pending.item.type && value.isWallItem === pending.item.isWallItem));
+            const offered = pending.items.filter((value) => value.type === pending.item.type && value.isWallItem === pending.item.isWallItem);
+
+            setItems(offered);
+            reserveItems(offered);
             setPriceText('');
             setAmountText('1');
             setItem(pending.item);
@@ -311,9 +345,14 @@ export const MarketplacePostOfferView: FC = () => {
     // AIR only hides the copy button once the stats say there is no suggestion.
     const showCopySuggested = stats ? stats.suggestedPrice > 0 : true;
 
-    const close = () => {
+    const closeWindow = () => {
         setItem(null);
         setProductCode(null);
+    };
+
+    const close = () => {
+        closeWindow();
+        reserveItems([]);
     };
 
     // AIR checkPrice runs on every change of either input: the price is clamped to the maximum and the amount to 1..max.
@@ -358,11 +397,12 @@ export const MarketplacePostOfferView: FC = () => {
             : text(confirmText.key, confirmText.parameters, confirmText.replacements);
 
         // AIR disposes the window and opens the confirmation in its place.
-        close();
+        closeWindow();
 
         showConfirm(
             confirmMessage,
             () => {
+                reserveItems([]);
                 if (isPostingMarketplaceOffer) return;
 
                 isPostingMarketplaceOffer = true;
@@ -383,7 +423,7 @@ export const MarketplacePostOfferView: FC = () => {
                 // One offer sells the first free item of the list: the shown item may be the locked one.
                 else SendMessageComposer(new MakeOfferMessageComposer(askingPrice, furniType, (offerItems[0] ?? offerItem).id));
             },
-            null,
+            () => reserveItems([]),
             null,
             null,
             text('inventory.marketplace.confirm_offer.title')
@@ -473,7 +513,7 @@ export const MarketplacePostOfferView: FC = () => {
                 frameStyle={3}
                 isResizable={false}
                 theme="primary-slim"
-                uniqueKey="marketplace-post-offer"
+                uniqueKey={OFFER_WINDOW_KEY}
             >
                 <OctaneCardHeaderView headerText={text('inventory.marketplace.make_offer.title')} onCloseClick={close} />
                 <OctaneCardContentView classNames={['octane-marketplace-post-offer-content']} overflow="hidden">

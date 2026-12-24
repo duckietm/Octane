@@ -16,9 +16,9 @@ import { useMessageEvent } from '../events';
 /**
  * One effect the user actually owns, as reported by the server.
  *
- * `secondsLeft` is only meaningful while the effect is running: the
- * emulator sends `elapsed + duration` for the active one and 0 for the
- * others, so it is stored verbatim and interpreted by the view.
+ * `secondsLeft` is only meaningful while the effect is running; it is 0 for the
+ * others. `inactiveCount` is every copy owned, the running one included
+ * (official AvatarEffect.amountInInventory).
  */
 export interface OwnedAvatarEffect {
     type: number;
@@ -58,6 +58,36 @@ export const mergeAddedEffect = (effects: OwnedAvatarEffect[], added: OwnedAvata
 };
 
 /**
+ * One copy of an effect ran out: a stack loses one and stops running, the last copy leaves the list
+ * (official EffectsModel.setEffectExpired).
+ */
+export const expireEffect = (effects: OwnedAvatarEffect[], type: number): OwnedAvatarEffect[] =>
+    effects.flatMap((effect) => {
+        if (effect.type !== type) return [effect];
+
+        return effect.inactiveCount > 1 ? [{ ...effect, inactiveCount: effect.inactiveCount - 1, secondsLeft: 0, endsAt: 0 }] : [];
+    });
+
+/** The effect as listed at login: the server counts the copies not running, and sends -1 seconds for one that is not running. */
+export const ownedEffect = (
+    effect: { type: number; subType: number; duration: number; inactiveEffectsInInventory: number; secondsLeftIfActive: number; isPermanent: boolean },
+    now: number = Date.now()
+): OwnedAvatarEffect => {
+    const secondsLeft = Math.max(0, effect.secondsLeftIfActive);
+    const isRunning = !effect.isPermanent && secondsLeft > 0;
+
+    return {
+        type: effect.type,
+        subType: effect.subType,
+        duration: effect.duration,
+        inactiveCount: effect.inactiveEffectsInInventory + (isRunning ? 1 : 0),
+        secondsLeft,
+        isPermanent: effect.isPermanent,
+        endsAt: isRunning ? effectEndsAt(secondsLeft, now) : 0
+    };
+};
+
+/**
  * Whether choosing an owned effect has to start its timer. A timed effect already running keeps it: the server
  * restarts the timer on every activation, so choosing it again handed back its full duration, for ever.
  */
@@ -90,15 +120,7 @@ const useAvatarEffectsState = () => {
     });
 
     useMessageEvent<AvatarEffectsEvent>(AvatarEffectsEvent, (event) => {
-        const parsed = event.getParser().effects.map<OwnedAvatarEffect>((effect) => ({
-            type: effect.type,
-            subType: effect.subType,
-            duration: effect.duration,
-            inactiveCount: effect.inactiveEffectsInInventory,
-            secondsLeft: effect.secondsLeftIfActive,
-            isPermanent: effect.isPermanent,
-            endsAt: effect.isPermanent ? 0 : effectEndsAt(effect.secondsLeftIfActive)
-        }));
+        const parsed = event.getParser().effects.map((effect) => ownedEffect(effect));
 
         setEffects(parsed);
 
@@ -126,7 +148,7 @@ const useAvatarEffectsState = () => {
     useMessageEvent<AvatarEffectExpiredEvent>(AvatarEffectExpiredEvent, (event) => {
         const type = event.getParser().type;
 
-        setEffects((prev) => prev.filter((effect) => effect.type !== type));
+        setEffects((prev) => expireEffect(prev, type));
         setActiveEffectType((prev) => (prev === type ? 0 : prev));
 
         if (lastUsedEffectRef.current === type) lastUsedEffectRef.current = -1;
@@ -145,11 +167,12 @@ const useAvatarEffectsState = () => {
                 if (effect.type !== parser.type) return effect;
 
                 const stillRunning = (effect.endsAt ?? 0) > now;
+                const isPermanent = effect.isPermanent || parser.isPermanent;
                 let endsAt = 0;
 
-                if (!parser.isPermanent) endsAt = stillRunning ? effect.endsAt : effectEndsAt(parser.duration, now);
+                if (!isPermanent) endsAt = stillRunning ? effect.endsAt : effectEndsAt(parser.duration, now);
 
-                return { ...effect, duration: parser.duration, secondsLeft: parser.duration, isPermanent: parser.isPermanent, endsAt };
+                return { ...effect, duration: parser.duration, secondsLeft: parser.duration, isPermanent, endsAt };
             })
         );
     });

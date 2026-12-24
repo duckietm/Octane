@@ -4,6 +4,12 @@ import { FurniCategory } from './FurniCategory';
 import type { FurnitureItem } from './FurnitureItem';
 import type { IFurnitureItem } from './IFurnitureItem';
 
+/** The line of a music disc's data that holds its song title (creator, day, month, year, length, title, song id). */
+const DISC_TITLE_LINE = 5;
+
+/** The title of the song on a music disc, or '' when its data does not name one. */
+export const getDiscSongTitle = (discData: string): string => discData?.split('\n')[DISC_TITLE_LINE]?.trim() ?? '';
+
 export class GroupItem {
     private _type: number;
     private _category: number;
@@ -192,7 +198,7 @@ export class GroupItem {
             while (index < this._items.length) {
                 const item = this.getItemByIndex(index);
 
-                count = count + parseInt(item.stuffData.getLegacyString(), 10);
+                count += Math.max(1, parseInt(item.stuffData.getLegacyString(), 10) || 1);
 
                 index++;
             }
@@ -310,8 +316,17 @@ export class GroupItem {
                 key = `poster_${k.stuffData.getLegacyString()}_name`;
                 break;
             case FurniCategory.TRAX_SONG:
-                this._name = 'SONG_NAME';
+                this._name = getDiscSongTitle(k.stuffData?.getLegacyString()) || LocalizeText(`roomItem.name.${k.type}`);
                 return;
+            case FurniCategory.WALL_PAPER:
+                key = 'inventory.furni.item.wallpaper.name';
+                break;
+            case FurniCategory.FLOOR:
+                key = 'inventory.furni.item.floor.name';
+                break;
+            case FurniCategory.LANDSCAPE:
+                key = 'inventory.furni.item.landscape.name';
+                break;
             default:
                 if (this.isWallItem) {
                     key = `wallItem.name.${k.type}`;
@@ -353,6 +368,10 @@ export class GroupItem {
 
     public get stuffData(): IObjectData {
         return this._stuffData;
+    }
+
+    public set stuffData(stuffData: IObjectData) {
+        this._stuffData = stuffData;
     }
 
     public get extra(): number {

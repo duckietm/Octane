@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { AddLinkEventTracker } from '@octane/renderer';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useInventoryTrade, useWiredTrading } from '../../hooks';
 import { InventoryView } from './InventoryView';
@@ -16,6 +17,7 @@ vi.mock('./views/furniture/InventoryWiredTradeView', () => ({ InventoryWiredTrad
 vi.mock('./views/furniture/InventoryTradeView', () => ({ InventoryTradeView: () => <div className="user-trade" /> }));
 vi.mock('./views/furniture/InventoryFurnitureView', () => ({ InventoryFurnitureView: () => null }));
 vi.mock('./views/furniture/InventoryFurnitureDeleteView', () => ({ InventoryFurnitureDeleteView: () => null }));
+vi.mock('./views/badge/InventoryBadgeView', () => ({ InventoryBadgeView: () => null }));
 vi.mock('./views/prefix/InventoryPrefixView', () => ({ InventoryPrefixView: () => null }));
 vi.mock('./views/furniture/InventoryTradeNameScamWarningView', () => ({ InventoryTradeNameScamWarningView: () => null }));
 
@@ -92,5 +94,37 @@ describe('InventoryView', () => {
         fireEvent.click(document.querySelector('.octane-trade-minimized__button.is-cancel'));
 
         expect(stopTrading).toHaveBeenCalledTimes(1);
+    });
+
+    it('the toolbar button ends a trade and closes the inventory, also before the server answers', () => {
+        const stopTrading = vi.fn();
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as any);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as any);
+
+        render(<InventoryView />);
+
+        const tracker = vi.mocked(AddLinkEventTracker).mock.calls[0][0];
+
+        act(() => tracker.linkReceived('inventory/toggle'));
+
+        expect(stopTrading).toHaveBeenCalledTimes(1);
+        expect(document.querySelector('.user-trade')).toBeNull();
+    });
+
+    it('keeps the search of a tab while another tab is open', () => {
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: false, stopTrading: vi.fn() } as any);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as any);
+
+        render(<InventoryView />);
+
+        const tracker = vi.mocked(AddLinkEventTracker).mock.calls[0][0];
+
+        act(() => tracker.linkReceived('inventory/show/badges'));
+        fireEvent.change(document.querySelector('.octane-inventory-filter-input'), { target: { value: 'gold' } });
+        act(() => tracker.linkReceived('inventory/show/furni'));
+        expect(document.querySelector<HTMLInputElement>('.octane-inventory-filter-input')?.value ?? '').toBe('');
+
+        act(() => tracker.linkReceived('inventory/show/badges'));
+        expect(document.querySelector<HTMLInputElement>('.octane-inventory-filter-input').value).toBe('gold');
     });
 });

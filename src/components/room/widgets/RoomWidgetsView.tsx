@@ -33,7 +33,6 @@ import { PetBreedingView } from './pet-breeding/PetBreedingView';
 import { PetPackageWidgetView } from './pet-package/PetPackageWidgetView';
 import { PollWidgetView } from './poll/PollWidgetView';
 import { RoomKeybindView } from './RoomKeybindView';
-import { FurniRentConfirmView } from './rent/FurniRentConfirmView';
 import { AchievementResolutionView } from './resolution/AchievementResolutionView';
 import { RoomCompetitionView } from './room-competition/RoomCompetitionView';
 import { RoomFilterWordsWidgetView } from './room-filter-words/RoomFilterWordsWidgetView';
@@ -307,9 +306,6 @@ export const RoomWidgetsView: FC = () => {
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="PollWidget">
                     <PollWidgetView />
-                </WidgetErrorBoundary>
-                <WidgetErrorBoundary name="FurniRentConfirm">
-                    <FurniRentConfirmView />
                 </WidgetErrorBoundary>
                 <WidgetErrorBoundary name="RoomCompetition">
                     <RoomCompetitionView />

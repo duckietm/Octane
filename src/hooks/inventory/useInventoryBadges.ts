@@ -110,7 +110,9 @@ const useInventoryBadgesState = () => {
         // A set the user changed and is not sent yet wins over this older one.
         if (!wearSender.isPending()) setActiveBadgeCodes(toFixedSlots(parser.getActiveBadgeCodes()));
 
-        setBadgeCodes(allBadgeCodes);
+        const isNew = (code: string) => isUnseen(UnseenItemCategory.BADGE, ids.get(code) ?? 0);
+
+        setBadgeCodes([...allBadgeCodes.filter(isNew), ...allBadgeCodes.filter((code) => !isNew(code))]);
     });
 
     useMessageEvent<BadgeReceivedEvent>(BadgeReceivedEvent, (event) => {

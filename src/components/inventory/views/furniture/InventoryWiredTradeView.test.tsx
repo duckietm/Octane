@@ -141,7 +141,7 @@ describe('InventoryWiredTradeView', () => {
         expect(screen.getByRole('button', { name: 'Accept' })).toBeDisabled();
     });
 
-    it('a contract with a reward shows what you receive and double click takes one back off the table', () => {
+    it('a contract with a reward shows what you receive, its coins as a tile, and one click takes an item back off the table', () => {
         const state = trading({
             requirementType: 4,
             giveRules: [{ nodes: [{ type: 1, amount: 1, itemType: { isWallItem: false, typeId: 30, legacyPosterId: '' } }] }],
@@ -156,7 +156,9 @@ describe('InventoryWiredTradeView', () => {
         expect(container.querySelector('.octane-wired-trade-offers.is-receive')).not.toBeNull();
         expect(container.querySelector('.octane-wired-trade-offers.is-payment')).toBeNull();
 
-        fireEvent.doubleClick(container.querySelector('.octane-wired-trade-offers.is-own .octane-wired-trade-slot.is-filled'));
+        expect(container.querySelector('.octane-wired-trade-offers.is-receive .octane-wired-trade-slot-count')?.textContent).toBe('5');
+
+        fireEvent.click(container.querySelector('.octane-wired-trade-offers.is-own .octane-wired-trade-slot.is-filled'));
         expect(state.withdrawItem).toHaveBeenCalledWith(11);
     });
 

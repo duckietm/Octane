@@ -32,6 +32,8 @@ interface InventoryCategoryFilterViewProps {
     onSearchApply: (value: string) => void;
     onMainFilterChange: (value: string) => void;
     onTypeFilterChange: (value: string) => void;
+    /** The rarity groups the user has a badge of; with fewer than two there is nothing to choose. */
+    badgeRarityGroups?: number[];
     /** Build 116's sort menu, furni tabs only; without it the menu is not shown. */
     sort?: string;
     onSortChange?: (value: string) => void;
@@ -69,6 +71,16 @@ const FILTER_LABELS: Record<string, string> = {
     'inventory.badges.filter.rarity.common': 'Common'
 };
 
+const BADGE_RARITY_LABELS: Record<number, [string, string]> = {
+    0: ['inventory.badges.filter.rarity.common', 'Common'],
+    1: ['badge.rarity.uncommon', 'Uncommon'],
+    2: ['badge.rarity.rare', 'Rare'],
+    3: ['badge.rarity.epic', 'Epic'],
+    4: ['badge.rarity.mythical', 'Mythical'],
+    5: ['badge.rarity.legendary', 'Legendary'],
+    6: ['badge.rarity.unique', 'Unique']
+};
+
 const localizeOr = (key: string, fallback: string) => {
     const value = LocalizeText(key);
 
@@ -87,6 +99,7 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
         onSearchApply = null,
         onMainFilterChange = null,
         onTypeFilterChange = null,
+        badgeRarityGroups = [],
         sort = null,
         onSortChange = null
     } = props;
@@ -180,6 +193,7 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
                             <option value={BADGE_MAIN_ACHIEVEMENTS}>{localizeOr('inventory.badges.filter.achievements', 'Achievements')}</option>
                         </InventoryFilterSelect>
                         <InventoryFilterSelect
+                            disabled={badgeRarityGroups.length < 2}
                             value={typeFilter}
                             aria-label={isBadges ? localizeOr('inventory.badges.filter.rarity.all', 'Rarity') : localizeOr('inventory.filter.type', 'Type')}
                             onChange={(value) => onTypeFilterChange?.(value)}
@@ -187,13 +201,11 @@ export const InventoryCategoryFilterView: FC<InventoryCategoryFilterViewProps> =
                             <option value={String(BADGE_RARITY_ALL)}>
                                 {localizeOr('inventory.badges.filter.rarity.all', localizeWithFallback('octane.inventory.all_rarities', 'All rarities'))}
                             </option>
-                            <option value="0">{localizeOr('inventory.badges.filter.rarity.common', 'Common')}</option>
-                            <option value="1">{localizeOr('badge.rarity.uncommon', 'Uncommon')}</option>
-                            <option value="2">{localizeOr('badge.rarity.rare', 'Rare')}</option>
-                            <option value="3">{localizeOr('badge.rarity.epic', 'Epic')}</option>
-                            <option value="4">{localizeOr('badge.rarity.mythical', 'Mythical')}</option>
-                            <option value="5">{localizeOr('badge.rarity.legendary', 'Legendary')}</option>
-                            <option value="6">{localizeOr('badge.rarity.unique', 'Unique')}</option>
+                            {badgeRarityGroups.map((group) => (
+                                <option key={group} value={String(group)}>
+                                    {BADGE_RARITY_LABELS[group] ? localizeOr(...BADGE_RARITY_LABELS[group]) : group}
+                                </option>
+                            ))}
                         </InventoryFilterSelect>
                     </>
                 )}

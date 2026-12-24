@@ -1,9 +1,9 @@
 import type { IRoomSession, RoomPreviewer } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
-import { attemptBotPlacement, LocalizeText, UnseenItemCategory } from '../../../../api';
+import { attemptBotPlacement, LocalizeText } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
-import { useInventoryBots, useInventoryUnseenTracker, usePlayTestRestricted } from '../../../../hooks';
+import { useInventoryBots, usePlayTestRestricted } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton } from '../../../../layout';
 import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
@@ -19,14 +19,10 @@ export const InventoryBotView: FC<{
     const { roomSession = null } = props;
     const [isVisible, setIsVisible] = useState(false);
     const { botItems = [], isLoaded = false, selectedBot = null, activate = null, deactivate = null } = useInventoryBots();
-    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
     const playTestRestricted = usePlayTestRestricted();
     const isHandheld = useIsHandheld();
 
-    useEffect(() => {
-        if (!selectedBot || !isUnseen(UnseenItemCategory.BOT, selectedBot.botData.id)) return;
-        removeUnseen(UnseenItemCategory.BOT, selectedBot.botData.id);
-    }, [selectedBot, isUnseen, removeUnseen]);
+    const canPlace = !!selectedBot && !!roomSession?.isRoomOwner && !playTestRestricted;
 
     useEffect(() => {
         if (!isVisible) return;
@@ -65,7 +61,7 @@ export const InventoryBotView: FC<{
                             primary={{
                                 key: 'place',
                                 label: LocalizeText('inventory.bot.placetoroom'),
-                                disabled: !roomSession?.isRoomOwner || playTestRestricted,
+                                disabled: !canPlace,
                                 onClick: () => attemptBotPlacement(selectedBot)
                             }}
                             thumb={<InventoryBotImageView figure={selectedBot.botData.figure} gender={selectedBot.botData.gender} />}
@@ -90,16 +86,17 @@ export const InventoryBotView: FC<{
                 </div>
                 <div className="octane-inventory-animal-preview">
                     <div className="octane-inventory-animal-name">{selectedBot?.botData.name}</div>
-                    <div className="octane-inventory-animal-image">
+                    <div
+                        className="octane-inventory-animal-image"
+                        onPointerDown={(event) => {
+                            if (event.button === 0 && canPlace) attemptBotPlacement(selectedBot);
+                        }}
+                    >
                         {selectedBot && <InventoryBotImageView figure={selectedBot.botData.figure} gender={selectedBot.botData.gender} preview />}
                     </div>
                     <div className="octane-inventory-animal-description">{selectedBot?.botData.motto}</div>
                     <div className="octane-inventory-animal-actions">
-                        <OctaneButton
-                            className="octane-inventory-animal-place"
-                            disabled={!selectedBot || !roomSession?.isRoomOwner || playTestRestricted}
-                            onClick={() => attemptBotPlacement(selectedBot)}
-                        >
+                        <OctaneButton className="octane-inventory-animal-place" disabled={!canPlace} onClick={() => attemptBotPlacement(selectedBot)}>
                             {LocalizeText('inventory.bot.placetoroom')}
                         </OctaneButton>
                     </div>

@@ -1,10 +1,10 @@
 import { MouseEventType } from '@octane/renderer';
 import { type FC, type MouseEvent, useState } from 'react';
 import { attemptItemPlacement, type GroupItem, getWiredChestOverlayColor } from '../../../../api';
-import { LayoutLimitedEditionStyledNumberView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { classNames, InfiniteGrid } from '../../../../layout';
 import { useRecyclerSessionStore } from '../../../../state/recyclerSessionStore';
+import { InventoryItemPlaquesView } from './InventoryItemPlaquesView';
 
 export const InventoryFurnitureItemView: FC<{
     groupItem: GroupItem;
@@ -27,7 +27,7 @@ export const InventoryFurnitureItemView: FC<{
             case MouseEventType.ROLL_OUT:
                 if (!isMouseDown || !isActive) return;
 
-                attemptItemPlacement(groupItem);
+                attemptItemPlacement(groupItem, true);
                 return;
             case 'dblclick':
                 // AIR FurniModel.requestCurrentActionOnSelection: with the Furni-Matic open the furni goes to it.
@@ -65,20 +65,7 @@ export const InventoryFurnitureItemView: FC<{
                 {groupItem.stuffData.uniqueNumber <= 0 && (
                     <div className="octane-inventory-thumb-image">{groupItem.iconUrl && <img src={groupItem.iconUrl} alt="" draggable={false} />}</div>
                 )}
-                {rarityLevel >= 0 && (
-                    <div aria-hidden className="octane-inventory-thumb-rarity">
-                        <div className="octane-inventory-thumb-rarity-count">
-                            <LayoutLimitedEditionStyledNumberView value={rarityLevel} />
-                        </div>
-                    </div>
-                )}
-                {chestColor && (
-                    <div aria-hidden className={`octane-inventory-thumb-chest is-${chestColor}`}>
-                        <div className="octane-inventory-thumb-chest-count">
-                            <LayoutLimitedEditionStyledNumberView value={Math.max(0, groupItem.stuffData.contentsCount ?? 0)} />
-                        </div>
-                    </div>
-                )}
+                <InventoryItemPlaquesView groupItem={groupItem} />
             </InfiniteGrid.Item>
         </NativeTextTree>
     );
