@@ -1,17 +1,17 @@
+import type { IWheelPrize } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { CREDITS_RARE_THRESHOLD, getPrizeTier, POINTS_RARE_THRESHOLD } from './wheelPrizeTier';
 
-const makePrize = (overrides: Partial<{ type: string; amount: number }>) =>
-    ({
-        id: 1,
-        type: 'credits',
-        spriteId: 0,
-        badgeCode: '',
-        amount: 0,
-        pointsType: -1,
-        label: '',
-        ...overrides
-    }) as any;
+const makePrize = (overrides: Partial<{ type: string; amount: number }>): IWheelPrize => ({
+    id: 1,
+    type: 'credits',
+    spriteId: 0,
+    badgeCode: '',
+    amount: 0,
+    pointsType: -1,
+    label: '',
+    ...overrides
+});
 
 describe('getPrizeTier', () => {
     it('returns "common" for a null prize (defensive default)', () => {

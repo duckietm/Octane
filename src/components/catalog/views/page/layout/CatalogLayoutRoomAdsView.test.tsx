@@ -1,5 +1,10 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
+import type { CatalogConfirmedPurchaseView } from '../../CatalogConfirmedPurchaseView';
+
+type ConfirmedPurchaseProps = ComponentProps<typeof CatalogConfirmedPurchaseView>;
 
 const state = vi.hoisted(() => ({
     sent: [] as unknown[],
@@ -29,10 +34,10 @@ vi.mock('../widgets/CatalogPriceDisplayWidgetView', () => ({
     CatalogPriceDisplayWidgetView: (props: { offer: { priceInCredits: number } }) => <span>{props.offer.priceInCredits} credits</span>
 }));
 
-const confirmedPurchase = vi.hoisted(() => ({ props: null as any }));
+const confirmedPurchase = vi.hoisted(() => ({ props: null as ConfirmedPurchaseProps | null }));
 
 vi.mock('../../CatalogConfirmedPurchaseView', () => ({
-    CatalogConfirmedPurchaseView: (props: any) => {
+    CatalogConfirmedPurchaseView: (props: ConfirmedPurchaseProps) => {
         confirmedPurchase.props = props;
 
         return <div data-testid="ad-confirm" />;
@@ -43,7 +48,7 @@ import { PurchaseRoomAdMessageComposer, RoomAdPurchaseInfoEvent } from '@octane/
 import { selectOption } from '../../../../../test-utils/selectOption';
 import { CatalogLayoutRoomAdsView } from './CatalogLayoutRoomAdsView';
 
-const page = { pageId: 12, offers: [{ offerId: 34, priceInCredits: 5 }], localization: { getText: () => '', getImage: () => null } } as any;
+const page = { pageId: 12, offers: [{ offerId: 34, priceInCredits: 5 }], localization: { getText: () => '', getImage: () => null } } as unknown as ICatalogPage;
 
 describe('room ads page (AIR layout_roomads_xml)', () => {
     afterEach(cleanup);
@@ -77,7 +82,7 @@ describe('room ads page (AIR layout_roomads_xml)', () => {
 
         act(() => confirmedPurchase.props.onSend());
 
-        const purchase = state.sent.find((composer) => composer instanceof PurchaseRoomAdMessageComposer) as any;
+        const purchase = state.sent.find((composer) => composer instanceof PurchaseRoomAdMessageComposer) as PurchaseRoomAdMessageComposer;
 
         expect(purchase?.getMessageArray()).toEqual([12, 34, 99, 'Party', false, 'Come along', 1]);
 
@@ -110,7 +115,7 @@ describe('room ads page (AIR layout_roomads_xml)', () => {
         fireEvent.click(screen.getByRole('button', { name: 'buy' }));
         act(() => confirmedPurchase.props.onSend());
 
-        const purchase = state.sent.find((composer) => composer instanceof PurchaseRoomAdMessageComposer) as any;
+        const purchase = state.sent.find((composer) => composer instanceof PurchaseRoomAdMessageComposer) as PurchaseRoomAdMessageComposer;
 
         expect(purchase?.getMessageArray()).toEqual([12, 34, 100, 'Party', false, '', 1]);
     });

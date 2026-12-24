@@ -63,7 +63,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     const profileHidden = isProfileHiddenFromViewer(userProfile, viewerUserId);
     const canSendFriendRequest = !requestSent && !isOwnProfile && !userProfile.isMyFriend && !userProfile.requestSent;
     const selectedBadges = useMemo(() => [...userBadges].slice(0, 5), [userBadges]);
-    const totalBadges = (userProfile as any).totalBadges ?? userBadges.filter(Boolean).length;
+    const totalBadges = userProfile.totalBadges ?? userBadges.filter(Boolean).length;
 
     // Official badgeRank "(#N)" next to the badge count, read from the badge leaderboard.
     const [badgesRank, setBadgesRank] = useState(-1);

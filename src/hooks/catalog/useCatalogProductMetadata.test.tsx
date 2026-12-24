@@ -1,3 +1,4 @@
+import type { CatalogProductMetadataEvent } from '@octane/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SendMessageComposer } from '../../api';
@@ -24,13 +25,13 @@ vi.mock('@octane/renderer', () => ({
 vi.mock('../../api', () => ({ SendMessageComposer: vi.fn() }));
 vi.mock('../events', () => ({ useMessageEvent: vi.fn() }));
 
-let metadataHandler: ((event: { getParser: () => any }) => void) | null = null;
+let metadataHandler: ((event: { getParser: () => unknown }) => void) | null = null;
 
 beforeEach(() => {
     vi.useFakeTimers();
     vi.clearAllMocks();
     metadataHandler = null;
-    vi.mocked(useMessageEvent).mockImplementation((_event: unknown, handler: any) => {
+    vi.mocked(useMessageEvent).mockImplementation((_event: unknown, handler: (event: CatalogProductMetadataEvent) => void) => {
         metadataHandler = handler;
     });
 });

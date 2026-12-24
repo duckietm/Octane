@@ -1,19 +1,20 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage, IPurchasableOffer, IPurchaseOptions } from '../../../../../api';
 
-const state = vi.hoisted(() => ({ currentOffer: null as any, purchaseOptions: {} as any, selected: [] as string[] }));
+const state = vi.hoisted(() => ({ currentOffer: null as IPurchasableOffer | null, purchaseOptions: {} as IPurchaseOptions, selected: [] as string[] }));
 
 vi.mock('../../../../../hooks', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../../hooks')>()),
     useCatalogData: () => ({ currentOffer: state.currentOffer }),
     useCatalogActions: () => ({
-        selectCatalogOffer: (offer: any) => {
+        selectCatalogOffer: (offer: IPurchasableOffer) => {
             state.selected.push(offer.localizationId);
             state.currentOffer = offer;
         }
     }),
     useCatalogUiState: () => ({
-        setPurchaseOptions: (update: (previous: any) => any) => {
+        setPurchaseOptions: (update: (previous: IPurchaseOptions) => IPurchaseOptions) => {
             state.purchaseOptions = update(state.purchaseOptions);
         }
     })
@@ -27,7 +28,8 @@ vi.mock('../../../../../common/layout/LayoutFurniImageView', () => ({
 
 import { CatalogLayoutTrophiesView } from './CatalogLayoutTrophiesView';
 
-const offer = (localizationId: string, classId: number) => ({ localizationId, product: { productType: 's', productClassId: classId, extraParam: '' } });
+const offer = (localizationId: string, classId: number) =>
+    ({ localizationId, product: { productType: 's', productClassId: classId, extraParam: '' } }) as unknown as IPurchasableOffer;
 const offers = [
     offer('a0 prizetrophy_g', 1),
     offer('a0 prizetrophy_s', 2),
@@ -35,7 +37,10 @@ const offers = [
     offer('a0 prizetrophy2_g', 4),
     offer('a0 prizetrophy2_b', 6)
 ];
-const page = { offers, localization: { getText: (index: number) => ['Pick a trophy', 'Your inscription'][index] ?? '', getImage: () => null } } as any;
+const page = {
+    offers,
+    localization: { getText: (index: number) => ['Pick a trophy', 'Your inscription'][index] ?? '', getImage: () => null }
+} as unknown as ICatalogPage;
 
 describe('trophies page (AIR layout_trophies_xml)', () => {
     afterEach(cleanup);

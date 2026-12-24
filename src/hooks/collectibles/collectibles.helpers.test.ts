@@ -1,3 +1,10 @@
+import type {
+    CollectibleCollectionData,
+    CollectibleInventoryItemData,
+    CollectibleItemClaimData,
+    CollectibleProductData,
+    CollectibleShopOfferData
+} from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import {
     applyCollectiblesUpdate,
@@ -19,11 +26,11 @@ import {
 } from './collectibles.helpers';
 
 const product = (code: string, type = 1, amount = 0, itemTypeId = '18') =>
-    ({ productTypeId: type, itemTypeId, score: 10, amount, petFigure: '', figureSetIds: [], productCode: code, rarity: 'rare' }) as any;
+    ({ productTypeId: type, itemTypeId, score: 10, amount, petFigure: '', figureSetIds: [], productCode: code, rarity: 'rare' }) as CollectibleProductData;
 
-const claim = (status: number, claimedAmount = 0, claimLimit = 1) => ({ claimId: 'c', status, claimedAmount, claimLimit }) as any;
+const claim = (status: number, claimedAmount = 0, claimLimit = 1) => ({ claimId: 'c', status, claimedAmount, claimLimit }) as CollectibleItemClaimData;
 
-const collection = (id: string, owned: number[], extra: any = {}) =>
+const collection = (id: string, owned: number[], extra: Partial<CollectibleCollectionData> = {}) =>
     ({
         collectionId: id,
         collectionName: id,
@@ -39,7 +46,7 @@ const collection = (id: string, owned: number[], extra: any = {}) =>
         bonusClaim: null,
         rewardClaim: null,
         ...extra
-    }) as any;
+    }) as CollectibleCollectionData;
 
 describe('collectibles helpers', () => {
     it('shows the minting, transfer and shop tabs only when configured', () => {
@@ -107,7 +114,7 @@ describe('collectibles helpers', () => {
             { productCode: 'a', product: product('a', 11) },
             { productCode: 'b', product: product('b', 1) },
             { productCode: 'c', product: product('c', 11) }
-        ] as any[];
+        ] as CollectibleShopOfferData[];
 
         expect(groupShopOffers(offers).map((group) => [group.categoryKey, group.offers.length])).toEqual([
             ['shop.clothes.title', 2],
@@ -120,7 +127,7 @@ describe('collectibles helpers', () => {
             { assetId: 1, product: product('bear', 1) },
             { assetId: 2, product: product('bear', 1) },
             { assetId: 3, product: product('badge', 4) }
-        ] as any[];
+        ] as CollectibleInventoryItemData[];
         const groups = groupCollectibles(items);
 
         expect(groups.map((group) => [group.productCode, group.assetIds])).toEqual([
@@ -130,7 +137,11 @@ describe('collectibles helpers', () => {
         expect(filterCollectibleGroups(groups, 5, '', (group) => group.productCode).map((group) => group.productCode)).toEqual(['badge']);
         expect(filterCollectibleGroups(groups, 0, 'BE', (group) => group.productCode).map((group) => group.productCode)).toEqual(['bear']);
 
-        const updated = applyCollectiblesUpdate(items, [{ assetId: 4, product: product('duck') }] as any[], [{ assetId: 1 }] as any[]);
+        const updated = applyCollectiblesUpdate(
+            items,
+            [{ assetId: 4, product: product('duck') }] as CollectibleInventoryItemData[],
+            [{ assetId: 1 }] as CollectibleInventoryItemData[]
+        );
 
         expect(updated.map((item) => item.assetId)).toEqual([2, 3, 4]);
     });

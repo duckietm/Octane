@@ -1,14 +1,17 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { OfferPurchaseConfirmView } from './OfferPurchaseConfirmView';
+import type { OfferWindowView } from './OfferWindowView';
 
 const state = vi.hoisted(() => ({
-    sent: [] as any[],
+    sent: [] as unknown[],
     alerts: [] as string[],
-    messages: new Map<unknown, (event: any) => void>(),
-    ui: new Map<string, (event: any) => void>(),
-    window: null as any,
-    confirm: null as any
+    messages: new Map<unknown, (event: unknown) => void>(),
+    ui: new Map<string, (event: unknown) => void>(),
+    window: null as ComponentProps<typeof OfferWindowView> | null,
+    confirm: null as ComponentProps<typeof OfferPurchaseConfirmView> | null
 }));
 
 vi.mock('../../../../api', async (importOriginal) => ({
@@ -16,14 +19,14 @@ vi.mock('../../../../api', async (importOriginal) => ({
     SendMessageComposer: (composer: unknown) => state.sent.push(composer)
 }));
 vi.mock('../../../../hooks/events', () => ({
-    useMessageEvent: (type: unknown, handler: (event: any) => void) => state.messages.set(type, handler),
-    useUiEvent: (type: string, handler: (event: any) => void) => state.ui.set(type, handler)
+    useMessageEvent: (type: unknown, handler: (event: unknown) => void) => state.messages.set(type, handler),
+    useUiEvent: (type: string, handler: (event: unknown) => void) => state.ui.set(type, handler)
 }));
 vi.mock('../../../../hooks/notification', () => ({
     useNotificationActions: () => ({ simpleAlert: (message: string) => state.alerts.push(message), showConfirm: vi.fn() })
 }));
 vi.mock('./OfferWindowView', () => ({
-    OfferWindowView: (props: any) => {
+    OfferWindowView: (props: ComponentProps<typeof OfferWindowView>) => {
         state.window = props;
 
         return <div data-testid="offer-window" />;
@@ -31,7 +34,7 @@ vi.mock('./OfferWindowView', () => ({
 }));
 vi.mock('./OfferBubbleView', () => ({ OfferBubbleView: () => <div data-testid="offer-bubble" /> }));
 vi.mock('./OfferPurchaseConfirmView', () => ({
-    OfferPurchaseConfirmView: (props: any) => {
+    OfferPurchaseConfirmView: (props: ComponentProps<typeof OfferPurchaseConfirmView>) => {
         state.confirm = props;
 
         return <div data-testid="offer-confirm" />;

@@ -1,7 +1,12 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage, IPurchasableOffer } from '../../../../../api';
 import { useCatalogData } from '../../../../../hooks';
 import { CatalogLayoutBadgeDisplayView } from './CatalogLayoutBadgeDisplayView';
+
+type LayoutStubProps = { children?: ReactNode } & Record<string, unknown>;
+type CatalogData = ReturnType<typeof useCatalogData>;
 
 vi.mock('../../../../../api', () => ({
     LocalizeText: (key: string) => key,
@@ -12,9 +17,9 @@ vi.mock('../../../../../api', () => ({
 }));
 
 vi.mock('../../../../../common', () => ({
-    Column: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    Grid: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    Text: ({ children, dangerouslySetInnerHTML, ...props }: any) =>
+    Column: ({ children, ...props }: LayoutStubProps) => <div {...props}>{children}</div>,
+    Grid: ({ children, ...props }: LayoutStubProps) => <div {...props}>{children}</div>,
+    Text: ({ children, dangerouslySetInnerHTML, ...props }: LayoutStubProps & { dangerouslySetInnerHTML?: { __html: string } }) =>
         dangerouslySetInnerHTML ? <span {...props} dangerouslySetInnerHTML={dangerouslySetInnerHTML} /> : <span {...props}>{children}</span>
 }));
 
@@ -30,12 +35,12 @@ vi.mock('../widgets/CatalogBadgeSelectorWidgetView', () => ({
 }));
 vi.mock('../widgets/CatalogFirstProductSelectorWidgetView', () => ({ CatalogFirstProductSelectorWidgetView: () => null }));
 vi.mock('../widgets/CatalogItemGridWidgetView', () => ({
-    CatalogItemGridWidgetView: ({ className }: any) => <div data-class={className} data-testid="offer-grid" />
+    CatalogItemGridWidgetView: ({ className }: { className?: string }) => <div data-class={className} data-testid="offer-grid" />
 }));
 vi.mock('../widgets/CatalogLimitedItemWidgetView', () => ({ CatalogLimitedItemWidgetView: () => <div data-testid="limited-item" /> }));
 vi.mock('../widgets/CatalogPreviewControls', () => ({ CatalogPreviewControls: () => <div data-testid="preview-controls" /> }));
 vi.mock('../widgets/CatalogProductDetailsView', () => ({
-    CatalogProductDetailsView: ({ offer }: any) => (
+    CatalogProductDetailsView: ({ offer }: { offer: IPurchasableOffer }) => (
         <div data-testid="product-details">
             {offer.localizationName} {offer.localizationDescription}
         </div>
@@ -44,7 +49,7 @@ vi.mock('../widgets/CatalogProductDetailsView', () => ({
 vi.mock('../widgets/CatalogPurchaseWidgetView', () => ({ CatalogPurchaseWidgetView: () => <div data-testid="purchase" /> }));
 vi.mock('../widgets/CatalogTotalPriceWidget', () => ({ CatalogTotalPriceWidget: () => <div data-testid="total-price" /> }));
 vi.mock('../widgets/CatalogViewProductWidgetView', () => ({
-    CatalogViewProductWidgetView: ({ height }: any) => <div data-height={height} data-testid="product-preview" />
+    CatalogViewProductWidgetView: ({ height }: { height?: number }) => <div data-height={height} data-testid="product-preview" />
 }));
 
 const page = {
@@ -52,13 +57,13 @@ const page = {
         getImage: () => 'intro.png',
         getText: () => 'Choose a badge display'
     }
-} as any;
+} as unknown as ICatalogPage;
 
 afterEach(cleanup);
 
 beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: null } as any);
+    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: null } as unknown as CatalogData);
 });
 
 describe('badge display catalog layout', () => {
@@ -93,7 +98,7 @@ describe('badge display catalog layout', () => {
                 product: { productType: 's' }
             },
             roomPreviewer: {}
-        } as any);
+        } as unknown as CatalogData);
 
         render(<CatalogLayoutBadgeDisplayView page={page} hideNavigation={() => undefined} />);
 
@@ -112,10 +117,10 @@ describe('badge display catalog layout', () => {
 
 describe('CatalogLayoutBadgeDisplayView product view (AIR ProductViewCatalogWidget)', () => {
     const offerOf = (productType: string, pricingModel = 'pricing_model_single') =>
-        ({ offerId: 1, pricingModel, localizationName: 'NL242', localizationDescription: '', product: { productType } }) as any;
+        ({ offerId: 1, pricingModel, localizationName: 'NL242', localizationDescription: '', product: { productType } }) as unknown as IPurchasableOffer;
 
     it('shows a badge offer on the light panel without a room preview or controls', () => {
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offerOf('b'), roomPreviewer: null } as any);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offerOf('b'), roomPreviewer: null } as unknown as CatalogData);
 
         const { container } = render(<CatalogLayoutBadgeDisplayView page={page} hideNavigation={() => undefined} />);
 
@@ -126,7 +131,7 @@ describe('CatalogLayoutBadgeDisplayView product view (AIR ProductViewCatalogWidg
     });
 
     it('keeps the room preview and controls for a badge display furni', () => {
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offerOf('s'), roomPreviewer: null } as any);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offerOf('s'), roomPreviewer: null } as unknown as CatalogData);
 
         render(<CatalogLayoutBadgeDisplayView page={page} hideNavigation={() => undefined} />);
 
@@ -136,7 +141,7 @@ describe('CatalogLayoutBadgeDisplayView product view (AIR ProductViewCatalogWidg
     });
 
     it('gives a deal no preview controls', () => {
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offerOf('b', 'pricing_model_bundle'), roomPreviewer: null } as any);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offerOf('b', 'pricing_model_bundle'), roomPreviewer: null } as unknown as CatalogData);
 
         render(<CatalogLayoutBadgeDisplayView page={page} hideNavigation={() => undefined} />);
 

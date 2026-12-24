@@ -13,16 +13,16 @@ vi.mock('../../../../hooks', () => ({
         { type: 1, webID: 4, name: 'B.ob', figure: 'hd-180' }
     ]
 }));
-vi.mock('@octane/renderer', async (importOriginal) => ({ ...(await importOriginal<any>()), RoomObjectType: { USER: 1 } }));
+vi.mock('@octane/renderer', async (importOriginal) => ({ ...(await importOriginal<typeof import('@octane/renderer')>()), RoomObjectType: { USER: 1 } }));
 vi.mock('../../../../api', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../../../api')>()),
     LocalizeText: (key: string) => key,
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     GetUserProfile: (id: number) => profiles.push(id)
 }));
 vi.mock('../../../../common/layout/LayoutAvatarImageView', () => ({ LayoutAvatarImageView: () => null }));
 vi.mock('../../../../common', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../../../common')>()),
     LayoutAvatarImageView: () => null
 }));
 

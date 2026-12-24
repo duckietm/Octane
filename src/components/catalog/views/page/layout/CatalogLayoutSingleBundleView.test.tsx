@@ -1,5 +1,6 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 
 vi.mock('../../../../../hooks', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../../hooks')>()),
@@ -21,7 +22,7 @@ vi.mock('../widgets/CatalogSimplePriceWidgetView', () => ({ CatalogSimplePriceWi
 import { CatalogLayoutSingleBundleView } from './CatalogLayoutSingleBundleView';
 
 const page = (texts: string[], images: string[] = []) =>
-    ({ localization: { getText: (index: number) => texts[index] ?? '', getImage: (index: number) => images[index] || null } }) as any;
+    ({ localization: { getText: (index: number) => texts[index] ?? '', getImage: (index: number) => images[index] || null } }) as unknown as ICatalogPage;
 
 describe('single bundle page (AIR layout_single_bundle_xml)', () => {
     afterEach(cleanup);

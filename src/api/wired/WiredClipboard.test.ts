@@ -84,7 +84,7 @@ vi.mock('@octane/renderer', () => {
     };
 });
 
-import { ConditionDefinition, TriggerDefinition, WiredActionDefinition } from '@octane/renderer';
+import { ConditionDefinition, type IWiredInputSourcesConf, TriggerDefinition, WiredActionDefinition } from '@octane/renderer';
 import {
     pasteTriggerableData,
     removeFurniFromWiredPicks,
@@ -94,8 +94,27 @@ import {
     withTriggerableData
 } from './WiredClipboard';
 
+interface WiredBoxFields {
+    _id: number;
+    _type: number;
+    _triggerConf: number;
+    _intParams: number[];
+    _stringParam: string;
+    _stuffIds: number[];
+    _stuffIds2: number[];
+    _variableIds: string[];
+    _furniSourceTypes: number[];
+    _userSourceTypes: number[];
+    _defaultIntParams: number[];
+    _inputSourcesConf: IWiredInputSourcesConf;
+    _delayInPulses: number;
+    _quantifierCode: number;
+}
+
+type WiredBoxConstructor = new () => WiredBoxFields;
+
 const action = (code: number) => {
-    const box = new (WiredActionDefinition as any)() as any;
+    const box = new (WiredActionDefinition as unknown as WiredBoxConstructor)();
     box._id = 77;
     box._type = code;
     box._intParams = [5, 200];
@@ -103,18 +122,18 @@ const action = (code: number) => {
     box._stuffIds = [900, 901];
     box._delayInPulses = 4;
 
-    return box as WiredActionDefinition;
+    return box as unknown as WiredActionDefinition;
 };
 
 describe('WiredClipboard', () => {
     it('keys a slot by holder and code', () => {
         expect(wiredClipboardKeyOf(action(7))).toBe('action:7');
-        const trigger = new (TriggerDefinition as any)() as any;
+        const trigger = new (TriggerDefinition as unknown as WiredBoxConstructor)();
         trigger._triggerConf = 4;
-        expect(wiredClipboardKeyOf(trigger)).toBe('trigger:4');
-        const condition = new (ConditionDefinition as any)() as any;
+        expect(wiredClipboardKeyOf(trigger as unknown as TriggerDefinition)).toBe('trigger:4');
+        const condition = new (ConditionDefinition as unknown as WiredBoxConstructor)();
         condition._type = 9;
-        expect(wiredClipboardKeyOf(condition)).toBe('condition:9');
+        expect(wiredClipboardKeyOf(condition as unknown as ConditionDefinition)).toBe('condition:9');
     });
 
     it('replaces the data on a copy that is still the same kind of box', () => {
@@ -144,7 +163,7 @@ describe('WiredClipboard', () => {
     });
 
     it('resets to the server defaults: int params, sources, no second picks, quantifier all', () => {
-        const box = new (ConditionDefinition as any)() as any;
+        const box = new (ConditionDefinition as unknown as WiredBoxConstructor)();
         box._intParams = [5];
         box._stuffIds2 = [3];
         box._furniSourceTypes = [201, 201];
@@ -161,7 +180,7 @@ describe('WiredClipboard', () => {
             userDefaults: [0]
         };
 
-        const fresh = resetTriggerableData(box) as any;
+        const fresh = resetTriggerableData(box as unknown as ConditionDefinition);
 
         expect(fresh.intData).toEqual([10, 0, 1]);
         expect(fresh.selectedItems2).toEqual([]);
@@ -173,14 +192,14 @@ describe('WiredClipboard', () => {
     });
 
     it('opens a box without int params on the server defaults', () => {
-        const box = action(7) as any;
-        box._intParams = [];
-        box._defaultIntParams = [0, -1, 0];
+        const box = action(7);
+        (box as unknown as WiredBoxFields)._intParams = [];
+        (box as unknown as WiredBoxFields)._defaultIntParams = [0, -1, 0];
 
         expect(withServerDefaultIntParams(box).intData).toEqual([0, -1, 0]);
 
-        const saved = action(7) as any;
-        saved._defaultIntParams = [0, -1, 0];
+        const saved = action(7);
+        (saved as unknown as WiredBoxFields)._defaultIntParams = [0, -1, 0];
 
         expect(withServerDefaultIntParams(saved)).toBe(saved);
     });
@@ -203,7 +222,7 @@ describe('WiredClipboard', () => {
     });
 
     it('paste restores the second picks, sources, variable ids and quantifier too (official ClipboardWiredEntry)', () => {
-        const condition = new (ConditionDefinition as any)() as any;
+        const condition = new (ConditionDefinition as unknown as WiredBoxConstructor)();
         condition._type = 9;
         condition._stuffIds2 = [1];
         condition._quantifierCode = 0;
@@ -220,13 +239,13 @@ describe('WiredClipboard', () => {
             variableIds: ['v1'],
             quantifierCode: 1
         };
-        const pasted = pasteTriggerableData(condition, entry, false) as any;
+        const pasted = pasteTriggerableData(condition as unknown as ConditionDefinition, entry, false);
 
         expect(pasted.selectedItems).toEqual([10]);
         expect(pasted.selectedItems2).toEqual([11, 12]);
         expect(pasted.furniSourceTypes).toEqual([100, 101]);
         expect(pasted.userSourceTypes).toEqual([0]);
-        expect(pasted._variableIds).toEqual(['v1']);
+        expect((pasted as unknown as WiredBoxFields)._variableIds).toEqual(['v1']);
         expect(pasted.quantifierCode).toBe(1);
         // copied, not shared
         expect(pasted.selectedItems2).not.toBe(entry.furniIds2);

@@ -4,6 +4,7 @@ import {
     GenericErrorEvent,
     GetGuestRoomResultEvent,
     GetRoomSessionManager,
+    type IMessageEvent,
     RoomDataParser,
     RoomDoorbellAcceptedEvent
 } from '@octane/renderer';
@@ -24,9 +25,11 @@ const renderDoorStateHook = async () => {
     return hook;
 };
 
-const makeParserlessEvent = (klass: any, parser: any) => {
-    const ev = new klass();
-    (ev as any).getParser = () => parser;
+type ParserlessEvent = { type: string; getParser: () => unknown };
+
+const makeParserlessEvent = (klass: new (...args: never[]) => IMessageEvent, parser: unknown) => {
+    const ev = new (klass as unknown as new () => ParserlessEvent)();
+    ev.getParser = () => parser;
     return ev;
 };
 
@@ -100,7 +103,7 @@ describe('useDoorState', () => {
 
     it('GetGuestRoomResultEvent with roomForward + DOORBELL_STATE -> START_DOORBELL', async () => {
         const { result } = await renderDoorStateHook();
-        const fakeRoomData: any = { roomId: 42, roomName: 'r', ownerName: 'other', doorMode: RoomDataParser.DOORBELL_STATE };
+        const fakeRoomData = { roomId: 42, roomName: 'r', ownerName: 'other', doorMode: RoomDataParser.DOORBELL_STATE };
         act(() => {
             mockEventDispatcher.dispatchEvent(
                 makeParserlessEvent(GetGuestRoomResultEvent, {
@@ -138,7 +141,7 @@ describe('useDoorState', () => {
 
     it('GetGuestRoomResultEvent with roomForward + PASSWORD_STATE -> START_PASSWORD', async () => {
         const { result } = await renderDoorStateHook();
-        const fakeRoomData: any = { roomId: 42, roomName: 'r', ownerName: 'other', doorMode: RoomDataParser.PASSWORD_STATE };
+        const fakeRoomData = { roomId: 42, roomName: 'r', ownerName: 'other', doorMode: RoomDataParser.PASSWORD_STATE };
         act(() => {
             mockEventDispatcher.dispatchEvent(
                 makeParserlessEvent(GetGuestRoomResultEvent, {

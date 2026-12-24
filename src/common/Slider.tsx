@@ -1,5 +1,5 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
-import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
 import { Button } from './Button';
 import { Flex } from './Flex';
@@ -10,13 +10,14 @@ export interface SliderThumbState {
     valueNow: number;
 }
 
-export interface SliderProps {
+export interface SliderProps<V extends number | number[] = number> {
     min?: number;
     max?: number;
     step?: number;
-    value?: number | number[];
-    defaultValue?: number | number[];
-    onChange?: (value: any, thumbIndex: number) => void;
+    value?: V;
+    defaultValue?: V;
+    /** A slider with one thumb reports a number, a range the array of its thumbs. */
+    onChange?: (value: V, thumbIndex: number) => void;
     disabled?: boolean;
     disabledButton?: boolean;
     className?: string;
@@ -44,7 +45,7 @@ const toArray = (value: number | number[] | undefined, fallback = 0): number[] =
 
 const cn = (...parts: (string | undefined | false)[]) => parts.filter(Boolean).join(' ');
 
-export const Slider: FC<SliderProps> = (props) => {
+export const Slider = <V extends number | number[] = number>(props: SliderProps<V>) => {
     const {
         disabledButton,
         disabled,
@@ -90,8 +91,8 @@ export const Slider: FC<SliderProps> = (props) => {
 
         if (!onChange) return;
 
-        if (isRange) onChange(next, thumbIndex);
-        else onChange(next[0], thumbIndex);
+        if (isRange) onChange(next as V, thumbIndex);
+        else onChange(next[0] as V, thumbIndex);
     };
 
     const stepDown = () => {

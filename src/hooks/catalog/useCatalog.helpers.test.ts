@@ -1,7 +1,10 @@
 /* @vitest-environment jsdom */
+
+import type { NodeData } from '@octane/renderer';
 import { describe, expect, it, vi } from 'vitest';
 import { BuilderFurniPlaceableStatus } from '../../api/catalog/BuilderFurniPlaceableStatus';
 import { CatalogType } from '../../api/catalog/CatalogType';
+import type { ICatalogNode } from '../../api/catalog/ICatalogNode';
 import type { IPurchasableOffer } from '../../api/catalog/IPurchasableOffer';
 import {
     buildCatalogNodeTree,
@@ -14,15 +17,17 @@ import {
     restoreCatalogActivePath
 } from './useCatalog.helpers';
 
+type PathNode = { pageId: number; pageName: string; parent?: PathNode; children: PathNode[]; activate?: () => void; open?: () => void };
+
 describe('restoreCatalogActivePath', () => {
     it('rebinds the active path to nodes from a refreshed catalog tree', () => {
-        const root: any = { pageId: -1, pageName: 'root', children: [] };
-        const parent: any = { pageId: 10, pageName: 'parent', parent: root, children: [], activate: vi.fn(), open: vi.fn() };
-        const child: any = { pageId: 11, pageName: 'child', parent, children: [], activate: vi.fn(), open: vi.fn() };
+        const root: PathNode = { pageId: -1, pageName: 'root', children: [] };
+        const parent: PathNode = { pageId: 10, pageName: 'parent', parent: root, children: [], activate: vi.fn(), open: vi.fn() };
+        const child: PathNode = { pageId: 11, pageName: 'child', parent, children: [], activate: vi.fn(), open: vi.fn() };
         root.children = [parent];
         parent.children = [child];
 
-        const restored = restoreCatalogActivePath(root, 11);
+        const restored = restoreCatalogActivePath(root as unknown as ICatalogNode, 11);
 
         expect(restored).toEqual([parent, child]);
         expect(parent.activate).toHaveBeenCalledOnce();
@@ -58,12 +63,13 @@ describe('normalizeCatalogType', () => {
 // findNodeById / findNodeByName
 // ---------------------------------------------------------------------------
 
-const makeNode = (overrides: { pageId?: number; pageName?: string; children?: any[] } = {}) => ({
-    pageId: overrides.pageId ?? -1,
-    pageName: overrides.pageName ?? 'unnamed',
-    isVisible: true,
-    children: overrides.children ?? []
-});
+const makeNode = (overrides: { pageId?: number; pageName?: string; children?: ICatalogNode[] } = {}) =>
+    ({
+        pageId: overrides.pageId ?? -1,
+        pageName: overrides.pageName ?? 'unnamed',
+        isVisible: true,
+        children: overrides.children ?? []
+    }) as unknown as ICatalogNode;
 
 describe('findNodeById', () => {
     it('returns null when the input node is null', () => {
@@ -71,29 +77,29 @@ describe('findNodeById', () => {
     });
 
     it('skips the root node even when its pageId matches', () => {
-        const root = makeNode({ pageId: 7, pageName: 'root' }) as any;
+        const root = makeNode({ pageId: 7, pageName: 'root' });
 
         expect(findNodeById(7, root, root)).toBeNull();
     });
 
     it('finds an immediate child by pageId', () => {
-        const child = makeNode({ pageId: 7, pageName: 'shop' }) as any;
-        const root = makeNode({ pageId: 0, pageName: 'root', children: [child] }) as any;
+        const child = makeNode({ pageId: 7, pageName: 'shop' });
+        const root = makeNode({ pageId: 0, pageName: 'root', children: [child] });
 
         expect(findNodeById(7, root, root)).toBe(child);
     });
 
     it('descends into grandchildren', () => {
-        const grandchild = makeNode({ pageId: 42, pageName: 'sale' }) as any;
-        const child = makeNode({ pageId: 7, pageName: 'shop', children: [grandchild] }) as any;
-        const root = makeNode({ pageId: 0, pageName: 'root', children: [child] }) as any;
+        const grandchild = makeNode({ pageId: 42, pageName: 'sale' });
+        const child = makeNode({ pageId: 7, pageName: 'shop', children: [grandchild] });
+        const root = makeNode({ pageId: 0, pageName: 'root', children: [child] });
 
         expect(findNodeById(42, root, root)).toBe(grandchild);
     });
 
     it('returns null when no node has that pageId', () => {
-        const child = makeNode({ pageId: 7, pageName: 'shop' }) as any;
-        const root = makeNode({ pageId: 0, pageName: 'root', children: [child] }) as any;
+        const child = makeNode({ pageId: 7, pageName: 'shop' });
+        const root = makeNode({ pageId: 0, pageName: 'root', children: [child] });
 
         expect(findNodeById(99, root, root)).toBeNull();
     });
@@ -101,25 +107,25 @@ describe('findNodeById', () => {
 
 describe('findNodeByName', () => {
     it('finds a node by pageName ignoring the root', () => {
-        const child = makeNode({ pageName: 'frontpage' }) as any;
-        const root = makeNode({ pageName: 'root', children: [child] }) as any;
+        const child = makeNode({ pageName: 'frontpage' });
+        const root = makeNode({ pageName: 'root', children: [child] });
 
         expect(findNodeByName('frontpage', root, root)).toBe(child);
         expect(findNodeByName('root', root, root)).toBeNull();
     });
 
     it('returns null when nothing matches', () => {
-        const root = makeNode({ pageName: 'root', children: [makeNode({ pageName: 'a' }) as any] }) as any;
+        const root = makeNode({ pageName: 'root', children: [makeNode({ pageName: 'a' })] });
 
         expect(findNodeByName('b', root, root)).toBeNull();
     });
 
     it('follows a page path when a name is used twice', () => {
-        const wiredEffects = makeNode({ pageName: 'effects' }) as any;
-        const clothingEffects = makeNode({ pageName: 'effects' }) as any;
-        const furni = makeNode({ pageName: 'furni', children: [makeNode({ pageName: 'wired', children: [wiredEffects] })] }) as any;
-        const clothing = makeNode({ pageName: 'clothing', children: [clothingEffects] }) as any;
-        const root = makeNode({ pageName: 'root', children: [furni, clothing] }) as any;
+        const wiredEffects = makeNode({ pageName: 'effects' });
+        const clothingEffects = makeNode({ pageName: 'effects' });
+        const furni = makeNode({ pageName: 'furni', children: [makeNode({ pageName: 'wired', children: [wiredEffects] })] });
+        const clothing = makeNode({ pageName: 'clothing', children: [clothingEffects] });
+        const root = makeNode({ pageName: 'root', children: [furni, clothing] });
 
         expect(findNodeByName('effects', root, root)).toBe(wiredEffects);
         expect(findNodeByName('clothing/effects', root, root)).toBe(clothingEffects);
@@ -133,8 +139,8 @@ describe('findNodeByName', () => {
 // ---------------------------------------------------------------------------
 
 describe('getNodesByOfferIdFromMap', () => {
-    const visibleNode = (id: number) => ({ pageId: id, isVisible: true }) as any;
-    const hiddenNode = (id: number) => ({ pageId: id, isVisible: false }) as any;
+    const visibleNode = (id: number) => ({ pageId: id, isVisible: true }) as unknown as ICatalogNode;
+    const hiddenNode = (id: number) => ({ pageId: id, isVisible: false }) as unknown as ICatalogNode;
 
     it('returns null when the map is missing or empty', () => {
         expect(getNodesByOfferIdFromMap(1, null)).toBeNull();
@@ -178,20 +184,21 @@ describe('buildCatalogNodeTree', () => {
     // CatalogNode in the real codebase reads `node.pageId`, `node.pageName`,
     // `node.offerIds`, `node.children`. Anything else is irrelevant to the
     // build step.
-    const makeNodeData = (overrides: any = {}) => ({
-        pageId: -1,
-        pageName: 'unnamed',
-        localization: '',
-        iconId: -1,
-        offerIds: [] as number[],
-        children: [] as any[],
-        visible: true,
-        ...overrides
-    });
+    const makeNodeData = (overrides: Partial<NodeData> = {}) =>
+        ({
+            pageId: -1,
+            pageName: 'unnamed',
+            localization: '',
+            iconId: -1,
+            offerIds: [] as number[],
+            children: [] as NodeData[],
+            visible: true,
+            ...overrides
+        }) as unknown as NodeData;
 
     it('returns a CatalogNode root with the depth=0', () => {
         const rootData = makeNodeData({ pageId: 0, pageName: 'root' });
-        const { rootNode, offersToNodes } = buildCatalogNodeTree(rootData as any);
+        const { rootNode, offersToNodes } = buildCatalogNodeTree(rootData);
 
         expect(rootNode.pageId).toBe(0);
         expect(rootNode.depth).toBe(0);
@@ -203,7 +210,7 @@ describe('buildCatalogNodeTree', () => {
         const branch = makeNodeData({ pageId: 3, pageName: 'shop', offerIds: [100], children: [leaf] });
         const rootData = makeNodeData({ pageId: 0, pageName: 'root', children: [branch] });
 
-        const { rootNode, offersToNodes } = buildCatalogNodeTree(rootData as any);
+        const { rootNode, offersToNodes } = buildCatalogNodeTree(rootData);
 
         // tree shape
         expect(rootNode.children).toHaveLength(1);
@@ -225,7 +232,7 @@ describe('buildCatalogNodeTree', () => {
         const leaf = makeNodeData({ pageId: 5, pageName: 'sale' });
         const rootData = makeNodeData({ pageId: 0, pageName: 'root', children: [leaf] });
 
-        const { rootNode } = buildCatalogNodeTree(rootData as any);
+        const { rootNode } = buildCatalogNodeTree(rootData);
 
         expect(rootNode.children[0].parent).toBe(rootNode);
     });
@@ -236,7 +243,7 @@ describe('buildCatalogNodeTree', () => {
 // ---------------------------------------------------------------------------
 
 describe('resolveBuilderFurniPlaceableStatus', () => {
-    const offer = { offerId: 1 } as any;
+    const offer = { offerId: 1 } as unknown as IPurchasableOffer;
 
     const baseInput = {
         offer,
@@ -327,27 +334,27 @@ describe('resolveBuilderFurniPlaceableStatus', () => {
 });
 
 describe('resolveOfferPageId', () => {
-    const offersToNodes = new Map<number, any[]>([
+    const offersToNodes = new Map<number, ICatalogNode[]>([
         [
             42,
             [
                 { pageId: 7, isVisible: false },
                 { pageId: 9, isVisible: true }
-            ]
+            ] as unknown as ICatalogNode[]
         ]
     ]);
 
     it("names the offer's own page, not the page on screen", () => {
-        expect(resolveOfferPageId({ offerId: 42, page: { pageId: 3 } } as any, offersToNodes)).toBe(3);
+        expect(resolveOfferPageId({ offerId: 42, page: { pageId: 3 } } as unknown as IPurchasableOffer, offersToNodes)).toBe(3);
     });
 
     it('finds the page that holds an offer opened from a search or a link', () => {
-        expect(resolveOfferPageId({ offerId: 42, page: { pageId: -12345678 } } as any, offersToNodes)).toBe(9);
-        expect(resolveOfferPageId({ offerId: 42, page: { pageId: -1 } } as any, offersToNodes)).toBe(9);
+        expect(resolveOfferPageId({ offerId: 42, page: { pageId: -12345678 } } as unknown as IPurchasableOffer, offersToNodes)).toBe(9);
+        expect(resolveOfferPageId({ offerId: 42, page: { pageId: -1 } } as unknown as IPurchasableOffer, offersToNodes)).toBe(9);
     });
 
     it('answers -1 when no page holds the offer', () => {
-        expect(resolveOfferPageId({ offerId: 5, page: null } as any, offersToNodes)).toBe(-1);
+        expect(resolveOfferPageId({ offerId: 5, page: null } as unknown as IPurchasableOffer, offersToNodes)).toBe(-1);
     });
 });
 

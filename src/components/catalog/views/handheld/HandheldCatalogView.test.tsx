@@ -1,7 +1,8 @@
 /* @vitest-environment jsdom */
+import type { NodeData } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CatalogNode, type ICatalogNode } from '../../../../api';
+import { CatalogNode, type ICatalogNode, type ICatalogPage } from '../../../../api';
 import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from '../../../../hooks/catalog/catalogStore';
 
 vi.mock('../../../../api', async (importOriginal) => ({
@@ -17,7 +18,7 @@ import { HandheldCatalogView } from './HandheldCatalogView';
 
 const node = (pageId: number, pageName: string, parent: ICatalogNode | null, visible = true) => {
     const created = new CatalogNode(
-        { visible, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization: pageName, children: [], offerIds: [] } as any,
+        { visible, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization: pageName, children: [], offerIds: [] } as unknown as NodeData,
         parent ? parent.depth + 1 : 0,
         parent
     );
@@ -53,7 +54,7 @@ const Shop = ({
             activeNodes={activeNodes}
             adminMode={adminMode}
             canAdmin={canAdmin}
-            currentPage={leaf ? ({ pageId: leaf.pageId, layoutCode, offers: [] } as any) : null}
+            currentPage={leaf ? ({ pageId: leaf.pageId, layoutCode, offers: [] } as unknown as ICatalogPage) : null}
             isBusy={false}
             renderPage={() => <div data-testid="page">page of {leaf?.pageName}</div>}
             rootNode={root}

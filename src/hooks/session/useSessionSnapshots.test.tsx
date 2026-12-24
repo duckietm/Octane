@@ -69,9 +69,9 @@ describe('useHasPermission + useUserPermissions', () => {
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getUserDataSnapshot: () => userSnapshot,
             getPermissionsSnapshot: () => permissionsSnapshot
-        } as any);
+        } as never);
 
-        vi.mocked(GetEventDispatcher).mockReturnValue(fakeDispatcher as any);
+        vi.mocked(GetEventDispatcher).mockReturnValue(fakeDispatcher as never);
     });
 
     afterEach(() => {
