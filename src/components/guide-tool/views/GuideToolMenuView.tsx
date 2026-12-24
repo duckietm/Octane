@@ -1,9 +1,10 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import type { FC } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../api';
-import { Button, Column, Flex, HtmlContent, Text } from '../../../common';
+import { Button, Column, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
+import { HtmlContent } from '../../../common/HtmlContent';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGuideMenuPage } from './HandheldGuideToolPages';

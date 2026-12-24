@@ -13,8 +13,9 @@ import {
 } from '../../api';
 import { badgeEmblemDefault } from '../../assets/images/leaderboard_badge';
 import { block as profileBlockIcon, level as profileLevelIcon, rooms as profileRoomsIcon } from '../../assets/images/user-profile';
-import { HtmlContent, LayoutBadgeImageView, Text, UserIdentityView } from '../../common';
+import { LayoutBadgeImageView, Text, UserIdentityView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';

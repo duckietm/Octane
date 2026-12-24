@@ -1,6 +1,7 @@
 import { type FC, useEffect, useState } from 'react';
-import { HtmlContent, Text } from '../../../../common';
+import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface WiredPlaceholderPreviewProps {

@@ -1,8 +1,9 @@
 import type { CSSProperties, FC } from 'react';
 import { RoomChatFormatter } from '../../../../api';
 import { wiredUIButtonText, wiredUIDialogLook, wiredUIShownTitle } from '../../../../api/wired/WiredUI';
-import { HtmlContent, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { sendWiredUIInput } from '../../../../hooks/wired/useWiredUIEvents';

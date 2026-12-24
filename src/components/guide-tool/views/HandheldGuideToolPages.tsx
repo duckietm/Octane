@@ -1,8 +1,9 @@
 import type { FC, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback } from '../../../api';
-import { HtmlContent, LayoutAvatarImageView } from '../../../common';
+import { LayoutAvatarImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
+import { HtmlContent } from '../../../common/HtmlContent';
 import { HandheldActionBar, HandheldBackButton, HandheldPageButton } from '../../../common/handheld/HandheldPageParts';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 

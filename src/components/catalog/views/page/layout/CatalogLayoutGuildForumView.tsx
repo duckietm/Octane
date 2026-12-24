@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { GetConfigurationValue, LocalizeText } from '../../../../../api';
-import { Column, Flex, Grid, HtmlContent } from '../../../../../common';
+import { Column, Flex, Grid } from '../../../../../common';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { LayoutImage } from '../../../../../common/layout/LayoutImage';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';

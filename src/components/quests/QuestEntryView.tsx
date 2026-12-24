@@ -16,8 +16,9 @@ import {
     localizeWithFallback,
     NEXT_QUEST_TIMER_REFRESH_MS
 } from '../../api';
-import { Button, HtmlContent, LayoutCurrencyIcon, Text } from '../../common';
+import { Button, LayoutCurrencyIcon, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 interface QuestEntryViewProps {

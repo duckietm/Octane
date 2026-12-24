@@ -38,7 +38,8 @@ import genericPayments from '../../../../assets/images/inventory/air/wired-tradi
 import requirementsIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-icon.png';
 import requirementsMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-met.png';
 import requirementsNotMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-not-met.png';
-import { AutoGrid, BaseButton, Button, Column, Flex, HtmlContent, LayoutGridItem } from '../../../../common';
+import { AutoGrid, BaseButton, Button, Column, Flex, LayoutGridItem } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryFurni, useWiredTrading } from '../../../../hooks';

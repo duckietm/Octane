@@ -15,8 +15,9 @@ import {
     localizeWithFallback,
     NEXT_QUEST_TIMER_REFRESH_MS
 } from '../../api';
-import { HtmlContent, LayoutCurrencyIcon } from '../../common';
+import { LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldActionBar, HandheldBackButton, HandheldChevron, HandheldPageButton, HandheldProgressBar } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

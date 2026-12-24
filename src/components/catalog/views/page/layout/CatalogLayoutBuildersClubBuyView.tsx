@@ -1,8 +1,9 @@
 import { type ClubOfferData, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CatalogPurchaseState, GetConfigurationValue, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
-import { HtmlContent, LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../common';
+import { LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     type CatalogEvent,

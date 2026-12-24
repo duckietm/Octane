@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { type NotificationBubbleItem, OpenUrl } from '../../../../api';
-import { HtmlContent, type LayoutNotificationBubbleViewProps } from '../../../../common';
+import type { LayoutNotificationBubbleViewProps } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { getBubbleIcon, getBubbleLink } from './bubbleDefaults';
 import { NotificationItemLayoutView } from './NotificationItemLayoutView';

@@ -2,17 +2,10 @@ import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } f
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaBars, FaCog } from 'react-icons/fa';
 import { CatalogType, GetConfigurationValue, isBuildersClubEnabled, LocalizeShortNumber, LocalizeText, localizeWithFallback } from '../../api';
-import {
-    HtmlContent,
-    LayoutCurrencyIcon,
-    OctaneCardContentView,
-    OctaneCardHeaderView,
-    OctaneCardTabsItemView,
-    OctaneCardTabsView,
-    OctaneCardView
-} from '../../common';
+import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
+import { HtmlContent } from '../../common/HtmlContent';
 import { CssNativeText } from '../../common/native-text/CssNativeText';
 import { ToggleButton } from '../../common/ToggleButton';
 import { CatalogEffectsHost, useCatalogActions, useCatalogData, useCatalogUiState, useHasPermission, usePurse } from '../../hooks';

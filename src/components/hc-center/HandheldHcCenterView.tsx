@@ -2,9 +2,10 @@ import { type FC, type ReactNode, useState } from 'react';
 import { LocalizeText } from '../../api';
 import clockIcon from '../../assets/images/hc-center/clock.png';
 import hcLogo from '../../assets/images/hc-center/hc_logo.gif';
-import { HtmlContent, LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
+import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
+import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldActionBar, HandheldChevron, HandheldPageButton } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 

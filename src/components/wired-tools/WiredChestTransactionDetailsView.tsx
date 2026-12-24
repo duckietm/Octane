@@ -2,8 +2,9 @@ import { FurnitureType, type IWiredChestTransactionDetailItem, type IWiredChestT
 import { type FC, useState } from 'react';
 import { localizeWithFallback, ProductImageUtility } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
-import { HtmlContent, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';

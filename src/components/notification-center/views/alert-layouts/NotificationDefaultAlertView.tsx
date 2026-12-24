@@ -7,8 +7,9 @@ import {
     OpenUrl,
     RoomWidgetUpdateChatInputContentEvent
 } from '../../../../api';
-import { Button, Column, Flex, HtmlContent, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
+import { Button, Column, Flex, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationDefaultAlertViewProps extends LayoutNotificationAlertViewProps {

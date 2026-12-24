@@ -1,7 +1,8 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import { flashFontTagsToSpans, GetConfigurationValue, localizeWithFallback } from '../../../../api';
-import { HtmlContent, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldVipBenefitsView } from '../handheld/HandheldShopSheetViews';

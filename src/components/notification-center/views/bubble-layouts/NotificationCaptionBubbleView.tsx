@@ -1,7 +1,8 @@
 import type { FC } from 'react';
 import { localizeWithFallback, type NotificationBubbleItem, NotificationBubbleType, OpenUrl } from '../../../../api';
 import wiredIcon from '../../../../assets/images/notifications/wired/wired-notification.png';
-import { HtmlContent, LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
+import { LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { toHexColor } from '../../../../hooks/collectibles/collectibles.helpers';
 import { CollectibleProductImageView } from '../../../collectibles/CollectibleProductImageView';

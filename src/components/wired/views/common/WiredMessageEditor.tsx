@@ -8,9 +8,10 @@ import {
     type WiredEditorEdit,
     wrapWiredSelection
 } from '../../../../api/wired/WiredMessageEditor';
-import { DraggableWindowPosition, HtmlContent, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../../common/FloatingPopover';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { WiredPlaceholderInsert } from '../WiredPlaceholderInsert';

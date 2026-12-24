@@ -1,7 +1,8 @@
 import { AddLinkEventTracker, type ILinkEventTracker, OctaneLogger, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, getActiveTextLocale, habboPageCandidates, OpenUrl, resolveHabboPageUrl } from '../../api';
-import { HtmlContent, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { HtmlContent } from '../../common/HtmlContent';
 import '../../css/octanepedia/OctanepediaAirText.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';

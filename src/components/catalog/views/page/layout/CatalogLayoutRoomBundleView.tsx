@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import { Column, Flex, Grid, HtmlContent, Text } from '../../../../../common';
+import { Column, Flex, Grid, Text } from '../../../../../common';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { CatalogAddOnBadgeWidgetView } from '../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogAddOnChatStyleWidgetView } from '../widgets/CatalogAddOnChatStyleWidgetView';

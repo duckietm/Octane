@@ -54,7 +54,6 @@ import wiredIcon from '../../../../assets/images/wiredtools/wired_menu.png';
 import {
     Column,
     Flex,
-    HtmlContent,
     LayoutCurrencyIcon,
     LayoutFurniImageView,
     OctaneCardContentView,
@@ -66,6 +65,7 @@ import {
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { Popover, PopoverContent } from '../../../../common/FloatingPopover';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { Select } from '../../../../common/Select';
 import { Hint } from '../../../../common/Tooltip';
 import { useActiveRoomSessionSnapshot, useMessageEvent, usePurse, useUserDataSnapshot } from '../../../../hooks';

@@ -10,7 +10,8 @@ import {
     OpenUrl
 } from '../../../../api';
 import { getTargetedOfferImage, getTargetedOfferText } from '../../../../api/catalog/TargetedOfferText';
-import { Button, Column, Flex, HtmlContent, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { Button, Column, Flex, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { usePurse } from '../../../../hooks';

@@ -1,7 +1,8 @@
 import type { FC } from 'react';
 import { CatalogType, GetConfigurationValue, LocalizeText, ProductTypeEnum } from '../../../../../api';
 import { findActiveCatalogNode, isCatalogHeadingPage } from '../../../../../api/catalog/CatalogCategoryIndex';
-import { HtmlContent, LayoutChatStyleImageView, Text } from '../../../../../common';
+import { LayoutChatStyleImageView, Text } from '../../../../../common';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { getCatalogGridMetrics, useCatalogActions, useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';

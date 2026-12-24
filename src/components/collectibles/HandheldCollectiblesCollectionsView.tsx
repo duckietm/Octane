@@ -2,8 +2,9 @@ import type { CollectibleCollectionData, CollectibleProductData } from '@octane/
 import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
 import { FriendlyTime, localizeWithFallback } from '../../api';
 import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
-import { HtmlContent, Select } from '../../common';
+import { Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import {

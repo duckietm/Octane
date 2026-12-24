@@ -2,8 +2,9 @@ import { type ClubOfferData, CreateLinkEvent, NotEnoughBalanceMessageEvent, Purc
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CatalogPurchaseState, DispatchUiEvent, GetConfigurationValue, LocalizeText, SendMessageComposer, ShowVipBenefits } from '../../../../../api';
 import vipIconMedium from '../../../../../assets/images/catalog/air/vip-icon-medium.png';
-import { Button, HtmlContent, LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../common';
+import { Button, LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     type CatalogEvent,

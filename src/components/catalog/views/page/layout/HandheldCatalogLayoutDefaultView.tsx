@@ -1,7 +1,8 @@
 import { type FC, useState } from 'react';
 import { localizeWithFallback, ProductTypeEnum } from '../../../../../api';
 import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
-import { HtmlContent, LayoutChatStyleImageView, LayoutCurrencyIcon } from '../../../../../common';
+import { LayoutChatStyleImageView, LayoutCurrencyIcon } from '../../../../../common';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../../common/ToggleButton';
 import { useCatalogBundleDiscountRuleset, useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';

@@ -20,9 +20,10 @@ import lockedRewardIcon from '../../assets/images/reward-track/locked-reward.png
 import citizenshipAccomplished from '../../assets/images/talent/talent_citizenship_accomplished.png';
 import lockedAchievement from '../../assets/images/talent/talent_locked_achievement.png';
 import vipReward from '../../assets/images/talent/talent_vip_reward.png';
-import { HtmlContent, LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
+import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
+import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../hooks';

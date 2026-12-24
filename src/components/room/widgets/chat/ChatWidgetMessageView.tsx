@@ -3,7 +3,8 @@ import { type CSSProperties, type FC, memo, useCallback, useEffect, useMemo, use
 import { type ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
 import { isNotificationChatStyle } from '../../../../api/room/widgets/NotificationChatStyles';
 import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
-import { HtmlContent, UserIdentityView } from '../../../../common';
+import { UserIdentityView } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
 import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, type ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';

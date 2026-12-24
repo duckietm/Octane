@@ -19,7 +19,6 @@ import {
     Button,
     Column,
     Flex,
-    HtmlContent,
     LayoutAvatarImageView,
     LayoutBadgeImageView,
     OctaneCardContentView,
@@ -29,6 +28,7 @@ import {
 } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Popover, PopoverContent, PopoverTrigger } from '../../common/FloatingPopover';
+import { HtmlContent } from '../../common/HtmlContent';
 import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import '../../css/hc-center/HcCenterView.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
