@@ -122,6 +122,7 @@
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
                 "noExplicitAny": "error",
+                "noFocusedTests": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
