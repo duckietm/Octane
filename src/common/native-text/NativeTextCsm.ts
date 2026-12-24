@@ -97,13 +97,13 @@ export function interpolateCsmTable(pixelSize: number, table: readonly CsmRecord
     if (!isArray(table) || table.length === 0) throw new TypeError('CSM table must contain at least one record');
     const fround = Math.fround,
         roundedSize = fround(pixelSize);
-    if (roundedSize <= table[0]!.pixelSize) return { ...table[0]! };
-    const last = table.at(-1)!;
+    if (roundedSize <= table[0].pixelSize) return { ...table[0] };
+    const last = table.at(-1);
     if (roundedSize >= last.pixelSize) return { ...last };
     for (let index = 1; index < table.length; index++) {
-        const upper = table[index]!;
+        const upper = table[index];
         if (roundedSize <= upper.pixelSize) {
-            const lower = table[index - 1]!,
+            const lower = table[index - 1],
                 fraction = fround((roundedSize - lower.pixelSize) / (upper.pixelSize - lower.pixelSize));
             return {
                 pixelSize: roundedSize,
@@ -131,7 +131,7 @@ export function applyTextFieldControlsToCutoffs(base: CsmCutoffs, pixelSize: num
 }
 export function resolveTextFieldCsm(pixelSize: number, thickness = 0, sharpness = 0, colorType = 'dark', csmTableHint = 0) {
     if (!Number.isInteger(csmTableHint) || csmTableHint < 0 || csmTableHint >= csmTables.length) throw new RangeError('csmTableHint must be 0, 1, or 2');
-    const table = csmTables[csmTableHint]![colorType]!;
+    const table = csmTables[csmTableHint][colorType];
     if (!table) throw new RangeError('colorType must be dark or light');
     return applyTextFieldControlsToCutoffs(interpolateCsmTable(pixelSize, table), pixelSize, thickness, sharpness);
 }

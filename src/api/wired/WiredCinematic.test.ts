@@ -106,7 +106,7 @@ describe('cinematic operations', () => {
 
         expect(next.fx[0].fadeOut).toEqual({ at: 5000, ms: 1000, from: 1 });
         expect(next.darkness?.disabling).toBe(true);
-        expect(cinematicDarknessFrame(next.darkness!, 5200).done).toBe(true);
+        expect(cinematicDarknessFrame(next.darkness, 5200).done).toBe(true);
     });
 });
 
@@ -173,7 +173,7 @@ describe('cinematic darkness', () => {
         const on = applyCinematicOperation(INITIAL_CINEMATIC_STATE, op(CINEMATIC_OP.DARKNESS, [0, 100, 4, 1, 2, 1, 100, 2]), 0).state;
 
         expect(on.darkness).toMatchObject({ opacity: 1, fromOpacity: 0, radius: 4, shape: 1, edge: 2, transitionMs: 1000, targetCategory: 100, targetId: 2 });
-        expect(cinematicDarknessFrame(on.darkness!, 500).opacity).toBeCloseTo(0.5);
+        expect(cinematicDarknessFrame(on.darkness, 500).opacity).toBeCloseTo(0.5);
 
         const off = applyCinematicOperation(on, op(CINEMATIC_OP.DARKNESS, [1, 0, 0, 0, 0, 0]), 1000).state;
 
