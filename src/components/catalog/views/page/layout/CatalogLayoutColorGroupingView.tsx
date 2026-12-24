@@ -1,8 +1,9 @@
 import { ColorConverter } from '@octane/renderer';
 import { type FC, useMemo, useState } from 'react';
 import { FaFillDrip } from 'react-icons/fa';
-import { CatalogType, type IPurchasableOffer, SanitizeHotelHtml } from '../../../../../api';
+import { CatalogType, type IPurchasableOffer } from '../../../../../api';
 import { AutoGrid, BaseButton, Button, Column, LayoutGridItem, Text } from '../../../../../common';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
@@ -101,7 +102,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                 {!currentOffer && (
                     <Column center grow overflow="hidden">
                         {!!page.localization.getImage(1) && <img alt="" src={page.localization.getImage(1)} />}
-                        <Text center dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(0)) }} />
+                        <HtmlContent html={page.localization.getText(0)} policy="hotel" render={<Text center />} />
                     </Column>
                 )}
                 {currentOffer && (

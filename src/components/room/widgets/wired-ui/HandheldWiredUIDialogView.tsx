@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { HandheldCenterCard } from '../../../../common/handheld/HandheldCenterCard';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { WiredUIDialogIcon } from './WiredUIDialogIcon';
@@ -34,7 +35,7 @@ export const HandheldWiredUIDialogView: FC<{ content: WiredUIDialogContent; type
             title={content.title}
             onClose={content.onClose}
         >
-            <div className="octane-handheld-wired-ui__body" dangerouslySetInnerHTML={{ __html: content.bodyHtml }} />
+            <HtmlContent html={content.bodyHtml} policy="formatted" render={<div className="octane-handheld-wired-ui__body" />} />
         </HandheldCenterCard>
     </NativeTextTree>
 );

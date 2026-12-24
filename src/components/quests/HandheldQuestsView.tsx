@@ -13,11 +13,11 @@ import {
     getQuestWaitSecondsLeft,
     isQuestRewardVisible,
     localizeWithFallback,
-    NEXT_QUEST_TIMER_REFRESH_MS,
-    SanitizeHtml
+    NEXT_QUEST_TIMER_REFRESH_MS
 } from '../../api';
 import { LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldActionBar, HandheldBackButton, HandheldChevron, HandheldPageButton, HandheldProgressBar } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -188,7 +188,7 @@ const QuestPage: FC<QuestPageProps> = ({ quest, onBack, onAccept, onReject, onOp
                 {hint.length > 0 && !quest.completedCampaign && (
                     <div className="octane-handheld-page__note is-tip">
                         {/* The hints carry small HTML (links, line breaks), as on the desktop. */}
-                        <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(hint) }} />
+                        <HtmlContent html={hint} policy="text" />
                     </div>
                 )}
             </div>

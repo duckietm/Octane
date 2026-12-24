@@ -1,6 +1,7 @@
 import type { FC } from 'react';
-import { LocalizeText, type NotificationAlertItem, SanitizeHtml } from '../../../../api';
+import { LocalizeText, type NotificationAlertItem } from '../../../../api';
 import { Button, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationMotdAlertViewProps extends LayoutNotificationAlertViewProps {
@@ -17,11 +18,12 @@ export const NotificationMotdAlertView: FC<NotificationMotdAlertViewProps> = (pr
             <LayoutNotificationAlertView title={item.title} onClose={onClose} classNames={[...classNames, 'octane-motd-alert']} {...rest}>
                 <div className="octane-motd-list">
                     {item.messages.map((message, index) => (
-                        <div
+                        <HtmlContent
                             // biome-ignore lint/suspicious/noArrayIndexKey: the boxes are the messages of one alert in the order sent, and a text can repeat
                             key={index}
-                            className="octane-motd-item"
-                            dangerouslySetInnerHTML={{ __html: SanitizeHtml(message.replace(/\r\n|\r|\n/g, '<br />')) }}
+                            html={message.replace(/\r\n|\r|\n/g, '<br />')}
+                            policy="text"
+                            render={<div className="octane-motd-item" />}
                         />
                     ))}
                 </div>

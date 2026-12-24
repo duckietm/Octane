@@ -32,13 +32,13 @@ import {
     profileBackgroundStyleCss,
     profileImageUrl,
     restoreUserAccent,
-    SanitizeHtml,
     SendMessageComposer
 } from '../../api';
 import pencilIcon from '../../assets/images/infostand/pencil-icon.png';
 import { frankStop } from '../../assets/images/user-profile';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
+import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
@@ -268,21 +268,22 @@ export const UserProfileView: FC = () => {
         // opens the unblock confirm (it carries no href, so it is never followed as a
         // page), and Frank's stop sign.
         <div className="octane-extended-profile__blocked-overlay">
-            <div
-                className="octane-extended-profile__blocked-text"
-                dangerouslySetInnerHTML={{
-                    __html: SanitizeHtml(
-                        localizeWithFallback('extendedprofile.blocked', 'You are blocking this user. <a href="event:profile/unblock">Unblock</a>')
-                            .split(' href="event:profile/unblock"')
-                            .join('')
-                    )
-                }}
-                onClick={(event) => {
-                    if (!(event.target as HTMLElement).closest('a')) return;
+            <HtmlContent
+                html={localizeWithFallback('extendedprofile.blocked', 'You are blocking this user. <a href="event:profile/unblock">Unblock</a>')
+                    .split(' href="event:profile/unblock"')
+                    .join('')}
+                policy="text"
+                render={
+                    <div
+                        className="octane-extended-profile__blocked-text"
+                        onClick={(event) => {
+                            if (!(event.target as HTMLElement).closest('a')) return;
 
-                    event.preventDefault();
-                    toggleBlock();
-                }}
+                            event.preventDefault();
+                            toggleBlock();
+                        }}
+                    />
+                }
             />
             <img className="octane-extended-profile__blocked-frank" src={frankStop} alt="" draggable={false} />
         </div>

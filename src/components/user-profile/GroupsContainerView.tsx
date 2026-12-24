@@ -7,11 +7,12 @@ import {
     type HabboGroupEntryData
 } from '@octane/renderer';
 import { type FC, useEffect, useRef, useState } from 'react';
-import { LocalizeText, localizeWithFallback, SanitizeHtml, SendMessageComposer, ToggleFavoriteGroup } from '../../api';
+import { LocalizeText, localizeWithFallback, SendMessageComposer, ToggleFavoriteGroup } from '../../api';
 import groupPicture from '../../assets/images/groups/swf/ext_profile_grouppic.png';
 import groupBaseIcon from '../../assets/images/groups/swf/group_base_icon.png';
 import { Column, type GridProps, LayoutBadgeImageView, LayoutGridItem } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
 import { GroupInformationView } from '../groups/views/GroupInformationView';
@@ -102,9 +103,10 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
         <NativeTextTree>
             <div className="octane-extended-profile-groups">
                 <div className="octane-extended-profile-groups__sidebar">
-                    <div
-                        className="octane-extended-profile-groups__count"
-                        dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('extendedprofile.groups.count', ['count'], [groups.length.toString()])) }}
+                    <HtmlContent
+                        html={LocalizeText('extendedprofile.groups.count', ['count'], [groups.length.toString()])}
+                        policy="text"
+                        render={<div className="octane-extended-profile-groups__count" />}
                     />
                     <div className="octane-extended-profile-groups__list">
                         {groups.map((group, index) => {

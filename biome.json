@@ -112,7 +112,7 @@
                 "noAccumulatingSpread": "error"
             },
             "security": {
-                "noDangerouslySetInnerHtml": "warn"
+                "noDangerouslySetInnerHtml": "error"
             },
             "suspicious": {
                 "noApproximativeNumericConstant": "error",

@@ -1,11 +1,12 @@
 import { GetSessionDataManager, RoomObjectType } from '@octane/renderer';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { type FC, type UIEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../../api';
+import { ChatEntryType, LocalizeText, localizeWithFallback } from '../../../../api';
 import { isNotificationChatStyle } from '../../../../api/room/widgets/NotificationChatStyles';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { useChatHistory, useChatWindow, useOnClickChat } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { useRoom } from '../../../../hooks/rooms';
@@ -118,27 +119,27 @@ export const ChatWidgetWindowView: FC = () => {
                         {hideBalloons && (
                             <div onClick={onClickChat}>
                                 {!isNotice && <b>{`${chat.name}: `}</b>}
-                                {!chat.showTranslation && (
-                                    <span className={messageClassName} dangerouslySetInnerHTML={{ __html: SanitizeHtml(chat.message) }} />
-                                )}
+                                {!chat.showTranslation && <HtmlContent html={chat.message} policy="text" render={<span className={messageClassName} />} />}
                                 {chat.showTranslation && (
                                     <div className="mt-0.5 flex flex-col gap-0.5">
                                         <div className="flex items-start gap-1 leading-[1.15]">
                                             <span className="inline-block min-w-13 font-bold opacity-75">
                                                 {localizeWithFallback('octane.room.original', 'original:')}
                                             </span>
-                                            <span
-                                                className={messageClassName}
-                                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(chat.originalMessage || chat.message || '') }}
+                                            <HtmlContent
+                                                html={chat.originalMessage || chat.message || ''}
+                                                policy="text"
+                                                render={<span className={messageClassName} />}
                                             />
                                         </div>
                                         <div className="flex items-start gap-1 leading-[1.15]">
                                             <span className="inline-block min-w-13 font-bold opacity-75">
                                                 {localizeWithFallback('octane.room.translate', 'translate:')}
                                             </span>
-                                            <span
-                                                className={messageClassName}
-                                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(chat.translatedMessage || chat.message || '') }}
+                                            <HtmlContent
+                                                html={chat.translatedMessage || chat.message || ''}
+                                                policy="text"
+                                                render={<span className={messageClassName} />}
                                             />
                                         </div>
                                     </div>
@@ -170,10 +171,10 @@ export const ChatWidgetWindowView: FC = () => {
                                     >
                                         {!isNotice && <b className="username">{`${chat.name}: `}</b>}
                                         {!chat.showTranslation && (
-                                            <span
-                                                className={messageClassName}
-                                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(`${chat.message}`) }}
-                                                onClick={onClickChat}
+                                            <HtmlContent
+                                                html={`${chat.message}`}
+                                                policy="text"
+                                                render={<span className={messageClassName} onClick={onClickChat} />}
                                             />
                                         )}
                                         {chat.showTranslation && (
@@ -182,22 +183,20 @@ export const ChatWidgetWindowView: FC = () => {
                                                     <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                                         {localizeWithFallback('octane.room.original', 'original:')}
                                                     </span>
-                                                    <span
-                                                        className={messageClassName}
-                                                        dangerouslySetInnerHTML={{
-                                                            __html: SanitizeHtml(`${chat.originalMessage || chat.message || ''}`)
-                                                        }}
+                                                    <HtmlContent
+                                                        html={`${chat.originalMessage || chat.message || ''}`}
+                                                        policy="text"
+                                                        render={<span className={messageClassName} />}
                                                     />
                                                 </div>
                                                 <div className="flex items-start gap-1 leading-[1.1]">
                                                     <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                                         {localizeWithFallback('octane.room.translate', 'translate:')}
                                                     </span>
-                                                    <span
-                                                        className={messageClassName}
-                                                        dangerouslySetInnerHTML={{
-                                                            __html: SanitizeHtml(`${chat.translatedMessage || chat.message || ''}`)
-                                                        }}
+                                                    <HtmlContent
+                                                        html={`${chat.translatedMessage || chat.message || ''}`}
+                                                        policy="text"
+                                                        render={<span className={messageClassName} />}
                                                     />
                                                 </div>
                                             </div>
