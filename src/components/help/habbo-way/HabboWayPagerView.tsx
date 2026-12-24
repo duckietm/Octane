@@ -8,6 +8,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 export const HabboWayPageDotsView: FC<{ count: number; position: number }> = ({ count, position }) => (
     <div className="octane-habboway__dots" aria-hidden="true">
         {Array.from({ length: count }, (_, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a dot is the page at that position.
             <span key={index} className={index + 1 === position ? 'is-active' : ''} />
         ))}
     </div>

@@ -455,6 +455,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                             {/* text on an opaque background is set with LCD subpixel fringes: the backgrounds are drawn apart and the texts get a layer of their own */}
                             {header.children.map((node, index) => (
                                 <Native0Text
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the header cells are the unnamed text nodes of the fixed window layout, in its order
                                     key={index}
                                     bold
                                     color={0xffffff}
@@ -522,7 +523,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                 />
                                 {messageRows.map((row, index) => (
                                     <Native0Text
-                                        key={index}
+                                        key={issues[index].issue.issueId}
                                         height={19}
                                         text={row.text}
                                         width={msgOverflow ? 263 : 280}

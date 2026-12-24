@@ -82,6 +82,7 @@ export const WheelWinReveal: FC<WheelWinRevealProps> = ({ prize, onDismiss, hand
                 {isRare &&
                     CONFETTI.map((piece, i) => (
                         <span
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the pieces are a constant list built once in this file, alike but for their place in it
                             key={i}
                             className="wheel-confetti"
                             style={

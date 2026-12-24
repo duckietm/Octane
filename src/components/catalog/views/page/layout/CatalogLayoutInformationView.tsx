@@ -31,12 +31,14 @@ export const CatalogLayoutInformationView: FC<CatalogLayoutProps> = ({ page, hid
             {!!images.length && (
                 <div className="octane-catalog-information-images">
                     {images.map((image, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the images are the page's numbered image slots, and two slots can hold the same file
                         <img key={`${image}-${index}`} alt="" src={image} />
                     ))}
                 </div>
             )}
             <div className="octane-catalog-information-copy">
                 {texts.map((text, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the sections are the page's numbered text slots, in the order the page lists them
                     <section key={index} dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(text) }} />
                 ))}
             </div>

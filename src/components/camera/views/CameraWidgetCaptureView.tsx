@@ -356,6 +356,7 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                             const isActive = index === activeSlotIndex;
 
                             return (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the roll is a fixed strip of slots, empty ones included.
                                 <div key={index} className={`octane-camera-roll__slot${isActive ? ' octane-camera-roll__slot--active' : ''}`}>
                                     <BaseButton
                                         type="button"

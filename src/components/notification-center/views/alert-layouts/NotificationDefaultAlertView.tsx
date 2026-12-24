@@ -161,6 +161,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                         {hasCommandTemplate && (
                             <div className="notification-command-template">
                                 {commandTemplateContent.intro.slice(hasCommandHeading ? 1 : 0).map((text, index) => (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the intro is the lines of one text, and a line can repeat
                                     <div key={index} className="notification-command-copy">
                                         {text}
                                     </div>
@@ -169,6 +170,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                                 {!visibleCommands.length && <div className="notification-command-copy">{LocalizeText('generic.no_results_found')}</div>}
                                 {visibleCommands.map((entry, index) => (
                                     <BaseButton
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: the commands are lines of the server's text, and the same line can come twice
                                         key={`${entry.command}-${index}`}
                                         className="notification-command-row"
                                         type="button"
@@ -188,6 +190,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                             item.messages.map((message, index) => {
                                 const htmlText = message.replace(/\r\n|\r|\n/g, '<br />');
 
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the messages are the paragraphs of one alert, and a text can repeat
                                 return <div key={index} dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} />;
                             })}
                         {item.clickUrl && item.clickUrl.length > 0 && item.imageUrl && !imageFailed && (

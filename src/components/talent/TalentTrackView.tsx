@@ -146,11 +146,13 @@ const TalentRewardView: FC<{ trackName: string; level: ITalentLevel }> = ({ trac
                 <div className="octane-talent-reward__list">
                     {level.products.map((product, index) =>
                         product.vipDays > 0 ? (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a level's products come in the server's order with no id, and a product code can repeat.
                             <div key={`vip-${index}`} className="octane-talent-reward__item is-vip">
                                 <img alt="" draggable={false} src={vipReward} />
                                 <span>{product.vipDays}</span>
                             </div>
                         ) : (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a level's products come in the server's order with no id, and a product code can repeat.
                             <div key={`product-${index}`} className="octane-talent-reward__item is-product">
                                 <TalentImageView productCode={product.productCode} src={getTalentProductImageUrl(library, product.productCode)} />
                             </div>

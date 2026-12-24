@@ -57,6 +57,7 @@ export const HandheldLooksPartsView: FC<HandheldLooksPartsViewProps> = (props) =
                         </div>
                         <div className="octane-handheld-looks__palettes">
                             {Array.from({ length: paletteCount }, (_, paletteIndex) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: one row per palette of the part, and a palette is addressed by its index.
                                 <div key={paletteIndex} className="octane-handheld-looks__palette">
                                     {advancedColorMode ? (
                                         <AvatarEditorAdvancedColorView category={category} paletteIndex={paletteIndex} />

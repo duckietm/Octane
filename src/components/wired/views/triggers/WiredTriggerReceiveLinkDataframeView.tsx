@@ -124,6 +124,7 @@ export const WiredTriggerReceiveLinkDataframeView: FC = () => {
                     <Text bold>{localizeWithFallback('wiredfurni.params.link.row_count', 'Row count')}</Text>
                     <Select className="form-select form-select-sm w-17.5" value={rows.length} onChange={(event) => setCount(parseInt(event.target.value, 10))}>
                         {Array.from({ length: LINK_DATAFRAME_MAX_ROWS + 1 }, (_, count) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: each option is a row count, from 0 to the maximum
                             <option key={count} value={count}>
                                 {count}
                             </option>
@@ -132,6 +133,7 @@ export const WiredTriggerReceiveLinkDataframeView: FC = () => {
                 </div>
                 <div className="flex max-h-[55vh] flex-col gap-2 overflow-y-auto">
                     {rows.map((row, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the rows are numbered slots; the row count adds and drops them at the end only
                         <div key={index} className="flex flex-col gap-1 rounded border border-[#d6d1c4] p-1">
                             <Text bold small>
                                 {localizeWithFallback('wiredfurni.params.link.row', `Row ${index + 1}`, ['number'], [String(index + 1)])}

@@ -18,6 +18,7 @@ export const NotificationMotdAlertView: FC<NotificationMotdAlertViewProps> = (pr
                 <div className="octane-motd-list">
                     {item.messages.map((message, index) => (
                         <div
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the boxes are the messages of one alert in the order sent, and a text can repeat
                             key={index}
                             className="octane-motd-item"
                             dangerouslySetInnerHTML={{ __html: SanitizeHtml(message.replace(/\r\n|\r|\n/g, '<br />')) }}

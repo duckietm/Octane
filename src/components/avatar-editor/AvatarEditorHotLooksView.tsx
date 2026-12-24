@@ -33,6 +33,7 @@ export const AvatarEditorHotLooksView: FC<AvatarEditorHotLooksViewProps> = (prop
                     <div className="octane-handheld-looks__outfits">
                         {hotLooks.map((look, index) => (
                             <BaseButton
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the hotel lists looks in its own order and can send the same figure twice.
                                 key={`${look.gender}-${index}-${look.figure}`}
                                 aria-label={chooseText}
                                 className="octane-handheld-looks__outfit"
@@ -57,6 +58,7 @@ export const AvatarEditorHotLooksView: FC<AvatarEditorHotLooksViewProps> = (prop
                 <div className="octane-avatar-editor-hotlooks-grid">
                     {hotLooks.map((look, index) => (
                         <BaseButton
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the hotel lists looks in its own order and can send the same figure twice.
                             key={`${look.gender}-${index}-${look.figure}`}
                             type="button"
                             className="octane-avatar-editor-hotlook"

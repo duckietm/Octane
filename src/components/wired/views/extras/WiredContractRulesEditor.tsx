@@ -42,6 +42,7 @@ export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({ ru
     return (
         <div className="flex flex-col gap-2">
             {rules.map((rule, ruleIndex) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: an alternative is a bare list of rows with no identity of its own
                 <div key={ruleIndex} className="flex flex-col gap-2">
                     {ruleIndex > 0 && (
                         <div className="flex items-center gap-2">
@@ -57,6 +58,7 @@ export const WiredContractRulesEditor: FC<WiredContractRulesEditorProps> = ({ ru
                         {!rule.length && <Text small>{localizeWithFallback('octane.wired.nothing_in_this_option_yet', 'Nothing in this option yet.')}</Text>}
 
                         {rule.map((row, rowIndex) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a requirement row has no identity (two can be equal) and every field is controlled by the row
                             <div key={rowIndex} className="flex flex-col gap-1">
                                 {rowIndex > 0 && (
                                     <Text small bold>

@@ -69,7 +69,7 @@ export const WiredTriggerUIInputView: FC = () => {
                 <div className="flex flex-col gap-1 octane-wired-ui-inputs" data-testid="wired-ui-inputs">
                     <Text bold>{localizeWithFallback('wired.ui.input.title', 'Input')}</Text>
                     {rows.map((row, index) => (
-                        // Rows have no identity of their own; removing one moves the later ones up.
+                        // biome-ignore lint/suspicious/noArrayIndexKey: rows have no identity of their own (two can hold the same input); removing one moves the later ones up
                         <div key={index} className="flex items-center gap-1 octane-wired-ui-inputs__row">
                             <HierarchicalDropdown
                                 aria-label={localizeWithFallback('wired.ui.input.select', 'Select an input')}

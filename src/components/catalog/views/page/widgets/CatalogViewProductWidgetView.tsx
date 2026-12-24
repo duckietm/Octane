@@ -192,6 +192,7 @@ export const CatalogViewProductWidgetView: FC<{ height?: number }> = (props) => 
                                 const iconUrl = GetProductIconUrl(product, currentOffer);
 
                                 return (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: a bundle's products carry no id, and the same product can be listed twice
                                     <LayoutGridItem key={index} itemCount={product.productCount}>
                                         {product.productType === ProductTypeEnum.HABBICON ? (
                                             <LayoutHabbiconImageView id={product.productClassId} />

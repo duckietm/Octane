@@ -271,6 +271,7 @@ export const InventoryWiredTradeView: FC = () => {
             {index > 0 && <div className="octane-wired-trade-or">{localizeWithFallback('inventory.wired_trading.requirements.or', 'or')}</div>}
             <div className="octane-wired-trade-rule">
                 {rule.nodes.map((node, position) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the nodes of one rule have no id and the rule only ever arrives whole
                     <Fragment key={position}>
                         {position > 0 && <span className="octane-wired-trade-and">&amp;</span>}
                         {renderNode(node, `${index}-${position}`)}
@@ -298,6 +299,7 @@ export const InventoryWiredTradeView: FC = () => {
                     );
                 }
 
+                // biome-ignore lint/suspicious/noArrayIndexKey: an empty slot is only its position in the grid
                 if (!slot) return <div key={index} className="octane-wired-trade-slot" />;
 
                 const active = isHandheld && own && ownSlotKey === slot.key;
@@ -356,6 +358,7 @@ export const InventoryWiredTradeView: FC = () => {
 
                                 return (
                                     <LayoutGridItem
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: a stack has no id, its furni and data are not guaranteed unique among the stacks, and the tile keeps no state
                                         key={index}
                                         className={offerable ? '' : 'opacity-50'}
                                         component="div"

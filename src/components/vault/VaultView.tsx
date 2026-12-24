@@ -405,6 +405,7 @@ export const VaultView: FC = () => {
                                         ? rewards.map((reward, index) => {
                                               const currencyType = rewardCurrencyType(reward);
                                               return (
+                                                  // biome-ignore lint/suspicious/noArrayIndexKey: a category's rewards come in the server's order with no id, and a reward type can repeat.
                                                   <span key={index} className="flex items-center gap-1">
                                                       {currencyType !== null && <LayoutCurrencyIcon type={currencyType} />}
                                                       <Text bold className="octane-vault__value">
@@ -413,8 +414,8 @@ export const VaultView: FC = () => {
                                                   </span>
                                               );
                                           })
-                                        : category.fallbackCurrencies.map((currency, index) => (
-                                              <span key={index} className="flex items-center gap-1">
+                                        : category.fallbackCurrencies.map((currency) => (
+                                              <span key={currency} className="flex items-center gap-1">
                                                   <LayoutCurrencyIcon type={currency} />
                                                   <Text bold className="octane-vault__value">
                                                       0

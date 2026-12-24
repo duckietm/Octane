@@ -233,7 +233,7 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
 
                     return (
                         <div
-                            key={`${index}:${node.name}`}
+                            key={node.name}
                             aria-disabled={!selectable}
                             className={`octane-wired__vpicker-node ${selectable ? 'is-selectable' : ''}`}
                             role="option"

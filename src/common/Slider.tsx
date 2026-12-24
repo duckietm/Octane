@@ -141,6 +141,7 @@ export const Slider = <V extends number | number[] = number>(props: SliderProps<
                 <BaseSlider.Control className={cn(`${prefix}-control`, controlClassName)}>
                     <BaseSlider.Track className={cn(`${prefix}-track`, trackClassName)} style={trackStyle} data-testid={trackTestId} />
                     {valueArr.map((_, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a thumb is its position in the value array, the number the slider takes as index.
                         <BaseSlider.Thumb key={i} index={i} aria-label={thumbAriaLabel} className={cn(`${prefix}-thumb`, thumbClassName)}>
                             {renderThumbContent?.({ index: i, value: isRange ? valueArr : currentValue, valueNow: valueArr[i] ?? 0 })}
                         </BaseSlider.Thumb>

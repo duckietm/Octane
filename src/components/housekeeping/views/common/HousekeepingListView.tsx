@@ -164,6 +164,7 @@ export const HousekeepingListView: FC<{ lists: HousekeepingListChoice[]; targetI
                             </thead>
                             <tbody>
                                 {shown.rows.map((row, index) => (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: a row is a tuple of cells with no id of its own, and a load replaces them all.
                                     <tr key={index} className="border-t border-zinc-100 align-top hover:bg-sky-50/50">
                                         {shown.columns.map((column, columnIndex) => (
                                             <td
@@ -262,6 +263,7 @@ const HousekeepingListCards: FC<{
     return (
         <div ref={topRef} className="octane-handheld-hk__cards" data-testid="hk-list-cards">
             {list.rows.map((row, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: a row is a tuple of cells with no id of its own, and it is opened by its position.
                 <BaseButton key={index} className="octane-handheld-hk__card" data-testid="hk-list-card" type="button" onClick={() => onOpenIndex(index)}>
                     <span className="octane-handheld-hk__card-head">
                         <span className="octane-handheld-hk__card-title">{value(row, fields.title)}</span>

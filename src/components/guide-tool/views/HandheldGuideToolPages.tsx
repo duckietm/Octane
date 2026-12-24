@@ -80,6 +80,7 @@ export const HandheldGuideMenuPage: FC<HandheldGuideMenuPageProps> = ({ isOnDuty
         <div className="octane-handheld-page__card octane-handheld-guide__counts">
             {counts.map((count, index) => (
                 // The counts carry the hotel's own markup (bold numbers).
+                // biome-ignore lint/suspicious/noArrayIndexKey: the counts are lines of text in the caller's fixed order and carry no id.
                 <span key={index} dangerouslySetInnerHTML={{ __html: SanitizeHtml(count) }} />
             ))}
         </div>

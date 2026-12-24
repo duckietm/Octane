@@ -151,6 +151,7 @@ export const FriendsMessengerHabbiconPickerView: FC<{
                                                 </BaseButton>
                                             </Hint>
                                         ) : (
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: the empty cells pad the last row of the grid and have no identity but their place
                                             <div className="empty" key={`empty-${section.id}-${index}`} />
                                         )
                                     )}

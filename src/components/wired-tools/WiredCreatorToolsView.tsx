@@ -1838,6 +1838,7 @@ export const WiredCreatorToolsView: FC = () => {
                             <div key={section.title} className="flex flex-col gap-1">
                                 <Text bold>{section.title}</Text>
                                 {section.lines.map((line, index) => (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one section of text, in reading order.
                                     <Text key={`${section.title}-${index}`}>{line}</Text>
                                 ))}
                             </div>
@@ -1899,6 +1900,7 @@ export const WiredCreatorToolsView: FC = () => {
                             </div>
                         )}
                         {selectedMonitorErrorInfo.description.map((paragraph, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the paragraphs of one error description, in reading order.
                             <Text key={index}>{paragraph}</Text>
                         ))}
                     </OctaneCardContentView>

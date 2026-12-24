@@ -23,6 +23,7 @@ const TemplateSelect: FC<{ caption: string; templates: string[]; selected?: numb
     >
         <option value="-1">{caption}</option>
         {templates.map((template, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: an option is its position in the list (its value is the index), and two can read the same
             <option key={index} value={String(index)}>
                 {template}
             </option>
@@ -113,6 +114,7 @@ export const HandheldModActionView: FC<HandheldModActionViewProps> = (props) => 
                 >
                     <option value="-1">{topicCaption}</option>
                     {topics.map((topic, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: an option is its position in the list (its value is the index), and two can read the same
                         <option key={index} value={String(index)}>
                             {topic}
                         </option>

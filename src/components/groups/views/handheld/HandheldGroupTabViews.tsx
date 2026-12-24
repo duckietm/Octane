@@ -196,6 +196,7 @@ export const HandheldGroupBadgeEditor: FC<HandheldGroupBadgeEditorProps> = ({ ba
             <div aria-label={localizeWithFallback('octane.handheld.groups.layers', 'Badge layers')} className="octane-handheld-groups__layers" role="group">
                 {badgeParts.map((item, partIndex) => (
                     <ToggleButton
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the layers are the fixed slots of a badge, base first, and are addressed by position.
                         key={partIndex}
                         aria-label={layerName(partIndex)}
                         className="octane-handheld-groups__layer"
