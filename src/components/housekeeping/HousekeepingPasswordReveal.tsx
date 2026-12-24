@@ -100,7 +100,7 @@ export const HousekeepingPasswordReveal: FC = () => {
 
     return (
         <NativeTextTree>
-            <div className="flex flex-col gap-1.5 px-2.5 py-2 border-y border-amber-200 bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50" role="status">
+            <div className="flex flex-col gap-1.5 px-2.5 py-2 border-y border-amber-200 bg-linear-to-r from-amber-50 via-yellow-50 to-amber-50" role="status">
                 <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold text-amber-700">
                     <FaKey size={10} />
                     <span className="grow">

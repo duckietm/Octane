@@ -41,7 +41,7 @@ export const OctaneButton = ({
         color === 'dark'
             ? 'btn-dark'
             : color === 'ghost'
-              ? 'habbo-btn-secondary !bg-transparent'
+              ? 'habbo-btn-secondary bg-transparent!'
               : classes.variant[color in classes.variant ? color : 'default'];
 
     return (
@@ -50,7 +50,7 @@ export const OctaneButton = ({
             className={classNames(
                 classes.base,
                 classes.size[size],
-                outline ? 'habbo-btn-secondary !bg-transparent' : variantClass,
+                outline ? 'habbo-btn-secondary bg-transparent!' : variantClass,
                 disabled && classes.disabled,
                 className
             )}

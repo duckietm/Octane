@@ -375,7 +375,7 @@ export const UserProfileView: FC = () => {
                     <OctaneCard.Header headerText={LocalizeText('extendedprofile.caption')} onCloseClick={onClose} />
                     <OctaneCard.Content
                         ref={contentRef}
-                        className={`octane-extended-profile-window__content overflow-hidden !p-0 flex flex-col ${cardBackgroundClass}${backgroundTone ? ` has-${backgroundTone}-background` : ''}`}
+                        className={`octane-extended-profile-window__content overflow-hidden p-0! flex flex-col ${cardBackgroundClass}${backgroundTone ? ` has-${backgroundTone}-background` : ''}`}
                         style={contentStyle}
                     >
                         {ownStyle && ownStyle.pattern > 0 && (

@@ -55,7 +55,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                                 key={songInfo.diskId}
                                 className={
                                     'octane-playlist__song flex gap-1 items-center text-black cursor-pointer ' +
-                                    (selectedItem === index ? 'border border-muted border-2 rounded' : 'border-2')
+                                    (selectedItem === index ? 'border-2 border-muted rounded' : 'border-2')
                                 }
                                 onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
                             >

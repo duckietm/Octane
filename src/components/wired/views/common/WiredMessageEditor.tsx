@@ -255,7 +255,7 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                                     <HtmlContent
                                                         html={previewHtml}
                                                         policy="formatted"
-                                                        render={<span className="message [overflow-wrap:anywhere] break-words align-middle" />}
+                                                        render={<span className="message wrap-break-word align-middle" />}
                                                     />
                                                 </div>
                                             </div>

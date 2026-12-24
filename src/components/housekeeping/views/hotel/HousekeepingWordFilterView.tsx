@@ -106,7 +106,7 @@ export const HousekeepingWordFilterView: FC = () => {
                         onChange={(event) => setWord(event.target.value)}
                     />
                     <input
-                        className={`${HOUSEKEEPING_INPUT_CLASS} !w-32 shrink-0`}
+                        className={`${HOUSEKEEPING_INPUT_CLASS} w-32! shrink-0`}
                         maxLength={HOUSEKEEPING_WORDFILTER_REPLACEMENT_MAX}
                         placeholder={LocalizeText('housekeeping.hotel.wordfilter.replacement')}
                         value={replacement}

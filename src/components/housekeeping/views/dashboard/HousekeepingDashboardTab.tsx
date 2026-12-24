@@ -55,7 +55,7 @@ const StatCard: FC<StatCardProps> = ({ icon, label, value, subtle, tone = 'sky',
         <NativeTextTree>
             <Root
                 onClick={onClick}
-                className={`flex w-full items-center gap-2.5 rounded-lg p-2.5 border bg-gradient-to-br text-left shadow-sm ${TONE_BG[tone]} ${interactive ? 'cursor-pointer hover:shadow-md transition-shadow' : ''}`}
+                className={`flex w-full items-center gap-2.5 rounded-lg p-2.5 border bg-linear-to-br text-left shadow-sm ${TONE_BG[tone]} ${interactive ? 'cursor-pointer hover:shadow-md transition-shadow' : ''}`}
             >
                 <div className={`${TONE_ICON[tone]} shrink-0 rounded-md p-1.5`}>{icon}</div>
                 <div className="flex flex-col grow min-w-0">
@@ -186,7 +186,7 @@ export const HousekeepingDashboardTab: FC = () => {
 
                 {dashboard && (
                     <>
-                        <div className="relative overflow-hidden rounded-lg border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-3 shadow-sm">
+                        <div className="relative overflow-hidden rounded-lg border border-emerald-200 bg-linear-to-br from-emerald-50 via-white to-sky-50 p-3 shadow-sm">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                     <div className="rounded-full bg-emerald-100 p-2 flex items-center justify-center">
