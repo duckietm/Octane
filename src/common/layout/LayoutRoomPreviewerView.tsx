@@ -222,6 +222,7 @@ export const LayoutRoomPreviewerView: FC<{
                 pressedRef.current = false;
             }}
         >
+            {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas takes no focus without a tabindex; the rule counts the tag as focusable */}
             <canvas
                 ref={canvasRef}
                 aria-hidden="true"
