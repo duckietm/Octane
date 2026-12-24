@@ -184,6 +184,7 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                     <div className="relative flex-1">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                             <svg
+                                aria-hidden="true"
                                 className="w-4 h-4"
                                 viewBox="0 0 20 20"
                                 fill="none"

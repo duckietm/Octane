@@ -410,6 +410,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                     onScroll={(event) => setScroll({ left: event.currentTarget.scrollLeft, top: event.currentTarget.scrollTop })}
                 >
                     <div className="fp-stage-content" style={{ width: contentW, height: contentH }}>
+                        {/* biome-ignore lint/a11y/noSvgWithoutTitle: the drawing surface of the editor, painted and edited with the pointer; a title would show as a tooltip over the whole stage */}
                         <svg
                             ref={svgRef}
                             viewBox={viewBox}
