@@ -39,7 +39,7 @@ ensureMobileViewport();
 
 const setBootDebug = (message: string) => {
     try {
-        (window as any).__octaneBootDebug = message;
+        window.__octaneBootDebug = message;
         const secureNode = document.getElementById('octane-secure-debug');
 
         if (secureNode) secureNode.textContent = `${secureNode.textContent}\n${message}`;
@@ -50,21 +50,21 @@ const setBootDebug = (message: string) => {
 
 const deployBaseUrl = (): string => {
     try {
-        const loaderBase = (window as any).__octaneLoaderBase;
+        const loaderBase = window.__octaneLoaderBase;
         if (typeof loaderBase === 'string' && loaderBase.length) return new URL('..', loaderBase).toString();
     } catch {
         // No usable loader base: the next source is tried.
     }
 
     try {
-        const moduleUrl = (import.meta as any).url;
+        const moduleUrl = import.meta.url;
         if (typeof moduleUrl === 'string' && moduleUrl.length) return new URL('..', new URL('.', moduleUrl)).toString();
     } catch {
         // No usable module URL: the next source is tried.
     }
 
     try {
-        const base = (import.meta as any).env?.BASE_URL;
+        const base = import.meta.env?.BASE_URL;
         if (typeof base === 'string' && base.length) {
             const trimmed = base.replace(/^\/+/, '').replace(/\/+$/, '');
             return trimmed ? `${window.location.origin}/${trimmed}/` : `${window.location.origin}/`;
@@ -78,7 +78,7 @@ const deployBaseUrl = (): string => {
 
 const loadClientMode = async () => {
     try {
-        if ((window as any).__octaneClientMode) return;
+        if (window.__octaneClientMode) return;
 
         const url = new URL('configuration/client-mode.json', deployBaseUrl());
         url.searchParams.set('v', Date.now().toString(36));
@@ -90,7 +90,7 @@ const loadClientMode = async () => {
         const text = await response.text();
         const mode = resolveJsonMode();
 
-        (window as any).__octaneClientMode = parseJsonDocument(text, mode, url.toString());
+        window.__octaneClientMode = parseJsonDocument(text, mode, url.toString());
         setBootDebug(`boot: client-mode loaded (mode=${mode})`);
     } catch (error) {
         setBootDebug(`boot: client-mode fallback ${error?.message || error}`);
@@ -183,9 +183,9 @@ const configurationFiles = await resolveConfigurationFiles(
     (text) => parseJsonDocument(text, 'jsonc', CONFIGURATION_BASE_FILE)
 );
 
-(window as any).OctaneSecureApiUrl = clientMode.apiBaseUrl || window.location.origin;
-(window as any).OctaneClientMode = clientMode;
-(window as any).OctaneConfig = {
+window.OctaneSecureApiUrl = clientMode.apiBaseUrl || window.location.origin;
+window.OctaneClientMode = clientMode;
+window.OctaneConfig = {
     'config.urls': configurationFiles.map((file) => configFileUrl(file, true)),
     'sso.ticket': ssoTicket,
     'forward.type': forwardRoomId ? 2 : -1,
@@ -194,9 +194,9 @@ const configurationFiles = await resolveConfigurationFiles(
 };
 
 // Legacy aliases so external scripts written against the old Nitro globals keep working
-(window as any).NitroConfig = (window as any).OctaneConfig;
-(window as any).NitroClientMode = clientMode;
-(window as any).NitroSecureApiUrl = (window as any).OctaneSecureApiUrl;
+window.NitroConfig = window.OctaneConfig;
+window.NitroClientMode = clientMode;
+window.NitroSecureApiUrl = window.OctaneSecureApiUrl;
 
 setBootDebug('boot: OctaneConfig assigned');
 
@@ -219,7 +219,7 @@ const petConfig = await petConfigLoad;
 
 // As part of OctaneConfig the pet values win over the configuration files. A load still under way
 // re-reads OctaneConfig when its files are in; one that already finished gets them applied below.
-if (petConfig) Object.assign((window as any).OctaneConfig, petConfig);
+if (petConfig) Object.assign(window.OctaneConfig, petConfig);
 
 try {
     await configLoad;

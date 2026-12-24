@@ -120,6 +120,7 @@
                 "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
+                "noExplicitAny": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
@@ -167,7 +168,8 @@
             "linter": {
                 "rules": {
                     "suspicious": {
-                        "noEmptyBlockStatements": "off"
+                        "noEmptyBlockStatements": "off",
+                        "noExplicitAny": "warn"
                     }
                 }
             }

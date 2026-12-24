@@ -68,6 +68,9 @@ import { useWiredTools } from '../wired-tools/useWiredTools';
 /** Whether a clicked floor furni may be picked, from its room object and furnidata. */
 export type WiredFurniPickCheck = (roomObject: IRoomObject, furniData: IFurnitureData) => boolean;
 
+/** Furnidata as the pick filter reads it: an interaction name when the entry carries one, its names otherwise. */
+type PickableFurniData = IFurnitureData & { interactionType?: unknown; interactionTypeName?: unknown; interactionTypeId?: unknown };
+
 export const useWiredState = () => {
     const [trigger, setTrigger, triggerRef] = useLiveState<Triggerable>(null);
     const [intParams, setIntParams, intParamsRef] = useLiveState<number[]>([]);
@@ -244,7 +247,7 @@ export const useWiredState = () => {
 
         if (category === RoomObjectCategory.WALL && hasInputSourcesConf && !trigger.allowWallFurni) return;
 
-        const getInteractionTypeName = (furniData: any): string => {
+        const getInteractionTypeName = (furniData: PickableFurniData): string => {
             if (!furniData) return null;
 
             const rawValue = furniData.interactionType ?? furniData.interactionTypeName ?? furniData.interactionTypeId;
@@ -255,7 +258,7 @@ export const useWiredState = () => {
             return rawValue.toLowerCase();
         };
 
-        const getComparableInteractionNames = (furniData: any): string[] => {
+        const getComparableInteractionNames = (furniData: PickableFurniData): string[] => {
             if (!furniData) return [];
 
             const values = [
@@ -276,7 +279,7 @@ export const useWiredState = () => {
             return normalizedPattern === value;
         };
 
-        const isAllowedInteraction = (furniData: any): boolean => {
+        const isAllowedInteraction = (furniData: PickableFurniData): boolean => {
             if (!allowedInteractionTypes?.length) return true;
 
             const comparableNames = getComparableInteractionNames(furniData);
