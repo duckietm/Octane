@@ -455,6 +455,33 @@
     width: 100%;
 }
 
+/* ================================================================ room thumbnail (HandheldMiniCameraView) */
+
+/* The same layer round a clear 110 px frame, the size of the thumbnail, and without a roll. */
+:root[data-handheld] .octane-handheld-camera.is-thumbnail .octane-handheld-camera__stage {
+    grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 110px minmax(0, 1fr);
+    /* biome-ignore lint/suspicious/noDuplicateProperties: the pair above is the fallback for engines without round(). */
+    grid-template-columns: max(0px, round(down, (100% - 110px) / 2, 1px)) 110px minmax(0, 1fr);
+    grid-template-rows: max(0px, round(down, (100% - 110px) / 2, 1px)) 110px minmax(0, 1fr);
+}
+
+:root[data-handheld] .octane-handheld-camera.is-thumbnail .octane-handheld-camera__frame {
+    width: 110px;
+    height: 110px;
+}
+
+:root[data-handheld] .octane-handheld-camera__place {
+    display: block;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-camera.is-thumbnail button:disabled {
+    opacity: 0.5;
+}
+
 /* ================================================================ editor */
 
 :root[data-handheld] .octane-handheld-camera-editor__help {

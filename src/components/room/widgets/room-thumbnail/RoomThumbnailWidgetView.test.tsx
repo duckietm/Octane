@@ -1,6 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
 import { RoomWidgetThumbnailEvent } from '../../../../events';
+import { useNavigatorUiStore } from '../../../../hooks/navigator/navigatorUiStore';
+import { useHandheldStore } from '../../../../state/handheldStore';
 import { RoomThumbnailWidgetView } from './RoomThumbnailWidgetView';
 
 const mocks = vi.hoisted(() => ({
@@ -70,12 +73,51 @@ afterEach(() => {
     mocks.sendMessageComposer.mockClear();
     mocks.simpleAlert.mockClear();
     mocks.uiHandler = null;
+    useHandheldStore.setState({ layout: DESKTOP_LAYOUT });
+    useNavigatorUiStore.setState({ isRoomInfoOpen: false });
 });
 
 const openCamera = () => {
     render(<RoomThumbnailWidgetView />);
     act(() => mocks.uiHandler?.({ type: RoomWidgetThumbnailEvent.SHOW_THUMBNAIL }));
 };
+
+describe('the room info the camera was opened from', () => {
+    const toggle = () => act(() => mocks.uiHandler?.({ type: RoomWidgetThumbnailEvent.TOGGLE_THUMBNAIL }));
+    const isRoomInfoOpen = () => useNavigatorUiStore.getState().isRoomInfoOpen;
+
+    it('steps aside on a phone and comes back after cancel and after saving', async () => {
+        useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } });
+        useNavigatorUiStore.setState({ isRoomInfoOpen: true });
+        render(<RoomThumbnailWidgetView />);
+
+        toggle();
+        expect(isRoomInfoOpen()).toBe(false);
+        fireEvent.click(screen.getByRole('button', { name: 'cancel' }));
+        expect(isRoomInfoOpen()).toBe(true);
+
+        toggle();
+        expect(isRoomInfoOpen()).toBe(false);
+        fireEvent.click(screen.getByRole('button', { name: 'navigator.thumbeditor.save' }));
+        await waitFor(() => expect(mocks.saveTextureAsScreenshot).toHaveBeenCalledTimes(1));
+        act(() => mocks.messageHandler?.({ getParser: () => ({ isRenderLimitHit: false, ok: true }) }));
+        expect(isRoomInfoOpen()).toBe(true);
+    });
+
+    it('stays open on the desktop, and is not opened when it was closed', () => {
+        useNavigatorUiStore.setState({ isRoomInfoOpen: true });
+        render(<RoomThumbnailWidgetView />);
+        toggle();
+        expect(isRoomInfoOpen()).toBe(true);
+        toggle();
+
+        useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } });
+        useNavigatorUiStore.setState({ isRoomInfoOpen: false });
+        toggle();
+        fireEvent.click(screen.getByRole('button', { name: 'cancel' }));
+        expect(isRoomInfoOpen()).toBe(false);
+    });
+});
 
 describe('AIR room thumbnail server handshake', () => {
     it('keeps the camera open and locked until the server acknowledges the upload', async () => {

@@ -29,6 +29,8 @@ vi.mock('../events', () => ({
 const { RoomEntryInfoMessageEvent } = await import('@octane/renderer');
 const { useWiredFurniOpacity } = await import('./useWiredFurniOpacity');
 
+const { WiredFurniOpacityController } = await import('./WiredFurniOpacityController');
+
 const enterRoom = () => messageHandlers.get(RoomEntryInfoMessageEvent)?.();
 const reauthenticate = (sessionResumed: boolean) => eventHandlers.get('SOCKET_REAUTHENTICATED')?.({ sessionResumed });
 
@@ -48,10 +50,13 @@ describe('useWiredFurniOpacity', () => {
     });
 
     it('tells the new connection after a reconnect that kept the room open', () => {
+        const expectSnapshot = vi.spyOn(WiredFurniOpacityController.prototype, 'expectSnapshot');
+
         renderHook(() => useWiredFurniOpacity(42));
         reauthenticate(true);
 
         expect(sent).toHaveLength(1);
+        expect(expectSnapshot).toHaveBeenCalledOnce();
     });
 
     it('leaves it to the entry when the reconnect enters the room again or no room is open', () => {

@@ -65,7 +65,10 @@ export const useWiredFurniOpacity = (roomId: number): void => {
     useMessageEvent<RoomEntryInfoMessageEvent>(RoomEntryInfoMessageEvent, () => announceCapabilities());
 
     useOctaneEvent<SocketReauthenticatedEvent>(OctaneEventType.SOCKET_REAUTHENTICATED, (event) => {
-        if (event.sessionResumed && roomId > 0) announceCapabilities();
+        if (!event.sessionResumed || roomId <= 0) return;
+
+        controllerRef.current.expectSnapshot();
+        announceCapabilities();
     });
 
     useEffect(() => {

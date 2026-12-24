@@ -25,7 +25,7 @@
     gap: 16px;
     background: #000000;
     color: #ffffff;
-    transition: transform 350ms ease-in-out;
+    transition: transform 350ms linear;
 }
 
 .octane-wired-cinematic__bar.is-top {
@@ -51,10 +51,6 @@
     font-weight: bold;
     letter-spacing: 2px;
     color: #ffffff;
-}
-
-.octane-wired-cinematic__indicator-text {
-    animation: octane-wired-cinematic-blink 1500ms steps(1, end) infinite;
 }
 
 .octane-wired-cinematic__skip {
@@ -105,16 +101,6 @@
 @keyframes octane-wired-cinematic-indicator {
     to {
         background-position: -256px 0;
-    }
-}
-
-@keyframes octane-wired-cinematic-blink {
-    0% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.25;
     }
 }
 

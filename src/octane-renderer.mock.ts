@@ -955,6 +955,7 @@ export class RoomVisualizationSettingsEvent extends StubClass {}
 export class RoomEntryTileMessageEvent extends StubClass {}
 export class RoomOccupiedTilesMessageEvent extends StubClass {}
 export const RoomEngineEvent = makeEnumProxy('RoomEngineEvent');
+export const RoomContentLoadedEvent = makeEnumProxy('RoomContentLoadedEvent');
 export const RoomSessionEvent = makeEnumProxy('RoomSessionEvent');
 
 // Link tracker stubs

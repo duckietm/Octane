@@ -22,7 +22,7 @@ const WiredCinematicBars: FC<WiredCinematicBarsProps> = ({ active, indicator, sk
                 <>
                     <span className="octane-wired-cinematic__indicator" data-testid="wired-cinematic-indicator">
                         <WiredCinematicIndicatorIcon />
-                        <span className="octane-wired-cinematic__indicator-text">{indicator}</span>
+                        <span>{indicator}</span>
                     </span>
                     {skipAllowed && (
                         <BaseButton className="octane-wired-cinematic__skip" data-testid="wired-cinematic-skip" onClick={onSkip}>

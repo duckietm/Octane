@@ -7,8 +7,10 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useRoom } from '../../hooks';
 import { useLivecam } from '../../hooks/livecam/useLivecam';
 import { useLivecamCamera } from '../../hooks/livecam/useLivecamCamera';
+import { useLivecamRoomReady } from '../../hooks/livecam/useLivecamRoomReady';
 import { ChatWidgetView } from '../room/widgets/chat/ChatWidgetView';
 import { LivecamClockView } from './LivecamClockView';
+import { LivecamCurtainView } from './LivecamCurtainView';
 import { LivecamNameTagsView } from './LivecamNameTagsView';
 
 /**
@@ -17,7 +19,7 @@ import { LivecamNameTagsView } from './LivecamNameTagsView';
  */
 export const LivecamView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
-    const { now, status, closed, onAir, secondsLeft, turnLeft } = useLivecam();
+    const { now, status, covering, closed, onAir, secondsLeft, turnLeft } = useLivecam();
     const stageRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -35,8 +37,9 @@ export const LivecamView: FC = () => {
     }, []);
 
     const showRoom = onAir && !closed && !!roomSession;
+    const ready = useLivecamRoomReady(showRoom && roomSession.roomId === status.roomId ? status.roomId : 0);
 
-    useLivecamCamera(showRoom ? roomSession.roomId : 0, status?.rotateSeconds ?? 0);
+    useLivecamCamera(ready ? status.roomId : 0, status?.rotateSeconds ?? 0);
 
     let message: string = null;
 
@@ -55,6 +58,20 @@ export const LivecamView: FC = () => {
                             <ChatWidgetView />
                         </WidgetErrorBoundary>
                     </>
+                )}
+                <LivecamCurtainView closed={covering || !ready} />
+                {onAir && !closed && status && (
+                    <div className={`octane-livecam__next${covering || ready ? '' : ' is-shown'}`}>
+                        <div className="octane-livecam__next-label" data-browser-text>
+                            {localizeWithFallback('octane.livecam.next', 'Now going to')}
+                        </div>
+                        <div className="octane-livecam__next-name" data-browser-text>
+                            {status.roomName}
+                        </div>
+                        <div className="octane-livecam__next-owner" data-browser-text>
+                            {localizeWithFallback('octane.livecam.owner', 'by %owner%', ['owner'], [status.ownerName])}
+                        </div>
+                    </div>
                 )}
                 {onAir && !closed && status && (
                     <div className="octane-livecam__badge">

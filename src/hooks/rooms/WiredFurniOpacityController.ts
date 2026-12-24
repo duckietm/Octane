@@ -64,6 +64,7 @@ export class WiredFurniOpacityController {
     private readonly targets = new Map<string, TargetState>();
     private readonly animations = new Map<string, AnimationState>();
     private frameHandle: number = null;
+    private snapshotExpected = false;
 
     constructor(
         private readonly objects: WiredOpacityObjectSource,
@@ -79,8 +80,20 @@ export class WiredFurniOpacityController {
         this.activeRoomId = normalized;
     }
 
+    /** The connection was replaced: the next updates are all the opacity there is, so what they leave out ended. */
+    public expectSnapshot(): void {
+        this.snapshotExpected = true;
+    }
+
     public apply(roomId: number, updates: readonly WiredFurniOpacityUpdate[]): void {
-        if (roomId <= 0 || roomId !== this.activeRoomId || !updates?.length) return;
+        if (roomId <= 0 || roomId !== this.activeRoomId) return;
+
+        if (this.snapshotExpected) {
+            this.snapshotExpected = false;
+            this.resetTargetsMissingFrom(updates ?? []);
+        }
+
+        if (!updates?.length) return;
 
         const deduplicated = new Map<string, WiredFurniOpacityUpdate>();
 
@@ -125,6 +138,20 @@ export class WiredFurniOpacityController {
 
     public pendingAnimationCount(): number {
         return this.animations.size;
+    }
+
+    private resetTargetsMissingFrom(updates: readonly WiredFurniOpacityUpdate[]): void {
+        const kept = new Set(updates.map((update) => stateKey(update.wallItem ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR, update.itemId)));
+
+        for (const [key, target] of [...this.targets]) {
+            if (kept.has(key)) continue;
+
+            this.targets.delete(key);
+            this.animations.delete(key);
+            this.applyModel({ ...target, clickThrough: false }, 100);
+        }
+
+        this.cancelFrameWhenIdle();
     }
 
     private applyOne(key: string, update: WiredFurniOpacityUpdate): void {
@@ -207,6 +234,8 @@ export class WiredFurniOpacityController {
     }
 
     private clear(resetModels: boolean): void {
+        this.snapshotExpected = false;
+
         if (this.frameHandle !== null) {
             this.frames.cancel(this.frameHandle);
             this.frameHandle = null;
