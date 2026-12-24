@@ -125,9 +125,8 @@ export const parseFontSegments = (input: string): FontSegment[] => {
     const segments: FontSegment[] = [];
 
     let lastIndex = 0;
-    let match: RegExpExecArray | null;
 
-    while ((match = pattern.exec(input)) !== null) {
+    for (const match of input.matchAll(pattern)) {
         if (match.index > lastIndex) {
             segments.push({ color: null, text: input.slice(lastIndex, match.index) });
         }
@@ -137,7 +136,7 @@ export const parseFontSegments = (input: string): FontSegment[] => {
         const color = sanitizeFontColor(rawColor);
 
         segments.push({ color, text: match[2] });
-        lastIndex = pattern.lastIndex;
+        lastIndex = match.index + match[0].length;
     }
 
     if (lastIndex < input.length) {
@@ -230,10 +229,10 @@ export const RoomChatFormatter = (content: string, wiredMarkup = false) => {
     }
 
     if (content.startsWith('@') && content.indexOf('@', 1) > -1) {
-        let match = null;
+        const match = /@[a-zA-Z]+@/.exec(content);
 
-        while ((match = /@[a-zA-Z]+@/g.exec(content)) !== null) {
-            const colorTag = match[0].toString();
+        if (match) {
+            const colorTag = match[0];
             const colorName = colorTag.substr(1, colorTag.length - 2);
             const text = content.replace(colorTag, '');
 
@@ -243,7 +242,6 @@ export const RoomChatFormatter = (content: string, wiredMarkup = false) => {
                 const color = allowedColours.get(colorName);
                 result = `<span style="color: ${color}">${text}</span>`;
             }
-            break;
         }
     } else {
         result = content;

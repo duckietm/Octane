@@ -117,7 +117,7 @@
             "suspicious": {
                 "noApproximativeNumericConstant": "error",
                 "noArrayIndexKey": "error",
-                "noAssignInExpressions": "warn",
+                "noAssignInExpressions": "error",
                 "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",

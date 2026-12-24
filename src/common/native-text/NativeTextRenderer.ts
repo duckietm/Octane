@@ -126,15 +126,10 @@ export class NativeTextRenderer {
             normal = resolved.antiAliasType === 'normal',
             metrics = resolveLineMetrics(this.font.swfFont, size, normal, resolved.stageQuality),
             layout = normal ? layoutNormalText(this.font, content, size, resolved.kerning) : layoutNativeText(this.font, content, size, resolved.kerning);
-        !normal &&
-            this.font.swfFont.alignmentZones != null &&
-            resolved.fontStyle === 'italic' &&
-            (layout = { ...layout, fieldWidth: Math.round((layout.fieldWidth + air51AdvancedItalicOverhang(size)) * 20) / 20 }),
-            normal &&
-                resolved.stageQuality === 'low' &&
-                resolved.fontStyle === 'italic' &&
-                !this.font.swfFont.flags?.italic &&
-                (layout = { ...layout, fieldWidth: layout.fieldWidth + lowNormalItalicOverhang(size) });
+        if (!normal && this.font.swfFont.alignmentZones != null && resolved.fontStyle === 'italic')
+            layout = { ...layout, fieldWidth: Math.round((layout.fieldWidth + air51AdvancedItalicOverhang(size)) * 20) / 20 };
+        if (normal && resolved.stageQuality === 'low' && resolved.fontStyle === 'italic' && !this.font.swfFont.flags?.italic)
+            layout = { ...layout, fieldWidth: layout.fieldWidth + lowNormalItalicOverhang(size) };
         let width = resolved.target?.width ?? Math.max(1, Math.ceil(layout.fieldWidth) + resolved.padding * 2),
             height = resolved.target?.height ?? Math.max(1, Math.ceil(metrics.fieldHeight) + resolved.padding * 2),
             retainedPipeline = resolved.renderingPipeline === 'habbo-retained',
@@ -222,10 +217,8 @@ export class NativeTextRenderer {
                 }
             }
         }
-        return (
-            retainedPipeline && !resolved.target && (pixels = compositeRetainedToOpaque(retained, resolved.background)),
-            { ...layout, ...metrics, width: width, height: height, pixels: pixels, ...(retainedPipeline ? { retainedPixels: retained } : {}) }
-        );
+        if (retainedPipeline && !resolved.target) pixels = compositeRetainedToOpaque(retained, resolved.background);
+        return { ...layout, ...metrics, width: width, height: height, pixels: pixels, ...(retainedPipeline ? { retainedPixels: retained } : {}) };
     }
     put(context: NativeContext2D, text: unknown, x = 0, y = 0, options: NativeRenderOptions = {}) {
         if (!context?.createImageData || !context?.putImageData) throw new TypeError('context must be a Canvas 2D rendering context');
@@ -246,7 +239,7 @@ export function layoutNativeText(font: NativeFont, text: string, size: number, u
         const codepoint = text.charCodeAt(stringIndex),
             glyph = font.swfGlyphs.get(codepoint);
         if (!glyph || glyph.advance == null) throw new RangeError(`DefineFont3 has no mapped glyph for U+${codepoint.toString(16).padStart(4, '0')}`);
-        useKerning && previousCodepoint !== null && (penUnits += font.kerning.get(`${previousCodepoint},${codepoint}`) ?? 0);
+        if (useKerning && previousCodepoint !== null) penUnits += font.kerning.get(`${previousCodepoint},${codepoint}`) ?? 0;
         const scaledPen = penUnits * size;
         assertSafeRun(scaledPen);
         const integerPen = Math.floor(scaledPen / emSquare),
@@ -278,7 +271,10 @@ export function layoutZonedNativeText(font: NativeFont, text: string, size: numb
     if (!isSafeInteger(size) || size <= 0) throw new RangeError('the exact native layout currently requires integer size');
     if (typeof useKerning !== 'boolean') throw new TypeError('useKerning must be boolean');
     let cache = zonedLayoutCaches.get(font);
-    cache || ((cache = new Map()), zonedLayoutCaches.set(font, cache));
+    if (!cache) {
+        cache = new Map();
+        zonedLayoutCaches.set(font, cache);
+    }
     let penX = 0,
         placements = [];
     for (let stringIndex = 0; stringIndex < text.length; stringIndex++) {
@@ -504,7 +500,10 @@ export function renderAdvancedRetainedPass(
             let glyph = requireNativeGlyph(font, placement.codepoint),
                 prepared = prepareRetainedOccurrence(glyph, placement, metrics, options.padding),
                 fontCache = rasterCache ? fontRasterCaches.get(font) : null;
-            rasterCache && !fontCache && ((fontCache = { entries: new Map(), bytes: 0 }), fontRasterCaches.set(font, fontCache));
+            if (rasterCache && !fontCache) {
+                fontCache = { entries: new Map(), bytes: 0 };
+                fontRasterCaches.set(font, fontCache);
+            }
             let glyphKey = fontCache
                     ? air32GlyphRasterKey(placement.codepoint, prepared.setup, [Math.fround(cutoffs.outside), Math.fround(cutoffs.inside)])
                     : null,
@@ -512,10 +511,8 @@ export function renderAdvancedRetainedPass(
             if (cachedRaster) fontCache.entries.delete(glyphKey), fontCache.entries.set(glyphKey, cachedRaster);
             else {
                 const raster = rasterizeRetainedOccurrence(glyph, prepared.setup, cutoffs);
-                if (
-                    ((cachedRaster = { width: raster.width, height: raster.height, coverage: raster.coverage }),
-                    fontCache && cachedRaster.coverage.byteLength <= 512 * 1024)
-                )
+                cachedRaster = { width: raster.width, height: raster.height, coverage: raster.coverage };
+                if (fontCache && cachedRaster.coverage.byteLength <= 512 * 1024)
                     for (
                         fontCache.entries.set(glyphKey, cachedRaster), fontCache.bytes += cachedRaster.coverage.byteLength;
                         fontCache.entries.size > 4096 || fontCache.bytes > 512 * 1024;
@@ -524,10 +521,8 @@ export function renderAdvancedRetainedPass(
                         fontCache.entries.delete(oldKey), (fontCache.bytes -= oldRaster.coverage.byteLength);
                     }
             }
-            if (
-                ((occurrence = { ...cachedRaster, originX: prepared.setup.originX, originY: prepared.setup.originY }),
-                rasterCache && occurrence.coverage.byteLength <= maxRasterCacheBytes)
-            )
+            occurrence = { ...cachedRaster, originX: prepared.setup.originX, originY: prepared.setup.originY };
+            if (rasterCache && occurrence.coverage.byteLength <= maxRasterCacheBytes)
                 for (
                     rasterCache.entries.set(occurrenceKey, occurrence), rasterCache.bytes += occurrence.coverage.byteLength;
                     rasterCache.entries.size > maxRasterCacheEntries || rasterCache.bytes > maxRasterCacheBytes;

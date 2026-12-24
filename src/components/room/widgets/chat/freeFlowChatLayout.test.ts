@@ -139,7 +139,11 @@ describe('resolveLineByLineLayout', () => {
 // A crowd: 250 bubbles from 8 avatars near the bottom, from a fixed seed.
 const crowd = () => {
     let seed = 42;
-    const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+
+        return seed / 2147483648;
+    };
 
     return Array.from({ length: 250 }, (_, index) => {
         const width = 60 + Math.floor(random() * 200);
