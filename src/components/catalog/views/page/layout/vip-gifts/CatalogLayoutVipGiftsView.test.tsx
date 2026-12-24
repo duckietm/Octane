@@ -1,7 +1,7 @@
 import { SelectClubGiftComposer } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SendMessageComposer } from '../../../../../../api';
+import { type ICatalogPage, SendMessageComposer } from '../../../../../../api';
 import { useClubGifts, usePurse } from '../../../../../../hooks';
 import { CatalogLayoutVipGiftsView, CLUB_GIFT_SELECT_TIMEOUT_MS } from './CatalogLayoutVipGiftsView';
 
@@ -62,15 +62,15 @@ const clubGifts = (giftsAvailable: number, daysUntilNextGift = 0) => {
     };
 };
 
-const renderView = () => render(<CatalogLayoutVipGiftsView page={{ layoutCode: 'club_gifts' } as any} hideNavigation={() => undefined} />);
+const renderView = () => render(<CatalogLayoutVipGiftsView page={{ layoutCode: 'club_gifts' } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
 
 afterEach(cleanup);
 
 beforeEach(() => {
     vi.clearAllMocks();
     textOverrides.clear();
-    vi.mocked(usePurse).mockReturnValue({ purse: { isVip: true, pastClubDays: 20, pastVipDays: 13 } } as any);
-    vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(2) } as any);
+    vi.mocked(usePurse).mockReturnValue({ purse: { isVip: true, pastClubDays: 20, pastVipDays: 13 } } as unknown as ReturnType<typeof usePurse>);
+    vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(2) } as unknown as ReturnType<typeof useClubGifts>);
 });
 
 describe('club gifts page', () => {
@@ -83,8 +83,8 @@ describe('club gifts page', () => {
     });
 
     it('omits the past days lines while the purse is unknown', () => {
-        vi.mocked(usePurse).mockReturnValue({ purse: null } as any);
-        vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(0) } as any);
+        vi.mocked(usePurse).mockReturnValue({ purse: null } as unknown as ReturnType<typeof usePurse>);
+        vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(0) } as unknown as ReturnType<typeof useClubGifts>);
 
         renderView();
 
@@ -95,7 +95,7 @@ describe('club gifts page', () => {
 
     it('falls back to the long past-club text when the pack leaves the short form empty', () => {
         textOverrides.set('catalog.club_gift.past_club', '');
-        vi.mocked(usePurse).mockReturnValue({ purse: { isVip: true, pastClubDays: 10, pastVipDays: 2 } } as any);
+        vi.mocked(usePurse).mockReturnValue({ purse: { isVip: true, pastClubDays: 10, pastVipDays: 2 } } as unknown as ReturnType<typeof usePurse>);
 
         renderView();
 
@@ -135,7 +135,7 @@ describe('club gifts page', () => {
     });
 
     it('disables every select button when no gift is available', () => {
-        vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(0, 4) } as any);
+        vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(0, 4) } as unknown as ReturnType<typeof useClubGifts>);
 
         renderView();
 
@@ -161,7 +161,7 @@ describe('club gifts page', () => {
 
         expect(SendMessageComposer).toHaveBeenCalledTimes(1);
         expect(vi.mocked(SendMessageComposer).mock.calls[0][0]).toBeInstanceOf(SelectClubGiftComposer);
-        expect((vi.mocked(SendMessageComposer).mock.calls[0][0] as any).getMessageArray()).toEqual(['gift_one']);
+        expect((vi.mocked(SendMessageComposer).mock.calls[0][0] as SelectClubGiftComposer).getMessageArray()).toEqual(['gift_one']);
         expect(document.querySelector('.octane-club-gift-confirm')).toBeNull();
     });
 
@@ -191,8 +191,8 @@ describe('club gifts page', () => {
             pick();
             expect(SendMessageComposer).toHaveBeenCalledTimes(1);
 
-            vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(1) } as any);
-            view.rerender(<CatalogLayoutVipGiftsView page={{ layoutCode: 'club_gifts' } as any} hideNavigation={() => undefined} />);
+            vi.mocked(useClubGifts).mockReturnValue({ data: clubGifts(1) } as unknown as ReturnType<typeof useClubGifts>);
+            view.rerender(<CatalogLayoutVipGiftsView page={{ layoutCode: 'club_gifts' } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
             pick();
             expect(SendMessageComposer).toHaveBeenCalledTimes(2);
 

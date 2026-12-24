@@ -121,6 +121,7 @@
                 "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
+                "noExplicitAny": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",

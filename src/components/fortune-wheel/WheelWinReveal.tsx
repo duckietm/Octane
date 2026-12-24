@@ -1,5 +1,5 @@
 import type { IWheelPrize } from '@octane/renderer';
-import { type FC, useEffect } from 'react';
+import { type CSSProperties, type FC, useEffect } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -84,14 +84,16 @@ export const WheelWinReveal: FC<WheelWinRevealProps> = ({ prize, onDismiss, hand
                         <span
                             key={i}
                             className="wheel-confetti"
-                            style={{
-                                left: `${piece.left}%`,
-                                width: `${piece.size}px`,
-                                height: `${piece.size}px`,
-                                background: piece.color,
-                                ['--drift' as any]: `${piece.drift}px`,
-                                animation: `wheelConfettiFall ${piece.duration}s ${piece.delay}s linear forwards`
-                            }}
+                            style={
+                                {
+                                    left: `${piece.left}%`,
+                                    width: `${piece.size}px`,
+                                    height: `${piece.size}px`,
+                                    background: piece.color,
+                                    '--drift': `${piece.drift}px`,
+                                    animation: `wheelConfettiFall ${piece.duration}s ${piece.delay}s linear forwards`
+                                } as CSSProperties
+                            }
                         />
                     ))}
 

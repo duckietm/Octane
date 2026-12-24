@@ -2,6 +2,7 @@ import {
     FlatControllerAddedEvent,
     FlatControllerRemovedEvent,
     FlatControllersEvent,
+    type IMessageComposer,
     RemoveAllRightsMessageComposer,
     RoomGiveRightsComposer,
     RoomTakeRightsComposer,
@@ -47,7 +48,7 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
         if (inThisRoom) guardedSend(`take_${userId}`, new RoomTakeRightsComposer(userId));
     };
 
-    const guardedSend = (key: string, composer: any) => {
+    const guardedSend = (key: string, composer: IMessageComposer<unknown[]>) => {
         if (pendingActionsRef.current.has(key)) return;
 
         pendingActionsRef.current.add(key);

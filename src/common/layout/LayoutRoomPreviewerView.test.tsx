@@ -1,3 +1,4 @@
+import type { RoomPreviewer } from '@octane/renderer';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LayoutRoomPreviewerView, resolvePreviewBackdropColor } from './LayoutRoomPreviewerView';
@@ -59,7 +60,7 @@ const createRoomPreviewer = () => {
         getRoomCanvas: vi.fn(),
         modifyRoomCanvas: vi.fn(),
         updatePreviewRoomView: vi.fn()
-    } as any;
+    } as unknown as RoomPreviewer;
 };
 
 const renderPreview = (roomPreviewer: ReturnType<typeof createRoomPreviewer>, height = 240, initialWidth = 360) => {

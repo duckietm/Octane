@@ -2,6 +2,7 @@ import { GetLocalizationManager, GetSessionDataManager } from '@octane/renderer'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { GroupItem } from '../../../../api';
 import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
 import { InventoryWiredTradeView } from './InventoryWiredTradeView';
 
@@ -13,7 +14,7 @@ vi.mock('../../../../hooks/inventory/useWiredTrading', () => ({
     WIRED_TRADING_STATE_CONFIRMED: 4
 }));
 vi.mock('./InventoryFurnitureSearchView', () => ({
-    InventoryFurnitureSearchView: ({ groupItems, setGroupItems }: any) => {
+    InventoryFurnitureSearchView: ({ groupItems, setGroupItems }: { groupItems: GroupItem[]; setGroupItems: (items: GroupItem[]) => void }) => {
         useEffect(() => setGroupItems(groupItems), [groupItems, setGroupItems]);
         return null;
     }
@@ -80,13 +81,13 @@ beforeEach(() => {
     vi.mocked(GetSessionDataManager).mockReturnValue({
         getFloorItemData: (id: number) => ({ className: CLASS_BY_TYPE[id] ?? '' }),
         getWallItemData: () => null
-    } as any);
-    vi.mocked(useInventoryFurni).mockReturnValue({ groupItems: [chair, goldBar], setListNeeded } as any);
+    } as unknown as ReturnType<typeof GetSessionDataManager>);
+    vi.mocked(useInventoryFurni).mockReturnValue({ groupItems: [chair, goldBar], setListNeeded } as unknown as ReturnType<typeof useInventoryFurni>);
 });
 
 describe('InventoryWiredTradeView', () => {
     it('asks for the furni list while it is open', () => {
-        vi.mocked(useWiredTrading).mockReturnValue(trading() as any);
+        vi.mocked(useWiredTrading).mockReturnValue(trading() as unknown as ReturnType<typeof useWiredTrading>);
 
         const { unmount } = render(<InventoryWiredTradeView />);
         expect(setListNeeded).toHaveBeenLastCalledWith(true);
@@ -97,7 +98,7 @@ describe('InventoryWiredTradeView', () => {
 
     it('a coin chest deposit offers credit furni from the inventory and shows the payment picture', () => {
         const state = trading({ offeredItems: [tableItem(21, 90), tableItem(22, 90)], offeredCredits: 100, canAccept: true });
-        vi.mocked(useWiredTrading).mockReturnValue(state as any);
+        vi.mocked(useWiredTrading).mockReturnValue(state as unknown as ReturnType<typeof useWiredTrading>);
 
         const { container } = render(<InventoryWiredTradeView />);
 
@@ -126,7 +127,7 @@ describe('InventoryWiredTradeView', () => {
 
     it('a furni chest deposit takes the chair, not the credit furni, and the offer button sends the amount', () => {
         const state = trading({ requirementType: 1 });
-        vi.mocked(useWiredTrading).mockReturnValue(state as any);
+        vi.mocked(useWiredTrading).mockReturnValue(state as unknown as ReturnType<typeof useWiredTrading>);
 
         const { container } = render(<InventoryWiredTradeView />);
         const items = container.querySelectorAll('.layout-grid-item');
@@ -149,7 +150,7 @@ describe('InventoryWiredTradeView', () => {
             offeredItems: [tableItem(11, 30)],
             rewardCredits: 5
         });
-        vi.mocked(useWiredTrading).mockReturnValue(state as any);
+        vi.mocked(useWiredTrading).mockReturnValue(state as unknown as ReturnType<typeof useWiredTrading>);
 
         const { container } = render(<InventoryWiredTradeView />);
 
@@ -171,8 +172,10 @@ describe('InventoryWiredTradeView', () => {
         vi.mocked(GetLocalizationManager).mockReturnValue({
             getValueWithParameters: (key: string, parameters: string[], replacements: string[]) =>
                 (parameters ?? []).reduce((text, name, index) => text.split(`%${name}%`).join(replacements[index]), texts[key] ?? key)
-        } as any);
-        vi.mocked(useWiredTrading).mockReturnValue(trading({ showRequirements: true, requirementType: 4, rulesType: 1, multiplier: 3, extra: 1 }) as any);
+        } as unknown as ReturnType<typeof GetLocalizationManager>);
+        vi.mocked(useWiredTrading).mockReturnValue(
+            trading({ showRequirements: true, requirementType: 4, rulesType: 1, multiplier: 3, extra: 1 }) as unknown as ReturnType<typeof useWiredTrading>
+        );
 
         const { container, unmount } = render(<InventoryWiredTradeView />);
         const met = container.querySelector('.octane-wired-trade-bubble-met span');
@@ -181,7 +184,9 @@ describe('InventoryWiredTradeView', () => {
         expect(met.querySelector('b')?.textContent).toBe('(1/3) worden voldaan');
         unmount();
 
-        vi.mocked(useWiredTrading).mockReturnValue(trading({ showRequirements: true, requirementType: 4, rulesType: 2, autoMultiplierMax: 5 }) as any);
+        vi.mocked(useWiredTrading).mockReturnValue(
+            trading({ showRequirements: true, requirementType: 4, rulesType: 2, autoMultiplierMax: 5 }) as unknown as ReturnType<typeof useWiredTrading>
+        );
         const auto = render(<InventoryWiredTradeView />);
         const note = auto.container.querySelector('.octane-wired-trade-bubble-note');
 
@@ -191,18 +196,18 @@ describe('InventoryWiredTradeView', () => {
     });
 
     it('a trade without a timeout shows no time left', () => {
-        vi.mocked(useWiredTrading).mockReturnValue(trading({ secondsLeft: -1 }) as any);
+        vi.mocked(useWiredTrading).mockReturnValue(trading({ secondsLeft: -1 }) as unknown as ReturnType<typeof useWiredTrading>);
         const { container, unmount } = render(<InventoryWiredTradeView />);
         expect(container.querySelector('.octane-wired-trade-time')).toBeNull();
         unmount();
 
-        vi.mocked(useWiredTrading).mockReturnValue(trading({ secondsLeft: 45 }) as any);
+        vi.mocked(useWiredTrading).mockReturnValue(trading({ secondsLeft: 45 }) as unknown as ReturnType<typeof useWiredTrading>);
         expect(render(<InventoryWiredTradeView />).container.querySelector('.octane-wired-trade-time')?.textContent).toContain('0:45');
     });
 
     it("the requirements button opens AIR's bubble", () => {
         const state = trading({ showRequirements: true, requirementType: 1 });
-        vi.mocked(useWiredTrading).mockReturnValue(state as any);
+        vi.mocked(useWiredTrading).mockReturnValue(state as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryWiredTradeView />);
 

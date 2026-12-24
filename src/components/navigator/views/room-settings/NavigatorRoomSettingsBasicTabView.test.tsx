@@ -2,6 +2,7 @@
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { IRoomData } from '../../../../api';
 import { selectOption } from '../../../../test-utils/selectOption';
 import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicTabView';
 
@@ -63,7 +64,7 @@ const roomData = {
     tags: [],
     allowWalkthrough: false,
     allowUnderpass: false
-} as any;
+} as unknown as IRoomData;
 
 describe('NavigatorRoomSettingsBasicTabView room toggles', () => {
     afterEach(() => {

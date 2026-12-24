@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     createLinkEvent: vi.fn(),
     clubLevel: 1,
-    editor: null as Record<string, any> | null,
+    editor: null as ReturnType<typeof editor> | null,
     effects: { activeEffectType: 0, activateEffect: vi.fn(), effects: [] as Record<string, unknown>[] }
 }));
 

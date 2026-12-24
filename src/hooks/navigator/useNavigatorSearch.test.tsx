@@ -5,13 +5,17 @@ import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useNavigatorUiStore } from './navigatorUiStore';
 import { useNavigatorSearch } from './useNavigatorSearch';
 
+type MessageEventStub = { type: string };
+type SearchResultStub = { code: string; data: string; results: unknown[] };
+type SearchEventStub = MessageEventStub & { getParser: () => { result: SearchResultStub } };
+
 const makeSearchEvent = (code: string, data = '') => {
-    const result = new (NavigatorSearchResultSet as any)() as any;
+    const result = new (NavigatorSearchResultSet as unknown as new () => SearchResultStub)();
     result.code = code;
     result.data = data;
     result.results = [];
 
-    const ev = new (NavigatorSearchEvent as any)() as any;
+    const ev = new (NavigatorSearchEvent as unknown as new () => SearchEventStub)();
     ev.getParser = () => ({ result });
     return ev;
 };
@@ -57,11 +61,11 @@ describe('useNavigatorSearch', () => {
         await waitFor(() => expect(result.current.isFetching).toBe(true));
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
 
         await waitFor(() => expect(result.current.searchResult).not.toBeNull());
-        expect((result.current.searchResult as any).code).toBe('public');
+        expect(result.current.searchResult.code).toBe('public');
         expect(result.current.isFetching).toBe(false);
     });
 
@@ -73,7 +77,7 @@ describe('useNavigatorSearch', () => {
         });
         await waitFor(() => expect(result.current.isFetching).toBe(true));
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
         await waitFor(() => expect(result.current.isFetching).toBe(false));
 
@@ -85,17 +89,17 @@ describe('useNavigatorSearch', () => {
 
         // A late reply for the filter before is not shown for this one.
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public', '') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public', ''));
         });
         expect(result.current.isFetching).toBe(true);
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public', 'cocco') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public', 'cocco'));
         });
 
         await waitFor(() => expect(result.current.isFetching).toBe(false));
-        expect((result.current.searchResult as any).code).toBe('public');
-        expect((result.current.searchResult as any).data).toBe('cocco');
+        expect(result.current.searchResult.code).toBe('public');
+        expect(result.current.searchResult.data).toBe('cocco');
         expect(useNavigatorUiStore.getState().currentFilter).toBe('cocco');
     });
 
@@ -109,7 +113,7 @@ describe('useNavigatorSearch', () => {
 
         await waitFor(() => expect(result.current.isFetching).toBe(true));
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public', 'some-filter') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public', 'some-filter'));
         });
         await waitFor(() => expect(result.current.isFetching).toBe(false));
 
@@ -123,11 +127,11 @@ describe('useNavigatorSearch', () => {
         await waitFor(() => expect(result.current.isFetching).toBe(true));
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('events') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('events'));
         });
 
         await waitFor(() => expect(result.current.isFetching).toBe(false));
-        expect((result.current.searchResult as any).code).toBe('events');
+        expect(result.current.searchResult.code).toBe('events');
     });
 
     it('5. NavigatorSearchEvent with result.code === currentTabCode is accepted and updates data', async () => {
@@ -140,12 +144,12 @@ describe('useNavigatorSearch', () => {
         await waitFor(() => expect(result.current.isFetching).toBe(true));
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
 
         await waitFor(() => {
             expect(result.current.searchResult).not.toBeNull();
-            expect((result.current.searchResult as any).code).toBe('public');
+            expect(result.current.searchResult.code).toBe('public');
         });
     });
 
@@ -157,7 +161,7 @@ describe('useNavigatorSearch', () => {
         });
         await waitFor(() => expect(result.current.isFetching).toBe(true));
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
         await waitFor(() => expect(result.current.isFetching).toBe(false));
 
@@ -169,7 +173,7 @@ describe('useNavigatorSearch', () => {
         expect(useNavigatorUiStore.getState().needsSearch).toBe(false);
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
         await waitFor(() => expect(result.current.isFetching).toBe(false));
     });
@@ -184,17 +188,17 @@ describe('useNavigatorSearch', () => {
         await waitFor(() => expect(result.current.isFetching).toBe(true));
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('wrong_tab') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('wrong_tab'));
         });
 
         expect(result.current.searchResult).toBeNull();
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
 
         await waitFor(() => expect(result.current.searchResult).not.toBeNull());
-        expect((result.current.searchResult as any).code).toBe('public');
+        expect(result.current.searchResult.code).toBe('public');
     });
 
     it('8. RoomSettingsSaved reloads the own rooms list, as AIR does, and leaves other tabs alone', async () => {
@@ -205,12 +209,12 @@ describe('useNavigatorSearch', () => {
         });
         await waitFor(() => expect(result.current.isFetching).toBe(true));
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('public') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('public'));
         });
         await waitFor(() => expect(result.current.isFetching).toBe(false));
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(new (RoomSettingsSavedEvent as any)() as any);
+            mockEventDispatcher.dispatchEvent(new (RoomSettingsSavedEvent as unknown as new () => MessageEventStub)());
         });
         expect(result.current.isFetching).toBe(false);
 
@@ -219,12 +223,12 @@ describe('useNavigatorSearch', () => {
         });
         await waitFor(() => expect(result.current.isFetching).toBe(true));
         act(() => {
-            mockEventDispatcher.dispatchEvent(makeSearchEvent('myworld_view') as any);
+            mockEventDispatcher.dispatchEvent(makeSearchEvent('myworld_view'));
         });
         await waitFor(() => expect(result.current.isFetching).toBe(false));
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(new (RoomSettingsSavedEvent as any)() as any);
+            mockEventDispatcher.dispatchEvent(new (RoomSettingsSavedEvent as unknown as new () => MessageEventStub)());
         });
         await waitFor(() => expect(result.current.isFetching).toBe(true));
     });
