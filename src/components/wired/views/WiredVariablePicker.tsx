@@ -233,6 +233,7 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
 
                     return (
                         // biome-ignore lint/a11y/useKeyWithClickEvents: the text field takes a variable by its name and Enter; the entry is the pointer's way to the same value
+                        // biome-ignore lint/a11y/useFocusableInteractive: an option of a list the text field drives: focus stays there and the list follows it, so the option takes none
                         <div
                             key={node.name}
                             aria-disabled={!selectable}

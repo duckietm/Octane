@@ -34,6 +34,7 @@ export const ChatInputCommandSelectorView: FC<ChatInputCommandSelectorViewProps>
 
                         return (
                             // biome-ignore lint/a11y/useKeyWithClickEvents: the chat input drives the list with the arrow keys and Enter; the option only adds the pointer
+                            // biome-ignore lint/a11y/useFocusableInteractive: an option of a list the chat input drives: focus stays there and the list follows it, so the option takes none
                             <div
                                 key={cmd.key}
                                 aria-selected={isSelected}
