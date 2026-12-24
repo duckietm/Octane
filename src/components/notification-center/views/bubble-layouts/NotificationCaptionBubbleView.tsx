@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { localizeWithFallback, type NotificationBubbleItem, NotificationBubbleType, OpenUrl, SanitizeHtml } from '../../../../api';
+import { localizeWithFallback, type NotificationBubbleItem, NotificationBubbleType, OpenUrl } from '../../../../api';
 import wiredIcon from '../../../../assets/images/notifications/wired/wired-notification.png';
-import { LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
+import { HtmlContent, LayoutNotificationBubbleView, type LayoutNotificationBubbleViewProps } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { toHexColor } from '../../../../hooks/collectibles/collectibles.helpers';
 import { CollectibleProductImageView } from '../../../collectibles/CollectibleProductImageView';
@@ -59,7 +59,7 @@ export const NotificationCaptionBubbleView: FC<NotificationCaptionBubbleViewProp
                     )}
                     {collectible ? (
                         <div className="octane-caption-notification__text">
-                            <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} />
+                            <HtmlContent html={htmlText} policy="text" />
                             {!!collectible.rarity && (
                                 <div className="octane-caption-notification__rarity" style={{ color: toHexColor(collectible.rarityColor) }}>
                                     {`${localizeWithFallback('collectibles.item.rarity', 'Rarity')}: ${collectible.rarity}`}
@@ -67,7 +67,7 @@ export const NotificationCaptionBubbleView: FC<NotificationCaptionBubbleViewProp
                             )}
                         </div>
                     ) : (
-                        <span className="octane-caption-notification__text" dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} />
+                        <HtmlContent html={htmlText} policy="text" render={<span className="octane-caption-notification__text" />} />
                     )}
                 </div>
             </LayoutNotificationBubbleView>

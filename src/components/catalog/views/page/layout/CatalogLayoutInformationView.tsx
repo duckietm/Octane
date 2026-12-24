@@ -1,5 +1,6 @@
 import { type FC, useEffect, useRef } from 'react';
-import { localizeWithFallback, SanitizeHotelHtml } from '../../../../../api';
+import { localizeWithFallback } from '../../../../../api';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
@@ -39,7 +40,7 @@ export const CatalogLayoutInformationView: FC<CatalogLayoutProps> = ({ page, hid
             <div className="octane-catalog-information-copy">
                 {texts.map((text, index) => (
                     // biome-ignore lint/suspicious/noArrayIndexKey: the sections are the page's numbered text slots, in the order the page lists them
-                    <section key={index} dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(text) }} />
+                    <HtmlContent key={index} html={text} policy="hotel" render={<section />} />
                 ))}
             </div>
         </article>

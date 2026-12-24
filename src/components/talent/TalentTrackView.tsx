@@ -14,7 +14,6 @@ import {
     LocalizeBadgeDescription,
     LocalizeBadgeName,
     localizeWithFallback,
-    SanitizeHtml,
     TALENT_STATE_ACHIEVED,
     TALENT_STATE_IN_PROGRESS,
     TALENT_STATE_LOCKED,
@@ -28,7 +27,7 @@ import checkMark from '../../assets/images/talent/talent_check_mark_circle.png';
 import citizenshipAccomplished from '../../assets/images/talent/talent_citizenship_accomplished.png';
 import lockedAchievement from '../../assets/images/talent/talent_locked_achievement.png';
 import vipReward from '../../assets/images/talent/talent_vip_reward.png';
-import { AirModalDialog, LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
+import { AirModalDialog, HtmlContent, LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../hooks';
@@ -65,7 +64,7 @@ export const TALENT_BEGIN_INDEX = -1;
 // AIR formatted_text: the begin texts carry small HTML such as <br>.
 const FormattedText: FC<{ className: string; text: string }> = ({ className, text }) => (
     <NativeTextTree>
-        <div className={className} dangerouslySetInnerHTML={{ __html: SanitizeHtml(text) }} />
+        <HtmlContent html={text} policy="text" render={<div className={className} />} />
     </NativeTextTree>
 );
 

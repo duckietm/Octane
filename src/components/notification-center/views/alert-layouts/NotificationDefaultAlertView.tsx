@@ -5,10 +5,9 @@ import {
     type NotificationAlertItem,
     NotificationAlertType,
     OpenUrl,
-    RoomWidgetUpdateChatInputContentEvent,
-    SanitizeHtml
+    RoomWidgetUpdateChatInputContentEvent
 } from '../../../../api';
-import { Button, Column, Flex, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
+import { Button, Column, Flex, HtmlContent, LayoutNotificationAlertView, type LayoutNotificationAlertViewProps } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
@@ -191,7 +190,7 @@ export const NotificationDefaultAlertView: FC<NotificationDefaultAlertViewProps>
                                 const htmlText = message.replace(/\r\n|\r|\n/g, '<br />');
 
                                 // biome-ignore lint/suspicious/noArrayIndexKey: the messages are the paragraphs of one alert, and a text can repeat
-                                return <div key={index} dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} />;
+                                return <HtmlContent key={index} html={htmlText} policy="text" render={<div />} />;
                             })}
                         {item.clickUrl && item.clickUrl.length > 0 && item.imageUrl && !imageFailed && (
                             <>

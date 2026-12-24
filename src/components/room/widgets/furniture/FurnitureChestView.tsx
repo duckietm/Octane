@@ -32,7 +32,6 @@ import {
     LocalizeText,
     localizeWithFallback,
     ProductImageUtility,
-    SanitizeHtml,
     SendMessageComposer,
     snapChestCapacityDraft,
     WIRED_CHEST_KIND_COINS,
@@ -55,6 +54,7 @@ import wiredIcon from '../../../../assets/images/wiredtools/wired_menu.png';
 import {
     Column,
     Flex,
+    HtmlContent,
     LayoutCurrencyIcon,
     LayoutFurniImageView,
     OctaneCardContentView,
@@ -747,10 +747,7 @@ export const FurnitureChestView: FC = () => {
                             </div>
                             <span className="octane-handheld-fd__headline">{LocalizeText('wiredchests.upgrade.wired.info')}</span>
                         </div>
-                        <p
-                            className="octane-handheld-fd__text"
-                            dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('wiredchests.big_fat_warning')) }}
-                        />
+                        <HtmlContent html={LocalizeText('wiredchests.big_fat_warning')} policy="text" render={<p className="octane-handheld-fd__text" />} />
                         <span className="octane-handheld-fd__headline">{LocalizeText('wiredchests.upgrade.wired.cost')}</span>
                         {isStarter && (
                             <p className="octane-handheld-fd__text is-error">
@@ -1514,7 +1511,7 @@ export const FurnitureChestView: FC = () => {
                                     <Text bold className="octane-chest__title">
                                         {LocalizeText('wiredchests.upgrade.wired.info')}
                                     </Text>
-                                    <Text small dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('wiredchests.big_fat_warning')) }} />
+                                    <HtmlContent html={LocalizeText('wiredchests.big_fat_warning')} policy="text" render={<Text small />} />
                                 </Column>
                             </Flex>
                             <Text bold className="octane-chest__price">

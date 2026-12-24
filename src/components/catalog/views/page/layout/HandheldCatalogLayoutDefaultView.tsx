@@ -1,7 +1,7 @@
 import { type FC, useState } from 'react';
-import { localizeWithFallback, ProductTypeEnum, SanitizeHotelHtml } from '../../../../../api';
+import { localizeWithFallback, ProductTypeEnum } from '../../../../../api';
 import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
-import { LayoutChatStyleImageView, LayoutCurrencyIcon } from '../../../../../common';
+import { HtmlContent, LayoutChatStyleImageView, LayoutCurrencyIcon } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../../common/ToggleButton';
 import { useCatalogBundleDiscountRuleset, useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
@@ -90,7 +90,7 @@ export const HandheldCatalogLayoutDefaultView: FC<CatalogLayoutProps> = ({ page 
                     {!currentOffer && (hasTeaserText || !!page?.localization.getImage(1)) && (
                         <div className="octane-handheld-shop__teaser">
                             {!!page?.localization.getImage(1) && <img alt="" src={page.localization.getImage(1)} />}
-                            {hasTeaserText && <p dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(teaserText) }} />}
+                            {hasTeaserText && <HtmlContent html={teaserText} policy="hotel" render={<p />} />}
                         </div>
                     )}
                     {currentOffer && !previewFolded && (

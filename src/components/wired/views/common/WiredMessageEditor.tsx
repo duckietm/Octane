@@ -8,7 +8,7 @@ import {
     type WiredEditorEdit,
     wrapWiredSelection
 } from '../../../../api/wired/WiredMessageEditor';
-import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { DraggableWindowPosition, HtmlContent, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../../common/FloatingPopover';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -251,9 +251,10 @@ export const WiredMessageEditor: FC<WiredMessageEditorProps> = (props) => {
                                                     {!!preview.username && (
                                                         <span className="username font-bold mr-1 align-middle">{`${preview.username}:`}</span>
                                                     )}
-                                                    <span
-                                                        className="message [overflow-wrap:anywhere] break-words align-middle"
-                                                        dangerouslySetInnerHTML={{ __html: previewHtml }}
+                                                    <HtmlContent
+                                                        html={previewHtml}
+                                                        policy="formatted"
+                                                        render={<span className="message [overflow-wrap:anywhere] break-words align-middle" />}
                                                     />
                                                 </div>
                                             </div>

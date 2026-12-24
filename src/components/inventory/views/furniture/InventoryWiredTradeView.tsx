@@ -24,7 +24,6 @@ import {
     LocalizeText,
     localizeWithFallback,
     ProductImageUtility,
-    SanitizeHtml,
     wiredTradePaymentLayout,
     wiredTradeTimeLeft
 } from '../../../../api';
@@ -39,7 +38,7 @@ import genericPayments from '../../../../assets/images/inventory/air/wired-tradi
 import requirementsIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-icon.png';
 import requirementsMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-met.png';
 import requirementsNotMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-not-met.png';
-import { AutoGrid, BaseButton, Button, Column, Flex, LayoutGridItem } from '../../../../common';
+import { AutoGrid, BaseButton, Button, Column, Flex, HtmlContent, LayoutGridItem } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
@@ -471,44 +470,38 @@ export const InventoryWiredTradeView: FC = () => {
                                     )}
                                 </div>
                                 <div className="octane-wired-trade-bubble-met">
-                                    <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(indicatorText) }} />
+                                    <HtmlContent html={indicatorText} policy="text" />
                                     <img alt="" src={canAccept ? requirementsMetIcon : requirementsNotMetIcon} />
                                 </div>
                                 {rulesType === WIRED_TRADE_RULES_AUTO && (
-                                    <div
-                                        className="octane-wired-trade-bubble-note"
-                                        dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(
-                                                localizeWithFallback(
-                                                    paymentOnly
-                                                        ? 'inventory.wired_trading.requirements.auto_mode_hint_payment'
-                                                        : 'inventory.wired_trading.requirements.auto_mode_hint_trade',
-                                                    localizeWithFallback(
-                                                        'octane.inventory.you_can_keep_adding_items_to',
-                                                        'You can keep adding items to run this %trade_type_lower% several times (max %auto_multiplier_max%x)',
-                                                        ['trade_type_lower', 'auto_multiplier_max'],
-                                                        [String(tradeTypeLower), String(autoMultiplierMax)]
-                                                    ),
-                                                    ['amount'],
-                                                    [String(autoMultiplierMax)]
-                                                )
-                                            )
-                                        }}
+                                    <HtmlContent
+                                        html={localizeWithFallback(
+                                            paymentOnly
+                                                ? 'inventory.wired_trading.requirements.auto_mode_hint_payment'
+                                                : 'inventory.wired_trading.requirements.auto_mode_hint_trade',
+                                            localizeWithFallback(
+                                                'octane.inventory.you_can_keep_adding_items_to',
+                                                'You can keep adding items to run this %trade_type_lower% several times (max %auto_multiplier_max%x)',
+                                                ['trade_type_lower', 'auto_multiplier_max'],
+                                                [String(tradeTypeLower), String(autoMultiplierMax)]
+                                            ),
+                                            ['amount'],
+                                            [String(autoMultiplierMax)]
+                                        )}
+                                        policy="text"
+                                        render={<div className="octane-wired-trade-bubble-note" />}
                                     />
                                 )}
                                 {paymentOnly && showYouGet && (
-                                    <div
-                                        className="octane-wired-trade-bubble-note is-disclaimer"
-                                        dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(
-                                                localizeWithFallback(
-                                                    'inventory.wired_trading.requirements.receive_text_disclaimer',
-                                                    'Disclaimer: the creator can write any text in the "you receive" box.',
-                                                    ['you_get_name'],
-                                                    [localizeWithFallback('inventory.wired_trading.requirements.receiving', 'You receive')]
-                                                )
-                                            )
-                                        }}
+                                    <HtmlContent
+                                        html={localizeWithFallback(
+                                            'inventory.wired_trading.requirements.receive_text_disclaimer',
+                                            'Disclaimer: the creator can write any text in the "you receive" box.',
+                                            ['you_get_name'],
+                                            [localizeWithFallback('inventory.wired_trading.requirements.receiving', 'You receive')]
+                                        )}
+                                        policy="text"
+                                        render={<div className="octane-wired-trade-bubble-note is-disclaimer" />}
                                     />
                                 )}
                             </div>

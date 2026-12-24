@@ -10,6 +10,7 @@ import {
     wiredUIShownTitle
 } from '../../../../api/wired/WiredUI';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
@@ -95,7 +96,7 @@ const EditableField: FC<EditableFieldProps> = (props) => {
                 if (event.key === 'F2') start();
             }}
         >
-            {multiline && value ? <span dangerouslySetInnerHTML={{ __html: RoomChatFormatter(value, true) }} /> : shown}
+            {multiline && value ? <HtmlContent html={RoomChatFormatter(value, true)} policy="formatted" /> : shown}
         </BaseButton>
     );
 };

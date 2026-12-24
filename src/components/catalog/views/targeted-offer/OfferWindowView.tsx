@@ -7,11 +7,10 @@ import {
     getTargetedOfferPurchaseBlock,
     LocalizeText,
     localizeWithFallback,
-    OpenUrl,
-    SanitizeHotelHtml
+    OpenUrl
 } from '../../../../api';
 import { getTargetedOfferImage, getTargetedOfferText } from '../../../../api/catalog/TargetedOfferText';
-import { Button, Column, Flex, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { Button, Column, Flex, HtmlContent, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { usePurse } from '../../../../hooks';
@@ -72,7 +71,7 @@ export const OfferWindowView = (props: OfferWindowViewProps) => {
                 buyDisabled={purchaseBlock !== null}
                 creditsButton={getCredits ? { label: localizeWithFallback('targeted.offer.button.credits', 'Get credits'), onClick: getCredits } : null}
                 buyLabel={LocalizeText('targeted.offer.button.buy')}
-                descriptionHtml={{ __html: SanitizeHotelHtml(getTargetedOfferText(offer, offer.description)) }}
+                descriptionHtml={getTargetedOfferText(offer, offer.description)}
                 imageUrl={getTargetedOfferImage(offer)}
                 price={[
                     ...(offer.priceInCredits > 0 ? [{ amount: offer.priceInCredits * amount, type: -1 }] : []),
@@ -106,7 +105,7 @@ export const OfferWindowView = (props: OfferWindowViewProps) => {
                         <Flex column className="w-75 text-black" gap={1}>
                             <Column fullHeight className="bg-warning p-2">
                                 <h4>{title}</h4>
-                                <div dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(getTargetedOfferText(offer, offer.description)) }} />
+                                <HtmlContent html={getTargetedOfferText(offer, offer.description)} policy="hotel" render={<div />} />
                             </Column>
                             <Flex alignItems="center" alignSelf="center" gap={2} justifyContent="center">
                                 {offer.purchaseLimit > 1 && (

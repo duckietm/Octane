@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { FaVolumeUp } from 'react-icons/fa';
-import { localizeWithFallback, type NotificationBubbleItem, SanitizeHtml } from '../../../../api';
-import { Flex, LayoutNotificationBubbleView, Text } from '../../../../common';
+import { localizeWithFallback, type NotificationBubbleItem } from '../../../../api';
+import { Flex, HtmlContent, LayoutNotificationBubbleView, Text } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface NotificationSoundboardBubbleViewProps {
@@ -27,7 +27,7 @@ export const NotificationSoundboardBubbleView: FC<NotificationSoundboardBubbleVi
                     <span className="text-[.6rem] uppercase tracking-wide text-white/70">
                         {localizeWithFallback('notifications.title.soundboard', 'Soundboard')}
                     </span>
-                    <Text wrap dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} variant="white" />
+                    <HtmlContent html={htmlText} policy="text" render={<Text wrap variant="white" />} />
                 </div>
             </LayoutNotificationBubbleView>
         </NativeTextTree>

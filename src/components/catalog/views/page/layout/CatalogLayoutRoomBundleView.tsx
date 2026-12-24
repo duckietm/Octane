@@ -1,6 +1,5 @@
 import type { FC } from 'react';
-import { SanitizeHotelHtml } from '../../../../../api';
-import { Column, Flex, Grid, Text } from '../../../../../common';
+import { Column, Flex, Grid, HtmlContent, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { CatalogAddOnBadgeWidgetView } from '../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogAddOnChatStyleWidgetView } from '../widgets/CatalogAddOnChatStyleWidgetView';
@@ -26,15 +25,15 @@ export const CatalogLayoutRoomBundleView: FC<CatalogLayoutProps> = (props) => {
                 <Column gap={1} overflow="hidden" size={5}>
                     {!!page.localization.getText(2) && (
                         <>
-                            <Text
-                                aria-hidden
-                                className="octane-catalog-bundle-header-spacer"
-                                dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(2)) }}
+                            <HtmlContent
+                                html={page.localization.getText(2)}
+                                policy="hotel"
+                                render={<Text aria-hidden className="octane-catalog-bundle-header-spacer" />}
                             />
-                            <Text
-                                aria-hidden
-                                className="octane-catalog-bundle-header-spacer"
-                                dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(2)) }}
+                            <HtmlContent
+                                html={page.localization.getText(2)}
+                                policy="hotel"
+                                render={<Text aria-hidden className="octane-catalog-bundle-header-spacer" />}
                             />
                         </>
                     )}
@@ -53,13 +52,13 @@ export const CatalogLayoutRoomBundleView: FC<CatalogLayoutProps> = (props) => {
                 </Column>
                 <Column gap={1} overflow="hidden" size={7}>
                     {!!page.localization.getText(2) && (
-                        <Text
-                            aria-hidden
-                            className="octane-catalog-bundle-header-spacer"
-                            dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(2)) }}
+                        <HtmlContent
+                            html={page.localization.getText(2)}
+                            policy="hotel"
+                            render={<Text aria-hidden className="octane-catalog-bundle-header-spacer" />}
                         />
                     )}
-                    {!!page.localization.getText(2) && <Text dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(2)) }} />}
+                    {!!page.localization.getText(2) && <HtmlContent html={page.localization.getText(2)} policy="hotel" render={<Text />} />}
                     <Column className="octane-catalog-bundle-frame has-classic-scrollbar" overflow="hidden">
                         <CatalogBundleGridWidgetView fullWidth className="octane-catalog-layout-bundle-grid" columnCount={4} />
                     </Column>

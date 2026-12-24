@@ -1,8 +1,16 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaBars, FaCog } from 'react-icons/fa';
-import { CatalogType, GetConfigurationValue, isBuildersClubEnabled, LocalizeShortNumber, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../api';
-import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
+import { CatalogType, GetConfigurationValue, isBuildersClubEnabled, LocalizeShortNumber, LocalizeText, localizeWithFallback } from '../../api';
+import {
+    HtmlContent,
+    LayoutCurrencyIcon,
+    OctaneCardContentView,
+    OctaneCardHeaderView,
+    OctaneCardTabsItemView,
+    OctaneCardTabsView,
+    OctaneCardView
+} from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
 import { CssNativeText } from '../../common/native-text/CssNativeText';
@@ -333,21 +341,20 @@ const CatalogViewInner: FC = () => {
                                             textStyle="u_headline_big"
                                         />
                                     </div>
-                                    <div
-                                        className="octane-catalog-standard-header-description"
-                                        dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(
-                                                searchResult
-                                                    ? LocalizeText(
-                                                          'catalog.search.results',
-                                                          ['count', 'needle'],
-                                                          [String(searchResult.offers.length), searchResult.searchValue]
-                                                      )
-                                                    : headerTextKey
-                                                      ? LocalizeText(headerTextKey)
-                                                      : getCatalogHeaderDescription(currentPage?.layoutCode, currentPage?.localization)
-                                            )
-                                        }}
+                                    <HtmlContent
+                                        html={
+                                            searchResult
+                                                ? LocalizeText(
+                                                      'catalog.search.results',
+                                                      ['count', 'needle'],
+                                                      [String(searchResult.offers.length), searchResult.searchValue]
+                                                  )
+                                                : headerTextKey
+                                                  ? LocalizeText(headerTextKey)
+                                                  : getCatalogHeaderDescription(currentPage?.layoutCode, currentPage?.localization)
+                                        }
+                                        policy="text"
+                                        render={<div className="octane-catalog-standard-header-description" />}
                                     />
                                 </>
                             )}
