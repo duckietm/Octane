@@ -1,5 +1,5 @@
 /* @vitest-environment jsdom */
-import { ToolbarIconEnum } from '@octane/renderer';
+import { type OctaneToolbarAnimateIconEvent, ToolbarIconEnum } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mockEventDispatcher } from '../../../octane-renderer.mock';
 import { flyPurchaseToToolbar } from './flyPurchaseToToolbar';
@@ -27,7 +27,7 @@ describe('the picture of a bought product on its way to the toolbar', () => {
 
         flyPurchaseToToolbar(preview(html), false);
 
-        const event = dispatch.mock.calls[0][0] as any;
+        const event = dispatch.mock.calls[0][0] as OctaneToolbarAnimateIconEvent;
 
         expect(event.image.src).toBe('https://test.local/chair.png');
         expect(event.iconName).toBe(ToolbarIconEnum.INVENTORY);
@@ -38,7 +38,7 @@ describe('the picture of a bought product on its way to the toolbar', () => {
 
         flyPurchaseToToolbar(preview('<img src="https://test.local/fx.png">'), true);
 
-        expect((dispatch.mock.calls[0][0] as any).iconName).toBe(ToolbarIconEnum.ME_MENU);
+        expect((dispatch.mock.calls[0][0] as OctaneToolbarAnimateIconEvent).iconName).toBe(ToolbarIconEnum.ME_MENU);
     });
 
     it('does nothing without a picture', () => {

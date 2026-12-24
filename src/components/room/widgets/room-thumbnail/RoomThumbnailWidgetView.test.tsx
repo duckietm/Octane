@@ -1,3 +1,4 @@
+import type { ThumbnailStatusMessageParser } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
@@ -6,10 +7,12 @@ import { useNavigatorUiStore } from '../../../../hooks/navigator/navigatorUiStor
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { RoomThumbnailWidgetView } from './RoomThumbnailWidgetView';
 
+type ThumbnailStatus = { getParser: () => Pick<ThumbnailStatusMessageParser, 'isRenderLimitHit' | 'ok'> };
+
 const mocks = vi.hoisted(() => ({
     captureCameraRenderMessage: vi.fn((): unknown => ({ id: 'thumbnail-scene' })),
     renderMode: 'upload' as 'upload' | 'server',
-    messageHandler: null as null | ((event: any) => void),
+    messageHandler: null as null | ((event: ThumbnailStatus) => void),
     refreshRoomThumbnail: vi.fn(),
     saveTextureAsScreenshot: vi.fn(() => Promise.resolve()),
     sendMessageComposer: vi.fn(),
@@ -35,7 +38,15 @@ vi.mock('../../../../api', () => ({
 }));
 
 vi.mock('../../../../common', () => ({
-    LayoutMiniCameraView: ({ isSaving, onClose, textureReceiver }: any) => (
+    LayoutMiniCameraView: ({
+        isSaving,
+        onClose,
+        textureReceiver
+    }: {
+        isSaving?: boolean;
+        onClose: () => void;
+        textureReceiver: (texture: unknown, frame: unknown) => void;
+    }) => (
         <div role="dialog" aria-label="room-thumbnail-camera">
             <button
                 type="button"
@@ -52,7 +63,7 @@ vi.mock('../../../../common', () => ({
 }));
 
 vi.mock('../../../../hooks', () => ({
-    useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
+    useMessageEvent: (_eventType: unknown, handler: (event: ThumbnailStatus) => void) => {
         mocks.messageHandler = handler;
     },
     useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }),

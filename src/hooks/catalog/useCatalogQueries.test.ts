@@ -1,7 +1,8 @@
 /* @vitest-environment jsdom */
+import type { FrontPageItem, IFurnitureData, IProductData, NodeData } from '@octane/renderer';
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
-import { CatalogPage, CatalogType, Offer, PageLocalization } from '../../api';
+import { CatalogPage, CatalogType, type ICatalogNode, Offer, PageLocalization } from '../../api';
 import {
     bindCatalogQueryClient,
     buildPurchasableOffer,
@@ -18,8 +19,8 @@ import {
     selectCatalogPage
 } from './useCatalogQueries';
 
-const productData = { id: 1, name: 'chair' } as any;
-const furnitureData = { className: 'chair', id: 10 } as any;
+const productData = { id: 1, name: 'chair' } as unknown as IProductData;
+const furnitureData = { className: 'chair', id: 10 } as unknown as IFurnitureData;
 const lookups = {
     getProductData: () => productData,
     getFurnitureData: () => furnitureData
@@ -52,16 +53,17 @@ const parserOffer = (offerId: number, products = [parserProduct()], overrides: P
     ...overrides
 });
 
-const parserNode = (pageId: number, children: any[] = [], offerIds: number[] = []) => ({
-    visible: true,
-    icon: 0,
-    pageId,
-    parentId: -1,
-    pageName: `page_${pageId}`,
-    localization: `Page ${pageId}`,
-    children,
-    offerIds
-});
+const parserNode = (pageId: number, children: NodeData[] = [], offerIds: number[] = []) =>
+    ({
+        visible: true,
+        icon: 0,
+        pageId,
+        parentId: -1,
+        pageName: `page_${pageId}`,
+        localization: `Page ${pageId}`,
+        children,
+        offerIds
+    }) as unknown as NodeData;
 
 describe('catalog query keys', () => {
     it('scope the index and the pages under the same root', () => {
@@ -99,7 +101,7 @@ describe('isOfferAllowedInCatalogType', () => {
 describe('selectCatalogIndex', () => {
     it('returns the built tree and the offer index', () => {
         const root = parserNode(-1, [parserNode(1, [], [100, 101]), parserNode(2, [], [101])]);
-        const index = selectCatalogIndex({ root } as any);
+        const index = selectCatalogIndex({ root });
 
         expect(index.rootNode.children).toHaveLength(2);
         expect(index.offersToNodes.get(101)).toHaveLength(2);
@@ -120,7 +122,7 @@ describe('selectCatalogPage', () => {
     });
 
     it('builds the page, skipping parser offers without products', () => {
-        const data = selectCatalogPage(parserPage() as any, CatalogType.NORMAL, lookups);
+        const data = selectCatalogPage(parserPage(), CatalogType.NORMAL, lookups);
 
         expect(data.page).toBeInstanceOf(CatalogPage);
         expect(data.page.pageId).toBe(3);
@@ -133,21 +135,21 @@ describe('selectCatalogPage', () => {
 
     it('applies the builder pricing-model filter', () => {
         const bundle = parserOffer(9, [parserProduct(), parserProduct({ furniClassId: 11 })]);
-        const data = selectCatalogPage(parserPage({ offers: [bundle, parserOffer(1)] }) as any, CatalogType.BUILDER, lookups);
+        const data = selectCatalogPage(parserPage({ offers: [bundle, parserOffer(1)] }), CatalogType.BUILDER, lookups);
 
         expect(data.page.offers.map((offer) => offer.offerId)).toEqual([1]);
     });
 
     it('keeps the product-less offer of a room event page, which sells no furni', () => {
-        const data = selectCatalogPage(parserPage({ layoutCode: 'roomads', offers: [parserOffer(8, [])] }) as any, CatalogType.NORMAL, lookups);
+        const data = selectCatalogPage(parserPage({ layoutCode: 'roomads', offers: [parserOffer(8, [])] }), CatalogType.NORMAL, lookups);
 
         expect(data.page.offers.map((offer) => offer.offerId)).toEqual([8]);
         expect(data.page.offers[0].product).toBeNull();
     });
 
     it('passes the front page items through', () => {
-        const items = [{ type: 1 }] as any;
-        const data = selectCatalogPage(parserPage({ frontPageItems: items }) as any, CatalogType.NORMAL, lookups);
+        const items = [{ type: 1 }] as unknown as FrontPageItem[];
+        const data = selectCatalogPage(parserPage({ frontPageItems: items }), CatalogType.NORMAL, lookups);
 
         expect(data.frontPageItems).toBe(items);
     });
@@ -158,7 +160,7 @@ describe('cache helpers', () => {
         const client = new QueryClient();
         bindCatalogQueryClient(client);
 
-        const index = { rootNode: {} as any, offersToNodes: new Map() };
+        const index = { rootNode: {} as ICatalogNode, offersToNodes: new Map() };
         client.setQueryData(catalogIndexKey(CatalogType.NORMAL), index);
         client.setQueryData(catalogPageKey(CatalogType.NORMAL, 3), { page: null, frontPageItems: [], offerId: -1 });
 

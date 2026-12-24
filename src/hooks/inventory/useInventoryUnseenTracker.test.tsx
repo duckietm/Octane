@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-const { handlers, sent } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>(), sent: [] as unknown[] }));
+const { handlers, sent } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), sent: [] as unknown[] }));
 
 vi.mock('@octane/renderer', () => ({
     UnseenItemsEvent: class {},
@@ -23,7 +23,7 @@ vi.mock('../../api', async () => {
 
     return { ...categories, SendMessageComposer: (composer: unknown) => sent.push(composer) };
 });
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
 
 import { UnseenItemsEvent } from '@octane/renderer';
 import { UnseenItemCategory } from '../../api/inventory/UnseenItemCategory';

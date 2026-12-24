@@ -1,8 +1,11 @@
 import { cleanup, render } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CatalogBundleGridWidgetView } from './CatalogBundleGridWidgetView';
 
-const state = vi.hoisted(() => ({ currentOffer: null as any }));
+type BundleProduct = { name: string; productType: string; productCount: number };
+
+const state = vi.hoisted(() => ({ currentOffer: null as { product: BundleProduct; products: BundleProduct[] } | null }));
 
 vi.mock('../../../../../hooks', () => ({
     useCatalogData: () => ({ currentOffer: state.currentOffer })
@@ -10,12 +13,12 @@ vi.mock('../../../../../hooks', () => ({
 
 vi.mock('../../../../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../../api')>()),
-    GetProductIconUrl: (product: any) => `icon/${product.name}.png`
+    GetProductIconUrl: (product: BundleProduct) => `icon/${product.name}.png`
 }));
 
 vi.mock('../../../../../common', () => ({
-    AutoGrid: ({ children }: any) => <div data-testid="grid">{children}</div>,
-    LayoutGridItem: ({ children }: any) => <div data-testid="item">{children}</div>
+    AutoGrid: ({ children }: { children?: ReactNode }) => <div data-testid="grid">{children}</div>,
+    LayoutGridItem: ({ children }: { children?: ReactNode }) => <div data-testid="item">{children}</div>
 }));
 
 const product = (name: string, productType: string) => ({ name, productType, productCount: 1 });

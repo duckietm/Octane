@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
 
-const state = vi.hoisted(() => ({ quests: null as any, daily: null as any }));
+const state = vi.hoisted(() => ({ quests: null as Record<string, unknown> | null, daily: null as Record<string, unknown> | null }));
 
 vi.mock('../../api', async () => {
     const actual = await vi.importActual<typeof import('../../api')>('../../api');
@@ -86,7 +86,7 @@ const task = (o: Record<string, unknown>) => ({
 const link = (prefix: string, url: string) => {
     const tracker = [...vi.mocked(AddLinkEventTracker).mock.calls]
         .reverse()
-        .map((call) => call[0] as any)
+        .map((call) => call[0])
         .find((entry) => entry.eventUrlPrefix === prefix);
 
     act(() => tracker.linkReceived(url));
@@ -95,7 +95,7 @@ const link = (prefix: string, url: string) => {
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
 
 beforeEach(() => {
-    vi.mocked(GetSessionDataManager).mockReturnValue({ clubLevel: 0 } as any);
+    vi.mocked(GetSessionDataManager).mockReturnValue({ clubLevel: 0 } as unknown as ReturnType<typeof GetSessionDataManager>);
     vi.mocked(CreateLinkEvent).mockClear();
     state.quests = { quests: QUESTS, openRequests: 0, trackedQuest: QUESTS[0], requestQuests: vi.fn(), acceptQuest: vi.fn(), rejectQuest: vi.fn() };
     state.daily = {

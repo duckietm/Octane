@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { AvatarInfoUser } from '../../../../../api';
 import { AvatarInfoWidgetOwnAvatarView } from './AvatarInfoWidgetOwnAvatarView';
 
 const mocks = vi.hoisted(() => ({
@@ -113,7 +114,7 @@ const avatarInfo = {
     roomIndex: 7,
     userType: 1,
     webID: 42
-} as any;
+} as unknown as AvatarInfoUser;
 
 const renderMenu = (onClose = vi.fn(), isDancing = false) =>
     render(<AvatarInfoWidgetOwnAvatarView avatarInfo={avatarInfo} isDancing={isDancing} setIsDecorating={vi.fn()} onClose={onClose} />);

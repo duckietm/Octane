@@ -1,3 +1,4 @@
+import type { RoomDataParser } from '@octane/renderer';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useNavigatorRoomInfoPopupStore } from '../../../../hooks';
@@ -52,11 +53,11 @@ const room = {
     tags: [],
     ranking: 0,
     roomAdExpiresInMin: 0
-} as any;
+} as unknown as RoomDataParser;
 
-const renderPopup = (roomData = room) => {
+const renderPopup = (roomData: Partial<RoomDataParser> = room) => {
     useNavigatorRoomInfoPopupStore.setState({
-        room: roomData,
+        room: roomData as RoomDataParser,
         visible: true,
         x: 10,
         y: 20,
@@ -96,7 +97,7 @@ describe('AIR navigator room popover', () => {
 
         expect(screen.getByText('trading.mode.controller')).toBeInTheDocument();
 
-        useNavigatorRoomInfoPopupStore.setState({ room: { ...room, tradeMode: 2 } });
+        useNavigatorRoomInfoPopupStore.setState({ room: { ...room, tradeMode: 2 } as RoomDataParser });
         rerender(<NavigatorRoomInfoPopupView />);
 
         expect(screen.getByText('trading.mode.free')).toBeInTheDocument();

@@ -1,5 +1,6 @@
 /* @vitest-environment jsdom */
 
+import type { IMessageEvent, MessageEvent } from '@octane/renderer';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SendMessageComposer } from '../../../../api';
@@ -10,7 +11,7 @@ import { useCatalogStudio } from './useCatalogStudio';
 vi.mock('../../../../api', () => ({ SendMessageComposer: vi.fn() }));
 vi.mock('../../../../hooks', () => ({ useConnectionState: vi.fn(), useMessageEvent: vi.fn() }));
 
-const handlers = new Map<string, (event: any) => void>();
+const handlers = new Map<string, (event: IMessageEvent) => void>();
 const pageSnapshot = (caption: string) => ({
     catalogType: 'NORMAL' as const,
     pageId: 42,
@@ -84,7 +85,8 @@ const Probe = () => {
     );
 };
 
-const emit = (eventName: string, parser: Record<string, unknown>) => act(() => handlers.get(eventName)?.({ getParser: () => parser }));
+const emit = (eventName: string, parser: Record<string, unknown>) =>
+    act(() => handlers.get(eventName)?.({ getParser: () => parser } as unknown as IMessageEvent));
 
 describe('CatalogStudioProvider', () => {
     beforeEach(() => {
@@ -98,7 +100,7 @@ describe('CatalogStudioProvider', () => {
             closeCode: null,
             closeReason: ''
         });
-        vi.mocked(useMessageEvent).mockImplementation((eventType: any, handler: any) => {
+        vi.mocked(useMessageEvent).mockImplementation((eventType: typeof MessageEvent, handler: (event: IMessageEvent) => void) => {
             handlers.set(eventType.name, handler);
         });
     });
@@ -269,7 +271,7 @@ describe('CatalogStudioProvider', () => {
         });
 
         act(() => screen.getByText('apply').click());
-        const apply = vi.mocked(SendMessageComposer).mock.calls.at(-1)[0] as any;
+        const apply = vi.mocked(SendMessageComposer).mock.calls.at(-1)[0];
         expect(apply.constructor.name).toBe('CatalogStudioDocumentApplyComposer');
         expect(apply.getMessageArray().slice(1)).toEqual([
             12,
