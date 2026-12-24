@@ -130,6 +130,7 @@ export const HandheldWiredChoices = <T extends string>({
 
 /** A labelled field row (a select, a number) of a phone form. */
 export const HandheldWiredField: FC<{ label: ReactNode; children: ReactNode; className?: string }> = ({ label, children, className = '' }) => (
+    // biome-ignore lint/a11y/noLabelWithoutControl: the field is the child the caller passes in
     <label className={`octane-handheld-wired__field ${className}`.trim()}>
         <span className="octane-handheld-wired__field-label">{label}</span>
         {children}

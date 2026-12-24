@@ -77,6 +77,7 @@ export const HandheldContractSection: FC<{ title: string; disabled?: boolean; he
 
 /** A radio (or check box) with its text as one 44 px row. */
 export const HandheldContractChoice: FC<{ children: ReactNode; label: string }> = ({ children, label }) => (
+    // biome-ignore lint/a11y/noLabelWithoutControl: the radio or check box is the child the caller passes in
     <label className="octane-handheld-staff-contract__choice">
         {children}
         <span>{label}</span>

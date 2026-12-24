@@ -1,4 +1,4 @@
-import { type ElementType, type FC, type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ElementType, type FC, type FormEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FaBolt, FaChartLine, FaCircle, FaCrown, FaExclamationTriangle, FaHome, FaPaperPlane, FaServer, FaSync, FaTicketAlt } from 'react-icons/fa';
 import {
     formatCompactNumber,
@@ -69,6 +69,7 @@ const StatCard: FC<StatCardProps> = ({ icon, label, value, subtle, tone = 'sky',
 };
 
 export const HousekeepingDashboardTab: FC = () => {
+    const alertFieldId = useId();
     const { dashboard, isDashboardLoading, refreshDashboard, actionLog, recentLookups, lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore(
         'dashboard',
         'isDashboardLoading',
@@ -245,12 +246,13 @@ export const HousekeepingDashboardTab: FC = () => {
                         <HousekeepingStatsView />
 
                         <form onSubmit={onSubmitAlert} className="flex flex-col gap-1.5 rounded-lg border border-amber-200 bg-amber-50/40 p-2.5">
-                            <label className="text-[10px] uppercase tracking-wider font-semibold opacity-60 flex items-center gap-1">
+                            <label className="text-[10px] uppercase tracking-wider font-semibold opacity-60 flex items-center gap-1" htmlFor={alertFieldId}>
                                 <FaBolt size={9} className="text-amber-500" />
                                 {LocalizeText('housekeeping.hotel.alert.label')}
                             </label>
                             <div className="flex items-center gap-1.5">
                                 <input
+                                    id={alertFieldId}
                                     type="text"
                                     value={alertMessage}
                                     onChange={(e) => setAlertMessage(e.target.value)}

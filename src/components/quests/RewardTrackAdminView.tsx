@@ -192,6 +192,7 @@ const DeleteButton: FC<{ armed: boolean; disabled?: boolean; onArm: () => void; 
 
 const Field: FC<{ label: string; error?: string; children: ReactNode; span?: number }> = ({ label, error = null, children, span = 1 }) => (
     <NativeTextTree>
+        {/* biome-ignore lint/a11y/noLabelWithoutControl: the field is the child the caller passes in */}
         <label className={`octane-reward-track-admin-field${error ? ' has-error' : ''}`} style={span > 1 ? { gridColumn: `span ${span}` } : undefined}>
             <span className="octane-reward-track-admin-label">{label}</span>
             {children}

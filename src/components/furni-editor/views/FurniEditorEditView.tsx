@@ -723,8 +723,11 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                     <>
                                         <div className="grid grid-cols-2 gap-2">
                                             <div>
-                                                <label className={labelClass}>Display Name (furnidata)</label>
+                                                <label className={labelClass} htmlFor={`${uid}-furniName`}>
+                                                    Display Name (furnidata)
+                                                </label>
                                                 <input
+                                                    id={`${uid}-furniName`}
                                                     className={inputClass()}
                                                     value={furniName}
                                                     onChange={(e) => setFurniName(e.target.value)}
@@ -733,8 +736,11 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                                 />
                                             </div>
                                             <div>
-                                                <label className={labelClass}>{localizeWithFallback('octane.furni_editor.description', 'Description')}</label>
+                                                <label className={labelClass} htmlFor={`${uid}-furniDescription`}>
+                                                    {localizeWithFallback('octane.furni_editor.description', 'Description')}
+                                                </label>
                                                 <input
+                                                    id={`${uid}-furniDescription`}
                                                     className={inputClass()}
                                                     value={furniDescription}
                                                     onChange={(e) => setFurniDescription(e.target.value)}
@@ -818,10 +824,12 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             <Section title={localizeWithFallback('octane.furni_editor.basic_info', 'Basic Info')}>
                                 <div className="grid grid-cols-2 gap-2">
                                     <div>
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of a value that is only shown, not of a field */}
                                         <label className={labelClass}>{localizeWithFallback('octane.furni_editor.classname', 'Classname')}</label>
                                         <CopyValue value={item.itemName} />
                                     </div>
                                     <div>
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of a value that is only shown, not of a field */}
                                         <label className={labelClass}>Public Name (DB fallback)</label>
                                         <CopyValue value={item.publicName} />
                                         {canSyncPublicName && (
@@ -836,10 +844,12 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         )}
                                     </div>
                                     <div>
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of a value that is only shown, not of a field */}
                                         <label className={labelClass}>{localizeWithFallback('octane.furni_editor.sprite_id', 'Sprite ID')}</label>
                                         <CopyValue value={item.spriteId} />
                                     </div>
                                     <div>
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of a value that is only shown, not of a field */}
                                         <label className={labelClass}>{localizeWithFallback('octane.furni_editor.type', 'Type')}</label>
                                         <CopyValue
                                             value={
@@ -1029,10 +1039,12 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             <Section title={localizeWithFallback('octane.furni_editor.furnidata_debug', 'Furnidata Debug')} defaultOpen={false}>
                                 <div className="grid grid-cols-2 gap-2 mb-2">
                                     <div>
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of a value that is only shown, not of a field */}
                                         <label className={labelClass}>{localizeWithFallback('octane.furni_editor.resolution', 'Resolution')}</label>
                                         <CopyValue value={furnidataMissReason} />
                                     </div>
                                     <div>
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of a value that is only shown, not of a field */}
                                         <label className={labelClass}>{localizeWithFallback('octane.furni_editor.source', 'Source')}</label>
                                         <CopyValue value={furnidataSourcePath || 'unresolved'} />
                                     </div>
@@ -1075,7 +1087,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {chipsFor('length')}
                                     </div>
                                     <div>
-                                        <label className={labelClass}>
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-stackHeight`}>
                                             {localizeWithFallback('octane.furni_editor.stack_height', 'Stack Height')}
                                             <Tip field="stackHeight" />
                                             {revert('stackHeight')}
@@ -1142,7 +1154,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             <Section title={localizeWithFallback('octane.furni_editor.interaction', 'Interaction')}>
                                 <div className="grid grid-cols-3 gap-2">
                                     <div className="col-span-2">
-                                        <label className={labelClass}>
+                                        <label className={labelClass} htmlFor={`${uid}-furni-editor-interactionType`}>
                                             {localizeWithFallback('octane.furni_editor.type', 'Type')}
                                             <Tip field="interactionType" />
                                             {revert('interactionType')}
