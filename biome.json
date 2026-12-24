@@ -68,6 +68,7 @@
             },
             "style": {
                 "noDescendingSpecificity": "off",
+                "noNonNullAssertion": "error",
                 "useArrayLiterals": "error",
                 "useAsConstAssertion": "error",
                 "useConst": "error",

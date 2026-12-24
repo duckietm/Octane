@@ -72,7 +72,7 @@ describe('canvasToThumbnailUrl', () => {
         const entry = await canvasToThumbnailUrl(canvas);
 
         expect(entry?.url.startsWith('data:image/png;base64,')).toBe(true);
-        expect(entry?.bytes).toBe(entry!.url.length * 2);
+        expect(entry?.bytes).toBe(entry.url.length * 2);
         expect(() => entry?.revoke()).not.toThrow();
     });
 
