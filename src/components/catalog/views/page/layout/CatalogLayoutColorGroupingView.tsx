@@ -59,9 +59,9 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                 <div className="octane-catalog-color-grid-shell shrink-0">
                     {(!colorsShowing || !currentColors) && (
                         <AutoGrid columnCount={7} columnMinHeight={70} columnMinWidth={45}>
-                            {offers.map((offer, index) => (
+                            {offers.map((offer) => (
                                 <CatalogGridOfferView
-                                    key={index}
+                                    key={offer.offerId}
                                     itemActive={
                                         currentOffer &&
                                         (currentFurni?.hasIndexedColor
@@ -78,6 +78,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                         <div className="octane-catalog-color-swatches flex flex-wrap gap-1 p-2 overflow-auto">
                             {currentColors.map((color, index) => (
                                 <LayoutGridItem
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the place of a swatch is the colour index of the furni.
                                     key={index}
                                     aria-label={ColorConverter.int2rgb(color)}
                                     aria-pressed={currentFurni.colorIndex === index}

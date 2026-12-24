@@ -104,6 +104,7 @@ export const HandheldSanctionStatusView: FC<HandheldSanctionStatusViewProps> = (
         >
             <div className="octane-handheld-help__lines">
                 {lines.map((line, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one status text, in reading order; two can read the same.
                     <p key={index} className="octane-handheld-help__line" data-look={line.look ?? 'plain'}>
                         {line.text}
                     </p>

@@ -865,6 +865,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                         <td className="octane-reward-track-admin-chips">
                                                             {task.levels.map((level, levelIndex) => (
                                                                 <span
+                                                                    // biome-ignore lint/suspicious/noArrayIndexKey: a level has no id, its position in the task is its level number
                                                                     key={levelIndex}
                                                                     className={`octane-reward-track-admin-chip${level.premium ? ' is-premium' : ''}`}
                                                                 >
@@ -969,6 +970,7 @@ export const RewardTrackAdminView: FC<{ onClose: () => void; onPreview?: (trackI
                                                 </thead>
                                                 <tbody>
                                                     {taskForm.levels.map((level, index) => (
+                                                        // biome-ignore lint/suspicious/noArrayIndexKey: a level has no id, its row number is its level and every field of the row is controlled by the form
                                                         <tr key={index} data-testid="rt-admin-level-row">
                                                             <td className="octane-reward-track-admin-muted">{index + 1}</td>
                                                             <td>

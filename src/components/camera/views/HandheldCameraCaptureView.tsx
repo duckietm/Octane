@@ -108,6 +108,7 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
 
                             return (
                                 <ToggleButton
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the roll is a fixed strip of slots, empty ones included.
                                     key={index}
                                     aria-label={
                                         picture

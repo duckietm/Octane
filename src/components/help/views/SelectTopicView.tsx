@@ -61,13 +61,14 @@ export const SelectTopicView: FC = () => {
             <Column gap={1} overflow="auto">
                 {selectedCategory < 0 &&
                     cfhCategories.map((category, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a category carries only a name, and the report names it by its position.
                         <Button key={index} variant="danger" onClick={() => setSelectedCategory(index)}>
                             {LocalizeText(`help.cfh.reason.${category.name}`)}
                         </Button>
                     ))}
                 {selectedCategory >= 0 &&
                     cfhCategories[selectedCategory].topics.map((topic, index) => (
-                        <Button key={index} active={selectedTopic === index} variant="danger" onClick={() => setSelectedTopic(index)}>
+                        <Button key={topic.id} active={selectedTopic === index} variant="danger" onClick={() => setSelectedTopic(index)}>
                             {LocalizeText(`help.cfh.topic.${topic.id}`)}
                         </Button>
                     ))}

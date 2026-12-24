@@ -172,6 +172,7 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
                             className={`octane-catalog-grid-price ${prices.length > 1 ? 'is-multi-price' : 'is-single-price'}${prices.length ? '' : ' is-empty-price'}`}
                         >
                             {prices.map((price, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: a price is credits then points, in that order, and the points type is whatever the hotel sends.
                                 <span key={`${price.type}-${index}`} className="octane-catalog-grid-price-entry">
                                     {index > 0 && <span className="octane-catalog-grid-price-plus">+</span>}
                                     <span className="octane-catalog-grid-price-amount">{price.amount}</span>

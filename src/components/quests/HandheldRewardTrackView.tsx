@@ -642,6 +642,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
 
                                 return (
                                     <li
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: a level has no id, its position in the task is its level number
                                         key={index}
                                         className="octane-handheld-rt__level"
                                         data-active={index === selectedTask.activeLevelIndex}

@@ -83,6 +83,7 @@ vi.mock('../../layout', async (importOriginal) => {
     const Grid = ({ items, itemRender, columnCount }: { items: unknown[]; itemRender: (item: unknown, index: number) => unknown; columnCount: number }) => (
         <div data-columns={columnCount} data-testid="part-grid">
             {items.map((item, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: the stub grid takes items of any shape, so the cell position is the only identity it has
                 <span key={index}>{itemRender(item, index) as never}</span>
             ))}
         </div>

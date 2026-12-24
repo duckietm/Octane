@@ -183,9 +183,9 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                     >
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
-                                {shownUsersWithRights.map(([id, name], index) => {
+                                {shownUsersWithRights.map(([id, name]) => {
                                     return (
-                                        <Flex key={`${id}-${index}`} shrink alignItems="center" gap={1} overflow="hidden">
+                                        <Flex key={id} shrink alignItems="center" gap={1} overflow="hidden">
                                             <UserProfileIconView userId={id} />
                                             <Text
                                                 pointer
@@ -222,9 +222,9 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                         {notInRoomNote && <Text small>{notInRoomNote}</Text>}
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
-                                {shownFriends.map((friend, index) => {
+                                {shownFriends.map((friend) => {
                                     return (
-                                        <Flex key={`${friend.id}-${index}`} shrink alignItems="center" gap={1} overflow="hidden">
+                                        <Flex key={friend.id} shrink alignItems="center" gap={1} overflow="hidden">
                                             <UserProfileIconView userId={friend.id} />
                                             <Text
                                                 pointer

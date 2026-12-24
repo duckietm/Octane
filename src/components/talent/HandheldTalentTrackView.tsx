@@ -128,6 +128,7 @@ const Rewards: FC<{ trackName: string; level: ITalentLevel }> = ({ trackName, le
                 <div className="octane-handheld-talent__reward-list">
                     {level.products.map((product, index) =>
                         product.vipDays > 0 ? (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a reward has no id, and a level can list the same VIP days twice
                             <div key={`vip-${index}`} className="octane-handheld-talent__reward is-vip">
                                 <img alt="" draggable={false} src={vipReward} />
                                 <span>
@@ -140,6 +141,7 @@ const Rewards: FC<{ trackName: string; level: ITalentLevel }> = ({ trackName, le
                                 </span>
                             </div>
                         ) : (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a reward has no id, and a level can list the same product code twice
                             <div key={`product-${index}`} className="octane-handheld-talent__reward is-product">
                                 <TalentImageView productCode={product.productCode} src={getTalentProductImageUrl(library, product.productCode)} />
                             </div>

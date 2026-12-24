@@ -116,6 +116,7 @@ const HandheldContractRule: FC<HandheldContractRuleProps> = ({ title, rule, rend
         </div>
         <div className="octane-handheld-staff-contract__nodes">
             {rule.nodes.map((node, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: an element has no id and a rule can hold the same one twice; edit and remove address it by position
                 <div key={index} className="octane-handheld-staff-contract__node">
                     <BaseButton
                         aria-label={LocalizeText('wiredcontracts.edit_element.title')}
@@ -217,6 +218,7 @@ export const HandheldWiredContractEditorView: FC<HandheldWiredContractEditorView
                     >
                         {give.map((rule, index) => (
                             <HandheldContractRule
+                                // biome-ignore lint/suspicious/noArrayIndexKey: a rule has no id; its position is the rule number in its title
                                 key={index}
                                 renderNodeIcon={renderNodeIcon}
                                 rule={rule}

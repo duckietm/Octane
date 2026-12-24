@@ -110,6 +110,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
                         {groups.map((group, index) => {
                             return (
                                 <LayoutGridItem
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the server does not guarantee a group once per profile, and the list is only replaced as a whole.
                                     key={index}
                                     className="octane-extended-profile-groups__item p-1"
                                     itemActive={selectedGroupId === group.groupId}

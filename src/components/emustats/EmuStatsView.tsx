@@ -128,6 +128,7 @@ const MemoryChart: FC<{ history: EmuStatsMemoryPoint[] }> = ({ history }) => {
                 <div className="octane-emustats__chart-shell">
                     <div className="octane-emustats__chart-axis">
                         {chart.gridValues.map((value, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the four ticks of the memory axis, whose rounded values can repeat
                             <span key={`${value}-${index}`}>{value} MB</span>
                         ))}
                         <span>0 MB</span>

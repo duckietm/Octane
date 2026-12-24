@@ -269,6 +269,7 @@ const CatalogViewInner: FC = () => {
                                     if (!child.isVisible) return null;
                                     return (
                                         <OctaneCardTabsItemView
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: tabs without a page of their own all carry pageId -1, so only the place tells them apart.
                                             key={`${child.pageId}-${child.pageName}-${index}`}
                                             isActive={child.isActive || child === searchTab}
                                             title={child.localization}

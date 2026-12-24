@@ -92,7 +92,7 @@ export const FurnitureHighScoreView: FC = () => {
                                 <Column className="overflow-y-scroll" gap={1} overflow="auto">
                                     {stuffData.entries.map((entry, index) => {
                                         return (
-                                            // A row is a rank: the classic board lists every game, so a team and its score can repeat.
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: a row is a rank, and the classic board lists every game, so a team and its score can repeat
                                             <div key={index} className="flex items-center justify-between">
                                                 <Text center className="col-span-8 octane-furni-highscore__entry" variant="white">
                                                     {entry.users.join(', ')}

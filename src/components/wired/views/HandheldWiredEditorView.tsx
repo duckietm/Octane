@@ -184,6 +184,7 @@ export const HandheldWiredEditorView: FC<HandheldWiredEditorViewProps> = (props)
                                                     </Menu.CheckboxItem>
                                                 )
                                             ) : (
+                                                // biome-ignore lint/suspicious/noArrayIndexKey: a gap is a null entry of the menu list; its place between two groups is all it has
                                                 <div key={`gap-${index}`} className="octane-wired-phone__menu-gap" />
                                             )
                                         )}

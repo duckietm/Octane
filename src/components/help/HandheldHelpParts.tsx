@@ -29,6 +29,7 @@ export const HandheldHelpSteps: FC<{ progress: HelpReportProgress }> = ({ progre
         <span aria-hidden="true" className="octane-handheld-help__steps-track">
             {Array.from({ length: progress.count }, (_, index) => (
                 <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: a segment is the step at that position of the report.
                     key={index}
                     className="octane-handheld-help__steps-segment"
                     data-state={index + 1 < progress.step ? 'done' : index + 1 === progress.step ? 'current' : 'next'}

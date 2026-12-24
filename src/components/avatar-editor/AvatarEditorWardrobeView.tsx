@@ -98,6 +98,7 @@ export const AvatarEditorWardrobeView: FC = () => {
                             const enabled = isWardrobeSlotEnabled(index + 1);
 
                             return (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the wardrobe is a fixed row of numbered slots, empty ones included.
                                 <div key={index} className={`octane-handheld-looks__slot${enabled ? '' : ' is-locked'}`}>
                                     <div className="octane-handheld-looks__slot-figure">
                                         {figureContainer ? (
@@ -138,6 +139,7 @@ export const AvatarEditorWardrobeView: FC = () => {
                 </div>
                 <div className="octane-avatar-editor-wardrobe-slots">
                     {columns.map((column, columnIndex) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a column is a fixed run of numbered wardrobe slots, empty ones included.
                         <div className="octane-avatar-editor-wardrobe-column" key={`wardrobe-col-${columnIndex}`}>
                             {column.map((item, rowIndex) => {
                                 const index = columnIndex * SLOTS_PER_COL + rowIndex;
