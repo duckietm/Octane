@@ -9,7 +9,7 @@ import {
     type GroupListEntryData,
     type GroupSummaryData
 } from '@octane/renderer';
-import { GroupInvitationText, getGroupResultText, getInviteFriendsResultText, NotificationBubbleType } from '../../api';
+import { canInviteToGroup, GroupInvitationText, getGroupResultText, getInviteFriendsResultText, NotificationBubbleType } from '../../api';
 import { type GroupInvitation, useGroupInvitationsStore } from '../../state/groupInvitationsStore';
 import { useGroupsOverviewStore } from '../../state/groupsOverviewStore';
 import { useMessageEvent } from '../events';
@@ -151,9 +151,11 @@ export const useGroupInvitationEvents = () => {
         const parser = event.getParser();
         const store = useGroupInvitationsStore.getState();
 
+        store.setOwnerOnlyInvitations(parser.id, !!parser.ownerOnlyInvitations);
+
         if (!store.claimInviteFriendsAwait(parser.id)) return;
 
-        if (parser.isOwner || parser.isAdmin) {
+        if (canInviteToGroup(parser)) {
             store.openInviteFriends(parser.id, parser.title, parser.badge);
 
             return;

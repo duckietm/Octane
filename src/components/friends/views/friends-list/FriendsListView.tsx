@@ -18,7 +18,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { FriendsRemoveConfirmationView } from './FriendsListRemoveConfirmationView';
-import { FriendsRoomInviteView } from './FriendsListRoomInviteView';
+import { FriendsRoomInviteView, ROOM_INVITE_MAX_LENGTH } from './FriendsListRoomInviteView';
 import { FriendsSearchView } from './FriendsListSearchView';
 import { FriendsListGroupView } from './friends-list-group/FriendsListGroupView';
 import { FriendsListRequestView } from './friends-list-request/FriendsListRequestView';
@@ -29,6 +29,7 @@ import {
     markFriendRequestRows,
     mergeFriendRequestRows
 } from './friends-list-request/friendRequestRows';
+import { REMOVE_FRIENDS_INTERVAL_MS, removeFriendBatches } from './removeFriendBatches';
 
 /** AIR HabboFriendList: a room invite can be sent once a minute. */
 const ROOM_INVITE_INTERVAL_MS = 60000;
@@ -186,7 +187,7 @@ export const FriendsListView: FC = () => {
     }, []);
 
     const sendRoomInvite = (message: string) => {
-        if (!selectedFriendsIds.length || !message?.length || message.length > 255) return;
+        if (!selectedFriendsIds.length || !message?.length || message.length > ROOM_INVITE_MAX_LENGTH) return;
 
         // The server ignores an invite to more than 100 friends without a word: the first 100 are invited.
         SendMessageComposer(new SendRoomInviteComposer(message, selectedFriendsIds.slice(0, MAX_ROOM_INVITE_FRIENDS)));
@@ -248,14 +249,31 @@ export const FriendsListView: FC = () => {
     };
 
     const toggleRequestsPanel = () => {
-        setRequestRows(clearAnsweredFriendRequestRows);
+        setRequestRows((rows) => mergeFriendRequestRows(clearAnsweredFriendRequestRows(rows), requests));
         setActivePanel((value) => (value === 'requests' ? null : 'requests'));
+    };
+
+    /** AIR HabboFriendBarData.toggleFriendList: the icon opens the requests while some wait, else the friends. */
+    const openWaitingPanel = useCallback(() => {
+        if (requests.length) setRequestRows((rows) => mergeFriendRequestRows(clearAnsweredFriendRequestRows(rows), requests));
+
+        setActivePanel(requests.length ? 'requests' : 'friends');
+    }, [requests]);
+
+    /** Friends in a folded section are out of sight: they leave the selection, or an invite or a removal took them along. */
+    const deselectFriends = (friends: MessengerFriend[]) => {
+        const ids = new Set(friends.map((friend) => friend.id));
+
+        setSelectedFriendsIds((selected) => (selected.some((id) => ids.has(id)) ? selected.filter((id) => !ids.has(id)) : selected));
     };
 
     const removeSelectedFriends = () => {
         if (selectedFriendsIds.length === 0) return;
 
-        SendMessageComposer(new RemoveFriendComposer(...selectedFriendsIds));
+        removeFriendBatches(selectedFriendsIds).forEach((ids, index) => {
+            if (!index) SendMessageComposer(new RemoveFriendComposer(...ids));
+            else setTimeout(() => SendMessageComposer(new RemoveFriendComposer(...ids)), index * REMOVE_FRIENDS_INTERVAL_MS);
+        });
         setSelectedFriendsIds([]);
 
         setShowRemoveFriendsConfirmation(false);
@@ -276,8 +294,16 @@ export const FriendsListView: FC = () => {
                         setIsVisible(false);
                         return;
                     case 'toggle':
-                        setIsVisible((prevValue) => !prevValue);
+                        if (!isVisible) openWaitingPanel();
+                        setIsVisible(!isVisible);
                         return;
+                    case 'search': {
+                        const isOpen = isVisible && activePanel === 'search';
+
+                        setIsVisible(!isOpen);
+                        if (!isOpen) setActivePanel('search');
+                        return;
+                    }
                     case 'request':
                         if (parts.length < 4) return;
 
@@ -290,7 +316,7 @@ export const FriendsListView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, [requestFriend]);
+    }, [requestFriend, isVisible, activePanel, openWaitingPanel]);
 
     if (!isVisible) return null;
 
@@ -358,7 +384,15 @@ export const FriendsListView: FC = () => {
                             )}
                             {activePanel === 'friends' && (
                                 <>
-                                    <Collapsible.Root render={<section />} className="hfl-section" open={isOnlineExpanded} onOpenChange={setIsOnlineExpanded}>
+                                    <Collapsible.Root
+                                        render={<section />}
+                                        className="hfl-section"
+                                        open={isOnlineExpanded}
+                                        onOpenChange={(open) => {
+                                            setIsOnlineExpanded(open);
+                                            if (!open) deselectFriends(onlineFriends);
+                                        }}
+                                    >
                                         <Collapsible.Trigger className={`hfl-section-header${isOnlineExpanded ? '' : ' collapsed'}`}>
                                             <span>{`${LocalizeText('friendlist.friends')} (${filteredOnlineFriends.length})`}</span>
                                             {showSelectAll && (
@@ -384,7 +418,15 @@ export const FriendsListView: FC = () => {
                                             />
                                         </Collapsible.Panel>
                                     </Collapsible.Root>
-                                    <Collapsible.Root render={<section />} className="hfl-section" open={isOfflineExpanded} onOpenChange={setIsOfflineExpanded}>
+                                    <Collapsible.Root
+                                        render={<section />}
+                                        className="hfl-section"
+                                        open={isOfflineExpanded}
+                                        onOpenChange={(open) => {
+                                            setIsOfflineExpanded(open);
+                                            if (!open) deselectFriends(offlineFriends);
+                                        }}
+                                    >
                                         <Collapsible.Trigger
                                             className={`hfl-section-header${offlineHeaderRow % 2 === 1 ? ' hfl-row-odd' : ''}${isOfflineExpanded ? '' : ' collapsed'}`}
                                         >

@@ -1,4 +1,4 @@
-import type { IWiredLeaderboardDescriptor, IWiredLeaderboardRow } from '@octane/renderer';
+import type { IWiredLeaderboardChoice, IWiredLeaderboardDescriptor, IWiredLeaderboardRow } from '@octane/renderer';
 import { type ILeaderboardConfig, LEADERBOARD_CHUNK_SIZE, LEADERBOARD_MAX_CHOICES } from '../../api/wired/WiredLeaderboard';
 import { createOctaneStore } from '../../state/createOctaneStore';
 
@@ -29,6 +29,8 @@ export type WiredLeaderboardState = {
      */
     editDraft: ILeaderboardConfig | null;
     editOverlayId: number;
+    /** The stacked variables under the names the editor has for them now. */
+    editChoices: IWiredLeaderboardChoice[];
 };
 
 export type WiredLeaderboardActions = {
@@ -40,6 +42,7 @@ export type WiredLeaderboardActions = {
     keepChunks(overlayId: number, chunkIndices: number[]): void;
     beginEdit(overlayId: number, config: ILeaderboardConfig): void;
     updateDraft(changes: Partial<ILeaderboardConfig>): void;
+    setEditChoices(choices: IWiredLeaderboardChoice[]): void;
     endEdit(): void;
     clear(): void;
 };
@@ -83,6 +86,7 @@ export const useWiredLeaderboardStore = createOctaneStore<WiredLeaderboardState 
     snapshotSeq: 0,
     editDraft: null,
     editOverlayId: 0,
+    editChoices: [],
 
     applySnapshot: (descriptors) =>
         set((state) => {
@@ -179,7 +183,9 @@ export const useWiredLeaderboardStore = createOctaneStore<WiredLeaderboardState 
 
     updateDraft: (changes) => set((state) => (state.editDraft ? { editDraft: { ...state.editDraft, ...changes } } : state)),
 
-    endEdit: () => set({ editOverlayId: 0, editDraft: null }),
+    setEditChoices: (choices) => set({ editChoices: choices }),
 
-    clear: () => set({ ready: false, panels: {}, order: [], editDraft: null, editOverlayId: 0 })
+    endEdit: () => set({ editOverlayId: 0, editDraft: null, editChoices: [] }),
+
+    clear: () => set({ ready: false, panels: {}, order: [], editDraft: null, editOverlayId: 0, editChoices: [] })
 }));

@@ -3,7 +3,7 @@ import { type CSSProperties, type FC, useCallback, useLayoutEffect, useMemo, use
 import { CatalogType, type IPurchasableOffer, localizeWithFallback } from '../../../../../api';
 import { AutoGrid, type AutoGridProps, ClassicScrollAreaView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useCatalogActions, useCatalogData, useCatalogUiState, useInventoryFurni, useScrollWindow } from '../../../../../hooks';
+import { useCatalogActions, useCatalogData, useCatalogUiState, useScrollWindow } from '../../../../../hooks';
 import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
 import { replaceCatalogPageOffers } from '../../../../../hooks/catalog/useCatalog.helpers';
 import { useCatalogAdmin } from '../../../CatalogAdminContext';
@@ -11,8 +11,10 @@ import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import {
     catalogPageUsesAirBaseTemplate,
     getAirCatalogColumnCount,
+    getCatalogPageScrollKey,
     getVisibleAirGridEntries,
     isAirBaseCatalogOffer,
+    isCatalogSearchPage,
     layoutAirCatalogOffers
 } from '../common/catalogAirGrid.helpers';
 import { shouldVirtualizeCatalogOffers } from './catalogGridPerformance.helpers';
@@ -48,12 +50,13 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
     const isAirStandardDensity = className.split(/\s+/).includes('octane-catalog-grid-density-standard');
 
     const offers = currentPage?.offers ?? [];
+    const isSearchPage = isCatalogSearchPage(currentPage);
     const hasAirBaseOffer = offers.some((offer) => isAirBaseCatalogOffer(offer, currentType));
     const hasAirPricedOffer = offers.some((offer) => !isAirBaseCatalogOffer(offer, currentType));
-    const usesAirMixedGridTemplate = isAirStandardDensity && hasAirBaseOffer && hasAirPricedOffer;
+    const usesAirMixedGridTemplate = !isSearchPage && isAirStandardDensity && hasAirBaseOffer && hasAirPricedOffer;
     // The base box is the page's, not the offer's: a page that also sells something priced keeps
     // every tile on the priced box, so one offer missing its price cannot resize its own tile.
-    const pageUsesAirBaseTemplate = catalogPageUsesAirBaseTemplate(offers, currentType);
+    const pageUsesAirBaseTemplate = isSearchPage || catalogPageUsesAirBaseTemplate(offers, currentType);
     const usesAirBaseGridTemplate = isAirStandardDensity && pageUsesAirBaseTemplate;
     const effectiveColumnMinHeight = usesAirBaseGridTemplate ? 36 : columnMinHeight;
     const effectiveColumnMinWidth = usesAirBaseGridTemplate ? 36 : columnMinWidth;
@@ -68,9 +71,8 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
 
     // The grid goes back to the top when another page is opened, not whenever the same page arrives again: the page
     // is refetched in place (it goes stale after half a minute, and choosing an offer then refetches it), which gave
-    // a new page object and threw a long page back to its first row. A search result has no page id of its own, so
-    // there the result object itself is the key.
-    const pageScrollKey = currentPage && currentPage.pageId > -1 ? `${currentType}:${currentPage.pageId}` : currentPage;
+    // a new page object and threw a long page back to its first row.
+    const pageScrollKey = getCatalogPageScrollKey(currentPage, currentType);
 
     useLayoutEffect(() => {
         if (elementRef.current) {
@@ -92,7 +94,6 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
                 : [...visibleMixedEntries, ...mixedLayout.entries.filter((entry) => entry.index === dragIndex)],
         [visibleMixedEntries, mixedLayout, dragIndex]
     );
-    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
 
     // A deep link (the infostand's "buy", a `catalog/open/offerId/…` link) selected an offer of this page: bring it
     // into view. Declared after the page's scroll reset, so it wins over it; handled once per request.
@@ -152,7 +153,7 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
 
             if (availableWidth <= 0) return;
 
-            setAirColumnCount(getAirCatalogColumnCount(offers, availableWidth, currentType));
+            setAirColumnCount(getAirCatalogColumnCount(offers, availableWidth, currentType, pageUsesAirBaseTemplate));
         };
 
         recompute();
@@ -163,7 +164,7 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
         observer.observe(element);
 
         return () => observer.disconnect();
-    }, [columnCount, currentType, isAirStandardDensity, offers]);
+    }, [columnCount, currentType, isAirStandardDensity, offers, pageUsesAirBaseTemplate]);
 
     const handleDragStart = useCallback((index: number) => {
         setDragIndex(index);
@@ -220,7 +221,7 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
 
         return (
             <div
-                key={offer.offerId}
+                key={isSearchPage ? `result-${index}` : offer.offerId}
                 className={`${isDragging ? 'opacity-40' : ''} ${isDropTarget ? 'ring-2 ring-primary ring-offset-1 rounded' : ''}`}
                 data-air-offer-index={airPosition ? index : undefined}
                 data-offer-index={index}
@@ -243,7 +244,6 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
                     showTechnicalDetails={adminMode}
                     showPrices={showPrices}
                     pageUsesBaseTemplate={pageUsesAirBaseTemplate}
-                    inventoryVisible={inventoryVisible}
                 />
             </div>
         );

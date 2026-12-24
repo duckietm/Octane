@@ -642,6 +642,15 @@ textarea.octane-group-native__input {
     background-image: url("../../assets/images/groups/native/checkbox-checked.png");
 }
 
+.octane-group-native__check:disabled {
+    cursor: default;
+}
+
+.octane-group-native__box.is-disabled > .octane-group-native__check,
+.octane-group-native__box.is-disabled > .octane-group-native__text {
+    opacity: 0.45;
+}
+
 .octane-group-native__type-icon {
     position: absolute;
     display: block;

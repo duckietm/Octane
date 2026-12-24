@@ -7,9 +7,14 @@ import { NavigatorRoomSettingsBasicTabView } from './NavigatorRoomSettingsBasicT
 
 const sendMessageComposer = vi.fn();
 const setSoundboardRoomMode = vi.fn();
+const showConfirm = vi.fn();
+const simpleAlert = vi.fn();
+let homeRoomId = 0;
 let activeRoomId = 1;
+let safetyLocked = false;
 
 vi.mock('@octane/renderer', () => ({
+    GetSessionDataManager: () => ({ isSafetyLocked: safetyLocked }),
     RoomDeleteComposer: class {},
     RoomSettingsSaveErrorEvent: class {},
     RoomSettingsSaveErrorParser: class {},
@@ -30,7 +35,8 @@ vi.mock('../../../../api', () => ({
             'soundboard.room.mode.rights': 'Only people with rights'
         })[key] || key,
     SendMessageComposer: (composer: unknown) => sendMessageComposer(composer),
-    setYoutubeRoomEnabled: vi.fn()
+    setYoutubeRoomEnabled: vi.fn(),
+    withoutTagHash: (tag: string) => tag.replace(/^#/, '')
 }));
 
 vi.mock('../../../../common', () => ({
@@ -42,8 +48,8 @@ vi.mock('../../../../common', () => ({
 vi.mock('../../../../hooks', () => ({
     useActiveRoomSessionSnapshot: () => ({ roomId: activeRoomId }),
     useMessageEvent: vi.fn(),
-    useNavigatorData: () => ({ categories: [] }),
-    useNotificationActions: () => ({ showConfirm: vi.fn() }),
+    useNavigatorData: () => ({ categories: [], navigatorData: { enteredGuestRoom: null, homeRoomId } }),
+    useNotificationActions: () => ({ showConfirm: (...args: unknown[]) => showConfirm(...args), simpleAlert: (...args: unknown[]) => simpleAlert(...args) }),
     useSoundboard: () => ({ roomMode: 1, setRoomMode: setSoundboardRoomMode })
 }));
 
@@ -133,5 +139,60 @@ describe('NavigatorRoomSettingsBasicTabView tags', () => {
         } finally {
             activeRoomId = 1;
         }
+    });
+});
+
+describe('NavigatorRoomSettingsBasicTabView delete', () => {
+    afterEach(() => {
+        cleanup();
+        showConfirm.mockClear();
+        simpleAlert.mockClear();
+        homeRoomId = 0;
+    });
+
+    const clickDelete = (changes: Record<string, unknown> = {}) => {
+        render(<NavigatorRoomSettingsBasicTabView handleChange={vi.fn()} roomData={{ ...roomData, ...changes }} onClose={vi.fn()} />);
+        fireEvent.click(screen.getByText('navigator.roomsettings.delete'));
+    };
+
+    it('asks before an ordinary room is deleted', () => {
+        clickDelete();
+
+        expect(showConfirm).toHaveBeenCalledTimes(1);
+        expect(simpleAlert).not.toHaveBeenCalled();
+    });
+
+    it("refuses a group's room and the player's home room, and says why", () => {
+        clickDelete({ groupId: 12 });
+        cleanup();
+        homeRoomId = 1;
+        clickDelete();
+
+        expect(showConfirm).not.toHaveBeenCalled();
+        expect(simpleAlert.mock.calls.map((call) => call[0])).toEqual(['group.deletebase.body', 'navigator.delete.homeroom.body']);
+    });
+
+    it('tells an account with a safety lock why it cannot delete a room', () => {
+        safetyLocked = true;
+        showConfirm.mockClear();
+        simpleAlert.mockClear();
+        render(<NavigatorRoomSettingsBasicTabView handleChange={vi.fn()} roomData={roomData} onClose={vi.fn()} />);
+
+        fireEvent.click(screen.getByText('navigator.roomsettings.delete'));
+        safetyLocked = false;
+
+        expect(showConfirm).not.toHaveBeenCalled();
+        expect(simpleAlert.mock.calls[0][0]).toBe('notifications.text.safety_locked');
+    });
+
+    it('saves a tag without the hash typed in front of it', () => {
+        const handleChange = vi.fn();
+        render(<NavigatorRoomSettingsBasicTabView handleChange={handleChange} roomData={roomData} onClose={vi.fn()} />);
+        const tag = screen.getAllByRole('textbox').at(-2);
+
+        fireEvent.change(tag, { target: { value: '#party' } });
+        fireEvent.blur(tag);
+
+        expect(handleChange).toHaveBeenCalledWith('tags', ['party']);
     });
 });

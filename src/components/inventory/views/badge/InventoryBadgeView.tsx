@@ -14,15 +14,14 @@ import {
     LocalizeText,
     localizeWithFallback,
     refreshCustomBadgeTexts,
-    SendMessageComposer,
-    UnseenItemCategory
+    SendMessageComposer
 } from '../../../../api';
 import { getWornBadgeSlotCount } from '../../../../api/badges/badgeSlots';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../../common/ToggleButton';
-import { useInventoryBadges, useInventoryUnseenTracker, useNotificationActions } from '../../../../hooks';
+import { useInventoryBadges, useNotificationActions } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { OctaneButton } from '../../../../layout';
 import { type HandheldInventoryAction, HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
@@ -80,7 +79,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         isWearingBadge = null,
         canWearBadges = null,
         toggleBadge = null,
-        getBadgeId = null,
         setBadgeAtSlot = null,
         removeBadge = null,
         reorderBadges = null,
@@ -94,7 +92,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         'isWearingBadge',
         'canWearBadges',
         'toggleBadge',
-        'getBadgeId',
         'setBadgeAtSlot',
         'removeBadge',
         'reorderBadges',
@@ -102,7 +99,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         'activate',
         'deactivate'
     );
-    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
     const { showConfirm = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
     const [isDragOverInventory, setIsDragOverInventory] = useState(false);
@@ -210,11 +206,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         img.src = badgeUrl;
         event.dataTransfer.setDragImage(img, 20, 20);
     }, []);
-
-    useEffect(() => {
-        if (!selectedBadgeCode || !isUnseen(UnseenItemCategory.BADGE, getBadgeId(selectedBadgeCode))) return;
-        removeUnseen(UnseenItemCategory.BADGE, getBadgeId(selectedBadgeCode));
-    }, [selectedBadgeCode, isUnseen, removeUnseen, getBadgeId]);
 
     useEffect(() => {
         if (!isVisible) return;

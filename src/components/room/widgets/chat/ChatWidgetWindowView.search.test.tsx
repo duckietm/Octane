@@ -62,8 +62,10 @@ const entry = (id: number, name: string, message: string) => ({
     chatType: 0
 });
 
+const { notices } = vi.hoisted(() => ({ notices: [] as object[] }));
+
 vi.mock('../../../../hooks', () => ({
-    useChatHistory: () => ({ chatHistory: [entry(1, 'Frank', 'hello there'), entry(2, 'Anna', 'good night')], clearChatHistory: vi.fn() }),
+    useChatHistory: () => ({ chatHistory: [entry(1, 'Frank', 'hello there'), entry(2, 'Anna', 'good night'), ...notices], clearChatHistory: vi.fn() }),
     useChatWindow: () => [true, vi.fn()],
     useOnClickChat: () => ({ onClickChat: vi.fn() })
 }));
@@ -99,5 +101,15 @@ describe('ChatWidgetWindowView search', () => {
         expect(scrollToIndex).toHaveBeenCalledWith(1, { align: 'end' });
         expect(rows).toHaveLength(2);
         expect(rows[1].style.top).toBe('30px');
+    });
+
+    it('shows a wired notice as a notice, not as an italic grey whisper of somebody', () => {
+        notices.push({ ...entry(3, 'Wired', 'door opens'), style: 34, chatType: 1 }, { ...entry(4, 'Anna', 'psst'), chatType: 1 });
+        render(<ChatWidgetWindowView />);
+
+        expect(screen.getByText('door opens')).not.toHaveClass('italic');
+        expect(screen.queryByText('Wired:')).toBeNull();
+        expect(screen.getByText('psst')).toHaveClass('italic');
+        notices.length = 0;
     });
 });

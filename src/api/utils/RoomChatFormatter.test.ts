@@ -15,7 +15,7 @@ import { RoomChatFormatter } from './RoomChatFormatter';
  */
 const parse = (input: string): HTMLDivElement => {
     const div = document.createElement('div');
-    div.innerHTML = RoomChatFormatter(input);
+    div.innerHTML = RoomChatFormatter(input, true);
     return div;
 };
 
@@ -93,6 +93,14 @@ describe('RoomChatFormatter — legitimate markup is preserved', () => {
     it('converts newlines to <br />', () => {
         const div = parse('line1\nline2');
         expect(div.querySelectorAll('br').length).toBe(1);
+    });
+});
+
+describe('RoomChatFormatter — a player line', () => {
+    it('shows bracket tags as typed and keeps the player colours', () => {
+        expect(RoomChatFormatter('[b]hi[/b] [red]x[/red] [a]y')).toBe('[b]hi[/b] [red]x[/red] [a]y');
+        expect(RoomChatFormatter('@red@hi')).toContain('color: red');
+        expect(RoomChatFormatter('<font color="blue">hi</font>')).toContain('color:blue');
     });
 });
 

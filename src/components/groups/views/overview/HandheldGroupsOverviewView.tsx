@@ -3,7 +3,7 @@ import { GroupInvitationText, GroupsOverviewText, getGroupsOverviewRowLook } fro
 import { BaseButton } from '../../../../common/BaseButton';
 import { GROUPS_OVERVIEW_NAVIGATION, GroupsOverviewList } from '../../../../state/groupsOverviewStore';
 import { GroupIcon, HandheldGroupBadge, HandheldGroupSheet } from '../handheld/HandheldGroupParts';
-import type { GroupsOverviewModel } from './GroupsOverviewView';
+import { type GroupsOverviewModel, GroupsOverviewSort } from './GroupsOverviewView';
 
 /**
  * The groups overview on a phone: the six lists as pill tabs (the invitations one with the pending count), the list's
@@ -47,6 +47,7 @@ export const HandheldGroupsOverviewView: FC<GroupsOverviewModel> = (model) => {
                     }}
                 />
             </div>
+            <GroupsOverviewSort className="octane-handheld-groups__select" model={model} />
             <div aria-busy={isLoading} className="octane-handheld-groups__members" data-testid="groups-overview-list">
                 {statusText && (
                     <p className="octane-handheld-groups__empty" role="status">

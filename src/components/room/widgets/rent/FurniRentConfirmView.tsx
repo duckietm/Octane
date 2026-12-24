@@ -1,6 +1,7 @@
 import {
     AddLinkEventTracker,
     ExtendRentOrBuyoutFurniMessageComposer,
+    ExtendRentOrBuyoutStripItemMessageComposer,
     FurniRentOrBuyoutOfferMessageEvent,
     GetRentOrBuyoutOfferMessageComposer,
     GetRoomEngine,
@@ -19,7 +20,10 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useFurniWindowLifetime } from '../../../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 
 interface RentRequest {
+    /** The furni in the room, or -1 for one in the inventory. */
     objectId: number;
+    /** The furni in the inventory, or -1 for one in the room. */
+    stripId: number;
     isWall: boolean;
     buyout: boolean;
     typeName: string;
@@ -32,7 +36,10 @@ interface RentOffer extends RentRequest {
     pointsType: number;
 }
 
-/** Opened by `rent-furni/extend|buyout/<objectId>/<category>` from the furni infostand. */
+/**
+ * Opened by `rent-furni/extend|buyout/<objectId>/<category>` from the furni infostand and by
+ * `rent-furni/extend|buyout/<itemId>/<S|I>/<type>` from the inventory.
+ */
 export const FurniRentConfirmView: FC = () => {
     const [offer, setOffer] = useState<RentOffer>(null);
     const pendingRef = useRef<RentRequest>(null);
@@ -47,11 +54,33 @@ export const FurniRentConfirmView: FC = () => {
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
             linkReceived: (url: string) => {
-                const [, mode, objectIdText, categoryText] = url.split('/');
+                const [, mode, objectIdText, categoryText, typeText] = url.split('/');
                 const objectId = parseInt(objectIdText, 10);
                 const category = parseInt(categoryText, 10);
 
-                if ((mode !== 'extend' && mode !== 'buyout') || !(objectId > 0) || !roomSession) return;
+                if ((mode !== 'extend' && mode !== 'buyout') || !(objectId > 0)) return;
+
+                if (categoryText === 'S' || categoryText === 'I') {
+                    const isWallItem = categoryText === 'I';
+                    const type = parseInt(typeText, 10);
+                    const data = isWallItem ? GetSessionDataManager().getWallItemData(type) : GetSessionDataManager().getFloorItemData(type);
+
+                    if (!data) return;
+
+                    pendingRef.current = {
+                        objectId: -1,
+                        stripId: objectId,
+                        isWall: isWallItem,
+                        buyout: mode === 'buyout',
+                        typeName: data.className,
+                        name: data.name
+                    };
+                    SendMessageComposer(new GetRentOrBuyoutOfferMessageComposer(isWallItem, data.className, mode === 'buyout'));
+
+                    return;
+                }
+
+                if (!roomSession) return;
 
                 const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, objectId, category);
 
@@ -62,7 +91,14 @@ export const FurniRentConfirmView: FC = () => {
                     ? GetSessionDataManager().getWallItemDataByName(roomObject.type)
                     : GetSessionDataManager().getFloorItemDataByName(roomObject.type);
 
-                pendingRef.current = { objectId, isWall, buyout: mode === 'buyout', typeName: roomObject.type, name: furniData?.name ?? roomObject.type };
+                pendingRef.current = {
+                    objectId,
+                    stripId: -1,
+                    isWall,
+                    buyout: mode === 'buyout',
+                    typeName: roomObject.type,
+                    name: furniData?.name ?? roomObject.type
+                };
                 SendMessageComposer(new GetRentOrBuyoutOfferMessageComposer(isWall, roomObject.type, mode === 'buyout'));
             },
             eventUrlPrefix: 'rent-furni/'
@@ -103,7 +139,8 @@ export const FurniRentConfirmView: FC = () => {
             return;
         }
 
-        SendMessageComposer(new ExtendRentOrBuyoutFurniMessageComposer(offer.isWall, offer.objectId, offer.buyout));
+        if (offer.stripId > 0) SendMessageComposer(new ExtendRentOrBuyoutStripItemMessageComposer(offer.stripId, offer.buyout));
+        else SendMessageComposer(new ExtendRentOrBuyoutFurniMessageComposer(offer.isWall, offer.objectId, offer.buyout));
         setOffer(null);
     };
 

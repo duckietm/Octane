@@ -1,13 +1,14 @@
 import { DeletePetMessageComposer, type IRoomSession, PetType, type RoomPreviewer } from '@octane/renderer';
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { FaTrashAlt } from 'react-icons/fa';
-import { attemptPetPlacement, LocalizeText, localizeWithFallback, SendMessageComposer, UnseenItemCategory } from '../../../../api';
+import { attemptPetPlacement, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { LayoutRarityLevelView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { ClassicScrollAreaView } from '../../../../common/scroll-area/ClassicScrollAreaView';
-import { useInventoryPetExtras, useInventoryPets, useInventoryUnseenTracker, useNotificationActions, usePlayTestRestricted } from '../../../../hooks';
+import { useInventoryPetExtras, useInventoryPets, useNotificationActions, usePlayTestRestricted } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { useInventoryFilter } from '../../../../hooks/inventory/useInventoryFilter';
 import { useActiveRoomSessionSnapshot } from '../../../../hooks/session/useSessionSnapshots';
 import { OctaneButton } from '../../../../layout';
 import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
@@ -25,7 +26,6 @@ export const InventoryPetView: FC<{
     const { roomSession = null } = props;
     const [isVisible, setIsVisible] = useState(false);
     const { petItems = null, isLoaded = false, selectedPet = null, setSelectedPet, activate = null, deactivate = null } = useInventoryPets();
-    const { isUnseen = null, removeUnseen = null } = useInventoryUnseenTracker('isUnseen', 'removeUnseen');
     const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const playTestRestricted = usePlayTestRestricted();
     const isHandheld = useIsHandheld();
@@ -34,13 +34,15 @@ export const InventoryPetView: FC<{
     const [showLocations, setShowLocations] = useState(false);
     const currentRoomId = useActiveRoomSessionSnapshot()?.roomId ?? 0;
 
-    const [searchInput, setSearchInput] = useState('');
-    const [search, setSearch] = useState('');
-    const [typeFilter, setTypeFilter] = useState(-1);
+    const [search, setSearch] = useInventoryFilter('pets.search', '');
+    const [searchInput, setSearchInput] = useState(search);
+    const [typeFilterValue, setTypeFilterValue] = useInventoryFilter('pets.type', '-1');
+    const typeFilter = Number(typeFilterValue);
     const availableTypes = useMemo(() => [...new Set((petItems ?? []).map(({ petData }) => petData.typeId))].sort((a, b) => a - b), [petItems]);
     const activeType = availableTypes.includes(typeFilter) ? typeFilter : -1;
     // Like the official client, only monster plants can be filtered by rarity.
-    const [rarityFilter, setRarityFilter] = useState(-1);
+    const [rarityFilterValue, setRarityFilterValue] = useInventoryFilter('pets.rarity', '-1');
+    const rarityFilter = Number(rarityFilterValue);
     const rarityFilterEnabled = activeType === PetType.MONSTERPLANT;
     const availableRarities = useMemo(
         () =>
@@ -116,10 +118,10 @@ export const InventoryPetView: FC<{
         ? localizeWithFallback('inventory.pets.locations.back', 'Back to inventory')
         : localizeWithFallback('inventory.pets.locations.show', `Pets in rooms (${extras.locations.length})`, ['count'], [String(extras.locations.length)]);
 
-    useEffect(() => {
-        if (!selectedPet || !isUnseen(UnseenItemCategory.PET, selectedPet.petData.id)) return;
-        removeUnseen(UnseenItemCategory.PET, selectedPet.petData.id);
-    }, [selectedPet, isUnseen, removeUnseen]);
+    const canPlace = !!selectedPet && !!(roomSession?.isRoomOwner || roomSession?.allowPets) && !playTestRestricted;
+    /** AIR PetsView: in someone else's room, whether pets may come along. */
+    const placeInfo =
+        roomSession && !roomSession.isRoomOwner ? LocalizeText(roomSession.allowPets ? 'inventory.pets.allowed' : 'inventory.pets.forbidden') : '';
 
     useEffect(() => {
         if (!isVisible) return;
@@ -171,7 +173,7 @@ export const InventoryPetView: FC<{
                 aria-label={localizeWithFallback('octane.inventory.pet_type', 'Pet type')}
                 value={activeType}
                 onChange={(value) => {
-                    setTypeFilter(Number(value));
+                    setTypeFilterValue(value);
                     setSearch(searchInput.toLowerCase());
                 }}
             >
@@ -190,7 +192,7 @@ export const InventoryPetView: FC<{
                 aria-label={localizeWithFallback('octane.inventory.pet_rarity', 'Pet rarity')}
                 disabled={!rarityFilterEnabled}
                 value={activeRarity}
-                onChange={(value) => setRarityFilter(Number(value))}
+                onChange={(value) => setRarityFilterValue(value)}
             >
                 <option value={-1}>
                     {LocalizeText('inventory.pets.filter.rarity.all') === 'inventory.pets.filter.rarity.all'
@@ -237,7 +239,7 @@ export const InventoryPetView: FC<{
                                     : []),
                                 { key: 'delete', label: LocalizeText('generic.delete'), danger: true, onClick: attemptDeletePet }
                             ]}
-                            meta={LocalizeText(`pet.type.${selectedPet.petData.typeId}`)}
+                            meta={placeInfo || LocalizeText(`pet.type.${selectedPet.petData.typeId}`)}
                             name={selectedPet.petData.name}
                             preview={
                                 <>
@@ -250,7 +252,7 @@ export const InventoryPetView: FC<{
                             primary={{
                                 key: 'place',
                                 label: LocalizeText('inventory.pets.placetoroom'),
-                                disabled: !(roomSession?.isRoomOwner || roomSession?.allowPets) || playTestRestricted,
+                                disabled: !canPlace,
                                 onClick: () => attemptPetPlacement(selectedPet)
                             }}
                             thumb={<InventoryPetImageView pet={selectedPet.petData} />}
@@ -280,17 +282,21 @@ export const InventoryPetView: FC<{
                 </div>
                 <div className="octane-inventory-animal-preview">
                     <div className="octane-inventory-animal-name">{selectedPet?.petData.name}</div>
-                    <div className="octane-inventory-animal-image">{selectedPet && <InventoryPetImageView pet={selectedPet.petData} preview />}</div>
+                    <div
+                        className="octane-inventory-animal-image"
+                        onPointerDown={(event) => {
+                            if (event.button === 0 && canPlace) attemptPetPlacement(selectedPet);
+                        }}
+                    >
+                        {selectedPet && <InventoryPetImageView pet={selectedPet.petData} preview />}
+                    </div>
                     {selectedPet?.petData.rarityLevel >= 0 && (
                         <LayoutRarityLevelView className="octane-inventory-animal-preview-rarity" level={selectedPet.petData.rarityLevel} />
                     )}
                     <div className="octane-inventory-animal-description">{selectedPet && LocalizeText(`pet.type.${selectedPet.petData.typeId}`)}</div>
+                    {selectedPet && placeInfo && <div className="octane-inventory-animal-description">{placeInfo}</div>}
                     <div className="octane-inventory-animal-actions">
-                        <OctaneButton
-                            className="octane-inventory-animal-place"
-                            disabled={!selectedPet || !(roomSession?.isRoomOwner || roomSession?.allowPets) || playTestRestricted}
-                            onClick={() => attemptPetPlacement(selectedPet)}
-                        >
+                        <OctaneButton className="octane-inventory-animal-place" disabled={!canPlace} onClick={() => attemptPetPlacement(selectedPet)}>
                             {LocalizeText('inventory.pets.placetoroom')}
                         </OctaneButton>
                         <OctaneButton className="octane-inventory-btn-delete" disabled={!selectedPet} onClick={attemptDeletePet}>

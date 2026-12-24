@@ -20,6 +20,7 @@ export class MarketplaceOfferData {
     private _image: string;
     private _productCode: string;
     private _nftFurniType: number;
+    private _statusTime: number = 0;
 
     constructor(
         offerId: number,
@@ -109,6 +110,15 @@ export class MarketplaceOfferData {
 
     public set timeLeftMinutes(minutes: number) {
         this._timeLeftMinutes = minutes;
+    }
+
+    /** When the own offer was sold or expired, in milliseconds; 0 when the server did not say. */
+    public get statusTime(): number {
+        return this._statusTime;
+    }
+
+    public set statusTime(statusTime: number) {
+        this._statusTime = statusTime;
     }
 
     public get offerCount(): number {

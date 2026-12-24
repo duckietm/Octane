@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+/* @vitest-environment jsdom */
+import { afterEach, describe, expect, it } from 'vitest';
+import { clearSessionLifecycleForTests, observeSession } from '../octane/session/SessionLifecycle';
 import {
     explorerErrorMessage,
     giveableVariables,
@@ -8,6 +10,7 @@ import {
     parseInt32,
     profileToEntries,
     rememberedKeysStorageKey,
+    removeRememberedKeys,
     sanitizeRoomIdInput,
     saveRememberedKeys,
     targetKindsOf,
@@ -186,5 +189,38 @@ describe('explorer data helpers', () => {
         );
         expect(explorerErrorMessage(new VariablesWebApiError(0, 'no_key', 'A write key is needed'))).toBe('A write key is needed');
         expect(explorerErrorMessage(new VariablesWebApiError(418, 'something.new', 'something.new'))).toBe('something.new');
+    });
+});
+
+describe('remembered keys and accounts', () => {
+    const own = rememberedKeysStorageKey(HOTELS[0].url, 5, 7);
+    const other = rememberedKeysStorageKey(HOTELS[0].url, 5, 17);
+    const legacy = `octane.variables_explorer.keys:${HOTELS[0].url}:5`;
+    const left = () => [own, other, legacy, 'unrelated'].filter((key) => localStorage.getItem(key) !== null);
+
+    afterEach(() => {
+        localStorage.clear();
+        clearSessionLifecycleForTests();
+    });
+
+    it('a sign-in removes the keys of other accounts and those of older clients', () => {
+        for (const key of [own, other, legacy, 'unrelated']) localStorage.setItem(key, '{}');
+
+        observeSession({ phase: 'connected', authenticated: true, userId: 7 });
+        expect(left()).toEqual([own, 'unrelated']);
+
+        observeSession({ phase: 'connected', authenticated: true, userId: 8 });
+        expect(left()).toEqual(['unrelated']);
+    });
+
+    it('a lost connection keeps them, a logout removes all', () => {
+        for (const key of [own, 'unrelated']) localStorage.setItem(key, '{}');
+
+        observeSession({ phase: 'connected', authenticated: true, userId: 7 });
+        observeSession({ phase: 'disconnected', authenticated: false, userId: 7 });
+        expect(left()).toEqual([own, 'unrelated']);
+
+        removeRememberedKeys();
+        expect(left()).toEqual(['unrelated']);
     });
 });

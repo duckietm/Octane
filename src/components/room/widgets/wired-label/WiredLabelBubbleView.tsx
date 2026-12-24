@@ -9,6 +9,10 @@ export interface WiredLabelBubbleViewProps {
     open: boolean;
     hovered: boolean;
     canModify: boolean;
+    /** Where the label sits among the others; the highest is on top. */
+    stackOrder: number;
+    /** The label was clicked or focused. */
+    onActivate: () => void;
     onClose: () => void;
 }
 
@@ -19,8 +23,6 @@ const MAX_WIDTH = 220;
 const MIN_HEIGHT = 50;
 const MAX_HEIGHT = 250;
 const MAX_CHARS = 1000;
-/** The bubble's 142 px minimum less its 8 + 9 px side margins. */
-const MIN_FIELD_WIDTH = 142 - 8 - 9;
 /** How long a hover preview stays after the mouse leaves the furni, so it can be reached and scrolled. */
 const PREVIEW_LINGER_MS = 400;
 
@@ -44,14 +46,18 @@ const roomScale = (roomId: number): number => {
  * while it is open; the text is saved when the field loses focus or the label closes.
  */
 export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
-    const { roomId, label, open, hovered, canModify, onClose } = props;
+    const { roomId, label, open, hovered, canModify, stackOrder, onActivate, onClose } = props;
     const elementRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
     const [text, setText] = useState(label.text);
-    const [focused, setFocused] = useState(false);
+    const focused = useRef(false);
     const [overBubble, setOverBubble] = useState(false);
     const [lingering, setLingering] = useState(false);
-    const lastSent = useRef<string>(null);
+    const lastSent = useRef<string | null>(null);
+    const typedText = useRef(text);
+    const confirmedText = useRef(label.text);
+
+    typedText.current = text;
 
     const shown = open || label.alwaysOpen;
 
@@ -72,11 +78,14 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
     const interactive = open || (label.alwaysOpen && canModify);
     const editable = interactive && canModify;
 
-    // A server update replaces the text, unless this player is typing something else.
     useEffect(() => {
-        if (!focused || !canModify) setText(label.text);
+        const keepsDraft = canModify && focused.current && typedText.current !== confirmedText.current && typedText.current !== lastSent.current;
+
+        confirmedText.current = label.text;
         lastSent.current = null;
-    }, [label.text, focused, canModify]);
+
+        if (!keepsDraft) setText(label.text);
+    }, [label.text, canModify]);
 
     const save = () => {
         if (!canModify) {
@@ -113,12 +122,12 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
 
         const longest = text.split('\n').reduce((width, line) => Math.max(width, measure ? measure.measureText(line).width : line.length * 6), 0);
 
-        // As the original sizes its field: the text width plus the field's margins and 4 px. The
-        // field always spans the bubble (142 px wide at least), so a scrollbar sits on its edge.
+        // As the original sizes its field: the text width plus the field's margins and 4 px.
         const textWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.ceil(longest) + 8));
 
         input.style.overflowY = 'hidden';
-        input.style.width = `${Math.max(MIN_FIELD_WIDTH, textWidth)}px`;
+        input.style.marginRight = '';
+        input.style.width = `${textWidth}px`;
 
         const scrolls = input.scrollHeight > MAX_HEIGHT;
 
@@ -127,7 +136,8 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
 
             const scrollbarWidth = input.offsetWidth - input.clientWidth;
 
-            input.style.width = `${Math.max(MIN_FIELD_WIDTH, textWidth + scrollbarWidth)}px`;
+            input.style.width = `${textWidth + scrollbarWidth}px`;
+            input.style.marginRight = `${-scrollbarWidth}px`;
         }
 
         input.style.height = `${Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, input.scrollHeight))}px`;
@@ -169,8 +179,9 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
             <div
                 ref={elementRef}
                 className={`octane-wired-label${shown ? '' : ' is-preview'}${interactive ? ' is-interactive' : ''}`}
-                style={{ visibility: 'hidden', ['--octane-wired-label-color' as string]: wiredLabelCss(label.color) }}
+                style={{ visibility: 'hidden', zIndex: stackOrder, ['--octane-wired-label-color' as string]: wiredLabelCss(label.color) }}
                 data-testid="wired-label"
+                onPointerDown={onActivate}
                 onMouseEnter={() => setOverBubble(true)}
                 onMouseLeave={() => setOverBubble(false)}
                 onKeyDown={(event) => {
@@ -180,6 +191,7 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
                     onClose();
                 }}
             >
+                <i aria-hidden="true" className="octane-wired-label__skin" />
                 <textarea
                     ref={inputRef}
                     className="octane-wired-label__text"
@@ -190,9 +202,12 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
                     spellCheck={false}
                     placeholder={placeholder ? localizeWithFallback('widget.furniture_label.placeholder', 'Write something here...') : ''}
                     onChange={(event) => setText(event.target.value)}
-                    onFocus={() => setFocused(true)}
+                    onFocus={() => {
+                        focused.current = true;
+                        onActivate();
+                    }}
                     onBlur={() => {
-                        setFocused(false);
+                        focused.current = false;
                         save();
                     }}
                 />

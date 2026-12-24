@@ -19,9 +19,9 @@ export interface MarketplaceItemStats {
 /**
  * AIR MarketplaceModel item stats: asks for a furni's price stats (category + sprite id) and keeps
  * only the answer for exactly that furni. Used by the offer details panel and the make-offer window.
- * A category or sprite id of 0 sends nothing.
+ * A category or sprite id of 0 sends nothing. Every poster has the same sprite id: `posterNumber` says which one.
  */
-export const useMarketplaceItemStats = (category: number, furniId: number) => {
+export const useMarketplaceItemStats = (category: number, furniId: number, posterNumber = '') => {
     const [stats, setStats] = useState<MarketplaceItemStats>(null);
 
     useEffect(() => {
@@ -29,8 +29,8 @@ export const useMarketplaceItemStats = (category: number, furniId: number) => {
 
         if (!category || !furniId) return;
 
-        SendMessageComposer(new GetMarketplaceItemStatsComposer(category, furniId));
-    }, [category, furniId]);
+        SendMessageComposer(new GetMarketplaceItemStatsComposer(category, furniId, posterNumber));
+    }, [category, furniId, posterNumber]);
 
     useMessageEvent<MarketplaceItemStatsEvent>(MarketplaceItemStatsEvent, (event) => {
         const parser = event.getParser();

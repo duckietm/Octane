@@ -128,16 +128,47 @@ describe('DraggableWindow viewport resize', () => {
 
         const element = document.querySelector('.draggable-window') as HTMLElement;
 
-        expect(element.style.transform).toBe('translate3d(900px, 100px, 0)');
+        expect(element.style.transform).toBe('translate(900px, 100px)');
 
         width.mockReturnValue(500);
         act(() => {
             window.dispatchEvent(new Event('resize'));
         });
 
-        expect(element.style.transform).toBe('translate3d(500px, 100px, 0)');
+        expect(element.style.transform).toBe('translate(500px, 100px)');
 
         vi.restoreAllMocks();
+    });
+});
+
+describe('DraggableWindow layer', () => {
+    it('has its own layer only while it is dragged', () => {
+        render(
+            <DraggableWindow initialPosition={{ x: 10, y: 20 }}>
+                <div className="drag-handler">handle</div>
+            </DraggableWindow>
+        );
+
+        const element = document.querySelector('.draggable-window') as HTMLElement;
+        const handle = document.querySelector('.drag-handler') as HTMLElement;
+
+        expect(element.style.transform).toBe('translate(10px, 20px)');
+        expect(element.style.backfaceVisibility).toBeFalsy();
+        expect(element.style.willChange).toBeFalsy();
+
+        const fire = (type: string, target: EventTarget, clientX: number) => {
+            const event = new MouseEvent(type, { bubbles: true, button: 0, clientX, clientY: 0 });
+
+            Object.defineProperty(event, 'pointerId', { value: 1 });
+            act(() => void target.dispatchEvent(event));
+        };
+
+        fire('pointerdown', handle, 0);
+        fire('pointermove', handle, 40);
+        expect(element.style.transform).toBe('translate3d(50px, 20px, 0)');
+
+        fire('pointerup', handle, 40);
+        expect(element.style.transform).toBe('translate(50px, 20px)');
     });
 });
 
@@ -163,7 +194,7 @@ describe('DraggableWindow in the phone layout', () => {
 
         const element = document.querySelector('.draggable-window') as HTMLElement;
 
-        expect(element.style.transform).toBe('translate3d(30px, 40px, 0)');
+        expect(element.style.transform).toBe('translate(30px, 40px)');
         expect(element.hasAttribute('data-handheld-window')).toBe(false);
         expect(element.style.width).toBe('');
     });
@@ -180,7 +211,7 @@ describe('DraggableWindow in the phone layout', () => {
 
         // jsdom has no layout, so the window measures as the 340 x 462 default; 60 px are kept for the toolbar.
         expect(element.getAttribute('data-handheld-window')).toBe('dialog');
-        expect(element.style.transform).toBe('translate3d(25px, 161px, 0)');
+        expect(element.style.transform).toBe('translate(25px, 161px)');
     });
 
     it('turns a window wider than the phone into a sheet over the usable area', () => {
@@ -196,7 +227,7 @@ describe('DraggableWindow in the phone layout', () => {
         const element = document.querySelector('.draggable-window') as HTMLElement;
 
         expect(element.getAttribute('data-handheld-window')).toBe('sheet');
-        expect(element.style.transform).toBe('translate3d(0px, 0px, 0)');
+        expect(element.style.transform).toBe('translate(0px, 0px)');
         expect(element.style.width).toBe('390px');
         expect(element.style.height).toBe('784px');
     });
@@ -306,7 +337,7 @@ describe('DraggableWindow in the phone layout', () => {
         expect(element.hasAttribute('data-handheld-pan')).toBe(false);
         expect(element.style.width).toBe('');
         // 490 x 523 at 0.771 is 378 x 403, centred in the 390 x 784 area.
-        expect(element.style.transform).toBe('translate3d(6px, 191px, 0)');
+        expect(element.style.transform).toBe('translate(6px, 191px)');
     });
 
     it('pans a fixed-layout window that is still too big at its smallest scale', () => {
@@ -337,7 +368,7 @@ describe('DraggableWindow in the phone layout', () => {
 
         const element = document.querySelector('.draggable-window') as HTMLElement;
 
-        expect(element.style.transform).toBe('translate3d(30px, 40px, 0)');
+        expect(element.style.transform).toBe('translate(30px, 40px)');
         expect(element.hasAttribute('data-handheld-window')).toBe(false);
         expect(element.hasAttribute('data-handheld-pan')).toBe(false);
         expect(element.style.getPropertyValue('--octane-handheld-scale')).toBe('');

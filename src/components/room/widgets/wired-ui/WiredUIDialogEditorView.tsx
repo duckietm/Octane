@@ -1,5 +1,5 @@
 import { type CSSProperties, type FC, type KeyboardEvent, useState } from 'react';
-import { localizeWithFallback, RoomChatFormatter } from '../../../../api';
+import { IsTouchDevice, localizeWithFallback, RoomChatFormatter } from '../../../../api';
 import {
     WIRED_UI_LIMITS,
     WIRED_UI_TYPE,
@@ -25,7 +25,7 @@ interface EditableFieldProps {
     multiline?: boolean;
     readOnly: boolean;
     className: string;
-    /** Phone layout: a tap edits (there is no double click). */
+    /** Touch screens: a tap edits (there is no double click). */
     tapToEdit: boolean;
     testId: string;
     onCommit: (value: string) => void;
@@ -95,7 +95,7 @@ const EditableField: FC<EditableFieldProps> = (props) => {
                 if (event.key === 'F2') start();
             }}
         >
-            {multiline && value ? <span dangerouslySetInnerHTML={{ __html: RoomChatFormatter(value) }} /> : shown}
+            {multiline && value ? <span dangerouslySetInnerHTML={{ __html: RoomChatFormatter(value, true) }} /> : shown}
         </BaseButton>
     );
 };
@@ -107,8 +107,11 @@ const EditableField: FC<EditableFieldProps> = (props) => {
  */
 export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnly, onChange }) => {
     const isHandheld = useIsHandheld();
+    const isTouch = isHandheld || IsTouchDevice();
     const look = wiredUIDialogLook(draft.type);
-    const editHint = localizeWithFallback('wired.ui.editor.edit', 'Double-click to edit');
+    const editHint = isTouch
+        ? localizeWithFallback('wired.ui.editor.edit.touch', 'Tap to edit')
+        : localizeWithFallback('wired.ui.editor.edit', 'Double-click to edit');
     const style = {
         '--wired-ui-color': look.color,
         '--wired-ui-title-color': look.titleColor,
@@ -125,7 +128,9 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
             <div className="octane-wired-ui-editor octane-wired-ui-dialog-editor">
                 <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.editor.title', 'Window Editor')}</span>
                 <p className="octane-wired-ui-config__help" data-native-wrap>
-                    {localizeWithFallback('wired.ui.editor.description', 'Double-click the title, the message or a button text to edit it')}
+                    {isTouch
+                        ? localizeWithFallback('wired.ui.editor.description.touch', 'Tap the title, the message or a button text to edit it')
+                        : localizeWithFallback('wired.ui.editor.description', 'Double-click the title, the message or a button text to edit it')}
                 </p>
                 <div className={`octane-wired-ui-dialog is-preview is-type-${draft.type}`} style={style}>
                     <div className="octane-wired-ui-dialog__preview-header">
@@ -136,7 +141,7 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
                             maxLength={WIRED_UI_LIMITS.TITLE}
                             readOnly={readOnly}
                             shown={wiredUIShownTitle(draft)}
-                            tapToEdit={isHandheld}
+                            tapToEdit={isTouch}
                             testId="wired-ui-edit-title"
                             value={draft.title}
                             onCommit={(title) => onChange({ title })}
@@ -152,8 +157,12 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
                                     maxLength={WIRED_UI_LIMITS.BODY}
                                     multiline
                                     readOnly={readOnly}
-                                    shown={localizeWithFallback('wired.ui.editor.empty_body', 'Double-click here to write your message')}
-                                    tapToEdit={isHandheld}
+                                    shown={
+                                        isTouch
+                                            ? localizeWithFallback('wired.ui.editor.empty_body.touch', 'Tap here to write your message')
+                                            : localizeWithFallback('wired.ui.editor.empty_body', 'Double-click here to write your message')
+                                    }
+                                    tapToEdit={isTouch}
                                     testId="wired-ui-edit-body"
                                     value={draft.body}
                                     onCommit={(body) => onChange({ body })}
@@ -172,7 +181,7 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
                                             maxLength={WIRED_UI_LIMITS.BUTTON}
                                             readOnly={readOnly}
                                             shown={draft.secondaryLabel || secondaryDefault}
-                                            tapToEdit={isHandheld}
+                                            tapToEdit={isTouch}
                                             testId="wired-ui-edit-secondary"
                                             value={draft.secondaryLabel}
                                             onCommit={(text) => onChange({ secondaryLabel: labelValue(text, secondaryDefault) })}
@@ -201,7 +210,7 @@ export const WiredUIDialogEditorView: FC<WiredUIEditorProps> = ({ draft, readOnl
                                     maxLength={WIRED_UI_LIMITS.BUTTON}
                                     readOnly={readOnly}
                                     shown={draft.primaryLabel || primaryDefault}
-                                    tapToEdit={isHandheld}
+                                    tapToEdit={isTouch}
                                     testId="wired-ui-edit-primary"
                                     value={draft.primaryLabel}
                                     onCommit={(text) => onChange({ primaryLabel: labelValue(text, primaryDefault) })}

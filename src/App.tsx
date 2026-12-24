@@ -38,6 +38,7 @@ import {
     localizeWithFallback,
     persistAccessTokenFromPayload,
     rememberRequestBody,
+    removeRememberedKeys,
     renewAccessTokenIfDue,
     StoreRememberLoginFromPayload,
     withRememberLock
@@ -165,6 +166,7 @@ export const App: FC = () => {
 
     const clearStoredCredentials = useCallback(() => {
         ClearStoredChatHistory();
+        removeRememberedKeys();
         ClearRememberLogin();
         clearAccessToken();
         try {
@@ -379,8 +381,10 @@ export const App: FC = () => {
         if (action === 'kicked') {
             // ReconnectView shows the reason over the hotel; only a ban forgets the stored login.
             if (shouldClearLoginAfterDisconnect(connectionState.disconnectReason)) clearStoredCredentials();
-            // A logout (from another tab or the website) ends this account's session here too: its chat history goes.
-            else if (getDisconnectReasonKey(connectionState.disconnectReason) === 'logged_out') ClearStoredChatHistory();
+            else if (getDisconnectReasonKey(connectionState.disconnectReason) === 'logged_out') {
+                ClearStoredChatHistory();
+                removeRememberedKeys();
+            }
         } else if (action === 'login') {
             console.warn('[App] Connection failed before authentication completed — falling back to login');
             fallbackToLogin();
@@ -392,12 +396,13 @@ export const App: FC = () => {
     useEffect(() => {
         if (typeof BroadcastChannel === 'undefined') return;
 
-        // A hotel website (or another client tab, through the purse logout) posts { type: 'logged-out' } here when the account logs out,
-        // so this tab forgets the account's chat history.
         const channel = new BroadcastChannel(HOTEL_SESSION_CHANNEL);
 
         channel.onmessage = (event: MessageEvent<{ type?: string }>) => {
-            if (event.data?.type === HOTEL_SESSION_LOGGED_OUT) ClearStoredChatHistory();
+            if (event.data?.type !== HOTEL_SESSION_LOGGED_OUT) return;
+
+            ClearStoredChatHistory();
+            removeRememberedKeys();
         };
 
         return () => channel.close();

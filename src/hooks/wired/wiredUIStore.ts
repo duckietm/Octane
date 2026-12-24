@@ -1,3 +1,4 @@
+import { GetRoomSessionManager, GetSessionDataManager } from '@octane/renderer';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import {
     type IWiredUIWindowData,
@@ -9,6 +10,12 @@ import {
     wiredUIInputHidesLocally
 } from '../../api/wired/WiredUI';
 import { createOctaneStore } from '../../state/createOctaneStore';
+
+/** The account's UI flag for "Skip custom window warnings" (AIR SessionDataManager.setWiredUIWarningIgnored). */
+export const WIRED_UI_WARNING_IGNORED_FLAG = 4;
+
+/** Walking out on the open warning keeps that room's windows away for a minute. */
+const UNANSWERED_WARNING_BLOCK_MS = 60_000;
 
 /** A player window of one UI furni (AIR keeps one dialog object per furniId and reuses it for later shows). */
 export interface IWiredUIWindow {
@@ -42,6 +49,9 @@ export type WiredUIState = {
     safetyOpen: boolean;
     /** The safety warning was acknowledged in this session; it never shows again until the next session. */
     safetyAcknowledged: boolean;
+    /** The room left with the warning still open, 0 for none, and until when its windows stay away. */
+    blockedRoomId: number;
+    blockedUntil: number;
 };
 
 export type WiredUIActions = {
@@ -64,7 +74,7 @@ export type WiredUIActions = {
     requestSafety(): void;
     acknowledgeSafety(): void;
     /** Leaving the room: every window and the editor go, an unacknowledged warning closes (and comes back next time). */
-    clearRoom(): void;
+    clearRoom(roomId?: number): void;
     /** A new client session: everything, the request counter and the acknowledgement too. */
     reset(): void;
 };
@@ -81,10 +91,15 @@ const INITIAL_STATE: WiredUIState = {
     listenedInputs: [],
     hasCustomInputUI: false,
     safetyOpen: false,
-    safetyAcknowledged: false
+    safetyAcknowledged: false,
+    blockedRoomId: 0,
+    blockedUntil: 0
 };
 
 const withWindow = (windows: Record<number, IWiredUIWindow>, furniId: number, window: IWiredUIWindow) => ({ ...windows, [furniId]: window });
+
+const isRoomBlocked = (state: WiredUIState): boolean =>
+    !!state.blockedRoomId && Date.now() < state.blockedUntil && GetRoomSessionManager()?.getSession?.(-1)?.roomId === state.blockedRoomId;
 
 /** The official Wired UI (AIR WiredUIController): the configuration editor, the player windows and the safety warning. */
 export const useWiredUIStore = createOctaneStore<WiredUIState & WiredUIActions>()((set, get) => ({
@@ -133,7 +148,7 @@ export const useWiredUIStore = createOctaneStore<WiredUIState & WiredUIActions>(
     showWindow: (source) => {
         const data = toWiredUIWindowData(source);
 
-        if (!isSupportedWiredUIType(data.type)) return false;
+        if (!isSupportedWiredUIType(data.type) || isRoomBlocked(get())) return false;
 
         set((state) => ({
             windows: withWindow(state.windows, data.furniId, {
@@ -213,15 +228,17 @@ export const useWiredUIStore = createOctaneStore<WiredUIState & WiredUIActions>(
 
     requestSafety: () =>
         set((state) => {
-            if (state.safetyAcknowledged || state.safetyOpen) return state;
+            if (state.safetyAcknowledged || state.safetyOpen || isRoomBlocked(state)) return state;
+            if ((GetSessionDataManager()?.uiFlags ?? 0) & WIRED_UI_WARNING_IGNORED_FLAG) return state;
 
             return { safetyOpen: true };
         }),
 
     acknowledgeSafety: () => set({ safetyOpen: false, safetyAcknowledged: true }),
 
-    clearRoom: () =>
-        set({
+    clearRoom: (roomId = 0) =>
+        set((state) => ({
+            ...(state.safetyOpen && roomId ? { blockedRoomId: roomId, blockedUntil: Date.now() + UNANSWERED_WARNING_BLOCK_MS } : {}),
             windows: {},
             configuration: null,
             pendingOpenId: -1,
@@ -229,7 +246,7 @@ export const useWiredUIStore = createOctaneStore<WiredUIState & WiredUIActions>(
             saving: false,
             errorCode: 0,
             safetyOpen: false
-        }),
+        })),
 
     reset: () => set((state) => ({ ...INITIAL_STATE, configurationGeneration: state.configurationGeneration }))
 }));

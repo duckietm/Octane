@@ -28,6 +28,8 @@ import {
     wiredTradePaymentLayout,
     wiredTradeTimeLeft
 } from '../../../../api';
+import { tradeItemGroup, tradeItemStackKey } from '../../../../api/inventory/TradeDisplay';
+import coinsIcon from '../../../../assets/images/catalog/air/currency-credit-big.png';
 import arrowIcon from '../../../../assets/images/inventory/air/trading-arrow-icon.png';
 import lockedIcon from '../../../../assets/images/inventory/air/trading-locked-icon.png';
 import splitIcon from '../../../../assets/images/inventory/air/trading-split-icon.png';
@@ -41,6 +43,7 @@ import { AutoGrid, BaseButton, Button, Column, Flex, LayoutGridItem } from '../.
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import {
     WIRED_TRADING_STATE_ADDING_ITEMS,
     WIRED_TRADING_STATE_CONFIRMED,
@@ -48,6 +51,8 @@ import {
     WIRED_TRADING_STATE_COUNTDOWN
 } from '../../../../hooks/inventory/useWiredTrading';
 import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
+import { InventoryItemPlaquesView } from './InventoryItemPlaquesView';
+import { TradeCoinsPopupView, TradeItemPopupView } from './TradeItemPopupView';
 
 /** AIR inventory_trading_wired: both grids are 3 x 3 slots of one kind each. */
 const GRID_SLOTS = 9;
@@ -74,6 +79,7 @@ const tableItem = (item: ItemDataStructure) => ({
     spriteId: item.spriteId,
     isGroupable: item.isGroupable,
     posterId: item.isWallItem && furniClassName(true, item.spriteId) === 'poster' ? (item.stuffData?.getLegacyString() ?? '') : '',
+    stackKey: tradeItemStackKey(item),
     item
 });
 
@@ -123,12 +129,13 @@ export const InventoryWiredTradeView: FC = () => {
         progress,
         cancel
     } = useWiredTrading();
-    const { groupItems = [] } = useInventoryFurni('groupItems');
+    const { groupItems = [], setListNeeded } = useInventoryFurni('groupItems', 'setListNeeded');
     const [filteredGroupItems, setFilteredGroupItems] = useState<GroupItem[]>([]);
     const [groupItem, setGroupItem] = useState<GroupItem>(null);
     const [quantity, setQuantity] = useState(1);
     const [ownSlotKey, setOwnSlotKey] = useState('');
 
+    const isHandheld = useIsHandheld();
     const paymentOnly = isWiredTradePaymentOnly(requirementType, getRule);
     const hasRules = requirementType === WIRED_TRADE_REQUIREMENT_RULES;
     const canChangeOffer = state === WIRED_TRADING_STATE_ADDING_ITEMS;
@@ -145,9 +152,15 @@ export const InventoryWiredTradeView: FC = () => {
         typeId: group.type,
         posterId: group.category === FurniCategory.POSTER ? (group.stuffData?.getLegacyString() ?? '') : '',
         isPoster: group.category === FurniCategory.POSTER,
-        unlockedCount: group.getUnlockedCount()
+        unlockedCount: group.getTradeItems(Number.MAX_SAFE_INTEGER).length
     });
     const canOffer = (group: GroupItem) => !!group && canOfferToWiredTrade(requirementType, giveRules, candidate(group));
+
+    useEffect(() => {
+        setListNeeded(true);
+
+        return () => setListNeeded(false);
+    }, [setListNeeded]);
 
     useEffect(() => {
         setQuantity(1);
@@ -157,7 +170,7 @@ export const InventoryWiredTradeView: FC = () => {
     const offer = (group: GroupItem, count: number) => {
         if (!canChangeOffer || !canOffer(group)) return;
 
-        const wanted = Math.max(1, Math.min(Number.isFinite(count) ? count : 1, group.getUnlockedCount()));
+        const wanted = Math.max(1, Math.min(Number.isFinite(count) ? count : 1, group.getTradeItems(Number.MAX_SAFE_INTEGER).length));
         const items = group.getTradeItems(wanted);
 
         if (items.length) offerItems(items.map((item) => item.id));
@@ -270,37 +283,50 @@ export const InventoryWiredTradeView: FC = () => {
     // AIR WiredTradeRequirementsView.requirementsUpdated: the "you get" column shows for a trade, or a payment with text.
     const showYouGet = !paymentOnly || !!youGetText;
 
-    const renderSlots = (slots: IWiredTradeSlot<TableItem>[], own: boolean) => (
+    const renderSlots = (slots: IWiredTradeSlot<TableItem>[], own: boolean, coins: number = 0) => (
         <div className="octane-wired-trade-grid">
             {Array.from(Array(GRID_SLOTS), (_, index) => {
                 const slot = slots[index];
 
+                if (!slot && coins > 0 && index === slots.length) {
+                    return (
+                        <TradeCoinsPopupView key="coins">
+                            <div className="octane-wired-trade-slot" style={{ backgroundImage: `url(${coinsIcon})` }}>
+                                <span className="octane-wired-trade-slot-count">{coins}</span>
+                            </div>
+                        </TradeCoinsPopupView>
+                    );
+                }
+
                 if (!slot) return <div key={index} className="octane-wired-trade-slot" />;
 
-                const active = own && ownSlotKey === slot.key;
+                const active = isHandheld && own && ownSlotKey === slot.key;
+                const group = tradeItemGroup(slot.items[0].item);
 
                 return (
-                    <BaseButton
-                        key={slot.key}
-                        aria-pressed={active}
-                        className={`octane-wired-trade-slot is-filled${active ? ' is-active' : ''}`}
-                        style={{ backgroundImage: `url(${tableImage(slot.items[0])})` }}
-                        onClick={() => own && setOwnSlotKey(slot.key)}
-                        onDoubleClick={() => own && withdrawOne(slot.key)}
-                    >
-                        {slot.items.length > 1 && <span className="octane-wired-trade-slot-count">{slot.items.length}</span>}
-                        {active && canChangeOffer && (
-                            <span
-                                className="octane-wired-trade-slot-remove"
-                                onClick={(event) => {
-                                    event.stopPropagation();
-                                    withdrawOne(slot.key);
-                                }}
-                            >
-                                <FaChevronLeft className="fa-icon" />
-                            </span>
-                        )}
-                    </BaseButton>
+                    <TradeItemPopupView key={slot.key} group={group}>
+                        <BaseButton
+                            aria-pressed={active}
+                            className={`octane-wired-trade-slot is-filled${active ? ' is-active' : ''}`}
+                            style={{ backgroundImage: `url(${tableImage(slot.items[0])})` }}
+                            onClick={() => own && (isHandheld ? setOwnSlotKey(slot.key) : withdrawOne(slot.key))}
+                            onDoubleClick={() => own && isHandheld && withdrawOne(slot.key)}
+                        >
+                            <InventoryItemPlaquesView groupItem={group} />
+                            {slot.items.length > 1 && <span className="octane-wired-trade-slot-count">{slot.items.length}</span>}
+                            {active && canChangeOffer && (
+                                <span
+                                    className="octane-wired-trade-slot-remove"
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        withdrawOne(slot.key);
+                                    }}
+                                >
+                                    <FaChevronLeft className="fa-icon" />
+                                </span>
+                            )}
+                        </BaseButton>
+                    </TradeItemPopupView>
                 );
             })}
         </div>
@@ -407,7 +433,7 @@ export const InventoryWiredTradeView: FC = () => {
                         ) : (
                             <div className="octane-wired-trade-offers is-receive">
                                 <div className="octane-wired-trade-title">{localizeWithFallback('inventory.wired_trading.receiving', 'You receive')}</div>
-                                {renderSlots(rewardSlots, false)}
+                                {renderSlots(rewardSlots, false, rewardCredits)}
                                 {countTexts(rewardItems.length, rewardCredits)}
                             </div>
                         )}

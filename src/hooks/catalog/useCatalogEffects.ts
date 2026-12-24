@@ -11,6 +11,7 @@ import {
     FurniturePlaceComposer,
     FurniturePlacePaintComposer,
     GetRoomEngine,
+    GetSessionDataManager,
     GetTickerTime,
     LegacyDataType,
     LimitedEditionSoldOutEvent,
@@ -18,13 +19,17 @@ import {
     NftMarketplaceMakeOfferResultEvent,
     ProductOfferEvent,
     PurchaseErrorMessageEvent,
-    PurchaseFromCatalogComposer,
     PurchaseNotAllowedMessageEvent,
     PurchaseOKMessageEvent,
+    RoomEngineObjectEvent,
     RoomEngineObjectPlacedEvent,
+    type RoomEngineObjectPlacedOnUserEvent,
+    RoomObjectType,
     RoomObjectVariable,
     RoomPreviewer,
     RoomSessionEvent,
+    UserSubscriptionEvent,
+    UserSubscriptionParser,
     Vector3d
 } from '@octane/renderer';
 import { useQueryClient } from '@tanstack/react-query';
@@ -35,6 +40,7 @@ import {
     DispatchUiEvent,
     FurniCategory,
     formatRecolor,
+    GetRoomSession,
     type ICatalogNode,
     LocalizeText,
     localizeWithFallback,
@@ -48,6 +54,7 @@ import {
     SoundNames
 } from '../../api';
 import {
+    CatalogInitGiftEvent,
     CatalogPurchasedEvent,
     CatalogPurchaseFailureEvent,
     CatalogPurchaseNotAllowedEvent,
@@ -59,7 +66,7 @@ import { useNotificationActions } from '../notification';
 import { finishPlaceMore, useBuildersClubPlaceMoreStore } from './buildersClubPlaceMore';
 import { DUMMY_PAGE_ID_FOR_OFFER_SEARCH, useCatalogStore } from './catalogStore';
 import { recolorablePlacementColor } from './recolorableColorStore';
-import { getNodesByOfferIdFromMap, RoomObjectCategory, resolveOfferPageId, restoreCatalogActivePath } from './useCatalog.helpers';
+import { getNodesByOfferIdFromMap, isAnswerToSearchResult, RoomObjectCategory, resolveOfferPageId, restoreCatalogActivePath } from './useCatalog.helpers';
 import { useCatalogNewAdditions } from './useCatalogNewAdditions';
 import { useCatalogPlaceMultipleItems } from './useCatalogPlaceMultipleItems';
 import {
@@ -79,7 +86,6 @@ import {
     useCatalogIndexQuery,
     useCatalogPageQuery
 } from './useCatalogQueries';
-import { useCatalogSkipPurchaseConfirmation } from './useCatalogSkipPurchaseConfirmation';
 
 /** BuildersClubPlacementWarning type of a floor placement; anything else is a wall placement. */
 const BUILDERS_CLUB_PLACEMENT_FLOOR = 0;
@@ -95,7 +101,6 @@ export const useCatalogEffects = (): void => {
     const queryClient = useQueryClient();
     const connectionState = useConnectionState();
     const { simpleAlert = null, showConfirm = null, showSingleBubble = null } = useNotificationActions();
-    const [catalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
     const [catalogPlaceMultipleObjects, setCatalogPlaceMultipleObjectsPreference] = useCatalogPlaceMultipleItems();
     const wasAuthenticated = useRef(connectionState.authenticated);
 
@@ -124,7 +129,10 @@ export const useCatalogEffects = (): void => {
     // Catalog replies that arrive while no request waits for them are kept too: a one-shot listener that gave up
     // used to drop them, and the window stayed empty or on its placeholder page.
     useMessageEvent<CatalogPagesListEvent>(CatalogPagesListEvent, (event) => cacheLateCatalogIndex(queryClient, event.getParser()));
-    useMessageEvent<CatalogPageMessageEvent>(CatalogPageMessageEvent, (event) => cacheLateCatalogPage(queryClient, event.getParser() as unknown as ParserPage));
+    useMessageEvent<CatalogPageMessageEvent>(CatalogPageMessageEvent, (event) => {
+        useCatalogStore.getState().clearLimitedItemsLeft();
+        cacheLateCatalogPage(queryClient, event.getParser() as unknown as ParserPage);
+    });
 
     useEffect(() => {
         useCatalogStore.getState().setRoomPreviewer(new RoomPreviewer(GetRoomEngine(), ++RoomPreviewer.PREVIEW_COUNTER));
@@ -278,11 +286,16 @@ export const useCatalogEffects = (): void => {
 
         const state = useCatalogStore.getState();
 
+        if (offer.product?.isUniqueLimitedItem) state.setLimitedItemsLeft(offer.offerId, offer.product.uniqueLimitedItemsLeft);
+
         if (!isOfferAllowedInCatalogType(offer, state.currentType)) return;
 
+        const isSelected = isAnswerToSearchResult(state.currentOffer, offer);
+        const waiting = isSelected ? state.currentOffer : state.searchResult?.offers.find((entry) => isAnswerToSearchResult(entry, offer));
+        const searchedOfferId = waiting?.offerId ?? offer.offerId;
         const index = readCatalogIndex(state.currentType);
         const matchingNodes =
-            getNodesByOfferIdFromMap(offer.offerId, index?.offersToNodes, true) || getNodesByOfferIdFromMap(offer.offerId, index?.offersToNodes);
+            getNodesByOfferIdFromMap(searchedOfferId, index?.offersToNodes, true) || getNodesByOfferIdFromMap(searchedOfferId, index?.offersToNodes);
         const referencePage = state.pageOverride ?? pageQuery.data?.page ?? null;
 
         if (matchingNodes?.length) {
@@ -300,11 +313,9 @@ export const useCatalogEffects = (): void => {
 
         // Only when that search result is still the one waiting for it: a reply landing after the player opened another
         // page (or closed the catalogue) used to put this offer over that page.
-        const current = state.currentOffer;
-
-        if (current?.isLazy && current.offerId === offer.offerId) state.selectCatalogOffer(offer);
+        if (isSelected) state.selectCatalogOffer(offer);
         // A search result tile is built from the furni data; the server's offer brings its limited edition numbers.
-        state.replaceSearchResultOffer(offer);
+        state.replaceSearchResultOffer(offer, searchedOfferId);
     });
 
     const showMakeOfferResult = (result: number) => {
@@ -349,6 +360,21 @@ export const useCatalogEffects = (): void => {
         }
     });
 
+    useMessageEvent<UserSubscriptionEvent>(UserSubscriptionEvent, (event) => {
+        if (event.getParser()?.responseType !== UserSubscriptionParser.RESPONSE_TYPE_PURCHASE) return;
+
+        const { pageBeforeClub, currentType: type } = useCatalogStore.getState();
+
+        invalidateAllCatalogIndexes();
+        invalidateCatalogPages();
+
+        if (pageBeforeClub < 0) return;
+
+        useCatalogStore.setState({ pageBeforeClub: -1 });
+
+        if (type === CatalogType.NORMAL) useCatalogStore.getState().openPageById(pageBeforeClub);
+    });
+
     useMessageEvent<BuildersClubFurniCountMessageEvent>(BuildersClubFurniCountMessageEvent, (event) => {
         useCatalogStore.getState().setBuildersClubFurniCount(event.getParser().furniCount);
     });
@@ -388,8 +414,31 @@ export const useCatalogEffects = (): void => {
     // another placement, yet bought the old offer or placed a Builders Club copy of it.
     useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
         useBuildersClubPlaceMoreStore.getState().setPending(null);
+        useCatalogStore.setState({ placementToBuy: null });
 
         if (useCatalogStore.getState().objectMoverRequested) useCatalogStore.setState({ objectMoverRequested: false, purchasableOffer: null });
+    });
+
+    useOctaneEvent<RoomEngineObjectPlacedOnUserEvent>(RoomEngineObjectEvent.PLACED_ON_USER, (event) => {
+        const state = useCatalogStore.getState();
+        const offer = state.purchasableOffer;
+
+        if (!state.objectMoverRequested || !offer || event.droppedObjectId !== -offer.offerId) return;
+
+        const extraData = state.purchaseOptions.extraData;
+        const isNormal = state.currentType === CatalogType.NORMAL;
+        const userData = GetRoomSession()?.userDataManager.getUserDataByIndex(event.objectId);
+
+        state.cancelObjectMover();
+        useCatalogStore.setState({ isVisible: true });
+
+        const isOtherPlayer = !!userData && userData.type === RoomObjectType.USER && userData.webID !== GetSessionDataManager().userId;
+
+        if (!isNormal || !isOtherPlayer || !offer.giftable) return;
+
+        const pageId = resolveOfferPageId(offer, readCatalogIndex(CatalogType.NORMAL)?.offersToNodes);
+
+        DispatchUiEvent(new CatalogInitGiftEvent(pageId, offer.offerId, extraData, userData.name));
     });
 
     useOctaneEvent<RoomEngineObjectPlacedEvent>(RoomEngineObjectPlacedEvent.PLACED, (event) => {
@@ -500,13 +549,7 @@ export const useCatalogEffects = (): void => {
 
                 if (roomObject) roomObject.model.setValue(RoomObjectVariable.FURNITURE_ALPHA_MULTIPLIER, 0.5);
 
-                if (catalogSkipPurchaseConfirmation && !product?.isUniqueLimitedItem) {
-                    const pageId = resolveOfferPageId(purchasableOffer, readCatalogIndex(state.currentType)?.offersToNodes);
-
-                    SendMessageComposer(new PurchaseFromCatalogComposer(pageId, purchasableOffer.offerId, pickedExtraParam ?? product.extraParam, 1));
-                }
-
-                if (state.catalogPlaceMultipleObjects) state.requestOfferToMover(purchasableOffer);
+                useCatalogStore.setState((current) => ({ placementToBuy: current.placedObjectPurchaseData }));
                 break;
             }
             case CatalogType.BUILDER: {
@@ -541,7 +584,14 @@ export const useCatalogEffects = (): void => {
 
                     const latest = useCatalogStore.getState();
 
-                    if (latest.catalogPlaceMultipleObjects && latest.furniCount + 1 < latest.furniLimit) latest.requestOfferToMover(purchasableOffer);
+                    if (latest.catalogPlaceMultipleObjects && latest.furniCount + 1 < latest.furniLimit) {
+                        latest.requestOfferToMover(purchasableOffer);
+
+                        return;
+                    }
+
+                    latest.resetObjectMover();
+                    useCatalogStore.setState({ purchasableOffer: null });
                 };
 
                 // The server answers a placement that would hide the room with a warning to confirm.

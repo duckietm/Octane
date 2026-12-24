@@ -1,11 +1,4 @@
-import {
-    type BannedUserData,
-    BannedUsersFromRoomEvent,
-    RoomBannedUsersComposer,
-    RoomModerationSettings,
-    RoomUnbanUserComposer,
-    UserUnbannedFromRoomEvent
-} from '@octane/renderer';
+import { type BannedUserData, BannedUsersFromRoomEvent, RoomBannedUsersComposer, RoomUnbanUserComposer, UserUnbannedFromRoomEvent } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import { type IRoomData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton, Button, Column, Flex, Grid, Text, UserProfileIconView } from '../../../../common';
@@ -14,6 +7,7 @@ import { Select } from '../../../../common/Select';
 import { useActiveRoomSessionSnapshot, useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsModView } from './HandheldRoomSettingsTabs';
+import { moderationOptions, shownModerationOption } from './moderationOptions';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';
 
 interface NavigatorRoomSettingsTabViewProps {
@@ -30,6 +24,8 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
     // The server only unbans from the room the player is in. The list is not changed here: the user leaves it when the
     // server confirms the unban (UserUnbannedFromRoomEvent below), so a refused unban no longer looks done.
     const inThisRoom = !!roomData && activeRoom?.roomId === roomData.roomId;
+
+    const isGroupRoom = (roomData?.groupId ?? 0) > 0;
 
     const unBanUser = (userId: number) => {
         if (!inThisRoom || userId <= 0) return;
@@ -114,13 +110,14 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                             </Text>
                             <Select
                                 className="form-select form-select-sm"
-                                value={roomData.moderationSettings.allowMute}
+                                value={shownModerationOption(roomData.moderationSettings.allowMute, isGroupRoom)}
                                 onChange={(event) => handleChange('moderation_mute', event.target.value)}
                             >
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_NONE}>{LocalizeText('navigator.roomsettings.moderation.none')}</option>
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS}>
-                                    {LocalizeText('navigator.roomsettings.moderation.rights')}
-                                </option>
+                                {moderationOptions('mute', isGroupRoom).map(([value, key]) => (
+                                    <option key={value} value={value}>
+                                        {LocalizeText(key)}
+                                    </option>
+                                ))}
                             </Select>
                         </Column>
                         <Column gap={1}>
@@ -129,14 +126,14 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                             </Text>
                             <Select
                                 className="form-select form-select-sm"
-                                value={roomData.moderationSettings.allowKick}
+                                value={shownModerationOption(roomData.moderationSettings.allowKick, isGroupRoom)}
                                 onChange={(event) => handleChange('moderation_kick', event.target.value)}
                             >
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_NONE}>{LocalizeText('navigator.roomsettings.moderation.none')}</option>
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS}>
-                                    {LocalizeText('navigator.roomsettings.moderation.rights')}
-                                </option>
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_ALL}>{LocalizeText('navigator.roomsettings.moderation.all')}</option>
+                                {moderationOptions('kick', isGroupRoom).map(([value, key]) => (
+                                    <option key={value} value={value}>
+                                        {LocalizeText(key)}
+                                    </option>
+                                ))}
                             </Select>
                         </Column>
                         <Column gap={1}>
@@ -145,13 +142,14 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                             </Text>
                             <Select
                                 className="form-select form-select-sm"
-                                value={roomData.moderationSettings.allowBan}
+                                value={shownModerationOption(roomData.moderationSettings.allowBan, isGroupRoom)}
                                 onChange={(event) => handleChange('moderation_ban', event.target.value)}
                             >
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_NONE}>{LocalizeText('navigator.roomsettings.moderation.none')}</option>
-                                <option value={RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS}>
-                                    {LocalizeText('navigator.roomsettings.moderation.rights')}
-                                </option>
+                                {moderationOptions('ban', isGroupRoom).map(([value, key]) => (
+                                    <option key={value} value={value}>
+                                        {LocalizeText(key)}
+                                    </option>
+                                ))}
                             </Select>
                         </Column>
                     </NavigatorRoomSettingsSectionView>

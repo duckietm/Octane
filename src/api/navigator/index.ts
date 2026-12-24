@@ -16,3 +16,4 @@ export * from './RoomThumbnailCache';
 export * from './SearchFilterOptions';
 export * from './ToggleFavoriteRoom';
 export * from './TryVisitRoom';
+export * from './withoutTagHash';

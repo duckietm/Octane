@@ -22,7 +22,7 @@ const WiredCinematicBars: FC<WiredCinematicBarsProps> = ({ active, indicator, sk
                 <>
                     <span className="octane-wired-cinematic__indicator" data-testid="wired-cinematic-indicator">
                         <WiredCinematicIndicatorIcon />
-                        <span className="octane-wired-cinematic__indicator-text">{indicator}</span>
+                        <span>{indicator}</span>
                     </span>
                     {skipAllowed && (
                         <BaseButton className="octane-wired-cinematic__skip" data-testid="wired-cinematic-skip" onClick={onSkip}>
@@ -66,8 +66,8 @@ export const WiredCinematicView: FC = () => {
         <NativeTextTree>
             <div className={`octane-wired-cinematic${controlled ? ' is-controlled' : ''}${isHandheld ? ' is-handheld' : ''}`} data-testid="wired-cinematic">
                 {darkness && <WiredCinematicDarknessView darkness={darkness} roomId={roomId} />}
-                {fx.length > 0 && <WiredCinematicFxView fx={fx} />}
-                {speeches.length > 0 && <WiredCinematicSpeechView handheld={isHandheld} roomId={roomId} speeches={speeches} />}
+                {fx.length > 0 && <WiredCinematicFxView fx={fx} roomId={roomId} />}
+                <WiredCinematicSpeechView handheld={isHandheld} roomId={roomId} speeches={speeches} />
                 {isHandheld ? <HandheldWiredCinematicBarsView {...bars} /> : <WiredCinematicBars {...bars} />}
             </div>
         </NativeTextTree>

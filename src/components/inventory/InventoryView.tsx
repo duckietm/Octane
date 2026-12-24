@@ -18,19 +18,23 @@ import {
     type FurniMainFilter,
     type FurnitureSection,
     filterFurnitureGroupItems,
-    getCachedBadgeRarityStat,
     type InventoryFurniSort,
     inFurnitureSection,
     isInventoryFurniSort,
-    isObjectMoverRequested,
+    keptFurniTypeFilter,
+    LocalizeBadgeDescription,
     LocalizeBadgeName,
     LocalizeText,
     setObjectMoverRequested,
+    setPlacingItemId,
+    settlePlacement,
     sortFurnitureGroupItems,
     UnseenItemCategory
 } from '../../api';
+import { badgeRarityGroup, ownedBadgeRarityGroups } from '../../api/badges/badgeRarityFilter';
+import { highestBadgeLevels } from '../../api/badges/highestBadgeLevels';
 import { OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
-import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
+import { DraggableWindow, raiseCoveredWindow } from '../../common/draggable-window/DraggableWindow';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import {
@@ -44,7 +48,9 @@ import {
 } from '../../hooks';
 import { isCollectiblesEnabled } from '../../hooks/collectibles/useCollectibles';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useInventoryFilter } from '../../hooks/inventory/useInventoryFilter';
 import { isFurniByRoomEnabled } from '../../hooks/inventory/useInventoryFurniByRoom';
+import { useInventoryFilterStore } from '../../state/inventoryFilterStore';
 import { InventoryBadgeView } from './views/badge/InventoryBadgeView';
 import { InventoryBotView } from './views/bot/InventoryBotView';
 import { InventoryCollectiblesView } from './views/collectibles/InventoryCollectiblesView';
@@ -124,14 +130,17 @@ const getTabUnseenCount = (name: string, getCount: (category: number) => number)
     return category === undefined ? 0 : getCount(category);
 };
 
-const RARITY_TO_ID: Record<string, number> = {
-    common: 0,
-    uncommon: 1,
-    rare: 2,
-    epic: 3,
-    mythical: 4,
-    legendary: 5,
-    unique: 6
+/** An item a link points to must not stay hidden behind the filters its tab was left with. */
+const clearTabFilters = (tab: string | undefined) => {
+    if (!tab) return;
+
+    const all = tab === TAB_BADGES ? [BADGE_MAIN_ALL, String(BADGE_RARITY_ALL)] : [FURNI_MAIN_FILTER.ALL, 'any'];
+    const { setValue } = useInventoryFilterStore.getState();
+
+    setValue(`${tab}.typed`, '');
+    setValue(`${tab}.search`, '');
+    setValue(`${tab}.main`, all[0]);
+    setValue(`${tab}.type`, all[1]);
 };
 
 export const InventoryView: FC = () => {
@@ -139,11 +148,11 @@ export const InventoryView: FC = () => {
     const [currentTab, setCurrentTab] = useState<string>(TABS[0]);
     const [roomSession, setRoomSession] = useState<IRoomSession>(null);
     const [roomPreviewer, setRoomPreviewer] = useState<RoomPreviewer>(null);
-    const [searchValue, setSearchValue] = useState('');
-    const [appliedSearch, setAppliedSearch] = useState('');
+    const [searchValue, setSearchValue] = useInventoryFilter(`${currentTab}.typed`, '');
+    const [appliedSearch, setAppliedSearch] = useInventoryFilter(`${currentTab}.search`, '');
     const [badgeMetadata, setBadgeMetadata] = useState<Awaited<ReturnType<typeof ensureBadgeLeaderboardLoaded>>>(null);
-    const [mainFilter, setMainFilter] = useState<string>(FURNI_MAIN_FILTER.ALL);
-    const [typeFilter, setTypeFilter] = useState<string>('any');
+    const [mainFilter, setMainFilter] = useInventoryFilter(`${currentTab}.main`, currentTab === TAB_BADGES ? BADGE_MAIN_ALL : FURNI_MAIN_FILTER.ALL);
+    const [typeFilter, setTypeFilter] = useInventoryFilter(`${currentTab}.type`, currentTab === TAB_BADGES ? String(BADGE_RARITY_ALL) : 'any');
     // Build 116's sort menu: kept when the filters reset or the tab changes, as there.
     const [furniSort, setFurniSort] = useState<InventoryFurniSort>('classic');
     const { isTrading = false, stopTrading = null } = useInventoryTrade('isTrading', 'stopTrading');
@@ -155,32 +164,22 @@ export const InventoryView: FC = () => {
     const isHandheld = useIsHandheld();
     // The link tracker below is registered once: it reads the latest inventory through this ref.
     const linkTargetsRef = useRef({ groupItems, badgeCodes, setSelectedItem, setSelectedBadgeCode });
+    /** Set while a trade that was closed with the window still waits for the server's answer. */
+    const closingTradeRef = useRef(false);
     linkTargetsRef.current = { groupItems, badgeCodes, setSelectedItem, setSelectedBadgeCode };
 
     useEffect(() => {
-        setSearchValue('');
-        setAppliedSearch('');
-        if (currentTab === TAB_BADGES) {
-            setMainFilter(BADGE_MAIN_ALL);
-            setTypeFilter(String(BADGE_RARITY_ALL));
-            ensureBadgeLeaderboardLoaded()
-                .then(setBadgeMetadata)
-                .catch(() => setBadgeMetadata(null));
-        } else {
-            setMainFilter(FURNI_MAIN_FILTER.ALL);
-            setTypeFilter('any');
-        }
+        if (currentTab !== TAB_BADGES) return;
+
+        ensureBadgeLeaderboardLoaded()
+            .then(setBadgeMetadata)
+            .catch(() => setBadgeMetadata(null));
     }, [currentTab]);
 
     // With collectibles on, their tab holds the owned collectibles and numbered furni stay with the furni.
     const collectiblesEnabled = isCollectiblesEnabled();
     const showsCollectibles = collectiblesEnabled && currentTab === TAB_COLLECTIBLES;
     const section = showsCollectibles ? null : (SECTION_BY_TAB[currentTab] ?? null);
-
-    useEffect(() => {
-        if (!section) return;
-        setTypeFilter('any');
-    }, [mainFilter, section]);
 
     // The items of the open tab (furni, collectibles or rentables): its empty view and filter bar go by these.
     const sectionGroupItems = useMemo(
@@ -197,50 +196,35 @@ export const InventoryView: FC = () => {
         return isWiredTrading ? filtered : sortFurnitureGroupItems(filtered, furniSort);
     }, [groupItems, sectionGroupItems, appliedSearch, mainFilter, typeFilter, section, furniSort, isWiredTrading]);
 
+    const badgeLevels = useMemo(() => highestBadgeLevels(badgeCodes), [badgeCodes]);
+    const badgeRarityGroups = useMemo(() => ownedBadgeRarityGroups(badgeLevels), [badgeLevels, badgeMetadata]);
+    const rarityFilter = currentTab === TAB_BADGES && badgeRarityGroups.includes(Number(typeFilter)) ? Number(typeFilter) : BADGE_RARITY_ALL;
+
     const filteredBadgeCodes = useMemo(() => {
         const comparison = appliedSearch.toLocaleLowerCase().trim();
-        const rarityFilter = Number(typeFilter);
 
-        const achievementBadges = badgeCodes.filter((badge) => badge.startsWith('ACH_'));
-        const numberMap: { [key: string]: number } = {};
+        return badgeLevels.filter((code) => {
+            if (mainFilter === BADGE_MAIN_NORMAL && code.startsWith('ACH_')) return false;
+            if (mainFilter === BADGE_MAIN_ACHIEVEMENTS && !code.startsWith('ACH_')) return false;
+            if (rarityFilter !== BADGE_RARITY_ALL && badgeRarityGroup(code) !== rarityFilter) return false;
 
-        achievementBadges.forEach((badge) => {
-            const name = badge.split(/[\d]+/)[0];
-            const number = Number(badge.replace(name, ''));
-
-            if (numberMap[name] === undefined || number > numberMap[name]) numberMap[name] = number;
+            return [LocalizeBadgeName(code), LocalizeBadgeDescription(code)].some((value) => (value ?? '').toLocaleLowerCase().includes(comparison));
         });
-
-        let deduped = Object.keys(numberMap)
-            .map((name) => `${name}${numberMap[name]}`)
-            .concat(badgeCodes.filter((badge) => !badge.startsWith('ACH_')));
-
-        if (mainFilter === BADGE_MAIN_NORMAL) deduped = deduped.filter((code) => !code.startsWith('ACH_'));
-        if (mainFilter === BADGE_MAIN_ACHIEVEMENTS) deduped = deduped.filter((code) => code.startsWith('ACH_'));
-
-        return deduped.filter((badgeCode) => {
-            if (!LocalizeBadgeName(badgeCode).toLocaleLowerCase().includes(comparison)) return false;
-            if (rarityFilter === BADGE_RARITY_ALL) return true;
-
-            const stat = badgeMetadata ? getCachedBadgeRarityStat(badgeCode) : null;
-            if (!stat) return rarityFilter === 0;
-
-            return (RARITY_TO_ID[stat.rarity] ?? -99) === rarityFilter;
-        });
-    }, [badgeCodes, appliedSearch, mainFilter, typeFilter, badgeMetadata]);
+    }, [badgeLevels, appliedSearch, mainFilter, rarityFilter, badgeMetadata]);
 
     // AIR WiredTradingModel.closingInventoryView: closing the inventory ends a wired trade (the offer goes back); left
     // open, the window would only pop up again while the trade runs.
     const onClose = () => {
+        closingTradeRef.current = isTrading || isWiredTrading;
         if (isTrading) stopTrading();
         else if (isWiredTrading && cancelWiredTrade) cancelWiredTrade();
         setIsVisible(false);
     };
+    const closeRef = useRef({ close: onClose, isVisible });
+    closeRef.current = { close: onClose, isVisible };
 
     useOctaneEvent<RoomEngineObjectPlacedEvent>(RoomEngineObjectEvent.PLACED, (event) => {
-        if (!isObjectMoverRequested()) return;
-        setObjectMoverRequested(false);
-        if (!event.placedInRoom) setIsVisible(true);
+        settlePlacement(event.placedInRoom, () => setIsVisible(true));
     });
 
     useOctaneEvent<RoomSessionEvent>([RoomSessionEvent.CREATED, RoomSessionEvent.ENDED], (event) => {
@@ -250,6 +234,8 @@ export const InventoryView: FC = () => {
                 return;
             case RoomSessionEvent.ENDED:
                 setRoomSession(null);
+                setPlacingItemId(-1);
+                setObjectMoverRequested(false);
                 setIsVisible(false);
                 return;
         }
@@ -275,6 +261,8 @@ export const InventoryView: FC = () => {
                         if (parts[3]) {
                             const targets = linkTargetsRef.current;
 
+                            clearTabFilters(TAB_BY_CODE[parts[2]]);
+
                             if (parts[2] === 'badges') {
                                 if (targets.badgeCodes.includes(parts[3])) targets.setSelectedBadgeCode?.(parts[3]);
                             } else if (parts[2] === 'furni' || parts[2] === 'furniture') {
@@ -286,10 +274,11 @@ export const InventoryView: FC = () => {
                         }
                         return;
                     case 'hide':
-                        setIsVisible(false);
+                        closeRef.current.close();
                         return;
                     case 'toggle':
-                        setIsVisible((prevValue) => !prevValue);
+                        if (!closeRef.current.isVisible) setIsVisible(true);
+                        else if (!raiseCoveredWindow('inventory')) closeRef.current.close();
                         if (parts[2] && TAB_BY_CODE[parts[2]]) setCurrentTab(TAB_BY_CODE[parts[2]]);
                         return;
                 }
@@ -312,7 +301,8 @@ export const InventoryView: FC = () => {
     }, []);
 
     useEffect(() => {
-        if (!isVisible && (isTrading || isWiredTrading)) setIsVisible(true);
+        if (!isTrading && !isWiredTrading) closingTradeRef.current = false;
+        else if (!isVisible && !closingTradeRef.current) setIsVisible(true);
     }, [isVisible, isTrading, isWiredTrading]);
 
     // AIR TradingModel: a trade opens on the furni; the user may then look at another tab, which minimises the trade.
@@ -342,10 +332,12 @@ export const InventoryView: FC = () => {
         <InventoryCategoryFilterView
             currentTab={currentTab}
             mainFilter={mainFilter}
-            typeFilter={typeFilter}
+            typeFilter={currentTab === TAB_BADGES ? String(rarityFilter) : typeFilter}
+            badgeRarityGroups={badgeRarityGroups}
             searchValue={searchValue}
             onMainFilterChange={(value) => {
                 setMainFilter(value);
+                if (section) setTypeFilter(keptFurniTypeFilter(value as FurniMainFilter, typeFilter));
                 setAppliedSearch(searchValue);
             }}
             onTypeFilterChange={(value) => {

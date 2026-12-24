@@ -265,6 +265,19 @@
     image-rendering: var(--octane-pixel-art, pixelated);
 }
 
+.octane-catalog-pet-breed-name {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    z-index: 3;
+    max-width: calc(100% - 90px);
+    overflow: hidden;
+    color: #000;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .octane-catalog-pet-preview-price {
     position: absolute;
     right: 7px;
@@ -788,13 +801,15 @@
     max-height: 280px !important;
 }
 
-.octane-card-shell.octane-catalog-purchase-confirm:has(.octane-catalog-purchase-confirm-content.has-limited) {
+.octane-card-shell.octane-catalog-purchase-confirm:has(.octane-catalog-purchase-confirm-content.has-limited),
+.octane-card-shell.octane-catalog-purchase-confirm:has(.octane-catalog-purchase-confirm-content.has-lines) {
     height: 312px !important;
     min-height: 312px !important;
     max-height: 312px !important;
 }
 
-.octane-card-shell.octane-catalog-purchase-confirm:has(.octane-catalog-purchase-confirm-content.has-disclaimer.has-limited) {
+.octane-card-shell.octane-catalog-purchase-confirm:has(.octane-catalog-purchase-confirm-content.has-disclaimer.has-limited),
+.octane-card-shell.octane-catalog-purchase-confirm:has(.octane-catalog-purchase-confirm-content.has-disclaimer.has-lines) {
     height: 339px !important;
     min-height: 339px !important;
     max-height: 339px !important;
@@ -815,13 +830,15 @@
     max-height: 280px !important;
 }
 
-.draggable-window:has(> .octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-limited) {
+.draggable-window:has(> .octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-limited),
+.draggable-window:has(> .octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-lines) {
     height: 312px !important;
     min-height: 312px !important;
     max-height: 312px !important;
 }
 
-.draggable-window:has(> .octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-disclaimer.has-limited) {
+.draggable-window:has(> .octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-disclaimer.has-limited),
+.draggable-window:has(> .octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-disclaimer.has-lines) {
     height: 339px !important;
     min-height: 339px !important;
     max-height: 339px !important;
@@ -860,13 +877,15 @@
     max-height: 235px !important;
 }
 
-.octane-card-shell.octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-limited.container-fluid {
+.octane-card-shell.octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-limited.container-fluid,
+.octane-card-shell.octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-lines.container-fluid {
     height: 267px !important;
     min-height: 267px !important;
     max-height: 267px !important;
 }
 
-.octane-card-shell.octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-disclaimer.has-limited.container-fluid {
+.octane-card-shell.octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-disclaimer.has-limited.container-fluid,
+.octane-card-shell.octane-catalog-purchase-confirm .octane-catalog-purchase-confirm-content.has-disclaimer.has-lines.container-fluid {
     height: 294px !important;
     min-height: 294px !important;
     max-height: 294px !important;
@@ -1061,6 +1080,16 @@
     font-size: 12px !important;
     font-weight: 400;
     line-height: 17px;
+}
+
+.octane-catalog-purchase-confirm-line {
+    font-size: 12px;
+    line-height: 15px;
+    overflow-wrap: anywhere;
+}
+
+.octane-catalog-purchase-confirm-content.has-lines .octane-catalog-purchase-confirm-disclaimer {
+    top: 235px;
 }
 
 .octane-catalog-purchase-confirm-disclaimer input,

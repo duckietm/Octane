@@ -62,6 +62,9 @@ vi.mock('../../../../hooks', async () => {
         useMessageEvent: (type: { name: string }, handler: (event: unknown) => void) => {
             h.handlers.set(type.name, handler);
         },
+        useOctaneEvent: (type: unknown, handler: (event: unknown) => void) => {
+            h.handlers.set(String(type), handler);
+        },
         useNavigatorData: () => ({
             categories: [{ id: 1, name: 'Chat', visible: true, automatic: false }],
             navigatorData: { enteredGuestRoom: null, homeRoomId: 0 }
@@ -131,6 +134,17 @@ describe('room settings on a phone', () => {
         expect(screen.getAllByRole('tab')).toHaveLength(5);
         expect(screen.getByTestId('rs-status').textContent).toContain('Beach');
         expect(screen.getByTestId('rs-status').getAttribute('data-state')).toBe('idle');
+    });
+
+    it('closes when the player leaves that room, and stays for another room', () => {
+        open();
+        const ended = [...h.handlers.entries()].find(([type]) => type.includes('ENDED'))[1];
+
+        act(() => ended({ session: { roomId: 12 } }));
+        expect(document.querySelector('.octane-handheld-rs')).not.toBeNull();
+
+        act(() => ended({ session: { roomId: 77 } }));
+        expect(document.querySelector('.octane-handheld-rs')).toBeNull();
     });
 
     it('sends the whole settings on a change and shows when the server took it', () => {
@@ -205,11 +219,27 @@ describe('room settings on a phone', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Give rights: Lotte' }));
         fireEvent.click(screen.getByRole('button', { name: 'navigator.flatctrls.clear' }));
 
+        const [question, confirmClear] = h.confirms[h.confirms.length - 1];
+        expect(question).toBe('navigator.flatctrls.removeconfirm.info');
+        expect(h.sent.some((composer) => composer.constructor.name === 'RemoveAllRightsMessageComposer')).toBe(false);
+        (confirmClear as () => void)();
+
         expect(sent('RoomTakeRightsComposer')[0].args).toEqual([9]);
         expect(sent('RoomGiveRightsComposer')[0].args).toEqual([5]);
         expect(sent('RemoveAllRightsMessageComposer')[0].args).toEqual([77]);
         // Rights are no room setting: the strip does not speak of saving there.
         expect(screen.getByTestId('rs-status').getAttribute('data-state')).toBe('none');
+    });
+
+    it('filters friends and rights holders by name', () => {
+        open();
+        openTab('navigator.roomsettings.tab.3');
+        fire('FlatControllersEvent', { roomId: 77, users: new Map([[9, 'Sanne']]) });
+
+        fireEvent.change(screen.getByLabelText('navigator.flatctrls.filter'), { target: { value: 'san' } });
+
+        expect(screen.getByRole('button', { name: 'Remove: Sanne' })).toBeTruthy();
+        expect(screen.queryByRole('button', { name: 'Give rights: Lotte' })).toBeNull();
     });
 
     it('unbans straight from a banned user card', () => {

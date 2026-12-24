@@ -15,7 +15,6 @@ import {
     HasSessionPermission,
     LocalizeText,
     type MessengerFriend,
-    OpenUrl,
     ProductTypeEnum,
     SendMessageComposer
 } from '../../../../api';
@@ -40,6 +39,7 @@ import {
     CatalogPurchaseSoldOutEvent
 } from '../../../../events';
 import { useCatalogActions, useCatalogUiState, useFriends, useGiftConfiguration, useMessageEvent, useNotificationActions, useUiEvent } from '../../../../hooks';
+import { createCatalogPurchaseAlerts } from '../../../../hooks/catalog/catalogPurchaseAlerts';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import {
     filterGiftRecipients,
@@ -86,6 +86,10 @@ export const CatalogGiftView: FC = () => {
     const { resetPlacedOfferData = null } = useCatalogActions();
     const { setGiftReceiver = null } = useCatalogUiState();
     const { showConfirm = null, simpleAlert = null } = useNotificationActions();
+    const alerts = useMemo(
+        () => createCatalogPurchaseAlerts({ showConfirm, simpleAlert, settle: () => resetPlacedOfferData?.() }),
+        [resetPlacedOfferData, showConfirm, simpleAlert]
+    );
     const sessionDataManager = GetSessionDataManager();
     const isModerator = HasSessionPermission('acc_gift_hide_sender', SecurityLevel.MODERATOR);
     const isHandheld = useIsHandheld();
@@ -303,77 +307,9 @@ export const CatalogGiftView: FC = () => {
 
             setIsBuyingGift(false);
 
-            if (parser.notEnoughCredits) {
-                const title = LocalizeText('catalog.alert.notenough.title');
-                const description = LocalizeText('catalog.alert.notenough.credits.description');
-
-                if (showConfirm) {
-                    const settle = () => resetPlacedOfferData?.();
-
-                    showConfirm(
-                        description,
-                        () => {
-                            settle();
-
-                            const shopUrl = GetConfigurationValue<string>('web.shop.relativeUrl', '');
-
-                            if (shopUrl) OpenUrl(shopUrl);
-                        },
-                        settle,
-                        null,
-                        null,
-                        title
-                    );
-                } else {
-                    simpleAlert?.(description, null, null, null, title);
-                }
-
-                return;
-            }
-
-            if (!parser.notEnoughActivityPoints) return;
-
-            const currencyLocalization = GetConfigurationValue<string>(
-                `activitypoint.name.${parser.activityPointType}`,
-                parser.activityPointType === 0 ? 'tooltip.duckets' : ''
-            );
-
-            if (currencyLocalization) {
-                const currencyName = LocalizeText(currencyLocalization);
-                const description = LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]);
-                const title = LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName]);
-
-                if (parser.activityPointType === 0 && showConfirm) {
-                    const settle = () => resetPlacedOfferData?.();
-
-                    showConfirm(
-                        description,
-                        () => {
-                            settle();
-
-                            const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
-
-                            if (ducketsUrl) OpenUrl(ducketsUrl);
-                        },
-                        settle,
-                        null,
-                        null,
-                        title
-                    );
-                } else {
-                    simpleAlert?.(description, null, null, null, title);
-                }
-            } else {
-                simpleAlert?.(
-                    LocalizeText('catalog.alert.notenough.activitypoints.description'),
-                    null,
-                    null,
-                    null,
-                    LocalizeText(`catalog.alert.notenough.activitypoints.title.${parser.activityPointType}`)
-                );
-            }
+            alerts.notEnoughBalance(parser);
         },
-        [isBuyingGift, isVisible, resetPlacedOfferData, showConfirm, simpleAlert]
+        [alerts, isBuyingGift, isVisible]
     );
 
     useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, onNotEnoughBalance);
@@ -412,40 +348,24 @@ export const CatalogGiftView: FC = () => {
                 case CatalogPurchasedEvent.PURCHASE_SUCCESS:
                     onClose();
                     return;
-                case CatalogPurchaseFailureEvent.PURCHASE_FAILED: {
-                    const purchaseError = event as CatalogPurchaseFailureEvent;
-                    const descriptionKey =
-                        purchaseError.code > 0 ? `catalog.alert.purchaseerror.description.${purchaseError.code}` : 'catalog.alert.purchaseerror.description';
-
-                    simpleAlert?.(LocalizeText(descriptionKey), null, null, null, LocalizeText('catalog.alert.purchaseerror.title'));
+                case CatalogPurchaseFailureEvent.PURCHASE_FAILED:
+                    alerts.failed((event as CatalogPurchaseFailureEvent).code);
                     onClose();
                     return;
-                }
-                case CatalogPurchaseNotAllowedEvent.NOT_ALLOWED: {
-                    const notAllowed = event as CatalogPurchaseNotAllowedEvent;
-                    const descriptionKey =
-                        notAllowed.code === 1 ? 'catalog.alert.purchasenotallowed.hc.description' : 'catalog.alert.purchasenotallowed.unknown.description';
-
+                case CatalogPurchaseNotAllowedEvent.NOT_ALLOWED:
                     // Polaris uses this response for insufficient gift funds,
                     // so unlock the AIR submit control just as its dedicated
                     // NotEnoughBalance response does.
                     setIsBuyingGift(false);
-                    simpleAlert?.(LocalizeText(descriptionKey), null, null, null, LocalizeText('catalog.alert.purchasenotallowed.title'));
+                    alerts.notAllowed((event as CatalogPurchaseNotAllowedEvent).code);
                     return;
-                }
                 case CatalogPurchaseSoldOutEvent.SOLD_OUT:
-                    simpleAlert?.(
-                        LocalizeText('catalog.alert.limited_edition_sold_out.message'),
-                        null,
-                        null,
-                        null,
-                        LocalizeText('catalog.alert.limited_edition_sold_out.title')
-                    );
+                    alerts.soldOut();
                     onClose();
                     return;
             }
         },
-        [giftConfiguration, isBuyingGift, isVisible, onClose, refetchGiftConfiguration, resetViewState, simpleAlert]
+        [alerts, giftConfiguration, isBuyingGift, isVisible, onClose, refetchGiftConfiguration, resetViewState]
     );
 
     useUiEvent(

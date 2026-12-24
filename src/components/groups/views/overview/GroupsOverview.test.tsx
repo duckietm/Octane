@@ -80,7 +80,7 @@ const Harness = () => (
 
 const fire = (name: string, parser: unknown) => act(() => h.handlers.get(name)?.({ getParser: () => parser }));
 const sent = (name: string) => h.sent.filter((composer) => composer.constructor.name === name).map((composer) => composer.args);
-const listRequests = () => sent('GetGroupListComposer') as [number, number, number, string][];
+const listRequests = () => sent('GetGroupListComposer') as [number, number, number, string, number][];
 
 interface Row {
     groupId: number;
@@ -109,7 +109,7 @@ const entry = (row: Row) => ({
 
 /** Answers the last GetGroupList with these rows. */
 const answer = (rows: Row[], totalResults = rows.length) => {
-    const [requestId, listType, chunkIndex, query] = listRequests().at(-1) ?? [0, 0, 0, ''];
+    const [requestId, listType, chunkIndex, query] = listRequests().at(-1) ?? [0, 0, 0, '', 0];
 
     fire('GroupListResultEvent', { requestId, resultCode: 0, listType, chunkIndex, chunkSize: 100, query, totalResults, entries: rows.map(entry) });
 };
@@ -139,7 +139,7 @@ describe('groups overview window', () => {
         render(<Harness />);
         act(() => openGroupsOverview());
 
-        expect(listRequests()).toEqual([[1, 4, 0, '']]);
+        expect(listRequests()).toEqual([[1, 4, 0, '', 0]]);
         expect(screen.getByRole('status')).toHaveTextContent('Loading groups...');
 
         fireEvent.click(screen.getByTestId('groups-overview-list-1'));
@@ -148,6 +148,25 @@ describe('groups overview window', () => {
 
         expect(listRequests().map(([, listType]) => listType)).toEqual([4, 1, 2, 5]);
         expect(screen.getAllByText('New groups').length).toBeGreaterThan(0);
+    });
+
+    it('orders the own lists, newest first, and has no order menu on the others', () => {
+        render(<Harness />);
+        act(() => openGroupsOverview());
+        expect(screen.queryByTestId('groups-overview-sort')).toBeNull();
+
+        fireEvent.click(screen.getByTestId('groups-overview-list-0'));
+        expect(listRequests().at(-1)).toEqual([2, 0, 0, '', 3]);
+        answer([{ groupId: 1 }]);
+
+        fireEvent.click(screen.getByRole('combobox', { name: 'Sort by' }));
+        const option = screen.getByRole('option', { name: 'Alphabetical [A-Z]' });
+        fireEvent.pointerDown(option);
+        fireEvent.click(option);
+        expect(listRequests().at(-1)).toEqual([3, 0, 0, '', 0]);
+
+        fireEvent.click(screen.getByTestId('groups-overview-list-5'));
+        expect(screen.queryByTestId('groups-overview-sort')).toBeNull();
     });
 
     it('draws each list type its own way: role and home room, creation date, inviter and answers', () => {
@@ -206,8 +225,8 @@ describe('groups overview window', () => {
         act(() => vi.advanceTimersByTime(1));
 
         expect(listRequests()).toEqual([
-            [1, 4, 0, ''],
-            [2, 4, 0, 'Builders']
+            [1, 4, 0, '', 0],
+            [2, 4, 0, 'Builders', 0]
         ]);
 
         answer([]);
@@ -226,7 +245,7 @@ describe('groups overview window', () => {
         fireEvent.change(input, { target: { value: 'Pixel' } });
         fireEvent.keyDown(input, { key: 'Enter' });
 
-        expect(listRequests().at(-1)).toEqual([2, 4, 0, 'Pixel']);
+        expect(listRequests().at(-1)).toEqual([2, 4, 0, 'Pixel', 0]);
 
         act(() => vi.advanceTimersByTime(1000));
 
@@ -255,7 +274,7 @@ describe('groups overview window', () => {
         fire('GroupInvitationCountEvent', { pendingCount: 2 });
         act(() => openGroupsOverview());
 
-        expect(listRequests()).toEqual([[1, 3, 0, '']]);
+        expect(listRequests()).toEqual([[1, 3, 0, '', 0]]);
         expect(screen.getByTestId('groups-overview-invitation-count')).toHaveTextContent('2');
 
         answer([
@@ -321,7 +340,7 @@ describe('groups overview window', () => {
         });
 
         // The invitations list is asked again from its first page.
-        expect(listRequests().at(-1)).toEqual([2, 3, 0, '']);
+        expect(listRequests().at(-1)).toEqual([2, 3, 0, '', 0]);
         expect(screen.getByRole('button', { name: 'Reject all' })).toBeDisabled();
     });
 
@@ -346,7 +365,7 @@ describe('groups overview window', () => {
         answer([{ groupId: 1, role: 1 }]);
         fire('GuildMembershipsMessageEvent', {});
 
-        expect(listRequests().at(-1)).toEqual([3, 0, 0, '']);
+        expect(listRequests().at(-1)).toEqual([3, 0, 0, '', 3]);
     });
 
     it('opens the overview from the popup and answers on a phone card', () => {
@@ -368,7 +387,7 @@ describe('groups overview window', () => {
         fireEvent.click(within(screen.getByTestId('group-invitation-popup')).getByRole('button', { name: 'Group invitations' }));
 
         expect(screen.queryByTestId('group-invitation-popup')).toBeNull();
-        expect(listRequests()).toEqual([[1, 3, 0, '']]);
+        expect(listRequests()).toEqual([[1, 3, 0, '', 0]]);
         expect(screen.getByRole('tab', { name: /Group invitations/ })).toHaveAttribute('aria-selected', 'true');
 
         answer([{ groupId: 810, invitationId: 81 }]);
@@ -381,6 +400,6 @@ describe('groups overview window', () => {
 
         fireEvent.click(screen.getByRole('tab', { name: 'Trending groups' }));
 
-        expect(listRequests().at(-1)).toEqual([2, 4, 0, '']);
+        expect(listRequests().at(-1)).toEqual([2, 4, 0, '', 0]);
     });
 });

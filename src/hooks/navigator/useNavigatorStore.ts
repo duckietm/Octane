@@ -455,7 +455,7 @@ export const useNavigatorStore = () => {
     useMessageEvent<NavigatorOpenRoomCreatorEvent>(
         NavigatorOpenRoomCreatorEvent,
         useCallback((_event) => {
-            CreateLinkEvent('navigator/show');
+            CreateLinkEvent('navigator/create');
         }, [])
     );
 

@@ -1,6 +1,14 @@
 import type { GroupListEntryData } from '@octane/renderer';
 import type { FC, KeyboardEvent } from 'react';
-import { GroupInvitationText, GroupsOverviewText, getGroupResultText, getGroupsOverviewRowLook, NotificationBubbleType } from '../../../../api';
+import {
+    GROUP_LIST_SORTS,
+    GroupInvitationText,
+    GroupsOverviewText,
+    getGroupResultText,
+    getGroupsOverviewRowLook,
+    isGroupListSortable,
+    NotificationBubbleType
+} from '../../../../api';
 import groupsInvitesIcon from '../../../../assets/images/groups/overview/groups_invites_icon.png';
 import groupsNewIcon from '../../../../assets/images/groups/overview/groups_new_icon.png';
 import groupsSearchIcon from '../../../../assets/images/groups/overview/groups_search_icon.png';
@@ -10,6 +18,7 @@ import groupsTrendingIcon from '../../../../assets/images/groups/overview/groups
 import { Button, LayoutBadgeImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { Select } from '../../../../common/Select';
 import { TabBar, TabBarTab } from '../../../../common/TabBar';
 import { Hint } from '../../../../common/Tooltip';
 import { useGroupInvitationActions, useGroupsOverviewActions, useGroupsOverviewEvents, useNotificationActions } from '../../../../hooks';
@@ -30,6 +39,8 @@ export const GROUPS_OVERVIEW_YOURS = [
 /** What both twins draw and call. */
 export interface GroupsOverviewModel {
     listType: number;
+    /** The order of the list on screen; null for a list with an order of its own. */
+    sortOrder: number | null;
     searchText: string;
     entries: GroupListEntryData[];
     pageIndex: number;
@@ -42,6 +53,7 @@ export interface GroupsOverviewModel {
     canRejectAll: boolean;
     isRowBusy: (row: GroupListEntryData) => boolean;
     onSelectList: (listType: number) => void;
+    onSort: (sortOrder: number) => void;
     onSearch: (text: string) => void;
     onSubmitSearch: () => void;
     onPage: (delta: number) => void;
@@ -82,6 +94,7 @@ export const GroupsOverviewView: FC = () => {
 
     const isOpen = useGroupsOverviewStore((state) => state.isOpen);
     const listType = useGroupsOverviewStore((state) => state.listType);
+    const sortOrder = useGroupsOverviewStore((state) => state.sortOrder);
     const searchText = useGroupsOverviewStore((state) => state.searchText);
     const query = useGroupsOverviewStore((state) => state.query);
     const entries = useGroupsOverviewStore((state) => state.entries);
@@ -108,6 +121,7 @@ export const GroupsOverviewView: FC = () => {
 
     const model: GroupsOverviewModel = {
         listType,
+        sortOrder: isGroupListSortable(listType) ? sortOrder : null,
         searchText,
         entries,
         pageIndex,
@@ -119,6 +133,7 @@ export const GroupsOverviewView: FC = () => {
         canRejectAll: !rejectAllPending && pendingCount > 0,
         isRowBusy: (row) => rejectAllPending || pendingActionIds.includes(row.invitationId),
         onSelectList: overviewActions.selectGroupsList,
+        onSort: overviewActions.selectGroupsSort,
         onSearch: overviewActions.changeGroupsSearch,
         onSubmitSearch: overviewActions.submitGroupsSearch,
         onPage: overviewActions.changeGroupsPage,
@@ -151,6 +166,24 @@ export const GroupsOverviewView: FC = () => {
 
     return <DesktopGroupsOverviewView {...model} />;
 };
+
+/** The order menu of the player's own lists (groups.sort.*); nothing on a list with an order of its own. */
+export const GroupsOverviewSort: FC<{ model: GroupsOverviewModel; className: string }> = ({ model, className }) =>
+    model.sortOrder === null ? null : (
+        <Select
+            aria-label={GroupsOverviewText.sortBy()}
+            className={className}
+            data-testid="groups-overview-sort"
+            value={model.sortOrder}
+            onChange={(event) => model.onSort(Number(event.target.value))}
+        >
+            {GROUP_LIST_SORTS.map((sortOrder) => (
+                <option key={sortOrder} value={sortOrder}>
+                    {GroupsOverviewText.sort(sortOrder)}
+                </option>
+            ))}
+        </Select>
+    );
 
 const DesktopGroupsOverviewView: FC<GroupsOverviewModel> = (model) => {
     const { listType, searchText, entries, pageIndex, pageCount, totalResults, isLoading, statusText, pendingCount, canRejectAll } = model;
@@ -229,6 +262,7 @@ const DesktopGroupsOverviewView: FC<GroupsOverviewModel> = (model) => {
                                     onKeyDown={onSearchKey}
                                 />
                             </label>
+                            <GroupsOverviewSort className="octane-groups-overview__sort" model={model} />
                             {isInvitations && (
                                 <Button className="octane-groups-overview__reject-all" disabled={!canRejectAll} onClick={model.onRejectAll}>
                                     {GroupInvitationText.rejectAll()}

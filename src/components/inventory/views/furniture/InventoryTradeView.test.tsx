@@ -2,7 +2,16 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({ sent: [] as unknown[], groups: [] as unknown[], ownItemCount: 0, alerts: 0 }));
+const h = vi.hoisted(() => ({
+    sent: [] as unknown[],
+    groups: [] as unknown[],
+    ownItemCount: 0,
+    alerts: 0,
+    tradeState: 1,
+    removed: [] as unknown[],
+    ownItems: [] as unknown[],
+    otherCredits: 0
+}));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     class Composer {
@@ -25,15 +34,25 @@ vi.mock('../../../../api', async (importOriginal) => ({
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     SendMessageComposer: (composer: unknown) => h.sent.push(composer)
 }));
+vi.mock('../../../../api/utils', async (importOriginal) => ({ ...(await importOriginal<object>()), LocalizeText: (key: string) => key }));
 vi.mock('../../../../hooks', () => ({
     useInventoryTrade: () => ({
-        ownUser: { accepts: false, itemCount: h.ownItemCount, userItems: { length: 0, getValue: () => null, getValues: () => [], getWithIndex: () => null } },
-        otherUser: { accepts: false, userItems: { length: 0, getValues: () => [], getWithIndex: () => null } },
+        ownUser: {
+            accepts: false,
+            itemCount: h.ownItemCount,
+            userItems: {
+                length: h.ownItems.length,
+                getValue: () => null,
+                getValues: () => h.ownItems,
+                getWithIndex: (index: number) => h.ownItems[index] ?? null
+            }
+        },
+        otherUser: { accepts: false, creditsCount: h.otherCredits, userItems: { length: 0, getValues: () => [], getWithIndex: () => null } },
         groupItems: h.groups,
-        tradeState: 1,
+        tradeState: h.tradeState,
+        countdown: 2,
         progressTrade: vi.fn(),
-        removeItem: vi.fn(),
-        setTradeState: vi.fn()
+        removeItem: (item: unknown) => h.removed.push(item)
     }),
     useNotificationActions: () => ({ simpleAlert: () => (h.alerts += 1) })
 }));
@@ -64,6 +83,10 @@ afterEach(() => {
     h.sent.length = 0;
     h.ownItemCount = 0;
     h.alerts = 0;
+    h.tradeState = 1;
+    h.removed.length = 0;
+    h.ownItems = [];
+    h.otherCredits = 0;
 });
 
 describe('trade window inventory grid', () => {
@@ -110,9 +133,9 @@ describe('trade window inventory grid', () => {
         expect(tiles[0].className).not.toContain('active');
     });
 
-    // The server drops an offer that would take one side past 100 items, without a word.
-    it('refuses an offer that would pass 100 items and says so', () => {
-        h.ownItemCount = 100;
+    // The server drops an offer that would take one side past 1500 items, without a word.
+    it('refuses an offer that would pass 1500 items and says so', () => {
+        h.ownItemCount = 1500;
         h.groups = [stack(10, 1)];
 
         const { container } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
@@ -121,5 +144,54 @@ describe('trade window inventory grid', () => {
 
         expect(h.sent).toHaveLength(0);
         expect(h.alerts).toBe(1);
+    });
+
+    it('takes an item back with one click', () => {
+        h.groups = [];
+        const offered = { ...stack(30, 1), category: 1, isWallItem: false };
+        h.ownItems = [offered];
+
+        const { container } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
+
+        act(() => fireEvent.click(container.querySelectorAll('.layout-grid-item')[0]));
+
+        expect(h.removed).toEqual([offered]);
+    });
+
+    it('greys out a furni that can not be traded', () => {
+        h.groups = [{ ...stack(10, 1), getTradeItems: () => [] }];
+
+        const { container } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
+        const tile = container.querySelector('.layout-grid-item');
+
+        act(() => fireEvent.click(tile));
+
+        expect(tile.className).toContain('opacity-50');
+        expect(tile.className).not.toContain('is-grid-active');
+    });
+
+    it('warns to check the items and asks to confirm', () => {
+        h.groups = [];
+        h.tradeState = 3;
+
+        const { container, rerender } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
+        const info = () => container.querySelector('.octane-trade-info-text').textContent;
+
+        expect(info()).toBe('inventory.trading.info.confirm');
+        expect(container.textContent).toContain('inventory.trading.confirm');
+
+        h.tradeState = 1;
+        rerender(<InventoryTradeView cancelTrade={vi.fn()} />);
+        expect(info()).toBe('inventory.trading.info.add');
+    });
+
+    it('shows the coins the credit furni of the other side are worth', () => {
+        h.groups = [];
+        h.otherCredits = 50;
+
+        const { container } = render(<InventoryTradeView cancelTrade={vi.fn()} />);
+        const tiles = [...container.querySelectorAll('.layout-grid-item')];
+
+        expect(tiles.filter((tile) => tile.textContent === '50')).toHaveLength(1);
     });
 });

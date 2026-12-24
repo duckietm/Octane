@@ -1,7 +1,7 @@
 /*
  * Wired cinematic camera (AIR CinematicView): the letterbox bars, the WIRED-CAMERA sign, the skip button, the camera
  * effects, the darkness and the speech bubbles. The layer sits under the purse and the windows and lets every click
- * through except on its own controls. The effects are CSS approximations of AIR's bitmaps (no assets).
+ * through except on its own controls.
  */
 
 .octane-wired-cinematic {
@@ -25,7 +25,7 @@
     gap: 16px;
     background: #000000;
     color: #ffffff;
-    transition: transform 350ms ease-in-out;
+    transition: transform 350ms linear;
 }
 
 .octane-wired-cinematic__bar.is-top {
@@ -51,10 +51,6 @@
     font-weight: bold;
     letter-spacing: 2px;
     color: #ffffff;
-}
-
-.octane-wired-cinematic__indicator-text {
-    animation: octane-wired-cinematic-blink 1500ms steps(1, end) infinite;
 }
 
 .octane-wired-cinematic__skip {
@@ -108,20 +104,12 @@
     }
 }
 
-@keyframes octane-wired-cinematic-blink {
-    0% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.25;
-    }
-}
-
 /* ---------------------------------------------------------------- effects */
 
+/* The fx are drawn on a canvas each frame (WiredCinematicFxPainter); the blur is a backdrop-filter set by the view. */
 .octane-wired-cinematic__fx,
-.octane-wired-cinematic__fx-layer,
+.octane-wired-cinematic__fx-canvas,
+.octane-wired-cinematic__fx-blur,
 .octane-wired-cinematic__darkness {
     position: absolute;
     inset: 0;
@@ -130,53 +118,9 @@
     pointer-events: none;
 }
 
-.octane-wired-cinematic__fx-layer {
-    opacity: 0;
-}
-
-/* 0 damage: red vignette. */
-.octane-wired-cinematic__fx-layer.is-type-0 {
-    background: radial-gradient(ellipse at center, transparent 45%, rgba(212, 15, 16, 0.75) 100%);
-}
-
-/* 1 poison: green tint and a green vignette. */
-.octane-wired-cinematic__fx-layer.is-type-1 {
-    background: radial-gradient(ellipse at center, transparent 40%, rgba(48, 175, 36, 0.7) 100%), rgba(104, 165, 35, 0.15);
-}
-
-/* 2 dizziness: the room canvas wobbles (WiredCinematicFxView); no layer of its own. */
-
-/* 3 flash: white. */
-.octane-wired-cinematic__fx-layer.is-type-3 {
-    background: #ffffff;
-}
-
-/* 4 heal: soft pink glow. */
-.octane-wired-cinematic__fx-layer.is-type-4 {
-    background: radial-gradient(ellipse at center, rgba(255, 128, 192, 0.12) 40%, rgba(255, 92, 170, 0.7) 100%);
-}
-
-/* 5 shock: blue tint with flickering edges. */
-.octane-wired-cinematic__fx-layer.is-type-5 {
-    background: radial-gradient(ellipse at center, transparent 50%, rgba(80, 160, 255, 0.75) 100%), rgba(60, 120, 255, 0.12);
-    animation: octane-wired-cinematic-flicker 120ms steps(2, end) infinite;
-}
-
-/* 6 low health: dark red vignette. */
-.octane-wired-cinematic__fx-layer.is-type-6 {
-    background: radial-gradient(ellipse at center, transparent 35%, rgba(155, 0, 20, 0.85) 100%);
-}
-
-/* 9 blur: backdrop-filter set per frame by the view. */
-
-@keyframes octane-wired-cinematic-flicker {
-    0% {
-        filter: brightness(1);
-    }
-
-    50% {
-        filter: brightness(1.6);
-    }
+/* The blur is of the room alone: under the darkness. */
+.octane-wired-cinematic__fx-blur {
+    z-index: -1;
 }
 
 /* ---------------------------------------------------------------- speech bubbles */
@@ -204,6 +148,16 @@
     display: none;
 }
 
+.octane-wired-cinematic__bubble.has-next {
+    cursor: pointer;
+}
+
+/* As long as CINEMATIC_SPEECH_FADE_MS, after which the card is taken away. */
+.octane-wired-cinematic__bubble.is-closing {
+    pointer-events: none;
+    animation: octane-wired-cinematic-fade-out 160ms ease-in forwards;
+}
+
 .octane-wired-cinematic__bubble.is-right {
     flex-direction: row-reverse;
 }
@@ -218,6 +172,16 @@
     justify-content: center;
     border-radius: 6px;
     background: #e8e8e8;
+}
+
+.octane-wired-cinematic__portrait > .furni-image {
+    flex: none;
+    max-width: 58px;
+    max-height: 58px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    image-rendering: auto;
 }
 
 .octane-wired-cinematic__bubble-body {
@@ -268,6 +232,18 @@
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes octane-wired-cinematic-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .octane-wired-cinematic__bubble {
+        animation: none;
     }
 }
 

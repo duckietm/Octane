@@ -213,15 +213,21 @@ const formatAlignedLines = (content: string) => {
     }, '');
 };
 
-export const RoomChatFormatter = (content: string) => {
+/**
+ * A chat text as HTML. `wiredMarkup` turns on the bracket tags of wired texts (`[b]`, `[red]`, `[a]`): only for a
+ * notification bubble or a wired text, never for what a player typed.
+ */
+export const RoomChatFormatter = (content: string, wiredMarkup = false) => {
     let result = '';
 
     content = convertEmojiShortcodes(content);
     content = encodeHTML(content);
     content = applyFontMarkup(content);
-    if (ALIGN_MARKER.test(content)) return formatAlignedLines(content);
+    if (wiredMarkup) {
+        if (ALIGN_MARKER.test(content)) return formatAlignedLines(content);
 
-    content = applyWiredTextMarkup(content);
+        content = applyWiredTextMarkup(content);
+    }
 
     if (content.startsWith('@') && content.indexOf('@', 1) > -1) {
         let match = null;

@@ -84,7 +84,7 @@ octane/dist/configuration/config/
 wins). Start from `config.example.jsonc` and the `config.example` folder. The files are JSONC, with a `//` comment
 above every key: the JSON mode must be `jsonc` or `auto`, not `legacy`. There are four: `config/server.jsonc`
 (server, assets, login, loading, logging), `config/hotel.jsonc` (avatar, rooms, catalog, chat, friends, quests),
-`config/features.jsonc` (features on and off, wired, radio, camera, staff tools) and `config/data.jsonc` (the long
+`config/features.jsonc` (features on and off, wired, soundboard, camera, staff tools) and `config/data.jsonc` (the long
 tables). Each section opens with a `// ==== ... ====` heading.
 
 Important values in `config/server.jsonc` (sections `Server and connection` and `Assets and game data`):
@@ -406,7 +406,7 @@ default-src 'self';
 script-src 'self' blob: 'unsafe-eval' https://challenges.cloudflare.com;
 style-src 'self' 'unsafe-inline';
 img-src 'self' data: blob: https://assets.example.com https://images.example.com;
-media-src 'self' blob: https://radio.example.com;
+media-src 'self' blob:;
 connect-src 'self' https://api.example.com wss://game.example.com https://assets.example.com;
 frame-src https://challenges.cloudflare.com https://player.vimeo.com https://www.youtube-nocookie.com https://ads.example.net;
 font-src 'self' data:;

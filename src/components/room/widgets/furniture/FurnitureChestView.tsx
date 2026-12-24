@@ -176,9 +176,9 @@ export const FurnitureChestView: FC = () => {
     const isFurni = kind === WIRED_CHEST_KIND_FURNI;
     const isStarter = isStarterChest(chestObject.className);
     const capacityMax = getWiredChestMaxCapacity(kind, isStarter, stuff.capacityLevel, configNumber);
-    const capacity = stuff.capacity > 0 ? Math.min(stuff.capacity, capacityMax) : capacityMax;
+    const capacity = Math.min(stuff.capacity, capacityMax);
     // AIR's "space used" shows the capacity the chest stores, not one cut down to the current maximum.
-    const storedCapacity = stuff.capacity > 0 ? stuff.capacity : capacityMax;
+    const storedCapacity = stuff.capacity;
     const used = isFurni ? storedFurniItems.length : coins;
     const isOwner = chestObject.ownerId > 0 && chestObject.ownerId === sessionUserId;
     const rights = getWiredChestRights({

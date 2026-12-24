@@ -58,6 +58,7 @@ const USER_SOURCE_LABEL_ORDER = [
     'wiredfurni.params.sources.users.201',
     'wiredfurni.params.sources.users.100',
     'wiredfurni.params.sources.users.101',
+    'wiredfurni.params.sources.users.102',
     'wiredfurni.params.sources.users.900'
 ];
 

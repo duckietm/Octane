@@ -4,7 +4,6 @@ import {
     ColorConverter,
     GetRoomContentLoader,
     GetRoomEngine,
-    NotEnoughBalanceMessageEvent,
     PurchaseFromCatalogComposer,
     RoomContentLoadedEvent,
     type SellablePetPaletteData
@@ -13,7 +12,6 @@ import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'reac
 import { FaCheck, FaLock, FaTimes } from 'react-icons/fa';
 import {
     DispatchUiEvent,
-    GetConfigurationValue,
     GetPetAvailableColors,
     GetPetIndexFromLocalization,
     LocalizeText,
@@ -26,17 +24,18 @@ import { NativeTextTree } from '../../../../../../common/native-text/NativeTextT
 import { Select } from '../../../../../../common/Select';
 import { ToggleButton } from '../../../../../../common/ToggleButton';
 import { Hint } from '../../../../../../common/Tooltip';
-import { CatalogPurchasedEvent, CatalogPurchaseFailureEvent, CatalogPurchaseNotAllowedEvent, CatalogPurchaseSoldOutEvent } from '../../../../../../events';
+import { CatalogPurchaseFailureEvent } from '../../../../../../events';
 import {
     useCatalogData,
+    useCatalogSkipPurchaseConfirmation,
     useCatalogUiState,
     useMessageEvent,
     useNotificationActions,
     useOctaneEvent,
     useSellablePetPalette,
-    useUiEvent,
     useUserDataSnapshot
 } from '../../../../../../hooks';
+import { CatalogConfirmedPurchaseView } from '../../../CatalogConfirmedPurchaseView';
 import { CatalogScrollAreaView } from '../../common/CatalogScrollAreaView';
 import { CatalogAddOnBadgeWidgetView } from '../../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogTotalPriceWidget } from '../../widgets/CatalogTotalPriceWidget';
@@ -65,15 +64,15 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     const [selectedColorIndex, setSelectedColorIndex] = useState(-1);
     const [petName, setPetName] = useState('');
     const [approvalPending, setApprovalPending] = useState(false);
-    const [purchasePending, setPurchasePending] = useState(false);
+    const [purchaseToConfirm, setPurchaseToConfirm] = useState<PendingPetPurchase | null>(null);
     const [approvalResult, setApprovalResult] = useState(-1);
+    const [approvalDetail, setApprovalDetail] = useState('');
     const pendingPurchaseRef = useRef<PendingPetPurchase | null>(null);
-    const purchasePendingRef = useRef(false);
     const activePageIdRef = useRef(page?.pageId ?? -1);
     activePageIdRef.current = page?.pageId ?? -1;
     const { currentOffer = null } = useCatalogData();
     const { setCurrentOffer = null } = useCatalogUiState();
-    const { simpleAlert = null } = useNotificationActions();
+    const [catalogSkipPurchaseConfirmation] = useCatalogSkipPurchaseConfirmation();
     // Asked by pet type, not by the product data's entry: see petProductCode.
     const breed = currentOffer ? petProductCode(petIndex) : '';
     const { data: petPalette = null } = useSellablePetPalette(breed);
@@ -83,6 +82,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     // A club_only breed is shown to everyone but only selectable/buyable by HC members.
     const isBreedLocked = (palette: { clubOnly?: boolean } | null | undefined) => !!palette?.clubOnly && !isHc;
     const hcOnlyLabel = localizeWithFallback('catalog.pets.breed.hc_only', 'Habbo Club only');
+    const { simpleAlert = null } = useNotificationActions();
     const [petAssetRefreshKey, setPetAssetRefreshKey] = useState(0);
     const petTypeName = petIndex >= 0 ? (GetRoomContentLoader().getPetNameForType(petIndex) ?? null) : null;
 
@@ -153,13 +153,13 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
     const selectedPalette = selectedPaletteIndex >= 0 ? selectablePalettes[selectedPaletteIndex] : null;
     const selectedColor = legacyPet ? (legacyColors[selectedColorIndex]?.[0] ?? 0xffffff) : (newPetChoices[selectedPaletteIndex]?.colors[0] ?? 0xffffff);
 
+    const canChoosePet = !!selectedPalette && !(legacyPet && selectedColorIndex < 0) && !((selectedPalette as { clubOnly?: boolean }).clubOnly && !isHc);
+
     const purchaseExtraData = useMemo(() => {
-        if (!petName || !selectedPalette) return '';
-        if (legacyPet && selectedColorIndex < 0) return '';
-        if ((selectedPalette as { clubOnly?: boolean }).clubOnly && !isHc) return '';
+        if (!petName || !canChoosePet) return '';
 
         return buildPetPurchaseExtraData(petName, petIndex, selectedPalette, selectedColor);
-    }, [isHc, legacyPet, petIndex, petName, selectedColor, selectedColorIndex, selectedPalette]);
+    }, [canChoosePet, petIndex, petName, selectedColor, selectedPalette]);
 
     const validationErrorMessage = useMemo(() => {
         const errorKeys: Record<number, string> = {
@@ -170,11 +170,28 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
         };
         const key = errorKeys[approvalResult];
 
-        return key ? LocalizeText(key) : '';
-    }, [approvalResult]);
+        if (!key) return '';
+
+        /** NewPetsCatalogWidget.constructErrorMessage: the text that names the limit or the characters, when the server gave them. */
+        return approvalDetail ? localizeWithFallback(`${key}.additionalInfo`, LocalizeText(key), ['additional_info'], [approvalDetail]) : LocalizeText(key);
+    }, [approvalDetail, approvalResult]);
 
     const requestPurchase = useCallback(() => {
-        if (approvalPending || purchasePendingRef.current || !page || !currentOffer || !purchaseExtraData) return;
+        if (approvalPending || purchaseToConfirm || !page || !currentOffer) return;
+
+        if (canChoosePet && !petName.trim()) {
+            simpleAlert?.(
+                localizeWithFallback('catalog.alert.petname.empty', 'Give your pet a name first.'),
+                null,
+                null,
+                null,
+                LocalizeText('catalog.alert.purchaseerror.title')
+            );
+
+            return;
+        }
+
+        if (!purchaseExtraData) return;
 
         pendingPurchaseRef.current = {
             extraData: purchaseExtraData,
@@ -184,7 +201,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
         setApprovalPending(true);
         setApprovalResult(-1);
         SendMessageComposer(new ApproveNameMessageComposer(petName, 1));
-    }, [approvalPending, currentOffer, page, petName, purchaseExtraData]);
+    }, [approvalPending, canChoosePet, currentOffer, page, petName, purchaseExtraData, purchaseToConfirm, simpleAlert]);
 
     useMessageEvent<ApproveNameMessageEvent>(ApproveNameMessageEvent, (event) => {
         const pendingPurchase = pendingPurchaseRef.current;
@@ -202,52 +219,12 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
         pendingPurchaseRef.current = null;
         setApprovalPending(false);
         setApprovalResult(parser.result);
+        setApprovalDetail(parser.validationInfo ?? '');
 
         if (parser.result === 0) {
-            purchasePendingRef.current = true;
-            setPurchasePending(true);
-            SendMessageComposer(new PurchaseFromCatalogComposer(pendingPurchase.pageId, pendingPurchase.offerId, pendingPurchase.extraData, 1));
+            setPurchaseToConfirm(pendingPurchase);
         } else {
             DispatchUiEvent(new CatalogPurchaseFailureEvent(-1));
-        }
-    });
-
-    const finishPurchase = useCallback(() => {
-        if (!purchasePendingRef.current) return;
-
-        purchasePendingRef.current = false;
-        setPurchasePending(false);
-    }, []);
-
-    useUiEvent(CatalogPurchasedEvent.PURCHASE_SUCCESS, finishPurchase);
-    useUiEvent(CatalogPurchaseFailureEvent.PURCHASE_FAILED, finishPurchase);
-    // "Not allowed" and "sold out" end the purchase too: they used to leave it pending until the catalog closed.
-    useUiEvent(CatalogPurchaseNotAllowedEvent.NOT_ALLOWED, finishPurchase);
-    useUiEvent(CatalogPurchaseSoldOutEvent.SOLD_OUT, finishPurchase);
-
-    // The server refuses a pet the balance cannot pay with only NotEnoughBalance: the purchase ends and the player
-    // is told which currency is short, instead of the page staying locked.
-    useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, (event) => {
-        if (!purchasePendingRef.current) return;
-
-        const parser = event.getParser();
-
-        finishPurchase();
-
-        if (parser.notEnoughCredits) {
-            simpleAlert?.(LocalizeText('catalog.alert.notenough.credits.description'), null, null, null, LocalizeText('catalog.alert.notenough.title'));
-        } else {
-            const type = parser.activityPointType;
-            const currencyKey = GetConfigurationValue<string>(`activitypoint.name.${type}`, type === 0 ? 'tooltip.duckets' : '');
-            const currencyName = currencyKey ? LocalizeText(currencyKey) : localizeWithFallback('catalog.alert.notenough.currency', 'currency');
-
-            simpleAlert?.(
-                LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
-                null,
-                null,
-                null,
-                LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
-            );
         }
     });
 
@@ -262,9 +239,8 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
 
     useEffect(() => {
         pendingPurchaseRef.current = null;
-        purchasePendingRef.current = false;
         setApprovalPending(false);
-        setPurchasePending(false);
+        setPurchaseToConfirm(null);
         setApprovalResult(-1);
         setPetName('');
     }, [page?.pageId]);
@@ -279,8 +255,9 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
 
     if (!currentOffer) return null;
 
-    const controlsDisabled = approvalPending || purchasePending;
+    const controlsDisabled = approvalPending || !!purchaseToConfirm;
     const colorLabel = LocalizeText('catalog.pets.choose.color');
+    const breedName = !legacyPet && selectedPalette ? localizeWithFallback(`pet.breed.${petIndex}.${selectedPalette.breedId}`, '') : '';
 
     return (
         <NativeTextTree>
@@ -297,6 +274,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                             />
                         </div>
                     )}
+                    {breedName && <span className="octane-catalog-pet-breed-name">{breedName}</span>}
                     <CatalogAddOnBadgeWidgetView className="octane-catalog-pet-preview-badge" />
                     <div className="octane-catalog-pet-preview-price">
                         <CatalogTotalPriceWidget />
@@ -416,7 +394,7 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                         <div className="octane-catalog-pet-purchase-row">
                             <BaseButton
                                 className="octane-catalog-standard-button octane-catalog-standard-buy-button"
-                                disabled={controlsDisabled || !purchaseExtraData}
+                                disabled={controlsDisabled || !canChoosePet}
                                 onClick={requestPurchase}
                             >
                                 {LocalizeText('catalog.purchase_confirmation.buy')}
@@ -424,6 +402,28 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                         </div>
                     </div>
                 </div>
+                {purchaseToConfirm && (
+                    <CatalogConfirmedPurchaseView
+                        offer={currentOffer}
+                        preview={
+                            selectedPalette && (
+                                <LayoutPetImageView
+                                    direction={legacyPet || petIndex === 15 ? 2 : 3}
+                                    paletteId={selectedPalette.paletteId}
+                                    petColor={legacyPet ? selectedColor : 0xffffff}
+                                    typeId={petIndex}
+                                />
+                            )
+                        }
+                        skipConfirmation={catalogSkipPurchaseConfirmation}
+                        onOutcome={() => setPurchaseToConfirm(null)}
+                        onSend={() =>
+                            SendMessageComposer(
+                                new PurchaseFromCatalogComposer(purchaseToConfirm.pageId, purchaseToConfirm.offerId, purchaseToConfirm.extraData, 1)
+                            )
+                        }
+                    />
+                )}
             </div>
         </NativeTextTree>
     );

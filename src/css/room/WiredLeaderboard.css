@@ -6,19 +6,35 @@
     z-index: 1;
 }
 
-/* Light outer frame around a dark sheet, as in AIR. */
+/*
+ * The official variable_leaderboard_panel: a white 4 px frame round a #252525 sheet, both AIR skins, with the title on
+ * top and the header, rows and pager in an outlined box 5 px in.
+ */
 .octane-wired-leaderboard {
     position: absolute;
+    box-sizing: border-box;
     transform-origin: bottom center;
     pointer-events: auto;
-    padding: 3px;
-    background: #e8e8e8;
-    border: 1px solid #7a7a7a;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-    color: #fff;
-    font-size: 11px;
+    border: 6px solid transparent;
+    border-image: url("../../assets/images/wired/leaderboard/panel-border.png") 6 fill;
+    color: #ffffff;
+    font-family: HabboAirUbuntu, UbuntuRegular, Ubuntu, sans-serif;
+    font-size: 12px;
+    line-height: 17px;
+    image-rendering: pixelated;
     user-select: none;
+}
+
+.octane-wired-leaderboard::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 5px solid transparent;
+    border-image: url("../../assets/images/wired/leaderboard/panel-background.png") 5 fill;
+}
+
+.octane-wired-leaderboard > * {
+    position: relative;
 }
 
 .octane-wired-leaderboard--dimmed {
@@ -26,24 +42,20 @@
 }
 
 .octane-wired-leaderboard--editing {
-    border-color: #f5c542;
-    box-shadow:
-        0 0 0 2px #f5c542,
-        0 2px 6px rgba(0, 0, 0, 0.45);
-}
-
-.octane-wired-leaderboard--editing .octane-wired-leaderboard__head {
     cursor: move;
+    touch-action: none;
+    user-select: none;
+    outline: 2px solid #f5c542;
 }
 
-/* Title, description and the variable toggle */
+/* Title, description and the variable list's triangle: 59 px down to the box. */
 .octane-wired-leaderboard__head {
     display: flex;
     align-items: flex-start;
-    gap: 6px;
-    padding: 6px 8px 5px;
-    background: #1d1d1d;
-    border-radius: 4px 4px 0 0;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 53px;
+    padding: 4px 4px 0 10px;
 }
 
 .octane-wired-leaderboard__heading {
@@ -52,9 +64,10 @@
 }
 
 .octane-wired-leaderboard__title {
+    height: 26px;
     font-weight: bold;
-    font-size: 13px;
-    line-height: 16px;
+    font-size: 17px;
+    line-height: 24px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -66,9 +79,9 @@
 }
 
 .octane-wired-leaderboard__description {
-    margin-top: 1px;
-    color: #b5b5b5;
-    font-size: 10px;
+    color: #cfcfcf;
+    font-size: 11px;
+    line-height: 18px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -77,54 +90,110 @@
 .octane-wired-leaderboard__drag {
     color: #f5c542;
     font-size: 13px;
-    line-height: 16px;
+    line-height: 24px;
 }
 
 .octane-wired-leaderboard__choice-toggle {
-    background: none;
+    flex: none;
+    width: 20px;
+    height: 25px;
+    margin-top: -1px;
+    padding: 0;
     border: 0;
-    color: #fff;
-    font-size: 12px;
-    line-height: 16px;
-    padding: 0 2px;
+    background: url("../../assets/images/wired/leaderboard/triangle.png") 5px 10px no-repeat;
     cursor: pointer;
 }
 
+/* The list hangs under the triangle, over the header and the rows. */
 .octane-wired-leaderboard__choices {
-    background: #eee;
-    color: #111;
+    position: absolute;
+    z-index: 2;
+    top: 32px;
+    right: 4px;
+    box-sizing: border-box;
+    width: 225px;
+    max-width: calc(100% - 8px);
+    padding: 2px;
+    border-radius: 6px;
+    background: #d7d7d7;
 }
 
 .octane-wired-leaderboard__choice {
-    padding: 3px 8px;
+    display: block;
+    width: 100%;
+    height: 22px;
+    padding: 0 6px 0 26px;
+    border: 0;
+    background: #eeeeee;
+    color: #202020;
+    line-height: 22px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
 }
 
 .octane-wired-leaderboard__choice:hover {
-    background: #d7d7d7;
+    background-color: #d7d7d7;
 }
 
 .octane-wired-leaderboard__choice.is-selected {
+    background-image: url("../../assets/images/wired/leaderboard/check.png");
+    background-repeat: no-repeat;
+    background-position: 6px 5px;
     font-weight: bold;
 }
 
-/* Column headers and rows */
+/* The outlined box: header, rows and pager, 5 px from its edge. */
+.octane-wired-leaderboard__content {
+    box-sizing: border-box;
+    margin: 0 -1px -1px;
+    padding: 4px 5px 6px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #505050;
+}
+
 .octane-wired-leaderboard__headers,
 .octane-wired-leaderboard__row {
     display: flex;
     align-items: center;
 }
 
+.octane-wired-leaderboard__headers,
+.octane-wired-leaderboard__pager {
+    box-sizing: border-box;
+    border: 2px solid #fafafa;
+    border-radius: 3px;
+    background: #c8c8c8;
+    box-shadow: inset 0 0 0 1px #9b9b9b;
+}
+
 .octane-wired-leaderboard__headers {
-    height: 20px;
-    background: #4a4a4a;
-    color: #e6e6e6;
+    height: 27px;
+    margin-bottom: 2px;
+    border-radius: 3px 3px 0 0;
+    color: #202020;
     font-weight: bold;
 }
 
-.octane-wired-leaderboard__headers > div,
+.octane-wired-leaderboard__headers > div {
+    flex: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+/* The box's 2 px edge is part of the rank gutter. */
+.octane-wired-leaderboard__headers > div:first-child {
+    margin-left: -2px;
+}
+
 .octane-wired-leaderboard__cell {
-    padding: 0 6px;
+    flex: none;
+    box-sizing: border-box;
+    padding: 0 3px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -135,10 +204,6 @@
     text-align: left;
 }
 
-.octane-wired-leaderboard .is-right {
-    text-align: right;
-}
-
 .octane-wired-leaderboard .is-center {
     text-align: center;
 }
@@ -146,11 +211,10 @@
 .octane-wired-leaderboard__rows {
     position: relative;
     overflow: hidden;
-    background: #1c1c1c;
 }
 
 .octane-wired-leaderboard__row {
-    height: 20px;
+    height: 25px;
     background: #1c1c1c;
 }
 
@@ -159,15 +223,22 @@
 }
 
 .octane-wired-leaderboard__rank {
+    flex: none;
+    font-weight: bold;
     text-align: center;
-    color: #d0d0d0;
 }
 
 .octane-wired-leaderboard__user {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 4px;
-    padding-left: 2px;
+    box-sizing: border-box;
+    height: 25px;
+    padding: 0 3px;
+    border: 0;
+    background: none;
+    color: #ffffff;
     overflow: hidden;
     white-space: nowrap;
     font-weight: bold;
@@ -179,58 +250,67 @@
     text-overflow: ellipsis;
 }
 
-.octane-wired-leaderboard__user:hover span {
-    text-decoration: underline;
+.octane-wired-leaderboard__face {
+    position: relative;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
 }
 
-.octane-wired-leaderboard__face {
-    width: 18px;
-    height: 18px;
-    overflow: hidden;
-    flex-shrink: 0;
-    position: relative;
+/* The shared .avatar-image box is 90 x 130; the head fills the 24 px slot instead. */
+.octane-wired-leaderboard__face .avatar-image {
+    width: 100%;
+    height: 100%;
 }
 
 .octane-wired-leaderboard__state {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;
-    transform: translate(-50%, -50%);
-    color: #9a9a9a;
+    color: #dddddd;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
     white-space: nowrap;
 }
 
-/* Pager: light buttons either side of the page text */
+/* The pager: 42 px, AIR's shiny buttons at either end. */
 .octane-wired-leaderboard__pager {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 4px 6px;
-    background: #2a2a2a;
-    border-top: 1px solid #111;
-    border-radius: 0 0 4px 4px;
-    color: #e6e6e6;
+    height: 42px;
+    margin-top: 5px;
+    padding: 0 11px 0 10px;
+    color: #303030;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 .octane-wired-leaderboard__pager button {
-    width: 20px;
-    height: 18px;
+    box-sizing: border-box;
+    width: 27px;
+    height: 25px;
     padding: 0;
+    border: 5px solid transparent;
+    border-image: var(--habbo-skin-shiny) 5 fill;
+    background: none;
+    color: #000000;
+    font-size: 12px;
+    font-weight: normal;
     line-height: 14px;
-    background: linear-gradient(to bottom, #fafafa, #cfcfcf);
-    border: 1px solid #5a5a5a;
-    border-radius: 3px;
-    color: #222;
-    font-weight: bold;
     cursor: pointer;
 }
 
 .octane-wired-leaderboard__pager button:hover:not(:disabled) {
-    background: linear-gradient(to bottom, #fff, #e0e0e0);
+    border-image-source: var(--habbo-skin-shiny-hover);
+}
+
+.octane-wired-leaderboard__pager button:active:not(:disabled) {
+    border-image-source: var(--habbo-skin-shiny-pressed);
 }
 
 .octane-wired-leaderboard__pager button:disabled {
-    opacity: 0.45;
+    border-image-source: var(--habbo-skin-shiny-disabled);
+    color: #777777;
     cursor: default;
 }

@@ -41,7 +41,7 @@ vi.mock('@layout/InfiniteGrid', () => ({ InfiniteGrid: () => <div className="gri
 
 import { InventoryFurnitureView } from './InventoryFurnitureView';
 
-const roomSession = { isPrivateRoom: false } as any;
+const roomSession = { isPrivateRoom: true } as any;
 
 const renderView = () =>
     render(<InventoryFurnitureView filteredGroupItems={[chair]} roomPreviewer={null} roomSession={roomSession} sectionGroupItems={[chair]} />);
@@ -59,7 +59,7 @@ describe('InventoryFurnitureView placement', () => {
 
         fireEvent.pointerDown(screen.getByTestId('preview').parentElement as HTMLElement, { button: 0 });
 
-        expect(placement.attemptItemPlacement).toHaveBeenCalledWith(chair);
+        expect(placement.attemptItemPlacement).toHaveBeenCalledWith(chair, false, null);
     });
 
     it('shows the chosen furni as a bar on a phone and places it through the button', () => {
@@ -72,7 +72,7 @@ describe('InventoryFurnitureView placement', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'inventory.furni.placetoroom' }));
 
-        expect(placement.attemptItemPlacement).toHaveBeenCalledWith(chair);
+        expect(placement.attemptItemPlacement).toHaveBeenCalledWith(chair, false, null);
     });
 
     it('opens the preview from the bar to look at, never to pick the furni up, with delete beside it', () => {

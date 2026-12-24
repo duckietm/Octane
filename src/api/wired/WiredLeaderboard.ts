@@ -359,11 +359,11 @@ export const formatLeaderboardTime = (time: number, now: number, minutesAgo: (mi
     return date.getFullYear() === today.getFullYear() ? text : `${text}, ${date.getFullYear()}`;
 };
 
-/** Panel width at scale 1: the rank gutter plus the columns, never below 250. */
+/** Panel width at scale 1: the rank gutter plus the columns and the official 10 px on either side, never below 250. */
 export const leaderboardPanelWidth = (columns: { width: number }[]): number => {
     const content = columns.reduce((sum, column) => sum + (LEADERBOARD_COLUMN_PIXELS[column.width] ?? LEADERBOARD_COLUMN_PIXELS[0]), 0);
 
-    return Math.max(LEADERBOARD_MIN_WIDTH, LEADERBOARD_RANK_GUTTER + content + 16);
+    return Math.max(LEADERBOARD_MIN_WIDTH, LEADERBOARD_RANK_GUTTER + content + 20);
 };
 
 /**

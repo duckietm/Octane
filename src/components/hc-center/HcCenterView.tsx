@@ -31,6 +31,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../common/FloatingPo
 import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import '../../css/hc-center/HcCenterView.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
+import { getHcPaydayFigures } from '../../api/hc-center/HcPayday';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldHcCenterView } from './HandheldHcCenterView';
@@ -73,8 +74,10 @@ export const HcCenterView: FC = () => {
         !kickbackData || kickbackData.timeUntilPayday < 60
             ? LocalizeText('hccenter.special.time.soon')
             : FriendlyTime.shortFormat(kickbackData.timeUntilPayday * 60);
-    const getHcPaydayAmount = () =>
-        LocalizeText('hccenter.special.sum', ['credits'], [(kickbackData?.creditRewardForStreakBonus + kickbackData?.creditRewardForMonthlySpent).toString()]);
+    const payday = getHcPaydayFigures(kickbackData);
+    /** ClubCenterView.dataReceived: an empty payday shows neither the amount nor its breakdown, and only a member with gifts redeems. */
+    const paydayAmount = payday && payday.reward > 0 ? LocalizeText('hccenter.special.sum', ['credits'], [payday.reward.toString()]) : null;
+    const canRedeemGifts = clubStatus === ClubStatus.ACTIVE && unclaimedGifts > 0;
 
     useMessageEvent<ClubGiftInfoEvent>(ClubGiftInfoEvent, (event) => {
         const parser = event.getParser();
@@ -142,23 +145,11 @@ export const HcCenterView: FC = () => {
     const popover = (
         <>
             <h5>{LocalizeText('hccenter.breakdown.title')}</h5>
-            <div>{LocalizeText('hccenter.breakdown.creditsspent', ['credits'], [kickbackData?.totalCreditsSpent.toString()])}</div>
-            <div>{LocalizeText('hccenter.breakdown.paydayfactor.percent', ['percent'], [(kickbackData?.kickbackPercentage * 100).toString()])}</div>
-            <div>{LocalizeText('hccenter.breakdown.streakbonus', ['credits'], [kickbackData?.creditRewardForStreakBonus.toString()])}</div>
+            <div>{LocalizeText('hccenter.breakdown.creditsspent', ['credits'], [String(kickbackData?.totalCreditsSpent ?? 0)])}</div>
+            <div>{LocalizeText('hccenter.breakdown.paydayfactor.percent', ['percent'], [payday?.percent ?? '0'])}</div>
+            <div>{LocalizeText('hccenter.breakdown.streakbonus', ['credits'], [String(kickbackData?.creditRewardForStreakBonus ?? 0)])}</div>
             <hr className="w-full text-black my-1" />
-            <div>
-                {LocalizeText(
-                    'hccenter.breakdown.total',
-                    ['credits', 'actual'],
-                    [
-                        getHcPaydayAmount(),
-                        (
-                            ((kickbackData?.kickbackPercentage * kickbackData?.totalCreditsSpent + kickbackData?.creditRewardForStreakBonus) * 100) /
-                            100
-                        ).toString()
-                    ]
-                )}
-            </div>
+            <div>{LocalizeText('hccenter.breakdown.total', ['credits', 'actual'], [String(payday?.reward ?? 0), payday?.exact ?? '0'])}</div>
             <BaseButton
                 type="button"
                 className="btn btn-link text-primary p-0"
@@ -180,15 +171,16 @@ export const HcCenterView: FC = () => {
                 gifts={
                     hcCenter['gift.info']
                         ? {
+                              canRedeem: canRedeemGifts,
                               infoHtml: SanitizeHtml(
-                                  unclaimedGifts > 0
+                                  canRedeemGifts
                                       ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
                                       : LocalizeText('hccenter.gift.info')
                               )
                           }
                         : null
                 }
-                payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: clubStatus === ClubStatus.ACTIVE ? getHcPaydayAmount() : null } : null}
+                payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: paydayAmount } : null}
                 statusInfoHtml={SanitizeHtml(getInfoText())}
                 statusTitle={LocalizeText(`hccenter.status.${clubStatus}`)}
                 userFigure={userFigure}
@@ -269,13 +261,13 @@ export const HcCenterView: FC = () => {
                                         {getHcPaydayTime()}
                                     </Text>
                                 </Flex>
-                                {clubStatus === ClubStatus.ACTIVE && (
+                                {paydayAmount && (
                                     <Column gap={0} className="mt-1">
                                         <Text bold variant={null} className="octane-hc-center__postit-title">
                                             {LocalizeText('hccenter.special.amount.title')}
                                         </Text>
                                         <Text variant={null} className="octane-hc-center__postit-content text-center">
-                                            {getHcPaydayAmount()}
+                                            {paydayAmount}
                                         </Text>
                                         {/* The breakdown of this payday: what was spent, the factor and the streak bonus. */}
                                         <Popover>
@@ -311,7 +303,7 @@ export const HcCenterView: FC = () => {
                                     className="octane-hc-center__info"
                                     dangerouslySetInnerHTML={{
                                         __html: SanitizeHtml(
-                                            unclaimedGifts > 0
+                                            canRedeemGifts
                                                 ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
                                                 : LocalizeText('hccenter.gift.info')
                                         )
@@ -323,7 +315,7 @@ export const HcCenterView: FC = () => {
                                 className="octane-hc-center__gifts shrink-0"
                                 onClick={() => CreateLinkEvent(`catalog/open/${GetConfigurationRecord('catalog.links')['hc.hc_gifts']}`)}
                             >
-                                {LocalizeText(clubStatus === ClubStatus.ACTIVE ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
+                                {LocalizeText(canRedeemGifts ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
                             </Button>
                         </Flex>
                     )}

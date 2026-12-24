@@ -1,4 +1,5 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import { isTextFieldFocused } from '../../api/handheld/handheldWatcher';
 import {
     type IWiredUIKeyboardSettings,
     resolveWiredUIKeyPress,
@@ -9,6 +10,9 @@ import {
     type WiredUIKeyboardLayout,
     wiredUIKeyInputName
 } from '../../api/wired/WiredUIKeyboard';
+
+/** Lets go of the keys, for every keyboard window that has them now: only one window holds the keys at a time. */
+const captureHolders = new Set<() => void>();
 
 /** The room chat field, desktop or phone composer. */
 const CHAT_INPUT_SELECTOR = '.swf-chat-input-field, .octane-handheld-composer__input';
@@ -41,10 +45,11 @@ export interface WiredUIKeyboardCaptureOptions extends IWiredUIKeyboardSettings 
  */
 export const useWiredUIKeyboardCapture = (options: WiredUIKeyboardCaptureOptions) => {
     const { visible, keys, bindWasd, repeatTrigger, layout, showCount, rootRef, onInput } = options;
-    const [captured, setCaptured] = useState(true);
+    const [captured, setCaptured] = useState(false);
     const [pressed, setPressed] = useState<number[]>([]);
     const settingsRef = useRef({ keys, bindWasd, repeatTrigger, layout, onInput });
-    const capturedRef = useRef(true);
+    const capturedRef = useRef(false);
+    const letGoRef = useRef<(() => void) | null>(null);
     const heldRef = useRef<Set<number>>(new Set());
     const mouseHeldRef = useRef<Set<number>>(new Set());
     const lastHeldRef = useRef<number | null>(null);
@@ -78,8 +83,15 @@ export const useWiredUIKeyboardCapture = (options: WiredUIKeyboardCaptureOptions
 
     const setCapture = useCallback(
         (next: boolean) => {
+            if (next) for (const letGo of [...captureHolders]) if (letGo !== letGoRef.current) letGo();
+
             capturedRef.current = next;
             setCaptured(next);
+
+            letGoRef.current ??= () => setCapture(false);
+
+            if (next) captureHolders.add(letGoRef.current);
+            else captureHolders.delete(letGoRef.current);
 
             if (!next) releaseAll();
         },
@@ -173,13 +185,15 @@ export const useWiredUIKeyboardCapture = (options: WiredUIKeyboardCaptureOptions
         input.focus();
     }, [setCapture]);
 
-    // Every show takes the keys again.
+    useEffect(() => {
+        if (visible && (captureHolders.size || !isTextFieldFocused())) setCapture(true);
+    }, [visible, showCount, setCapture]);
+
     useEffect(() => {
         if (!visible) return;
 
-        capturedRef.current = true;
-        setCaptured(true);
-    }, [visible, showCount]);
+        return () => setCapture(false);
+    }, [visible, setCapture]);
 
     useEffect(() => {
         if (!visible) return;

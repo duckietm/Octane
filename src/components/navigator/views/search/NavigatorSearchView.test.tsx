@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useNavigatorUiStore } from '../../../../hooks';
-import { NavigatorSearchView } from './NavigatorSearchView';
+import { NavigatorSearchView, splitSearchQuery } from './NavigatorSearchView';
 
 const sendMessageComposer = vi.fn();
 
@@ -80,5 +80,25 @@ describe('NavigatorSearchView', () => {
         view.rerender(<NavigatorSearchView searchResult={result('roomname:lobby')} />);
 
         expect(input.value).toBe('lobby');
+    });
+
+    it('keeps the typed text on another tab, and drops it for a new search', () => {
+        const result = (code: string, data: string) => ({ code, data, results: [] }) as never;
+        const view = render(<NavigatorSearchView searchResult={result('hotel_view', 'lobby')} />);
+        const input = screen.getByRole('textbox') as HTMLInputElement;
+
+        useNavigatorUiStore.getState().setTab('official_view');
+        view.rerender(<NavigatorSearchView searchResult={result('official_view', '')} />);
+        expect(input.value).toBe('lobby');
+
+        useNavigatorUiStore.getState().setSearch('hotel_view', '');
+        view.rerender(<NavigatorSearchView searchResult={result('hotel_view', '')} />);
+        expect(input.value).toBe('');
+    });
+
+    it('keeps all of a text with a colon that names no filter', () => {
+        expect(splitSearchQuery('open 12:30')).toEqual({ filterIndex: 0, text: 'open 12:30' });
+        expect(splitSearchQuery('roomname:a:b')).toEqual({ filterIndex: 1, text: 'a:b' });
+        expect(splitSearchQuery(':x')).toEqual({ filterIndex: 0, text: ':x' });
     });
 });

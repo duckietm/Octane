@@ -18,11 +18,12 @@ const offer = (className: string, colorIndex: number, colors: number[] = [0xffff
     }) as unknown as IPurchasableOffer;
 
 describe('Builders Club building blocks', () => {
-    it('groups colour variants by shape in page order, colours lowest first', () => {
+    it('groups colour variants by shape in page order, colours lowest first, a furni without colours as its own', () => {
         const families = groupBlockFamilies([offer('bc_cone', 3), offer('bc_cube', 1), offer('bc_cone', 1), offer('plain', 0)]);
 
-        expect(families.map((family) => family.className)).toEqual(['bc_cone', 'bc_cube']);
+        expect(families.map((family) => family.className)).toEqual(['bc_cone', 'bc_cube', 'plain']);
         expect(families[0].colorIndexes).toEqual([1, 3]);
+        expect(families[2].colorIndexes).toEqual([0]);
     });
 
     it('does not reorder the page offers', () => {

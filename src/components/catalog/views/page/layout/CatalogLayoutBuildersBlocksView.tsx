@@ -3,7 +3,7 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 import { type IPurchasableOffer, localizeWithFallback } from '../../../../../api';
 import { AutoGrid, Column, LayoutColorSwatchView, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useCatalogData, useCatalogUiState, useInventoryFurni } from '../../../../../hooks';
+import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import { CatalogPreviewControls } from '../widgets/CatalogPreviewControls';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
@@ -19,7 +19,6 @@ export const CatalogLayoutBuildersBlocksView: FC<CatalogLayoutProps> = (props) =
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const families = useMemo(() => groupBlockFamilies(page?.offers ?? []), [page?.offers]);
     const [colors, setColors] = useState(NO_BLOCK_COLORS);
 
@@ -80,7 +79,6 @@ export const CatalogLayoutBuildersBlocksView: FC<CatalogLayoutProps> = (props) =
                                     itemActive={family.className === currentClassName}
                                     offer={offer}
                                     selectOffer={() => selectOffer(offer)}
-                                    inventoryVisible={inventoryVisible}
                                 />
                             );
                         })}

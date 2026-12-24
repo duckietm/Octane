@@ -49,6 +49,10 @@ export const FURNI_TYPE_OPTIONS: Record<FurniMainFilter, string[]> = {
     room_layout: ['any', 'floors', 'wallpapers', 'landscape']
 };
 
+/** The type filter to keep when the main filter changes: the same one while the new list still has it. */
+export const keptFurniTypeFilter = (mainFilter: FurniMainFilter, typeFilter: string): string =>
+    FURNI_TYPE_OPTIONS[mainFilter]?.includes(typeFilter) ? typeFilter : 'any';
+
 export const furniMainFilterKey = (id: string) => `inventory.furni.filter.main.${id}`;
 export const furniTypeFilterKey = (id: string) => `inventory.furni.filter.type.${id}`;
 
@@ -134,7 +138,8 @@ const matchesTypeFilter = (item: GroupItem, typeId: string): boolean => {
     }
 };
 
-const getDescription = (item: GroupItem): string => {
+/** What a stack says about itself; the creator of a music disc's song is not part of it (useDiscSong). */
+export const getFurniDescription = (item: GroupItem): string => {
     if (item.description) return item.description;
 
     let key: string;
@@ -153,8 +158,6 @@ const getDescription = (item: GroupItem): string => {
             key = `poster_${item.getLastItem()?.stuffData?.getLegacyString()}_desc`;
             break;
         case FurniCategory.TRAX_SONG:
-            // AIR obtains song creator from music-controller metadata, which is
-            // not exposed by Octane GroupItem yet.
             return '';
         default:
             key = `${item.isWallItem ? 'wallItem' : 'roomItem'}.desc.${item.type}`;
@@ -174,7 +177,7 @@ export const filterFurnitureGroupItems = (groupItems: GroupItem[], searchValue: 
         if (!comparison.length) return true;
 
         const name = item.name ?? '';
-        const description = getDescription(item);
+        const description = getFurniDescription(item);
         const chestName = item.stuffData?.chestName ?? '';
 
         return [name, description, chestName].some((value) => value.toLowerCase().includes(comparison));

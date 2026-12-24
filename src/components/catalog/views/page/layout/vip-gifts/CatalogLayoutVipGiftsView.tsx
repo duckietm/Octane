@@ -1,6 +1,6 @@
 import { type CatalogPageMessageOfferData, SelectClubGiftComposer } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LocalizeText, SendMessageComposer } from '../../../../../../api';
+import { ClubStatus, LocalizeText, SendMessageComposer } from '../../../../../../api';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useClubGifts, usePurse } from '../../../../../../hooks';
 import type { CatalogLayoutProps } from '../CatalogLayout.types';
@@ -27,7 +27,7 @@ const localizeClubGiftText = (text: ClubGiftText | null): string => {
 };
 
 export const CatalogLayoutVipGiftsView: FC<CatalogLayoutProps> = () => {
-    const { purse = null } = usePurse('purse');
+    const { purse = null, clubStatus = ClubStatus.NONE } = usePurse('purse', 'clubStatus');
     const { data: clubGifts = null } = useClubGifts();
     const [pendingGift, setPendingGift] = useState<CatalogPageMessageOfferData | null>(null);
     // One pick at a time, per window: the server's answer (new gift info) releases it, the timeout covers a lost one.
@@ -54,10 +54,10 @@ export const CatalogLayoutVipGiftsView: FC<CatalogLayoutProps> = () => {
 
         if (clubGifts.daysUntilNextGift > 0) return LocalizeText('catalog.club_gift.days_until_next', ['days'], [clubGifts.daysUntilNextGift.toString()]);
 
-        if (purse?.isVip) return LocalizeText('catalog.club_gift.not_available');
+        if (clubStatus === ClubStatus.ACTIVE) return LocalizeText('catalog.club_gift.not_available');
 
         return LocalizeText('catalog.club_gift.no_club');
-    }, [clubGifts, purse]);
+    }, [clubGifts, clubStatus]);
 
     const pastClubDaysText = purse ? localizeClubGiftText(getPastClubDaysText(purse.pastClubDays, purse.pastVipDays)) : '';
 

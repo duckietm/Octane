@@ -11,19 +11,21 @@ import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 export interface HandheldHcCenterPayday {
     /** When the next payday comes ("soon" under a minute). */
     time: string;
-    /** What it will pay; only a member gets one. */
+    /** What it will pay, or null when it pays nothing. */
     amount: string | null;
 }
 
 export interface HandheldHcCenterGifts {
     /** Sanitized html: the unclaimed gifts, or the general gift text. */
     infoHtml: string;
+    /** A member with gifts waiting: the button redeems, otherwise it shows them. */
+    canRedeem: boolean;
 }
 
 export interface HandheldHcCenterViewProps {
     userFigure: string;
     badgeCode: string;
-    /** A member now: the buy button extends and the gifts button redeems. */
+    /** A member now: the buy button extends. */
     clubActive: boolean;
     statusTitle: string;
     /** Sanitized html of the status (time left, member since, streak). */
@@ -142,7 +144,7 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
                                 <h2 className="octane-handheld-club__title">{LocalizeText('hccenter.gift.title')}</h2>
                                 <p className="octane-handheld-page__text" dangerouslySetInnerHTML={{ __html: gifts.infoHtml }} />
                                 <HandheldPageButton className="octane-handheld-club__gifts-button" testId="hc-center-gifts-button" onClick={onGifts}>
-                                    {LocalizeText(clubActive ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
+                                    {LocalizeText(gifts.canRedeem ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
                                 </HandheldPageButton>
                             </section>
                         )}

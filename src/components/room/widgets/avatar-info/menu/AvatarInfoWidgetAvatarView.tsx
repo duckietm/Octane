@@ -76,6 +76,7 @@ import {
     useSessionInfo,
     useWiredTools
 } from '../../../../../hooks';
+import { useGroupInvitationsStore } from '../../../../../state/groupInvitationsStore';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
@@ -101,6 +102,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
     const { canRequestFriend = null } = useFriends('canRequestFriend');
     const { report = null } = useHelp('report');
     const { roomSession = null } = useRoom('roomSession');
+    const isInvitingOwnerOnly = useGroupInvitationsStore((state) => state.ownerOnlyGroupIds.includes(roomSession?.groupId ?? 0));
     const { userRespectRemaining = 0, respectReplenishesLeft = 0, respectUser = null, replenishRespect = null } = useSessionInfo();
     const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
@@ -143,7 +145,8 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
     }, [avatarInfo, controllerLevel]);
 
     // AIR AvatarInfoWidgetHandler.canInviteToGroup: a group's room, another user who is not ignored and not in the
-    // group (roomGroupRole 0), and me an admin (1) or the owner (2) of it.
+    // group (roomGroupRole 0), and me an admin (1, unless
+    // only the owner of this private group invites) or the owner (2) of it.
     const canInviteToGroup = (() => {
         if (!avatarInfo.isGuildRoom || isBlocked || isIgnored || !roomSession?.userDataManager) return false;
 
@@ -154,7 +157,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
         const target = roomSession.userDataManager.getUserData(avatarInfo.webID);
         const me = roomSession.userDataManager.getUserData(ownUserId);
 
-        return !!target && !!me && (target.roomGroupRole ?? 0) === 0 && (me.roomGroupRole === 1 || me.roomGroupRole === 2);
+        return !!target && !!me && (target.roomGroupRole ?? 0) === 0 && ((me.roomGroupRole === 1 && !isInvitingOwnerOnly) || me.roomGroupRole === 2);
     })();
 
     const moderateMenuHasContent = useMemo(() => {

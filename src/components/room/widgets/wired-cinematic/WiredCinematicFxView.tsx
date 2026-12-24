@@ -1,95 +1,86 @@
-import { GetRenderer } from '@octane/renderer';
+import { GetRoomEngine } from '@octane/renderer';
 import { type FC, useEffect, useRef } from 'react';
-import { CINEMATIC_FX, cinematicFxLevel, type ICinematicFx } from '../../../../api/wired/WiredCinematic';
+import { CINEMATIC_FX, cinematicFxLevel, cinematicFxShake, type ICinematicFx } from '../../../../api/wired/WiredCinematic';
+import { cinematicBlurDeviation, paintCinematicFx } from '../../../../api/wired/WiredCinematicFxPainter';
 import { useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 
-/** The pulse of poison and the heartbeat of low health (AIR CinematicCameraView). */
-const pulse = (now: number, periodMs: number): number => 0.5 + 0.5 * Math.sin((now / periodMs) * Math.PI * 2);
-
-const heartbeat = (now: number): number => {
-    const phase = (now % 1100) / 1100;
-
-    if (phase < 0.12) return Math.sin((phase / 0.12) * Math.PI);
-    if (phase > 0.2 && phase < 0.32) return 0.7 * Math.sin(((phase - 0.2) / 0.12) * Math.PI);
-
-    return 0;
-};
-
-/** The opacity of one fx layer at `level` (0-1), after its own rhythm. */
-export const cinematicFxOpacity = (type: number, level: number, now: number): number => {
-    switch (type) {
-        case CINEMATIC_FX.DAMAGE:
-            return level * 0.9;
-        case CINEMATIC_FX.POISON:
-            return level * (0.55 + 0.45 * pulse(now, 1400));
-        case CINEMATIC_FX.FLASH:
-            return level * 0.7;
-        case CINEMATIC_FX.HEAL:
-            return level * 0.8;
-        case CINEMATIC_FX.SHOCK:
-            return level * (0.6 + 0.4 * (Math.floor(now / 60) % 2));
-        case CINEMATIC_FX.LOW_HEALTH:
-            return level * (0.35 + 0.65 * heartbeat(now));
-        default:
-            return level;
-    }
-};
-
-/** Dizziness: the room view wobbles (AIR x = sin(t·0.0018)·36·s, y = sin(t·0.0024)·18·s). */
-export const cinematicWobble = (level: number, now: number): { x: number; y: number } => ({
-    x: Math.round(Math.sin(now * 0.0018) * 36 * level),
-    y: Math.round(Math.sin(now * 0.0024) * 18 * level)
-});
-
-const roomCanvas = (): HTMLCanvasElement | null => {
+/** Dizziness: the room camera sways the room itself, so it scales with the zoom and leaves no bare edge. */
+const swayCamera = (roomId: number, level: number): void => {
     try {
-        return (GetRenderer()?.canvas as HTMLCanvasElement) ?? null;
+        GetRoomEngine()?.swayCinematicCamera?.(roomId, level);
     } catch {
-        return null;
+        return;
     }
+};
+
+/** The shake of a shock: the engine draws the room off its place. */
+const offsetRoom = (roomId: number, x: number, y: number): void => {
+    try {
+        GetRoomEngine()?.setCinematicEffectOffset?.(roomId, x, y);
+    } catch {
+        return;
+    }
+};
+
+/** The canvas at the size of the screen, in device pixels up to twice the CSS ones, cleared; null without 2D. */
+const prepareCanvas = (canvas: HTMLCanvasElement | null, width: number, height: number): CanvasRenderingContext2D | null => {
+    const context = canvas?.getContext?.('2d');
+
+    if (!canvas || !context) return null;
+
+    const ratio = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    return context;
 };
 
 /**
- * The camera fx of op 75 drawn over the room in CSS: damage, poison, flash, heal, shock and low health as coloured
- * fills and vignettes, blur as a backdrop blur, dizziness as a wobble of the room canvas. One layer per type, its
- * opacity set each frame from the fx's envelope; finished fx leave the store.
+ * The camera fx of op 75 over the room (AIR CinematicCameraView): damage, poison, flash, heal, shock and low health
+ * drawn on a canvas each frame, blur as a backdrop blur under it, dizziness and the shake of a shock as movements of
+ * the room itself. Finished fx leave the store.
  */
-export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[] }> = ({ fx }) => {
-    const layers = useRef<Map<number, HTMLDivElement>>(new Map());
+export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[]; roomId: number }> = ({ fx, roomId }) => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const blurRef = useRef<HTMLDivElement>(null);
+    const dizzy = fx.some((entry) => entry.type === CINEMATIC_FX.DIZZINESS);
+    const shaking = fx.some((entry) => entry.type === CINEMATIC_FX.SHOCK && entry.shake);
+    const blurred = fx.some((entry) => entry.type === CINEMATIC_FX.BLUR);
 
     useEffect(() => {
         let frame = 0;
         let lastPrune = 0;
-        const canvas = roomCanvas();
+        const still = !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
         const draw = () => {
             const now = Date.now();
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const context = prepareCanvas(canvasRef.current, width, height);
 
             for (const entry of fx) {
-                const level = cinematicFxLevel(entry, now) ?? 0;
-                const layer = layers.current.get(entry.type);
+                if (context) paintCinematicFx(context, width, height, entry, now, still);
 
-                if (entry.type === CINEMATIC_FX.DIZZINESS) {
-                    if (canvas) {
-                        const wobble = cinematicWobble(level, now);
+                if (entry.type === CINEMATIC_FX.DIZZINESS) swayCamera(roomId, cinematicFxLevel(entry, now) ?? 0);
 
-                        canvas.style.translate = level > 0 ? `${wobble.x}px ${wobble.y}px` : '';
-                    }
+                if (entry.type === CINEMATIC_FX.SHOCK && entry.shake) {
+                    const { x, y } = cinematicFxShake(entry, now);
 
-                    continue;
+                    offsetRoom(roomId, x, y);
                 }
 
-                if (!layer) continue;
+                if (entry.type === CINEMATIC_FX.BLUR && blurRef.current) {
+                    const blur = `blur(${cinematicBlurDeviation(cinematicFxLevel(entry, now) ?? 0).toFixed(2)}px)`;
 
-                if (entry.type === CINEMATIC_FX.BLUR) {
-                    const blur = `blur(${(20 * level).toFixed(1)}px)`;
-
-                    layer.style.backdropFilter = blur;
-                    layer.style.setProperty('-webkit-backdrop-filter', blur);
-                    continue;
+                    blurRef.current.style.backdropFilter = blur;
+                    blurRef.current.style.setProperty('-webkit-backdrop-filter', blur);
                 }
-
-                layer.style.opacity = cinematicFxOpacity(entry.type, level, now).toFixed(3);
             }
 
             if (now - lastPrune > 250) {
@@ -100,30 +91,27 @@ export const WiredCinematicFxView: FC<{ fx: readonly ICinematicFx[] }> = ({ fx }
             frame = window.requestAnimationFrame(draw);
         };
 
-        frame = window.requestAnimationFrame(draw);
+        draw();
 
-        return () => {
-            window.cancelAnimationFrame(frame);
+        return () => window.cancelAnimationFrame(frame);
+    }, [fx, roomId]);
 
-            if (canvas) canvas.style.translate = '';
-        };
-    }, [fx]);
+    useEffect(() => {
+        if (!dizzy) return;
+
+        return () => swayCamera(roomId, 0);
+    }, [dizzy, roomId]);
+
+    useEffect(() => {
+        if (!shaking) return;
+
+        return () => offsetRoom(roomId, 0, 0);
+    }, [shaking, roomId]);
 
     return (
         <div aria-hidden="true" className="octane-wired-cinematic__fx" data-testid="wired-cinematic-fx">
-            {fx
-                .filter((entry) => entry.type !== CINEMATIC_FX.DIZZINESS)
-                .map((entry) => (
-                    <div
-                        key={entry.type}
-                        ref={(element) => {
-                            if (element) layers.current.set(entry.type, element);
-                            else layers.current.delete(entry.type);
-                        }}
-                        className={`octane-wired-cinematic__fx-layer is-type-${entry.type}`}
-                        data-fx={entry.type}
-                    />
-                ))}
+            {blurred && <div ref={blurRef} className="octane-wired-cinematic__fx-blur" data-testid="wired-cinematic-blur" />}
+            <canvas ref={canvasRef} className="octane-wired-cinematic__fx-canvas" />
         </div>
     );
 };

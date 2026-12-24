@@ -80,6 +80,7 @@ export const GroupMembersView: FC = () => {
     const blockingEnabled = GetConfigurationValue<boolean>('group.blocking.enabled', true);
     const isHandheld = useIsHandheld();
     const { userId: ownUserId } = useUserDataSnapshot();
+    const isInvitingOwnerOnly = useGroupInvitationsStore((state) => state.ownerOnlyGroupIds.includes(groupId));
     const pendingInvitationActions = useGroupInvitationsStore((state) => state.pendingActionIds);
 
     // Read by the removal confirmation callback; refreshed before it can run.
@@ -362,7 +363,7 @@ export const GroupMembersView: FC = () => {
                 onAcceptAll={acceptAllMemberships}
                 onBlock={blockMember}
                 onCancelInvitation={cancelInvitation}
-                onInviteFriends={openInviteFriends}
+                onInviteFriends={isInvitingOwnerOnly ? undefined : openInviteFriends}
                 isInvitationPending={isInvitationPending}
                 onClose={() => setGroupId(-1)}
                 onDraft={setPageDraft}
@@ -560,7 +561,7 @@ export const GroupMembersView: FC = () => {
                             );
                         })}
                     </Grid>
-                    {membersData.admin && (
+                    {membersData.admin && !isInvitingOwnerOnly && (
                         <Text component={BaseButton} type="button" pointer small underline className="octane-group-members-invite" onClick={openInviteFriends}>
                             {GroupInvitationText.inviteFriendsTitle()}
                         </Text>

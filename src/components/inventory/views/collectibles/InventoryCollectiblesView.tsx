@@ -13,8 +13,10 @@ import {
 } from '../../../../hooks/collectibles/collectibles.helpers';
 import { getCollectibleProductName, useCollectibles } from '../../../../hooks/collectibles/useCollectibles';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { useInventoryFilter } from '../../../../hooks/inventory/useInventoryFilter';
 import { CollectibleProductImageView } from '../../../collectibles/CollectibleProductImageView';
 import { HandheldInventorySelectionView } from '../HandheldInventorySelectionView';
+import { InventoryCategoryEmptyView } from '../InventoryCategoryEmptyView';
 import { InventoryCategoryLoadingView } from '../InventoryCategoryLoadingView';
 
 const nameOf = (group: CollectibleGroup) => getCollectibleProductName(group.product);
@@ -31,8 +33,9 @@ const typeLabel = (productTypeId: number) => {
  */
 export const InventoryCollectiblesView: FC = () => {
     const { inventory = null, requestInventory = null } = useCollectibles('inventory', 'requestInventory');
-    const [filterIndex, setFilterIndex] = useState(0);
-    const [search, setSearch] = useState('');
+    const [filterValue, setFilterValue] = useInventoryFilter('collectibles.type', '0');
+    const filterIndex = Number(filterValue);
+    const [search, setSearch] = useInventoryFilter('collectibles.search', '');
     const [selectedCode, setSelectedCode] = useState<string>(null);
     const isHandheld = useIsHandheld();
 
@@ -48,11 +51,10 @@ export const InventoryCollectiblesView: FC = () => {
 
     if (!groups.length) {
         return (
-            <NativeTextTree>
-                <div className="octane-inventory-collectibles-state" data-testid="inventory-collectibles-empty">
-                    {localizeWithFallback('inventory.empty.collectibles.title', 'You have no collectibles yet.')}
-                </div>
-            </NativeTextTree>
+            <InventoryCategoryEmptyView
+                desc={localizeWithFallback('inventory.empty.collectibles.desc', 'Collectibles you own are shown here.')}
+                title={localizeWithFallback('inventory.empty.collectibles.title', 'You have no collectibles yet.')}
+            />
         );
     }
 
@@ -71,7 +73,7 @@ export const InventoryCollectiblesView: FC = () => {
                         aria-label={localizeWithFallback('inventory.filter.option.everything', 'Everything')}
                         className="octane-inventory-collectibles-filter"
                         value={String(filterIndex)}
-                        onChange={(event) => setFilterIndex(Number(event.target.value))}
+                        onChange={(event) => setFilterValue(event.target.value)}
                     >
                         <option value="0">{localizeWithFallback('inventory.filter.option.everything', 'Everything')}</option>
                         {INVENTORY_FILTER_TYPES.map((type, index) => (

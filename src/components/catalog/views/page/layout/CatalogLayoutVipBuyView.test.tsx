@@ -44,10 +44,6 @@ vi.mock('../../../../../api', () => ({
     DispatchUiEvent: vi.fn(),
     GetConfigurationValue: vi.fn((_key: string, fallback: string) => fallback),
     LocalizeText: (key: string, _names?: string[], values?: string[]) => `${key}${values?.length ? `:${values.join(',')}` : ''}`,
-    notEnoughBalanceAlert: (balance: { notEnoughCredits: boolean }) => ({
-        message: balance.notEnoughCredits ? 'credits-message' : 'points-message',
-        title: 'short-title'
-    }),
     OpenUrl: vi.fn(),
     SanitizeHtml: (value: string) => value,
     SanitizeHotelHtml: (value: string) => value,
@@ -267,8 +263,8 @@ describe('club purchase layout', () => {
     it('ends the purchase and tells the player when the server refuses it for balance', async () => {
         setCurrentPage('club_buy');
         vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as any);
-        const simpleAlert = vi.fn();
-        vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), simpleAlert } as any);
+        const showConfirm = vi.fn();
+        vi.mocked(useNotificationActions).mockReturnValue({ showConfirm, simpleAlert: vi.fn() } as any);
         renderLayout('club_buy');
 
         const buyButton = (await screen.findAllByRole('button', { name: 'catalog.club.button.buy' }))[0];
@@ -277,7 +273,8 @@ describe('club purchase layout', () => {
         const handler = vi.mocked(useMessageEvent).mock.calls.at(-1)?.[1] as (event: unknown) => void;
         act(() => handler({ getParser: () => ({ activityPointType: 0, notEnoughCredits: true }) }));
 
-        expect(simpleAlert).toHaveBeenCalledWith('credits-message', null, null, null, 'short-title');
+        expect(showConfirm.mock.calls[0][0]).toBe('catalog.alert.notenough.credits.description');
+        expect(showConfirm.mock.calls[0][5]).toBe('catalog.alert.notenough.title');
 
         fireEvent.click((await screen.findAllByRole('button', { name: 'catalog.club.button.buy' }))[0]);
 

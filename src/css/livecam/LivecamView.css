@@ -42,6 +42,89 @@
     white-space: nowrap;
 }
 
+/* Between two rooms: floor tiles over everything of the room (the chat too), under the badge and the clock. */
+.octane-livecam__curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+}
+
+.octane-livecam__curtain.is-still {
+    opacity: 0;
+    transition: opacity 0.6s;
+}
+
+.octane-livecam__curtain.is-still.is-closed {
+    opacity: 1;
+}
+
+.octane-livecam__badge,
+.octane-livecam__sign,
+.octane-livecam__message {
+    z-index: 101;
+}
+
+.octane-livecam__next {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 101;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(440px, calc(100% - 32px));
+    padding: 14px 24px 16px;
+    border: 2px solid #000;
+    border-radius: 8px;
+    background: #f2f2eb;
+    box-shadow:
+        inset 0 0 0 2px #fff,
+        0 4px 0 rgba(0, 0, 0, 0.4);
+    color: #000;
+    font-family: Ubuntu, sans-serif;
+    text-align: center;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    transition:
+        opacity 0.15s,
+        transform 0.15s;
+}
+
+.octane-livecam__next.is-shown {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition:
+        opacity 0.2s,
+        transform 0.3s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.octane-livecam__next-label {
+    color: #4d6775;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.octane-livecam__next-name {
+    margin: 4px 0 2px;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 26px;
+    overflow-wrap: anywhere;
+}
+
+.octane-livecam__next-owner {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .octane-livecam__next,
+    .octane-livecam__next.is-shown {
+        transform: translate(-50%, -50%);
+    }
+}
+
 .octane-livecam__badge {
     position: absolute;
     top: 10px;

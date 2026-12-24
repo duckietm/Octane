@@ -115,6 +115,7 @@ export const CatalogLayoutMarketplaceOwnItemsView: FC<CatalogLayoutProps> = () =
             );
 
             newOffer.timeLeftMinutes = offer.timeLeftMinutes;
+            newOffer.statusTime = offer.statusTime ?? 0;
 
             return newOffer;
         });

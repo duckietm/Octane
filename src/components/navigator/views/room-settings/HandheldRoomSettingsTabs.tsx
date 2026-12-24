@@ -1,4 +1,4 @@
-import { type BannedUserData, RoomChatSettings, RoomDataParser, RoomModerationSettings } from '@octane/renderer';
+import { type BannedUserData, RoomChatSettings, RoomDataParser } from '@octane/renderer';
 import { type FC, useId, useState } from 'react';
 import { type IRoomData, LocalizeText, localizeWithFallback, type RoomSettingsFieldError, type RoomSettingsSaveErrorResult } from '../../../../api';
 import { ROOM_PASSWORD_MAX_LENGTH } from '../../../../api/navigator/roomPassword';
@@ -15,6 +15,7 @@ import {
     HandheldRsRadioRow,
     HandheldRsSection
 } from './HandheldRoomSettingsParts';
+import { moderationOptions, shownModerationOption } from './moderationOptions';
 
 /*
  * The five tabs of the room settings on a phone. Each desktop tab view keeps its hooks, local fields, rules and packets
@@ -62,7 +63,8 @@ export interface HandheldRoomSettingsBasicViewProps {
     saveTags: (index: number) => void;
     toggleYouTube: (enabled: boolean) => void;
     setSoundboardMode: (mode: number) => void;
-    getDeleteConfirm: () => RoomDeleteConfirm;
+    /** Null when the room may not be deleted: the desktop view has said why. */
+    getDeleteConfirm: () => RoomDeleteConfirm | null;
 }
 
 export const HandheldRoomSettingsBasicView: FC<HandheldRoomSettingsBasicViewProps> = (props) => {
@@ -235,6 +237,7 @@ export interface HandheldRoomSettingsAccessViewProps {
     isTryingPassword: boolean;
     onPassword: (value: string) => void;
     onConfirmPassword: (value: string) => void;
+    onPickPasswordMode: () => void;
     onTryPassword: () => void;
     saveRoomPassword: () => void;
     onBuildersClubInfo: () => void;
@@ -251,6 +254,7 @@ export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewPr
             onSelect={() => handleChange('lock_state', state)}
         />
     );
+    const isGroupRoom = roomData.groupId > 0;
     const passwordReady = isTryingPassword && password.length > 0 && confirmPassword.length > 0 && password === confirmPassword;
 
     return (
@@ -258,6 +262,7 @@ export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewPr
             <p className="octane-handheld-rs__intro">
                 <strong>{LocalizeText('navigator.roomsettings.roomaccess.caption')}</strong>
                 <span>{LocalizeText('navigator.roomsettings.roomaccess.info')}</span>
+                {isGroupRoom && <span>{LocalizeText('navigator.roomsettings.roomaccess.guild.disclaimer')}</span>}
             </p>
             {props.lockedByBuildersClub ? (
                 <HandheldRsSection
@@ -278,7 +283,7 @@ export const HandheldRoomSettingsAccessView: FC<HandheldRoomSettingsAccessViewPr
                         checked={passwordOpen}
                         label={LocalizeText('navigator.roomsettings.doormode.password')}
                         name="lockState"
-                        onSelect={props.onTryPassword}
+                        onSelect={props.onPickPasswordMode}
                     >
                         {passwordOpen && (
                             <div className="octane-handheld-rs__password">
@@ -348,6 +353,9 @@ export interface HandheldRoomSettingsRightsViewProps {
     usersWithRights: [number, string][];
     friendsWithoutRights: { id: number; name: string }[];
     friendsTotal: number;
+    usersTotal: number;
+    filter: string;
+    onFilter: (value: string) => void;
     /** Shown, and the give / take actions left out, while the player is not in this room. */
     notInRoomNote?: string | null;
     onTakeRights: (userId: number) => void;
@@ -356,54 +364,84 @@ export interface HandheldRoomSettingsRightsViewProps {
 }
 
 export const HandheldRoomSettingsRightsView: FC<HandheldRoomSettingsRightsViewProps> = (props) => {
-    const { usersWithRights, friendsWithoutRights, friendsTotal } = props;
-    const count = usersWithRights.length.toString();
+    const { usersWithRights, friendsWithoutRights, friendsTotal, usersTotal, filter } = props;
+    const filterLabel = LocalizeText('navigator.flatctrls.filter');
+    const noMatch = localizeWithFallback('octane.handheld.room_settings.rights.no_match', 'Nobody with that name.');
 
     return (
-        <div className="octane-handheld-rs__columns">
-            <HandheldRsSection className="is-list" title={LocalizeText('navigator.flatctrls.userswithrights', ['displayed', 'total'], [count, count])}>
-                {usersWithRights.length === 0 && (
-                    <HandheldRsEmpty>{localizeWithFallback('octane.handheld.room_settings.rights.empty', 'Nobody has rights in this room.')}</HandheldRsEmpty>
-                )}
-                {usersWithRights.map(([id, name]) => (
-                    <HandheldRsPersonCard
-                        key={id}
-                        action={localizeWithFallback('octane.handheld.room_settings.rights.take', 'Remove')}
-                        name={name}
-                        userId={id}
-                        disabled={!!props.notInRoomNote}
-                        onAction={() => props.onTakeRights(id)}
-                    />
-                ))}
-                {usersWithRights.length > 0 && (
-                    <BaseButton className="octane-handheld-rs__row-button is-danger" onClick={props.onClearRights}>
-                        {LocalizeText('navigator.flatctrls.clear')}
-                    </BaseButton>
-                )}
-            </HandheldRsSection>
-            <HandheldRsSection
-                className="is-list"
-                title={LocalizeText('navigator.flatctrls.friends', ['displayed', 'total'], [friendsWithoutRights.length.toString(), friendsTotal.toString()])}
-            >
-                {props.notInRoomNote && <HandheldRsEmpty>{props.notInRoomNote}</HandheldRsEmpty>}
-                {friendsWithoutRights.length === 0 && (
-                    <HandheldRsEmpty>
-                        {localizeWithFallback('octane.handheld.room_settings.rights.no_friends', 'No friends left to give rights to.')}
-                    </HandheldRsEmpty>
-                )}
-                {friendsWithoutRights.map((friend) => (
-                    <HandheldRsPersonCard
-                        key={friend.id}
-                        action={localizeWithFallback('octane.handheld.room_settings.rights.give', 'Give rights')}
-                        name={friend.name}
-                        tone="add"
-                        userId={friend.id}
-                        disabled={!!props.notInRoomNote}
-                        onAction={() => props.onGiveRights(friend.id)}
-                    />
-                ))}
-            </HandheldRsSection>
-        </div>
+        <>
+            <HandheldRsField label={filterLabel}>
+                <input
+                    aria-label={filterLabel}
+                    autoCapitalize="none"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    className="octane-handheld-rs__input"
+                    type="text"
+                    value={filter}
+                    onChange={(event) => props.onFilter(event.target.value)}
+                />
+            </HandheldRsField>
+            <div className="octane-handheld-rs__columns">
+                <HandheldRsSection
+                    className="is-list"
+                    title={LocalizeText(
+                        'navigator.flatctrls.userswithrights',
+                        ['displayed', 'total'],
+                        [usersWithRights.length.toString(), usersTotal.toString()]
+                    )}
+                >
+                    {usersWithRights.length === 0 && (
+                        <HandheldRsEmpty>
+                            {usersTotal > 0 ? noMatch : localizeWithFallback('octane.handheld.room_settings.rights.empty', 'Nobody has rights in this room.')}
+                        </HandheldRsEmpty>
+                    )}
+                    {usersWithRights.map(([id, name]) => (
+                        <HandheldRsPersonCard
+                            key={id}
+                            action={localizeWithFallback('octane.handheld.room_settings.rights.take', 'Remove')}
+                            name={name}
+                            userId={id}
+                            disabled={!!props.notInRoomNote}
+                            onAction={() => props.onTakeRights(id)}
+                        />
+                    ))}
+                    {usersTotal > 0 && (
+                        <BaseButton className="octane-handheld-rs__row-button is-danger" disabled={!!props.notInRoomNote} onClick={props.onClearRights}>
+                            {LocalizeText('navigator.flatctrls.clear')}
+                        </BaseButton>
+                    )}
+                </HandheldRsSection>
+                <HandheldRsSection
+                    className="is-list"
+                    title={LocalizeText(
+                        'navigator.flatctrls.friends',
+                        ['displayed', 'total'],
+                        [friendsWithoutRights.length.toString(), friendsTotal.toString()]
+                    )}
+                >
+                    {props.notInRoomNote && <HandheldRsEmpty>{props.notInRoomNote}</HandheldRsEmpty>}
+                    {friendsWithoutRights.length === 0 && (
+                        <HandheldRsEmpty>
+                            {filter.trim() && friendsTotal > 0
+                                ? noMatch
+                                : localizeWithFallback('octane.handheld.room_settings.rights.no_friends', 'No friends left to give rights to.')}
+                        </HandheldRsEmpty>
+                    )}
+                    {friendsWithoutRights.map((friend) => (
+                        <HandheldRsPersonCard
+                            key={friend.id}
+                            action={localizeWithFallback('octane.handheld.room_settings.rights.give', 'Give rights')}
+                            name={friend.name}
+                            tone="add"
+                            userId={friend.id}
+                            disabled={!!props.notInRoomNote}
+                            onAction={() => props.onGiveRights(friend.id)}
+                        />
+                    ))}
+                </HandheldRsSection>
+            </div>
+        </>
     );
 };
 
@@ -545,14 +583,19 @@ export const HandheldRoomSettingsVipChatView: FC<HandheldRoomSettingsVipChatView
                             onChange={(value) => handleChange('floor_thickness', value)}
                         />
                     </HandheldRsSection>
-                    <HandheldRsSection title={LocalizeText('navigator.roomsettings.room_behavior')}>
+                    <HandheldRsSection
+                        hint={isHC ? null : localizeWithFallback('octane.handheld.room_settings.vip.locked', 'Only for HC members.')}
+                        title={LocalizeText('navigator.roomsettings.room_behavior')}
+                    >
                         <HandheldRsCheckRow
                             checked={!roomData.leaveOnDoorTileEnabled}
+                            disabled={!isHC}
                             label={LocalizeText('navigator.roomsettings.do_not_leave_on_door_tile')}
                             onChange={(checked) => handleChange('leave_on_door_tile_enabled', !checked)}
                         />
                         <HandheldRsCheckRow
                             checked={roomData.idleSleepEnabled}
+                            disabled={!isHC}
                             label={LocalizeText('navigator.roomsettings.idle_sleep')}
                             onChange={(checked) => handleChange('idle_sleep_enabled', checked)}
                         >
@@ -561,7 +604,7 @@ export const HandheldRoomSettingsVipChatView: FC<HandheldRoomSettingsVipChatView
                                     allowOutOfRange
                                     aria-label={`${LocalizeText('navigator.roomsettings.idle_sleep')} (${seconds})`}
                                     className="octane-handheld-rs__input is-number"
-                                    disabled={!roomData.idleSleepEnabled}
+                                    disabled={!isHC || !roomData.idleSleepEnabled}
                                     inputMode="numeric"
                                     max={3600}
                                     min={30}
@@ -576,6 +619,7 @@ export const HandheldRoomSettingsVipChatView: FC<HandheldRoomSettingsVipChatView
                         <HandheldRsError>{fieldError(errors.idle_sleep)}</HandheldRsError>
                         <HandheldRsCheckRow
                             checked={roomData.idleAutokickEnabled}
+                            disabled={!isHC}
                             label={LocalizeText('navigator.roomsettings.idle_autokick')}
                             onChange={(checked) => handleChange('idle_autokick_enabled', checked)}
                         >
@@ -584,7 +628,7 @@ export const HandheldRoomSettingsVipChatView: FC<HandheldRoomSettingsVipChatView
                                     allowOutOfRange
                                     aria-label={`${LocalizeText('navigator.roomsettings.idle_autokick')} (${seconds})`}
                                     className="octane-handheld-rs__input is-number"
-                                    disabled={!roomData.idleAutokickEnabled}
+                                    disabled={!isHC || !roomData.idleAutokickEnabled}
                                     inputMode="numeric"
                                     max={36000}
                                     min={props.minimumAutokickTimeoutSeconds}
@@ -614,29 +658,27 @@ export interface HandheldRoomSettingsModViewProps {
 }
 
 export const HandheldRoomSettingsModView: FC<HandheldRoomSettingsModViewProps> = ({ roomData, handleChange, bannedUsers, canUnban = true, onUnban }) => {
-    const none: [number, string] = [RoomModerationSettings.MODERATION_LEVEL_NONE, 'navigator.roomsettings.moderation.none'];
-    const rights: [number, string] = [RoomModerationSettings.MODERATION_LEVEL_USER_WITH_RIGHTS, 'navigator.roomsettings.moderation.rights'];
-    const all: [number, string] = [RoomModerationSettings.MODERATION_LEVEL_ALL, 'navigator.roomsettings.moderation.all'];
+    const isGroupRoom = (roomData.groupId ?? 0) > 0;
 
     return (
         <div className="octane-handheld-rs__columns">
             <HandheldRsSection title={LocalizeText('navigator.roomsettings.moderation')}>
                 <SelectField
                     label={LocalizeText('navigator.roomsettings.moderation.mute.header')}
-                    options={[none, rights]}
-                    value={roomData.moderationSettings.allowMute}
+                    options={moderationOptions('mute', isGroupRoom)}
+                    value={shownModerationOption(roomData.moderationSettings.allowMute, isGroupRoom)}
                     onChange={(value) => handleChange('moderation_mute', value)}
                 />
                 <SelectField
                     label={LocalizeText('navigator.roomsettings.moderation.kick.header')}
-                    options={[none, rights, all]}
-                    value={roomData.moderationSettings.allowKick}
+                    options={moderationOptions('kick', isGroupRoom)}
+                    value={shownModerationOption(roomData.moderationSettings.allowKick, isGroupRoom)}
                     onChange={(value) => handleChange('moderation_kick', value)}
                 />
                 <SelectField
                     label={LocalizeText('navigator.roomsettings.moderation.ban.header')}
-                    options={[none, rights]}
-                    value={roomData.moderationSettings.allowBan}
+                    options={moderationOptions('ban', isGroupRoom)}
+                    value={shownModerationOption(roomData.moderationSettings.allowBan, isGroupRoom)}
                     onChange={(value) => handleChange('moderation_ban', value)}
                 />
             </HandheldRsSection>

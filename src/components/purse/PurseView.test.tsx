@@ -83,11 +83,13 @@ describe('PurseView (AIR purse_xml / PurseAreaExtension)', () => {
             'fetch',
             vi.fn(() => new Promise(() => undefined))
         );
+        window.localStorage.setItem('octane.variables_explorer.keys:https://hotel:5#7', '{}');
         render(<PurseView />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Log out' }));
 
         await vi.waitFor(() => {
+            expect(window.localStorage.getItem('octane.variables_explorer.keys:https://hotel:5#7')).toBeNull();
             expect(mocks.clearRemember).toHaveBeenCalled();
             expect(mocks.clearToken).toHaveBeenCalled();
         });

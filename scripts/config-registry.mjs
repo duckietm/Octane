@@ -15,7 +15,7 @@ export const CONFIG_DIR = resolve(ROOT, 'public/configuration');
 export const CONFIG_FILES = [
     { name: 'server', about: 'Server, assets and login: the addresses set at install, the login and loading screens, logging.', categories: [ 'server', 'assets', 'login', 'loading', 'logging' ] },
     { name: 'hotel', about: 'The hotel: avatars, rooms, catalog, chat, friends and quests.', categories: [ 'avatar', 'room', 'catalog', 'chat', 'social', 'quests' ] },
-    { name: 'features', about: 'Features switched on and off, wired, radio, camera and the staff tools.', categories: [ 'features', 'wired', 'audio', 'camera', 'staff' ] },
+    { name: 'features', about: 'Features switched on and off, wired, soundboard, camera and the staff tools.', categories: [ 'features', 'wired', 'audio', 'camera', 'staff' ] },
     { name: 'data', about: 'The long tables: chat styles, camera effects, notification styles, room models, default figure, palettes. Rarely edited.', categories: [ 'data/chat-styles', 'data/camera-effects', 'data/notifications', 'data/room-models', 'data/default-figuredata', 'data/recolorable-palettes' ] }
 ];
 

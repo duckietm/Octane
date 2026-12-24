@@ -116,4 +116,18 @@ describe('AIR navigator result blocks', () => {
         expect(screen.queryByRole('button', { name: 'Show rooms as a list' })).toBeNull();
         expect(document.querySelector('.octane-navigator-air__tiles')).not.toBeNull();
     });
+
+    it('opens the only result list of every search, also after it was folded in an earlier one', () => {
+        useNavigatorUiStore.setState({ collapsedResultCodes: ['popular'], expandedResultCodes: [] } as any);
+
+        const view = render(<NavigatorSearchResultView forceOpen parentFilter="a" searchResult={result} />);
+        const button = () => screen.getByRole('button', { name: 'Popular rooms' });
+
+        expect(button()).toHaveAttribute('aria-expanded', 'true');
+        fireEvent.click(button());
+        expect(button()).toHaveAttribute('aria-expanded', 'false');
+
+        view.rerender(<NavigatorSearchResultView forceOpen parentFilter="b" searchResult={result} />);
+        expect(button()).toHaveAttribute('aria-expanded', 'true');
+    });
 });

@@ -96,6 +96,7 @@ export const WiredExtraVariableLeaderboardView: FC = () => {
     const draft = useWiredLeaderboardStore((state) => state.editDraft);
     const beginEdit = useWiredLeaderboardStore((state) => state.beginEdit);
     const updateDraft = useWiredLeaderboardStore((state) => state.updateDraft);
+    const setEditChoices = useWiredLeaderboardStore((state) => state.setEditChoices);
     const endEdit = useWiredLeaderboardStore((state) => state.endEdit);
     const [names, setNames] = useState<Record<string, string>>({});
     const [error, setError] = useState<string>(null);
@@ -133,6 +134,15 @@ export const WiredExtraVariableLeaderboardView: FC = () => {
     }, [trigger, context, choices, beginEdit]);
 
     useEffect(() => () => endEdit(), [endEdit]);
+
+    useEffect(() => {
+        setEditChoices(
+            choices.map((choice) => ({
+                variableId: choice.variableId,
+                displayName: (names[choice.variableId] ?? '').trim() || suggestLeaderboardName(choice.technicalName)
+            }))
+        );
+    }, [choices, names, setEditChoices]);
 
     /** Only names that differ from the suggestion are stored, and only for variables still offered. */
     const withOverrides = (config: ILeaderboardConfig): ILeaderboardConfig => {

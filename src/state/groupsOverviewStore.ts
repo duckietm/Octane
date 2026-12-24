@@ -13,6 +13,7 @@ import {
     receiveGroupListResult,
     requestGroupListPage
 } from '../api/groups/GroupListDataSource';
+import { GroupListSort, isGroupListSortable } from '../api/groups/GroupListSort';
 import { onSessionReset } from '../api/octane/session/SessionLifecycle';
 import { createOctaneStore } from './createOctaneStore';
 
@@ -47,6 +48,8 @@ export interface GroupsOverviewState {
     isOpen: boolean;
     /** AIR opens on trending. */
     listType: number;
+    /** The order of the player's own lists (GroupListSort). */
+    sortOrder: number;
     /** The search field as typed. */
     searchText: string;
     /** The filter sent: trimmed, at most 30 characters. */
@@ -71,6 +74,8 @@ export interface GroupsOverviewState {
     open: (invitations: boolean, pendingCount: number, now?: number) => GroupListRequest[];
     close: () => void;
     selectList: (listType: number, now?: number) => GroupListRequest[];
+    /** Another order of the player's own lists: the first page again in that order. */
+    selectSort: (sortOrder: number, now?: number) => GroupListRequest[];
     /** The search field changed: the list waits for the timer (the caller starts it). */
     searchChanged: (text: string) => void;
     /** The timer ran out or Enter was pressed: the first page of the filter. */
@@ -96,6 +101,7 @@ type Draft = Pick<GroupsOverviewState, DataKeys>;
 const initialData = (): Draft => ({
     isOpen: false,
     listType: GroupsOverviewList.TRENDING,
+    sortOrder: GroupListSort.NEWEST_JOIN,
     searchText: '',
     query: '',
     pageIndex: 0,
@@ -235,6 +241,20 @@ export const useGroupsOverviewStore = createOctaneStore<GroupsOverviewState>()((
                 if (listType === draft.listType) return [];
 
                 resetSelection(draft, listType);
+
+                return requestPage(draft, now);
+            }),
+
+        selectSort: (sortOrder, now = Date.now()) =>
+            mutate((draft) => {
+                if (sortOrder === draft.sortOrder) return [];
+
+                draft.sortOrder = sortOrder;
+                draft.source = invalidateGroupListSource(draft.source);
+
+                if (!isGroupListSortable(draft.listType) || draft.searchPending) return [];
+
+                draft.pageIndex = 0;
 
                 return requestPage(draft, now);
             }),

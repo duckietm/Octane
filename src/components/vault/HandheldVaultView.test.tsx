@@ -102,4 +102,28 @@ describe('earnings on a phone', () => {
 
         expect(h.sent.at(-1)).toBe('ClaimAllEarningsRewardsComposer');
     });
+
+    it.each([false, true])('shows the wired chest row once it has something to claim, until the window closes (phone: %s)', (phone) => {
+        if (phone) act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
+        render(<VaultView />);
+        const chest = (claimable: boolean) =>
+            act(() =>
+                h.handlers.get(R.EarningsCenterEvent)?.({
+                    getParser: () => ({ entries: [{ categoryKey: 'wired_chest', enabled: true, claimable, rewards: [{ type: 'credits', amount: 3 }] }] })
+                })
+            );
+
+        open();
+        chest(false);
+        expect(screen.queryByText('Wired Chests')).toBeNull();
+
+        chest(true);
+        expect(screen.getByText('Wired Chests')).toBeInTheDocument();
+        chest(false);
+        expect(screen.getByText('Wired Chests')).toBeInTheDocument();
+
+        act(() => h.link?.('habboUI/close/vault'));
+        act(() => h.link?.('habboUI/open/vault'));
+        expect(screen.queryByText('Wired Chests')).toBeNull();
+    });
 });

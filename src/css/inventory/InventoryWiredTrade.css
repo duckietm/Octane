@@ -515,3 +515,41 @@
 .octane-trade-minimized__button:active {
     border-image-source: var(--habbo-skin-shiny-pressed);
 }
+
+/* AIR item_popup: the name over the furni at its real size, a photo at most 180 x 200. */
+.octane-tooltip.octane-trade-popup-bubble {
+    max-width: 220px;
+}
+
+.octane-trade-popup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.octane-trade-popup__name {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.octane-trade-popup__image {
+    max-width: 180px;
+    max-height: 200px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.octane-trade-popup__photo {
+    max-width: 180px;
+    max-height: 200px;
+}
+
+.octane-trade-info-text {
+    min-height: 15px;
+    margin-bottom: 4px;
+    color: #000000;
+    font-size: 11px;
+    line-height: 14px;
+}

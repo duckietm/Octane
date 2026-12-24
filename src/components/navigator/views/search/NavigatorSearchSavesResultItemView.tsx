@@ -10,7 +10,7 @@ export interface NavigatorSearchSavesResultItemViewProps {
     search: NavigatorSavedSearch;
 }
 
-const savedSearchLabel = (search: NavigatorSavedSearch) => {
+export const savedSearchLabel = (search: NavigatorSavedSearch) => {
     let code = search.code || '';
 
     if (code.startsWith('${')) code = code.slice(2, code.length - 1);
@@ -21,18 +21,24 @@ const savedSearchLabel = (search: NavigatorSavedSearch) => {
     return search.filter ? `${title} - ${search.filter}` : title;
 };
 
+export const openSavedSearch = (search: NavigatorSavedSearch) => {
+    useNavigatorUiStore.getState().setSearch(search.code, search.filter || '');
+    useNavigatorUiStore.getState().show();
+};
+
+export const deleteSavedSearch = (search: NavigatorSavedSearch) => SendMessageComposer(new NavigatorDeleteSavedSearchComposer(search.id));
+
 export const NavigatorSearchSavesResultItemView: FC<NavigatorSearchSavesResultItemViewProps> = (props) => {
     const { search = null } = props;
     const title = savedSearchLabel(search);
 
     const openSearch = () => {
-        useNavigatorUiStore.getState().setSearch(search.code, search.filter || '');
-        useNavigatorUiStore.getState().show();
+        openSavedSearch(search);
     };
 
     const deleteSearch = (event: MouseEvent) => {
         event.stopPropagation();
-        SendMessageComposer(new NavigatorDeleteSavedSearchComposer(search.id));
+        deleteSavedSearch(search);
     };
 
     return (

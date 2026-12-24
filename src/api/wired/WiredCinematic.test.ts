@@ -6,6 +6,7 @@ import {
     CINEMATIC_SPEECH_RESULT,
     cinematicDarknessFrame,
     cinematicFxLevel,
+    cinematicFxShake,
     cinematicObjectRemoved,
     cinematicSpeechLayout,
     cinematicSpeechStatus,
@@ -135,11 +136,35 @@ describe('cinematic fx', () => {
         expect(cleared.fx[0].fadeOut?.ms).toBe(3000);
     });
 
-    it('adds a camera shake to shock only when controlled', () => {
-        expect(applyCinematicOperation(INITIAL_CINEMATIC_STATE, op(CINEMATIC_OP.FX, [5, 2000, 50, 1]), 0).calls).toEqual([]);
-        expect(applyCinematicOperation(controlled(), op(CINEMATIC_OP.FX, [5, 2000, 50, 1]), 0).calls).toEqual([
-            { kind: 'shake', strength: 12, durationMs: 2000 }
-        ]);
+    it('shakes the room with a shock as strongly as it shows, controlled or not', () => {
+        const { state, calls } = applyCinematicOperation(INITIAL_CINEMATIC_STATE, op(CINEMATIC_OP.FX, [5, 2000, 50, 1]), 0);
+        const still = applyCinematicOperation(INITIAL_CINEMATIC_STATE, op(CINEMATIC_OP.FX, [5, 2000, 50, 0]), 0).state;
+
+        expect(calls).toEqual([]);
+        expect(cinematicFxShake(state.fx[0], 200).x).toBeCloseTo(Math.sin(200 * 0.13) * 6);
+        expect(cinematicFxShake(state.fx[0], 200).y).toBeCloseTo(Math.sin(200 * 0.17) * 6);
+        expect(cinematicFxShake(state.fx[0], 1100).x).toBeCloseTo(Math.sin(1100 * 0.13) * 1.5);
+        expect(cinematicFxShake(state.fx[0], 2000)).toEqual({ x: 0, y: 0 });
+        expect(cinematicFxShake(still.fx[0], 200)).toEqual({ x: 0, y: 0 });
+    });
+
+    it('goes on from where it was when the same fx comes again, and keeps its rhythm', () => {
+        const first = applyCinematicOperation(INITIAL_CINEMATIC_STATE, op(CINEMATIC_OP.FX, [1, 0, 40]), 0).state;
+        const second = applyCinematicOperation(first, op(CINEMATIC_OP.FX, [1, 0, 100]), 5000).state;
+
+        expect(second.fx).toHaveLength(1);
+        expect(second.fx[0].bornAt).toBe(0);
+        expect(cinematicFxLevel(second.fx[0], 5000)).toBeCloseTo(0.4);
+        expect(cinematicFxLevel(second.fx[0], 5100)).toBeCloseTo(0.7);
+        expect(cinematicFxLevel(second.fx[0], 5200)).toBeCloseTo(1);
+    });
+
+    it('fades a timed fx out over the asked time, past its own end', () => {
+        const heal = applyCinematicOperation(INITIAL_CINEMATIC_STATE, op(CINEMATIC_OP.FX, [4, 1000, 100]), 0).state;
+        const faded = applyCinematicOperation(heal, op(CINEMATIC_OP.FX, [4, 2000, 0]), 500).state;
+
+        expect(cinematicFxLevel(faded.fx[0], 1500)).toBeCloseTo(0.5);
+        expect(cinematicFxLevel(faded.fx[0], 2500)).toBeNull();
     });
 });
 

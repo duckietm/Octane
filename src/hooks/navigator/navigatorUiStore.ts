@@ -97,6 +97,8 @@ export type NavigatorUiState = {
     needsSearch: boolean;
     currentTabCode: string;
     currentFilter: string;
+    /** AIR TopViewSelector: another tab lists everything, but the text in the search box stays. */
+    keepsTypedText: boolean;
     searchHistory: NavigatorSearchContext[];
     searchHistoryOffset: number;
     windowX: number;
@@ -148,6 +150,7 @@ export const useNavigatorUiStore = createOctaneStore<NavigatorUiState & Navigato
     needsSearch: false,
     currentTabCode: '',
     currentFilter: '',
+    keepsTypedText: false,
     searchHistory: [],
     searchHistoryOffset: -1,
     windowX: 0,
@@ -183,18 +186,21 @@ export const useNavigatorUiStore = createOctaneStore<NavigatorUiState & Navigato
         set((s) => ({
             currentTabCode: code,
             currentFilter: '',
+            keepsTypedText: true,
             isCreatorOpen: false,
             ...pushSearchHistory(s.searchHistory, s.searchHistoryOffset, { code, filter: '' })
         })),
     setFilter: (value) =>
         set((s) => ({
             currentFilter: value,
+            keepsTypedText: false,
             ...pushSearchHistory(s.searchHistory, s.searchHistoryOffset, { code: s.currentTabCode, filter: value })
         })),
     setSearch: (code, filter) =>
         set((s) => ({
             currentTabCode: code,
             currentFilter: filter,
+            keepsTypedText: false,
             isCreatorOpen: false,
             ...pushSearchHistory(s.searchHistory, s.searchHistoryOffset, { code, filter })
         })),
@@ -204,7 +210,13 @@ export const useNavigatorUiStore = createOctaneStore<NavigatorUiState & Navigato
 
             if (!entry) return {};
 
-            return { currentTabCode: entry.code, currentFilter: entry.filter, isCreatorOpen: false, searchHistoryOffset: s.searchHistoryOffset - 1 };
+            return {
+                currentTabCode: entry.code,
+                currentFilter: entry.filter,
+                keepsTypedText: false,
+                isCreatorOpen: false,
+                searchHistoryOffset: s.searchHistoryOffset - 1
+            };
         }),
     goForward: () =>
         set((s) => {
@@ -212,7 +224,13 @@ export const useNavigatorUiStore = createOctaneStore<NavigatorUiState & Navigato
 
             if (!entry) return {};
 
-            return { currentTabCode: entry.code, currentFilter: entry.filter, isCreatorOpen: false, searchHistoryOffset: s.searchHistoryOffset + 1 };
+            return {
+                currentTabCode: entry.code,
+                currentFilter: entry.filter,
+                keepsTypedText: false,
+                isCreatorOpen: false,
+                searchHistoryOffset: s.searchHistoryOffset + 1
+            };
         }),
     hydrateAirPreferences: () =>
         set({

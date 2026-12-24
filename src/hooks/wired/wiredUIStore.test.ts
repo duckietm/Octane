@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { GetRoomSessionManager, GetSessionDataManager } from '@octane/renderer';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useWiredUIStore } from './wiredUIStore';
 
 const store = () => useWiredUIStore.getState();
@@ -120,5 +121,48 @@ describe('wiredUIStore', () => {
         store().reset();
         expect(store().requestCounter).toBe(0);
         expect(store().safetyAcknowledged).toBe(false);
+    });
+});
+
+describe('the custom window warning', () => {
+    const inRoom = (roomId: number) => vi.mocked(GetRoomSessionManager).mockReturnValue({ getSession: () => ({ roomId }) } as never);
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        store().reset();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.mocked(GetRoomSessionManager).mockReset();
+        vi.mocked(GetSessionDataManager).mockReset();
+    });
+
+    it('stays away while the account skips it (UI flag 4), and the window still opens', () => {
+        vi.mocked(GetSessionDataManager).mockReturnValue({ uiFlags: 1 | 4 } as never);
+
+        expect(store().showWindow({ furniId: 2, type: 0 })).toBe(true);
+        expect(store().safetyOpen).toBe(false);
+    });
+
+    it('left unanswered, keeps the windows of that room away for 60 seconds, and only of that room', () => {
+        inRoom(7);
+        store().showWindow({ furniId: 2, type: 0 });
+        expect(store().safetyOpen).toBe(true);
+
+        store().clearRoom(7);
+        expect(store().showWindow({ furniId: 2, type: 0 })).toBe(false);
+        expect(store().safetyOpen).toBe(false);
+
+        inRoom(8);
+        expect(store().showWindow({ furniId: 3, type: 0 })).toBe(true);
+        store().acknowledgeSafety();
+        store().clearRoom(8);
+
+        inRoom(7);
+        vi.advanceTimersByTime(59_000);
+        expect(store().showWindow({ furniId: 2, type: 0 })).toBe(false);
+        vi.advanceTimersByTime(1_000);
+        expect(store().showWindow({ furniId: 2, type: 0 })).toBe(true);
     });
 });

@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GroupSaveInformationComposer } from '@octane/renderer';
-import { type Dispatch, type FC, type SetStateAction, useCallback, useEffect, useState } from 'react';
+import { type Dispatch, type FC, type SetStateAction, useCallback, useEffect, useRef, useState } from 'react';
 import { GetGroupMembers, type IGroupData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import {
     GROUP_DESCRIPTION_MAX_LENGTH,
@@ -14,24 +14,44 @@ import { useGroupAlert } from '../GroupNativeAlertView';
 import { flatText, GroupBox, GroupDropMenu, GroupInput, GroupText } from '../GroupNativeLayout';
 import { HandheldGroupIdentityView } from '../handheld/HandheldGroupTabViews';
 
+/** A room a new group can live in; `hasRights` when someone was given rights there, which the group takes away. */
+export interface GroupHomeRoom {
+    id: number;
+    name: string;
+    hasRights?: boolean;
+}
+
+/** One list for every render: a new one each time would renew the save action, and with it the window, without end. */
+const NO_ROOMS: GroupHomeRoom[] = [];
+
 interface GroupTabIdentityViewProps {
     groupData: IGroupData;
     setGroupData: Dispatch<SetStateAction<IGroupData>>;
     setCloseAction: Dispatch<SetStateAction<{ action: () => boolean }>>;
     isCreator?: boolean;
-    availableRooms?: { id: number; name: string }[];
+    availableRooms?: GroupHomeRoom[];
+    /** The last room made while the creator is open; a new one clears the chosen home room. */
+    createdRoomId?: number;
 }
 
 // step_cont_1 sits at client y=128; every rectangle below is the layout rectangle inside it.
 const STEP_Y = 128;
 
 export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
-    const { groupData = null, setGroupData = null, setCloseAction = null, isCreator = false, availableRooms = [] } = props;
+    const { groupData = null, setGroupData = null, setCloseAction = null, isCreator = false, availableRooms = NO_ROOMS, createdRoomId = 0 } = props;
     const [groupName, setGroupName] = useState<string>('');
     const [groupDescription, setGroupDescription] = useState<string>('');
     const [groupHomeroomId, setGroupHomeroomId] = useState<number>(-1);
+    const [seenCreatedRoomId, setSeenCreatedRoomId] = useState<number>(createdRoomId);
+    /** The room whose lost rights were warned about: going on again accepts them. */
+    const warnedRoomIdRef = useRef<number>(0);
     const showAlert = useGroupAlert();
     const isHandheld = useIsHandheld();
+
+    if (seenCreatedRoomId !== createdRoomId) {
+        setSeenCreatedRoomId(createdRoomId);
+        setGroupHomeroomId(-1);
+    }
 
     const saveIdentity = useCallback(() => {
         if (!groupData) return false;
@@ -50,6 +70,19 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
 
         // A new group also carries the chosen home room, so a room-only change still has to be stored.
         const isRoomChanged = groupData.groupId <= 0 && groupHomeroomId !== groupData.groupHomeroomId;
+
+        if (isRoomChanged && warnedRoomIdRef.current !== groupHomeroomId && availableRooms?.some((room) => room.id === groupHomeroomId && room.hasRights)) {
+            warnedRoomIdRef.current = groupHomeroomId;
+            showAlert({
+                title: localizeWithFallback('group.edit.error.warning', 'Warning'),
+                message: localizeWithFallback(
+                    'group.edit.error.controllers',
+                    'Someone has rights in this room. If you choose it as the home room, those rights are removed and replaced by the rights of the group. This is final. Are you sure you want to go on?'
+                )
+            });
+
+            return false;
+        }
 
         if (!isRoomChanged && groupName === groupData.groupName && groupDescription === groupData.groupDescription) return true;
 
@@ -73,7 +106,7 @@ export const GroupTabIdentityView: FC<GroupTabIdentityViewProps> = (props) => {
         setGroupData((prevValue) => ({ ...prevValue, groupName, groupDescription }));
 
         return true;
-    }, [groupData, groupName, groupDescription, groupHomeroomId, setGroupData, showAlert, isCreator]);
+    }, [groupData, groupName, groupDescription, groupHomeroomId, setGroupData, showAlert, isCreator, availableRooms]);
 
     useEffect(() => {
         setGroupName(groupData.groupName || '');

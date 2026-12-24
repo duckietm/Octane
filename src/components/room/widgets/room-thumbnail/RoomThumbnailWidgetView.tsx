@@ -5,15 +5,43 @@ import { LayoutMiniCameraView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { RoomWidgetThumbnailEvent } from '../../../../events';
 import { useMessageEvent, useNotificationActions, useRoom, useUiEvent } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
+import { useNavigatorUiStore } from '../../../../hooks/navigator/navigatorUiStore';
 
 const THUMBNAIL_UPLOAD_TIMEOUT_MS = 10_000;
 
+/**
+ * The room thumbnail camera. On a phone the room info it is opened from fills the screen: it steps aside, so the room can
+ * be seen and is drawn, and comes back when the camera closes.
+ */
 export const RoomThumbnailWidgetView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const uploadTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
     const { roomSession = null, roomBackgroundColor = 0 } = useRoom('roomSession', 'roomBackgroundColor');
     const { simpleAlert = null } = useNotificationActions();
+    const isHandheld = useIsHandheld();
+    const roomInfoAsideRef = useRef(false);
+
+    const open = () => {
+        const navigator = useNavigatorUiStore.getState();
+
+        if (isHandheld && navigator.isRoomInfoOpen) {
+            roomInfoAsideRef.current = true;
+            navigator.setRoomInfoOpen(false);
+        }
+
+        setIsVisible(true);
+    };
+
+    const close = () => {
+        setIsVisible(false);
+
+        if (!roomInfoAsideRef.current) return;
+
+        roomInfoAsideRef.current = false;
+        useNavigatorUiStore.getState().setRoomInfoOpen(true);
+    };
 
     const clearUploadTimeout = useCallback(() => {
         if (!uploadTimeoutRef.current) return;
@@ -29,15 +57,16 @@ export const RoomThumbnailWidgetView: FC = () => {
             case RoomWidgetThumbnailEvent.SHOW_THUMBNAIL:
                 clearUploadTimeout();
                 setIsSaving(false);
-                setIsVisible(true);
+                open();
                 return;
             case RoomWidgetThumbnailEvent.HIDE_THUMBNAIL:
                 if (isSaving) return;
-                setIsVisible(false);
+                close();
                 return;
             case RoomWidgetThumbnailEvent.TOGGLE_THUMBNAIL:
                 if (isSaving) return;
-                setIsVisible((value) => !value);
+                if (isVisible) close();
+                else open();
                 return;
         }
     });
@@ -90,7 +119,7 @@ export const RoomThumbnailWidgetView: FC = () => {
         const roomId = roomSession?.roomId ?? -1;
 
         setIsSaving(false);
-        setIsVisible(false);
+        close();
 
         if (roomId > 0) {
             RefreshRoomThumbnail(roomId);
@@ -104,12 +133,7 @@ export const RoomThumbnailWidgetView: FC = () => {
 
     return (
         <NativeTextTree>
-            <LayoutMiniCameraView
-                roomId={roomSession.roomId}
-                textureReceiver={receiveTexture}
-                isSaving={isSaving}
-                onClose={() => !isSaving && setIsVisible(false)}
-            />
+            <LayoutMiniCameraView roomId={roomSession.roomId} textureReceiver={receiveTexture} isSaving={isSaving} onClose={() => !isSaving && close()} />
         </NativeTextTree>
     );
 };

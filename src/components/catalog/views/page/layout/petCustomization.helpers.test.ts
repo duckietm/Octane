@@ -13,13 +13,25 @@ describe('standard pet customization catalog preview', () => {
         expect(buildPetCustomizationPreviewFigure(furniture)).toBe('15 2 16777215 2 1 3 5 2 4 6');
     });
 
-    it('builds palette-only previews for shampoo offers', () => {
-        const furniture = {
-            specialType: FurniCategory.PET_SHAMPOO,
-            customParams: '15 hair'
-        } as any;
+    const palettes = {
+        byTag: () => [
+            { id: '7', breed: 3 },
+            { id: '9', breed: 1 }
+        ],
+        defaultFor: (_petType: number, layerTag: string) => ({ id: layerTag === 'hair' ? '61' : '62' })
+    };
 
-        expect(buildPetCustomizationPreviewFigure(furniture)).toBe('15 2 16777215 0');
+    it('shows dye on the pet itself, in the plain breed of the colour', () => {
+        const furniture = { specialType: FurniCategory.PET_SHAMPOO, customParams: '3 Pink' } as any;
+
+        expect(buildPetCustomizationPreviewFigure(furniture, palettes)).toBe('3 9 16777215 0');
+    });
+
+    it('keeps the mane and tail of a dyed horse', () => {
+        const furniture = { specialType: FurniCategory.PET_SHAMPOO, customParams: '15 Pink' } as any;
+
+        expect(buildPetCustomizationPreviewFigure(furniture, palettes)).toBe('15 9 16777215 2 2 -1 61 3 -1 62');
+        expect(buildPetCustomizationPreviewFigure(furniture, { byTag: () => [] })).toBe('15 0 16777215 2 2 -1 -1 3 -1 -1');
     });
 
     it('rejects malformed customization parameters instead of rendering a broken pet', () => {

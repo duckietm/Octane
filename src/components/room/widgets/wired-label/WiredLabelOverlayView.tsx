@@ -17,6 +17,8 @@ export const WiredLabelOverlayView: FC = () => {
     const openIds = useWiredLabelStore((state) => state.openIds);
     const hoveredId = useWiredLabelStore((state) => state.hoveredId);
     const settingsId = useWiredLabelStore((state) => state.settingsId);
+    const stackIds = useWiredLabelStore((state) => state.stackIds);
+    const raise = useWiredLabelStore((state) => state.raise);
     const close = useWiredLabelStore((state) => state.close);
     const closeSettings = useWiredLabelStore((state) => state.closeSettings);
 
@@ -36,6 +38,8 @@ export const WiredLabelOverlayView: FC = () => {
                         open={openIds.includes(label.furnitureId)}
                         hovered={hoveredId === label.furnitureId}
                         canModify={canModify}
+                        stackOrder={stackIds.indexOf(label.furnitureId) + 1}
+                        onActivate={() => raise(label.furnitureId)}
                         onClose={() => close(label.furnitureId)}
                     />
                 ))}

@@ -1,5 +1,5 @@
 import { type CSSProperties, type FC, type ReactNode, useId, useState } from 'react';
-import { GroupBadgePart, type IGroupCustomize, LocalizeText, localizeWithFallback } from '../../../../api';
+import { GroupBadgePart, GroupSettingsText, type IGroupCustomize, LocalizeText, localizeWithFallback } from '../../../../api';
 import { GROUP_DESCRIPTION_MAX_LENGTH, GROUP_NAME_MAX_LENGTH } from '../../../../api/groups/GroupIdentityLimits';
 import badgePartEmpty from '../../../../assets/images/groups/native/badge_part_empty.png';
 import creditIcon from '../../../../assets/images/groups/native/gcreate_icon_credit.png';
@@ -383,9 +383,21 @@ interface HandheldGroupSettingsViewProps {
     forum: boolean;
     /** Switching the forum off asks first, as on the desktop. */
     onForum: () => void;
+    /** Admins may invite too; only a private group has the choice. */
+    invitations: boolean;
+    onInvitations: () => void;
 }
 
-export const HandheldGroupSettingsView: FC<HandheldGroupSettingsViewProps> = ({ state, onState, decorate, onDecorate, forum, onForum }) => {
+export const HandheldGroupSettingsView: FC<HandheldGroupSettingsViewProps> = ({
+    state,
+    onState,
+    decorate,
+    onDecorate,
+    forum,
+    onForum,
+    invitations,
+    onInvitations
+}) => {
     const id = useId();
 
     return (
@@ -409,6 +421,22 @@ export const HandheldGroupSettingsView: FC<HandheldGroupSettingsViewProps> = ({ 
                         <HandheldGroupHtml className="is-help" html={LocalizeText(`group.edit.settings.type.${name}.help`)} />
                     </div>
                 ))}
+            </Card>
+            <Card title={GroupSettingsText.invitations()}>
+                <div className="octane-handheld-groups__choice" data-checked={invitations} data-disabled={state !== 2 || undefined}>
+                    <label className="octane-handheld-groups__choice-label" htmlFor={`${id}-invitations`}>
+                        <Checkbox
+                            aria-labelledby={`${id}-invitations-text`}
+                            checked={invitations}
+                            disabled={state !== 2}
+                            id={`${id}-invitations`}
+                            onCheckedChange={() => onInvitations()}
+                        />
+                        <span className="octane-handheld-groups__choice-text" id={`${id}-invitations-text`}>
+                            {GroupSettingsText.allowPrivateInvitations()}
+                        </span>
+                    </label>
+                </div>
             </Card>
             <Card title={LocalizeText('group.edit.settings.rights.caption')}>
                 <div className="octane-handheld-groups__choice" data-checked={decorate}>

@@ -42,6 +42,21 @@ const official = (l: number[], updateMask = 0, renderer = 0) => {
 let trigger: { stringData: string; intData: number[] } | null = null;
 let baseProps: { save: () => void; validate?: () => boolean } | null = null;
 
+const localized: string[] = [];
+
+vi.mock('../../../../api', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('../../../../api')>();
+
+    return {
+        ...actual,
+        localizeWithFallback: (...args: Parameters<typeof actual.localizeWithFallback>) => {
+            localized.push(args[0]);
+
+            return actual.localizeWithFallback(...args);
+        }
+    };
+});
+
 vi.mock('../../../../hooks', () => ({
     useWired: () => ({ trigger, setIntParams, setStringParam }),
     useWiredTools: () => ({
@@ -224,5 +239,18 @@ describe('WiredExtraVariableFxView', () => {
 
         // The official target for a furni fx is 0.
         expect((setIntParams.mock.calls[0][0] as number[])[0]).toBe(0);
+    });
+
+    it("names a level's bar by the renderer texts", () => {
+        const { container } = render(<WiredExtraVariableFxView category={WIRED_FX_CATEGORY.LEVELLING_PROGRESS} />);
+
+        expect(localized).toEqual(
+            expect.arrayContaining([
+                'wiredfurni.params.variablefx.renderer.2',
+                'wiredfurni.params.variablefx.renderer.3',
+                'wiredfurni.params.variablefx.renderer.4'
+            ])
+        );
+        expect(container).not.toBeEmptyDOMElement();
     });
 });

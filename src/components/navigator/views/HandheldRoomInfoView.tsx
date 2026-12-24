@@ -18,6 +18,7 @@ export interface HandheldRoomInfoRoom {
     ownerName: string;
     showOwner: boolean;
     description: string;
+    tags?: string[];
     officialRoomPicRef: string;
     habboGroupId: number;
     groupBadgeCode: string;
@@ -27,6 +28,8 @@ export interface HandheldRoomInfoRoom {
 /** Which of the desktop's buttons this player gets, worked out by NavigatorRoomInfoView exactly as for its own window. */
 export interface HandheldRoomInfoAccess {
     settings: boolean;
+    /** The server's canMute: the owner and everybody with rights. */
+    muteAll: boolean;
     camera: boolean;
     favourite: boolean;
     removeRights: boolean;
@@ -45,7 +48,7 @@ interface HandheldRoomInfoViewProps {
     isMuted: boolean;
     access: HandheldRoomInfoAccess;
     /** The desktop's processAction: the same actions by the same names. */
-    onAction: (action: string) => void;
+    onAction: (action: string, value?: string) => void;
     onHousekeeping: () => void;
 }
 
@@ -76,7 +79,7 @@ export const HandheldRoomInfoView: FC<HandheldRoomInfoViewProps> = (props) => {
             label: LocalizeText(isPicked ? 'navigator.staffpicks.unpick' : 'navigator.staffpicks.pick'),
             onClick: () => onAction('toggle_pick')
         });
-    if (access.settings)
+    if (access.muteAll)
         tools.push({
             id: 'toggle_mute',
             label: LocalizeText(isMuted ? 'navigator.muteall_on' : 'navigator.muteall_off'),
@@ -144,6 +147,15 @@ export const HandheldRoomInfoView: FC<HandheldRoomInfoViewProps> = (props) => {
                             </div>
                         </div>
                         <div className="octane-handheld-rs__info-side">
+                            {room.tags?.length > 0 && (
+                                <div className="octane-handheld-rs__chips">
+                                    {room.tags.map((tag) => (
+                                        <BaseButton key={tag} className="octane-handheld-rs__chip" onClick={() => onAction('navigator_search_tag', tag)}>
+                                            #{tag}
+                                        </BaseButton>
+                                    ))}
+                                </div>
+                            )}
                             <div className="octane-handheld-rs__chips">
                                 <BaseButton className="octane-handheld-rs__chip" onClick={() => onAction('toggle_room_link')}>
                                     <img alt="" src={weblinkIcon} />

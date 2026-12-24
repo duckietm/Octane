@@ -22,21 +22,12 @@ const STEP_Y = 110;
 export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
     const { groupData = null, setGroupData = null, setCloseAction = null } = props;
     const [badgeParts, setBadgeParts] = useState<GroupBadgePart[]>(null);
+    const [previewParts, setPreviewParts] = useState<GroupBadgePart[] | null>(null);
     const { groupCustomize = null } = useGroup('groupCustomize');
     const showAlert = useGroupAlert();
     const isHandheld = useIsHandheld();
 
-    const getModifiedBadgeCode = () => {
-        if (!badgeParts?.length) return '';
-
-        let badgeCode = '';
-
-        badgeParts.forEach((part) => {
-            if (part.previewCode) badgeCode += part.previewCode;
-        });
-
-        return badgeCode;
-    };
+    const getModifiedBadgeCode = () => (previewParts ?? badgeParts ?? []).map((part) => part.previewCode ?? '').join('');
 
     const saveBadge = useCallback(() => {
         if (!groupData || !badgeParts?.length) return false;
@@ -110,8 +101,12 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
         return () => setCloseAction(null);
     }, [setCloseAction, saveBadge]);
 
-    const resetBadge = () =>
-        setBadgeParts(GroupBadgePart.withPaletteColors([...groupData.groupBadgeParts], groupCustomize?.badgePartColors?.map((color) => color.id) ?? []));
+    const resetBadge = () => {
+        const opened = groupData.openedBadgeParts ?? groupData.groupBadgeParts;
+
+        setPreviewParts(null);
+        setBadgeParts(GroupBadgePart.withPaletteColors([...opened], groupCustomize?.badgePartColors?.map((color) => color.id) ?? []));
+    };
 
     if (isHandheld)
         return (
@@ -132,7 +127,7 @@ export const GroupTabBadgeView: FC<GroupTabBadgeViewProps> = (props) => {
                 </div>
             </GroupBox>
             {groupData.groupId > 0 && <GroupButton height={29} label={LocalizeText('group.edit.reset.badge')} width={94} x={17} y={135} onClick={resetBadge} />}
-            <GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} />
+            <GroupBadgeCreatorView badgeParts={badgeParts} setBadgeParts={setBadgeParts} onPreview={setPreviewParts} />
         </div>
     );
 };

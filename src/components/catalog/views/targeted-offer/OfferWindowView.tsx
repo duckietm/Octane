@@ -1,5 +1,5 @@
-import { GetTargetedOfferComposer, PurchaseTargetedOfferComposer, type TargetedOfferData } from '@octane/renderer';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import type { TargetedOfferData } from '@octane/renderer';
+import { useMemo } from 'react';
 import {
     clampTargetedOfferQuantity,
     FriendlyTime,
@@ -7,23 +7,33 @@ import {
     getTargetedOfferPurchaseBlock,
     LocalizeText,
     localizeWithFallback,
-    SanitizeHotelHtml,
-    SendMessageComposer
+    OpenUrl,
+    SanitizeHotelHtml
 } from '../../../../api';
+import { getTargetedOfferImage, getTargetedOfferText } from '../../../../api/catalog/TargetedOfferText';
 import { Button, Column, Flex, LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { usePurse } from '../../../../hooks';
+import { getActivityPointName } from '../../../../hooks/catalog/catalogPurchaseAlerts';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldOfferWindowView } from '../handheld/HandheldShopSheetViews';
 
-export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: number | null; onMinimize: () => void }) => {
-    const { offer = null, secondsLeft = null, onMinimize = null } = props;
+interface OfferWindowViewProps {
+    offer: TargetedOfferData;
+    secondsLeft: number | null;
+    quantity: number;
+    onQuantityChange: (quantity: number) => void;
+    onBuy: () => void;
+    onMinimize: () => void;
+}
+
+export const OfferWindowView = (props: OfferWindowViewProps) => {
+    const { offer = null, secondsLeft = null, quantity: chosenAmount, onQuantityChange: setAmount, onBuy, onMinimize } = props;
 
     const { getCurrencyAmount } = usePurse('getCurrencyAmount');
     const isHandheld = useIsHandheld();
 
-    const [chosenAmount, setAmount] = useState<number>(1);
     // Held inside 1..purchaseLimit: an emptied field (NaN) or a value past the limit was sent as typed.
     const amount = clampTargetedOfferQuantity(chosenAmount, offer?.purchaseLimit ?? 1);
 
@@ -33,53 +43,37 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
         [offer, getCurrencyAmount, amount]
     );
 
-    // A purchase waits for the refreshed offer the request below brings back. The guard was a module flag released
-    // after five seconds whatever the server did, so on a slower server a second click was a second purchase.
-    const buyingRef = useRef(false);
-    const [buying, setBuying] = useState(false);
-
-    useEffect(() => {
-        buyingRef.current = false;
-        setBuying(false);
-    }, [offer]);
-
-    useEffect(() => {
-        if (!buying) return;
-
-        const timeout = setTimeout(() => {
-            buyingRef.current = false;
-            setBuying(false);
-        }, 15000);
-
-        return () => clearTimeout(timeout);
-    }, [buying]);
-
     const buyOffer = () => {
-        if (buyingRef.current || purchaseBlock !== null) return;
-
-        buyingRef.current = true;
-        setBuying(true);
-
-        SendMessageComposer(new PurchaseTargetedOfferComposer(offer.id, amount));
-        SendMessageComposer(new GetTargetedOfferComposer());
+        if (purchaseBlock === null) onBuy();
     };
 
-    if (!offer) return;
+    if (!offer) return null;
+
+    const title = getTargetedOfferText(offer, offer.title);
+    const creditsUrl = GetConfigurationValue<string>('web.shop.relativeUrl', '');
+    /** TargetedOfferDialogView.updateButtonStates: a purse that is short gets the way to the credits page. */
+    const getCredits = creditsUrl && (purchaseBlock === 'credits' || purchaseBlock === 'points') ? () => OpenUrl(creditsUrl) : null;
 
     const warning =
         purchaseBlock === 'credits'
             ? localizeWithFallback('catalog.alert.notenough.credits.description', 'You do not have enough credits for this offer.')
             : purchaseBlock === 'points'
-              ? localizeWithFallback('catalog.alert.notenough.activitypoints.description', 'You do not have enough points for this offer.')
+              ? localizeWithFallback(
+                    'catalog.alert.notenough.activitypoints.description',
+                    'You do not have enough points for this offer.',
+                    ['currencyname'],
+                    [getActivityPointName(offer.activityPointType) || localizeWithFallback('targeted.offer.price.diamonds', 'points')]
+                )
               : null;
 
     if (isHandheld)
         return (
             <HandheldOfferWindowView
-                buyDisabled={buying || purchaseBlock !== null}
+                buyDisabled={purchaseBlock !== null}
+                creditsButton={getCredits ? { label: localizeWithFallback('targeted.offer.button.credits', 'Get credits'), onClick: getCredits } : null}
                 buyLabel={LocalizeText('targeted.offer.button.buy')}
-                descriptionHtml={{ __html: SanitizeHotelHtml(offer.description) }}
-                imageUrl={GetConfigurationValue('image.library.url') + offer.imageUrl}
+                descriptionHtml={{ __html: SanitizeHotelHtml(getTargetedOfferText(offer, offer.description)) }}
+                imageUrl={getTargetedOfferImage(offer)}
                 price={[
                     ...(offer.priceInCredits > 0 ? [{ amount: offer.priceInCredits * amount, type: -1 }] : []),
                     ...(offer.priceInActivityPoints > 0 ? [{ amount: offer.priceInActivityPoints * amount, type: offer.activityPointType }] : [])
@@ -91,7 +85,7 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                         : null
                 }
                 timeLeft={secondsLeft !== null ? LocalizeText('targeted.offer.timeleft', ['timeleft'], [FriendlyTime.format(secondsLeft)]) : null}
-                title={LocalizeText(offer.title)}
+                title={title}
                 warning={warning}
                 onBuy={buyOffer}
                 onMinimize={() => onMinimize()}
@@ -101,7 +95,7 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
     return (
         <NativeTextTree>
             <OctaneCardView className="octane-targeted-offer" theme="primary-slim" uniqueKey="targeted-offer">
-                <OctaneCardHeaderView headerText={LocalizeText(offer.title)} onCloseClick={() => onMinimize()} />
+                <OctaneCardHeaderView headerText={title} onCloseClick={() => onMinimize()} />
                 {secondsLeft !== null && (
                     <div className="container-fluid p-1 relative justify-center items-center cursor-pointer gap-3 bg-danger">
                         {LocalizeText('targeted.offer.timeleft', ['timeleft'], [FriendlyTime.format(secondsLeft)])}
@@ -111,8 +105,8 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                     <Flex fullHeight gap={1}>
                         <Flex column className="w-75 text-black" gap={1}>
                             <Column fullHeight className="bg-warning p-2">
-                                <h4>{LocalizeText(offer.title)}</h4>
-                                <div dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(offer.description) }} />
+                                <h4>{title}</h4>
+                                <div dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(getTargetedOfferText(offer, offer.description)) }} />
                             </Column>
                             <Flex alignItems="center" alignSelf="center" gap={2} justifyContent="center">
                                 {offer.purchaseLimit > 1 && (
@@ -126,12 +120,12 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                                         />
                                     </div>
                                 )}
-                                <Button
-                                    className="octane-targeted-offer__buy"
-                                    disabled={buying || purchaseBlock !== null}
-                                    variant="primary"
-                                    onClick={() => buyOffer()}
-                                >
+                                {getCredits && (
+                                    <Button className="octane-targeted-offer__credits" variant="success" onClick={getCredits}>
+                                        {localizeWithFallback('targeted.offer.button.credits', 'Get credits')}
+                                    </Button>
+                                )}
+                                <Button className="octane-targeted-offer__buy" disabled={purchaseBlock !== null} variant="primary" onClick={() => buyOffer()}>
                                     {LocalizeText('targeted.offer.button.buy')}
                                 </Button>
                             </Flex>
@@ -141,10 +135,7 @@ export const OfferWindowView = (props: { offer: TargetedOfferData; secondsLeft: 
                                 </Text>
                             )}
                         </Flex>
-                        <div
-                            className="w-50 h-full"
-                            style={{ background: `url(${GetConfigurationValue('image.library.url') + offer.imageUrl}) no-repeat center` }}
-                        />
+                        <div className="w-50 h-full" style={{ background: `url(${getTargetedOfferImage(offer)}) no-repeat center` }} />
                     </Flex>
                     <Flex column alignItems="center" className="price-ray absolute" justifyContent="center">
                         <Text>{LocalizeText('targeted.offer.price.label')}</Text>

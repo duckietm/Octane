@@ -40,9 +40,9 @@ vi.mock('./messenger', () => ({
     useMessengerHistory: () => ({ loadInitial: vi.fn(), loadOlder: vi.fn() }),
     useMessengerRealtime: () => ({ conversationIds: [], conversationsById: {}, historyByConversation: {} })
 }));
-vi.mock('./useFriends', () => ({ useFriends: () => ({ getFriend: (id: number) => (id === 7 ? { name: 'Anna' } : null) }) }));
+vi.mock('./useFriends', () => ({ useFriends: () => ({ getFriend: (id: number) => (id === 7 ? { id: 7, name: 'Anna' } : null) }) }));
 
-import { FriendIsTypingEvent, NewConsoleMessageEvent, RoomInviteErrorEvent } from '@octane/renderer';
+import { FriendIsTypingEvent, FriendListUpdateEvent, NewConsoleMessageEvent, RoomInviteErrorEvent } from '@octane/renderer';
 import { useMessenger } from './useMessenger';
 
 const typing = (senderId: number, isTyping = true) => ({ getParser: () => ({ senderId, isTyping }) });
@@ -87,5 +87,15 @@ describe('useMessenger room invite error', () => {
         expect(simpleAlert).toHaveBeenCalledOnce();
         expect(simpleAlert.mock.calls[0][0]).toContain('Anna, 9');
         expect(simpleAlert.mock.calls[0][0]).not.toContain('%names%');
+    });
+
+    it('closes the conversation with somebody who is no friend any more', () => {
+        const { result } = renderHook(() => useMessenger());
+
+        act(() => handlers.get(NewConsoleMessageEvent)({ getParser: () => ({ senderId: 7, messageText: 'hi', secondsSinceSent: 0, extraData: null }) }));
+        expect(result.current.messageThreads).toHaveLength(1);
+
+        act(() => handlers.get(FriendListUpdateEvent)({ getParser: () => ({ updatedFriends: [], removedFriendIds: [7] }) }));
+        expect(result.current.messageThreads).toHaveLength(0);
     });
 });

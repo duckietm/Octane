@@ -5,8 +5,6 @@ import {
     DispatchUiEvent,
     GetConfigurationValue,
     LocalizeText,
-    notEnoughBalanceAlert,
-    OpenUrl,
     SanitizeHotelHtml,
     SendMessageComposer,
     ShowVipBenefits
@@ -35,6 +33,7 @@ import {
     usePurse,
     useUiEvent
 } from '../../../../../hooks';
+import { createCatalogPurchaseAlerts } from '../../../../../hooks/catalog/catalogPurchaseAlerts';
 import { CatalogClubPurchaseConfirmView } from './CatalogClubPurchaseConfirmView';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { clubOffersWindowId, getClubMembershipSummary, groupClubOffers, isVipPurchaseLayout } from './clubPurchase.helpers';
@@ -53,6 +52,10 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
     const { data: giftConfiguration = null } = useGiftConfiguration();
     const { purse = null, getCurrencyAmount = null } = usePurse('purse', 'getCurrencyAmount');
     const { showConfirm = null, simpleAlert = null } = useNotificationActions();
+    const alerts = useMemo(
+        () => createCatalogPurchaseAlerts({ showConfirm, simpleAlert, settle: () => resetPlacedOfferData?.() }),
+        [resetPlacedOfferData, showConfirm, simpleAlert]
+    );
     const isPurchasingRef = useRef(false);
     const pageData = currentPage ?? page;
     const layoutCode = pageData?.layoutCode ?? 'club_buy';
@@ -82,12 +85,16 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
 
     // Success and a refusal of any kind end the purchase: "not allowed" and "sold out" used to leave it pending forever.
     const onCatalogEvent = useCallback(
-        (_event: CatalogEvent) => {
+        (event: CatalogEvent) => {
             if (!isPurchasingRef.current) return;
 
             finishPurchase();
+
+            if (event.type === CatalogPurchaseFailureEvent.PURCHASE_FAILED) alerts.failed((event as CatalogPurchaseFailureEvent).code);
+            else if (event.type === CatalogPurchaseNotAllowedEvent.NOT_ALLOWED) alerts.notAllowed((event as CatalogPurchaseNotAllowedEvent).code);
+            else if (event.type === CatalogPurchaseSoldOutEvent.SOLD_OUT) alerts.soldOut();
         },
-        [finishPurchase]
+        [alerts, finishPurchase]
     );
 
     useUiEvent(CatalogPurchasedEvent.PURCHASE_SUCCESS, onCatalogEvent);
@@ -99,15 +106,8 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
     useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, (event) => {
         if (!isPurchasingRef.current) return;
 
-        const parser = event.getParser();
-
         finishPurchase();
-
-        if (!parser) return;
-
-        const { title, message } = notEnoughBalanceAlert(parser);
-
-        simpleAlert?.(message, null, null, null, title);
+        alerts.notEnoughBalance(event.getParser());
     });
 
     const getOfferText = useCallback(
@@ -153,81 +153,14 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
         (offer: ClubOfferData) => {
             if (!getCurrencyAmount) return false;
 
-            if (offer.priceCredits > getCurrencyAmount(-1)) {
-                const description = LocalizeText('catalog.alert.notenough.credits.description');
-                const title = LocalizeText('catalog.alert.notenough.title');
+            const notEnoughCredits = offer.priceCredits > getCurrencyAmount(-1);
+            const notEnoughActivityPoints = offer.priceActivityPoints > getCurrencyAmount(offer.priceActivityPointsType);
 
-                if (showConfirm) {
-                    const settle = () => resetPlacedOfferData?.();
+            alerts.notEnoughBalance({ notEnoughCredits, notEnoughActivityPoints, activityPointType: offer.priceActivityPointsType });
 
-                    showConfirm(
-                        description,
-                        () => {
-                            settle();
-
-                            const shopUrl = GetConfigurationValue<string>('web.shop.relativeUrl', '');
-
-                            if (shopUrl) OpenUrl(shopUrl);
-                        },
-                        settle,
-                        null,
-                        null,
-                        title
-                    );
-                } else {
-                    simpleAlert?.(description, null, null, null, title);
-                }
-
-                return true;
-            }
-
-            if (offer.priceActivityPoints > getCurrencyAmount(offer.priceActivityPointsType)) {
-                const currencyLocalization = GetConfigurationValue<string>(
-                    `activitypoint.name.${offer.priceActivityPointsType}`,
-                    offer.priceActivityPointsType === 0 ? 'tooltip.duckets' : ''
-                );
-
-                if (currencyLocalization) {
-                    const currencyName = LocalizeText(currencyLocalization);
-                    const description = LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]);
-                    const title = LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName]);
-
-                    if (offer.priceActivityPointsType === 0 && showConfirm) {
-                        const settle = () => resetPlacedOfferData?.();
-
-                        showConfirm(
-                            description,
-                            () => {
-                                settle();
-
-                                const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
-
-                                if (ducketsUrl) OpenUrl(ducketsUrl);
-                            },
-                            settle,
-                            null,
-                            null,
-                            title
-                        );
-                    } else {
-                        simpleAlert?.(description, null, null, null, title);
-                    }
-                } else {
-                    simpleAlert?.(
-                        LocalizeText('catalog.alert.notenough.activitypoints.description'),
-                        null,
-                        null,
-                        null,
-                        LocalizeText(`catalog.alert.notenough.activitypoints.title.${offer.priceActivityPointsType}`)
-                    );
-                }
-
-                return true;
-            }
-
-            return false;
+            return notEnoughCredits || notEnoughActivityPoints;
         },
-        [getCurrencyAmount, resetPlacedOfferData, showConfirm, simpleAlert]
+        [alerts, getCurrencyAmount]
     );
 
     const submitPurchase = useCallback(

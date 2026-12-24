@@ -10,6 +10,8 @@ export type WiredLabelState = {
     hoveredId: number;
     /** The label whose settings window is open, 0 for none. */
     settingsId: number;
+    /** Label ids in the order they were last used; the last one is drawn on top. */
+    stackIds: number[];
 };
 
 export type WiredLabelActions = {
@@ -17,11 +19,15 @@ export type WiredLabelActions = {
     update(changed: IWiredLabel[], removedIds: number[]): void;
     toggle(furnitureId: number): void;
     close(furnitureId: number): void;
+    /** Draws the label above the others. */
+    raise(furnitureId: number): void;
     setHovered(furnitureId: number, hovered: boolean): void;
     openSettings(furnitureId: number): void;
     closeSettings(): void;
     clear(): void;
 };
+
+const onTop = (ids: number[], id: number): number[] => [...ids.filter((value) => value !== id), id];
 
 /**
  * The room's furniture labels (wf_label) as this player sees them, and which bubbles are open. The
@@ -32,6 +38,7 @@ export const useWiredLabelStore = createOctaneStore<WiredLabelState & WiredLabel
     openIds: [],
     hoveredId: 0,
     settingsId: 0,
+    stackIds: [],
 
     replace: (labels) =>
         set((state) => {
@@ -65,12 +72,14 @@ export const useWiredLabelStore = createOctaneStore<WiredLabelState & WiredLabel
         set((state) => {
             if (!state.labels[furnitureId]) return state;
 
-            return {
-                openIds: state.openIds.includes(furnitureId) ? state.openIds.filter((id) => id !== furnitureId) : [...state.openIds, furnitureId]
-            };
+            if (state.openIds.includes(furnitureId)) return { openIds: state.openIds.filter((id) => id !== furnitureId) };
+
+            return { openIds: [...state.openIds, furnitureId], stackIds: onTop(state.stackIds, furnitureId) };
         }),
 
     close: (furnitureId) => set((state) => ({ openIds: state.openIds.filter((id) => id !== furnitureId) })),
+
+    raise: (furnitureId) => set((state) => (state.stackIds.at(-1) === furnitureId ? state : { stackIds: onTop(state.stackIds, furnitureId) })),
 
     setHovered: (furnitureId, hovered) =>
         set((state) => {
@@ -83,5 +92,5 @@ export const useWiredLabelStore = createOctaneStore<WiredLabelState & WiredLabel
 
     closeSettings: () => set({ settingsId: 0 }),
 
-    clear: () => set({ labels: {}, openIds: [], hoveredId: 0, settingsId: 0 })
+    clear: () => set({ labels: {}, openIds: [], hoveredId: 0, settingsId: 0, stackIds: [] })
 }));

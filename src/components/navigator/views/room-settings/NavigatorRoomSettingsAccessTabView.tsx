@@ -41,6 +41,16 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
         handleChange(field, value);
     };
 
+    /** A room that kept its password goes straight back to the password mode; a new password can still be typed. */
+    const pickPasswordMode = () => {
+        if (roomData.hasPassword && roomData.lockState !== RoomDataParser.PASSWORD_STATE) {
+            handleChange('lock_state', RoomDataParser.PASSWORD_STATE);
+            return;
+        }
+
+        setIsTryingPassword(true);
+    };
+
     const roomId = roomData?.roomId;
     const lockState = roomData?.lockState;
 
@@ -69,6 +79,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                 onBuildersClubInfo={() => CreateLinkEvent('habbopages/builders-club/faq')}
                 onConfirmPassword={setConfirmPassword}
                 onPassword={setPassword}
+                onPickPasswordMode={pickPasswordMode}
                 onTryPassword={() => setIsTryingPassword(true)}
             />
         );
@@ -81,6 +92,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                     {LocalizeText('navigator.roomsettings.roomaccess.caption')}
                 </Text>
                 <Text small>{LocalizeText('navigator.roomsettings.roomaccess.info')}</Text>
+                {roomData.groupId > 0 && <Text small>{LocalizeText('navigator.roomsettings.roomaccess.guild.disclaimer')}</Text>}
             </Column>
             <Column gap={2}>
                 {lockedByBuildersClub && (
@@ -130,7 +142,7 @@ export const NavigatorRoomSettingsAccessTabView: FC<NavigatorRoomSettingsTabView
                             <Radio
                                 name="lockState"
                                 checked={roomData.lockState === RoomDataParser.PASSWORD_STATE || isTryingPassword}
-                                onCheckedChange={() => setIsTryingPassword(true)}
+                                onCheckedChange={pickPasswordMode}
                             />
                             {!isTryingPassword && roomData.lockState !== RoomDataParser.PASSWORD_STATE && (
                                 <Text>{LocalizeText('navigator.roomsettings.doormode.password')}</Text>

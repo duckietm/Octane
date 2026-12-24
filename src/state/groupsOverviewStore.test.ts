@@ -62,6 +62,21 @@ describe('groupsOverviewStore (AIR GroupsController lists)', () => {
         expect(store().selectList(GroupsOverviewList.OWNED, 0)).toEqual([{ requestId: 2, listType: 1, chunkIndex: 0, query: '' }]);
     });
 
+    it('asks the first page again in another order, and only for an own list', () => {
+        store().open(false, 0, 0);
+        expect(store().selectSort(0, 0)).toEqual([]);
+
+        const [request] = store().selectList(GroupsOverviewList.ALL, 0);
+        answer(
+            request,
+            Array.from({ length: 40 }, (_, index) => row(index + 1))
+        );
+        store().changePage(1, 0);
+        expect(store().selectSort(0, 0)).toEqual([]);
+        expect(store().selectSort(4, 0)).toEqual([{ requestId: 3, listType: 0, chunkIndex: 0, query: '' }]);
+        expect(store()).toMatchObject({ sortOrder: 4, pageIndex: 0, isLoading: true });
+    });
+
     it('clears the filter on another list and waits for the timer while a search is typed', () => {
         store().open(false, 0, 0);
         store().searchChanged('  Builders club with a very long name indeed  ');

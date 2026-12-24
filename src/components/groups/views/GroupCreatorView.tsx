@@ -1,4 +1,5 @@
 import {
+    FlatCreatedEvent,
     GroupBadgePartsComposer,
     GroupBuyComposer,
     GroupBuyDataComposer,
@@ -19,7 +20,7 @@ import { HandheldGroupManagementView } from './handheld/HandheldGroupManagementV
 import { GroupTabBadgeView } from './tabs/GroupTabBadgeView';
 import { GroupTabColorsView } from './tabs/GroupTabColorsView';
 import { GroupTabCreatorConfirmationView } from './tabs/GroupTabCreatorConfirmationView';
-import { GroupTabIdentityView } from './tabs/GroupTabIdentityView';
+import { type GroupHomeRoom, GroupTabIdentityView } from './tabs/GroupTabIdentityView';
 
 interface GroupCreatorViewProps {
     onClose: () => void;
@@ -33,7 +34,8 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     const [currentTab, setCurrentTab] = useState<number>(1);
     const [closeAction, setCloseAction] = useState<{ action: () => boolean }>(null);
     const [groupData, setGroupData] = useState<IGroupData>(null);
-    const [availableRooms, setAvailableRooms] = useState<{ id: number; name: string }[]>(null);
+    const [availableRooms, setAvailableRooms] = useState<GroupHomeRoom[]>(null);
+    const [createdRoomId, setCreatedRoomId] = useState<number>(0);
     const [purchaseCost, setPurchaseCost] = useState<number>(0);
     const hasClub = HasHabboClub();
     const { simpleAlert = null } = useNotificationActions();
@@ -86,15 +88,13 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     };
 
     const previousStep = () => {
-        if (closeAction?.action) {
-            if (!closeAction.action()) return;
-        }
-
         if (currentTab === 1) {
             onCloseClose();
 
             return;
         }
+
+        if (closeAction?.action && !closeAction.action()) return;
 
         setCurrentTab((value) => value - 1);
     };
@@ -110,10 +110,10 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
     useMessageEvent<GroupBuyDataEvent>(GroupBuyDataEvent, (event) => {
         const parser = event.getParser();
 
-        const rooms: { id: number; name: string }[] = [];
+        const rooms: GroupHomeRoom[] = [];
 
         parser.availableRooms.forEach((name, id) => {
-            rooms.push({ id, name });
+            rooms.push({ id, name, hasRights: parser.roomsWithRights?.has(id) ?? false });
         });
 
         setAvailableRooms(rooms);
@@ -129,6 +129,14 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
 
             return { ...prevValue, groupBadgeParts: defaultBadgeParts };
         });
+    });
+
+    useMessageEvent<FlatCreatedEvent>(FlatCreatedEvent, (event) => {
+        const { roomId, roomName } = event.getParser();
+
+        setAvailableRooms((rooms) => [{ id: roomId, name: roomName, hasRights: false }, ...(rooms ?? []).filter((room) => room.id !== roomId)]);
+        setGroupData((prevValue) => (prevValue ? { ...prevValue, groupHomeroomId: -1 } : prevValue));
+        setCreatedRoomId(roomId);
     });
 
     // The purchase, a refusal of the group data or a failed payment each end the pending buy.
@@ -164,6 +172,7 @@ export const GroupCreatorView: FC<GroupCreatorViewProps> = (props) => {
             {currentTab === 1 && (
                 <GroupTabIdentityView
                     availableRooms={availableRooms}
+                    createdRoomId={createdRoomId}
                     groupData={groupData}
                     isCreator={true}
                     setCloseAction={setCloseAction}

@@ -3,6 +3,7 @@ import { CatalogType, GetConfigurationValue, GetProductIconUrl, type IPurchasabl
 import { LayoutAvatarImageView, LayoutChatStyleImageView, LayoutHabbiconImageView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useLimitedItemsLeft } from '../../../../../hooks/catalog/useCatalog';
 
 export interface HandheldCatalogOfferTileViewProps {
     offer: IPurchasableOffer;
@@ -22,6 +23,7 @@ const currencyIconUrl = (type: number) => (GetConfigurationValue<string>('curren
  */
 const HandheldCatalogOfferTile: FC<HandheldCatalogOfferTileViewProps> = ({ offer, index, isActive, currentType, showPrices, onSelect }) => {
     const product = offer?.product;
+    const limitedItemsLeft = useLimitedItemsLeft(offer);
 
     if (!product) return null;
 
@@ -32,7 +34,7 @@ const HandheldCatalogOfferTile: FC<HandheldCatalogOfferTileViewProps> = ({ offer
     if (offer.priceInActivityPoints > 0) prices.push({ amount: offer.priceInActivityPoints, type: offer.activityPointType });
 
     const isLimited = !!product.uniqueLimitedItemSeriesSize;
-    const isSoldOut = isLimited && !product.uniqueLimitedItemsLeft;
+    const isSoldOut = isLimited && !limitedItemsLeft;
     const packSize = offer.pricingModel === Offer.PRICING_MODEL_MULTI ? product.productCount : 1;
     const withPrices = showPrices && currentType !== CatalogType.BUILDER;
 

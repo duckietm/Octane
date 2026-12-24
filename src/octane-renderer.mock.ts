@@ -205,6 +205,9 @@ export class RoomObjectCategory {
 // Doorbell event class
 // ---------------------------------------------------------------------------
 
+export class SongInfoReceivedEvent {
+    static SIR_TRAX_SONG_INFO_RECEIVED = 'SIR_TRAX_SONG_INFO_RECEIVED';
+}
 export class RoomSessionDoorbellEvent {
     // Wire strings copied from the real class so any consumer that
     // ignores the indirection through the `.DOORBELL` static still
@@ -638,6 +641,7 @@ export class RoomEngineObjectEvent extends StubClass {
     static readonly MOUSE_LEAVE = 'REOE_MOUSE_LEAVE';
     static readonly ADDED = 'REOE_ADDED';
     static readonly REMOVED = 'REOE_REMOVED';
+    static readonly PLACED_ON_USER = 'REOE_PLACED_ON_USER';
 }
 export const CreateLinkEvent = vi.fn();
 // EventDispatcher — real listener storage. UI_EVENT_DISPATCHER (`../../api`)
@@ -689,7 +693,13 @@ export class RoomDataParser {
     static readonly FRIENDS_ONLY_STATE = 7;
 }
 
-export class RoomModerationSettings extends StubClass {}
+export class RoomModerationSettings extends StubClass {
+    public static MODERATION_LEVEL_NONE = 0;
+    public static MODERATION_LEVEL_USER_WITH_RIGHTS = 1;
+    public static MODERATION_LEVEL_ALL = 2;
+    public static MODERATION_LEVEL_GROUP_ADMINS = 4;
+    public static MODERATION_LEVEL_GROUP_ADMINS_AND_RIGHTS = 5;
+}
 export class StringDataType extends StubClass {}
 
 // Navigator data/parser stubs
@@ -955,6 +965,7 @@ export class RoomVisualizationSettingsEvent extends StubClass {}
 export class RoomEntryTileMessageEvent extends StubClass {}
 export class RoomOccupiedTilesMessageEvent extends StubClass {}
 export const RoomEngineEvent = makeEnumProxy('RoomEngineEvent');
+export const RoomContentLoadedEvent = makeEnumProxy('RoomContentLoadedEvent');
 export const RoomSessionEvent = makeEnumProxy('RoomSessionEvent');
 
 // Link tracker stubs
@@ -1658,4 +1669,43 @@ export class RoomId {
     public static isRoomPreviewerId(roomId: number): boolean {
         return roomId >= 0x7fff0000;
     }
+}
+
+export class UserSubscriptionEvent extends MessageEvent {}
+export class UserSubscriptionParser {
+    static readonly RESPONSE_TYPE_PURCHASE = 2;
+    static readonly RESPONSE_TYPE_DISCOUNT_AVAILABLE = 3;
+}
+export class GetTargetedOfferComposer extends RecordingComposer {}
+export class PurchaseTargetedOfferComposer extends RecordingComposer {}
+export class SetTargetedOfferStateComposer extends RecordingComposer {}
+export class TargetedOfferEvent extends MessageEvent {}
+export class TargetedOfferNotFoundEvent extends MessageEvent {}
+
+export class RoomEngineObjectPlacedOnUserEvent {
+    constructor(
+        public readonly type: string,
+        public readonly roomId: number,
+        public readonly objectId: number,
+        public readonly category: number,
+        public readonly droppedObjectId: number,
+        public readonly droppedObjectCategory: number
+    ) {}
+}
+
+export class ToolbarIconEnum {
+    static readonly INVENTORY = 'inventory';
+    static readonly ME_MENU = 'me_menu';
+}
+
+export class OctaneToolbarAnimateIconEvent {
+    static readonly ANIMATE_ICON = 'NTAIE_ANIMATE_ICON';
+    readonly type = OctaneToolbarAnimateIconEvent.ANIMATE_ICON;
+    iconName: string;
+
+    constructor(
+        public readonly image: HTMLImageElement,
+        public readonly x: number,
+        public readonly y: number
+    ) {}
 }

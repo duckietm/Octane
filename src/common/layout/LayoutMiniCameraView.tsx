@@ -1,8 +1,10 @@
 import { GetRoomEngine, type OctaneRectangle, type OctaneTexture } from '@octane/renderer';
 import { type FC, useEffect, useRef, useState } from 'react';
 import { blitRoomCanvasToViewfinder, getViewfinderRoomFrame, LocalizeText, PlaySound, SoundNames } from '../../api';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { BaseButton } from '../BaseButton';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../card';
+import { HandheldMiniCameraView } from './HandheldMiniCameraView';
 
 interface LayoutMiniCameraViewProps {
     roomId: number;
@@ -16,8 +18,11 @@ export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = (props) => {
     const { roomId = -1, textureReceiver = null, onClose = null, isSaving = false } = props;
     const elementRef = useRef<HTMLCanvasElement>(null);
     const [isCapturing, setIsCapturing] = useState(false);
+    const isHandheld = useIsHandheld();
 
     useEffect(() => {
+        if (isHandheld) return;
+
         let frame = 0;
         const tick = (now: number) => {
             blitRoomCanvasToViewfinder(elementRef.current, 110, 110, 1000 / 24, now);
@@ -27,7 +32,7 @@ export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = (props) => {
         frame = window.requestAnimationFrame(tick);
 
         return () => window.cancelAnimationFrame(frame);
-    }, []);
+    }, [isHandheld]);
 
     const takePicture = async () => {
         if (isCapturing || isSaving) return;
@@ -47,6 +52,8 @@ export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = (props) => {
     };
 
     const isBusy = isCapturing || isSaving;
+
+    if (isHandheld) return <HandheldMiniCameraView isBusy={isBusy} viewfinderRef={elementRef} onClose={onClose} onShutter={takePicture} />;
 
     return (
         <OctaneCardView

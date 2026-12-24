@@ -147,8 +147,10 @@ const useWiredTradingState = () => {
         // AIR tradeIsCancelled -> alertTradeCancelled(reason). Zero is the player closing it themselves.
         if (parser.failureId === WIRED_TRADE_FAILURE_SILENT || !simpleAlert) return;
 
+        const reason = localizeWithFallback(`wired_transactions.notification.fail.${parser.failureId}`, 'Unknown error');
+
         simpleAlert(
-            localizeWithFallback(`wired_transactions.notification.fail.${parser.failureId}`, 'The transaction could not be completed.'),
+            localizeWithFallback('wired_transactions.notification.fail', `Transaction was not completed: ${reason}`, ['reason'], [reason]),
             null,
             null,
             null,

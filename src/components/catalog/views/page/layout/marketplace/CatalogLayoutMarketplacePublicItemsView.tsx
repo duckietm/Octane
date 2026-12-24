@@ -34,6 +34,7 @@ import { CatalogLayoutMarketplaceItemView, PUBLIC_OFFER } from './CatalogLayoutM
 import { CatalogLayoutMarketplaceOfferDetailsView } from './CatalogLayoutMarketplaceOfferDetailsView';
 import type { MarketplaceSearchFormState } from './CatalogLayoutMarketplaceSearchFormView';
 import { SearchFormView } from './CatalogLayoutMarketplaceSearchFormView';
+import { MarketplacePurchaseConfirmView } from './MarketplacePurchaseConfirmView';
 
 /** AIR search_selector: button_group_left / center / right, 107 + 106 + 107 wide. */
 const SEARCH_TABS: { type: number; key: string; fallback: string; position: string }[] = [
@@ -74,8 +75,10 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = (
     const { data: configuration = null } = useMarketplaceConfiguration();
     const collectiblesEnabled = isCollectiblesMarketplaceEnabled(configuration);
     const { getCurrencyAmount = null } = usePurse('getCurrencyAmount');
-    const { simpleAlert = null, showConfirm = null } = useNotificationActions();
+    const { simpleAlert = null } = useNotificationActions();
     const isBuyingRef = useRef<boolean>(false);
+    const buyingOfferRef = useRef<MarketplaceOfferData>(null);
+    const [confirmation, setConfirmation] = useState<{ offerData: MarketplaceOfferData; raised: boolean }>(null);
     const sortTypes = MARKETPLACE_SORT_TYPES[searchType];
 
     // AIR MarketPlaceLogic.requestOffers: remember the search so a purchase can refresh it.
@@ -158,12 +161,13 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = (
         buyTimeoutRef.current = null;
     }, []);
 
-    const sendBuy = (offerId: number) => {
+    const sendBuy = (offerData: MarketplaceOfferData) => {
         if (isBuyingRef.current) return;
 
         isBuyingRef.current = true;
+        buyingOfferRef.current = offerData;
         buyTimeoutRef.current = setTimeout(releaseBuy, 15000);
-        SendMessageComposer(new BuyMarketplaceOfferMessageComposer(offerId));
+        SendMessageComposer(new BuyMarketplaceOfferMessageComposer(offerData.offerId));
     };
 
     // AIR HabboCatalog.buyNftMarketPlaceOffer: a collectible is bought by its product code at the price shown.
@@ -188,21 +192,7 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = (
 
     const purchaseItem = (offerData: MarketplaceOfferData) => {
         // A collectible costs emeralds: the server checks the balance and answers NOT_ENOUGH_EMERALDS.
-        if (offerData.isNft) {
-            showConfirm(
-                LocalizeText('catalog.marketplace.confirm_header') +
-                    '\n' +
-                    collectiblesMarketplaceText('catalog.marketplace.confirm_price.emeralds', ['price'], [offerData.price.toString()]),
-                () => sendNftBuy(offerData),
-                null,
-                null,
-                null,
-                LocalizeText('catalog.marketplace.confirm_title')
-            );
-            return;
-        }
-
-        if (offerData.price > getCurrencyAmount(-1)) {
+        if (!offerData.isNft && offerData.price > getCurrencyAmount(-1)) {
             simpleAlert(
                 LocalizeText('catalog.alert.notenough.credits.description'),
                 NotificationAlertType.DEFAULT,
@@ -213,16 +203,18 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = (
             return;
         }
 
-        const offerId = offerData.offerId;
+        setConfirmation({ offerData, raised: false });
+    };
 
-        showConfirm(
-            LocalizeText('catalog.marketplace.confirm_header'),
-            () => sendBuy(offerId),
-            null,
-            null,
-            null,
-            LocalizeText('catalog.marketplace.confirm_title')
-        );
+    const confirmPurchase = () => {
+        if (!confirmation) return;
+
+        const { offerData } = confirmation;
+
+        setConfirmation(null);
+
+        if (offerData.isNft) sendNftBuy(offerData);
+        else sendBuy(offerData);
     };
 
     useMessageEvent<MarketPlaceOffersEvent>(MarketPlaceOffersEvent, (event) => {
@@ -318,42 +310,33 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = (
                     LocalizeText('catalog.marketplace.not_available_title')
                 );
                 break;
-            case 3:
+            case 3: {
+                const requested = buyingOfferRef.current;
+
+                if (!requested) break;
+
+                const repriced = Object.assign(Object.create(Object.getPrototypeOf(requested)), requested) as MarketplaceOfferData;
+
+                repriced.offerId = parser.offerId;
+                repriced.price = parser.newPrice;
+                repriced.offerCount--;
+
                 setOffers((prev) => {
                     const newVal = new Map(prev);
 
-                    const previous = newVal.get(parser.requestedOfferId);
-                    if (previous) {
-                        // A copy: the offer belongs to the previous state, which this updater must not change.
-                        const item = Object.assign(Object.create(Object.getPrototypeOf(previous)), previous) as MarketplaceOfferData;
-                        // Delete the OLD key first, then set under the (possibly
-                        // unchanged) new id. The old code did set()-then-delete(),
-                        // so when the server returned the same id for the re-priced
-                        // offer the set was immediately undone and the offer vanished.
-                        newVal.delete(parser.requestedOfferId);
-
-                        item.offerId = parser.offerId;
-                        item.price = parser.newPrice;
-                        item.offerCount--;
-                        newVal.set(item.offerId, item);
-                    }
+                    // Delete the OLD key first, then set under the (possibly
+                    // unchanged) new id. The old code did set()-then-delete(),
+                    // so when the server returned the same id for the re-priced
+                    // offer the set was immediately undone and the offer vanished.
+                    if (newVal.delete(parser.requestedOfferId)) newVal.set(repriced.offerId, repriced);
 
                     return newVal;
                 });
                 setDetailsOffer(null);
-
-                showConfirm(
-                    LocalizeText('catalog.marketplace.confirm_higher_header') +
-                        '\n' +
-                        LocalizeText('catalog.marketplace.confirm_price', ['price'], [parser.newPrice.toString()]),
-                    // The higher price confirm is a buy like the first one, under the same guard.
-                    () => sendBuy(parser.offerId),
-                    null,
-                    null,
-                    null,
-                    LocalizeText('catalog.marketplace.confirm_higher_title')
-                );
+                // The higher price confirm is a buy like the first one, under the same guard.
+                setConfirmation({ offerData: repriced, raised: true });
                 break;
+            }
             case 4:
                 simpleAlert(
                     LocalizeText('catalog.alert.notenough.credits.description'),
@@ -377,6 +360,15 @@ export const CatalogLayoutMarketplacePublicItemsView: FC<CatalogLayoutProps> = (
             <div className={`octane-marketplace-page is-public${collectiblesEnabled ? ' has-offer-source' : ''}`}>
                 {detailsOffer && (
                     <CatalogLayoutMarketplaceOfferDetailsView offerData={detailsOffer} onBack={() => setDetailsOffer(null)} onBuy={purchaseItem} />
+                )}
+                {confirmation && (
+                    <MarketplacePurchaseConfirmView
+                        averageDays={configuration?.displayTime ?? 7}
+                        offerData={confirmation.offerData}
+                        raised={confirmation.raised}
+                        onCancel={() => setConfirmation(null)}
+                        onConfirm={confirmPurchase}
+                    />
                 )}
                 <div className="octane-marketplace-main" style={{ display: detailsOffer ? 'none' : undefined }}>
                     <div className="octane-marketplace-selector" role="tablist">

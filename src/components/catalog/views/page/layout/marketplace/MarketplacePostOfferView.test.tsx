@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     showConfirm: vi.fn(),
+    setGroupItems: vi.fn(),
     simpleAlert: vi.fn(),
     uiHandler: null as (event: any) => void,
     messageHandler: null as (event: any) => void,
@@ -74,6 +75,7 @@ vi.mock('../../../../../../common', async (importOriginal) => {
 });
 
 vi.mock('../../../../../../hooks', () => ({
+    useInventoryFurni: () => ({ setGroupItems: mocks.setGroupItems }),
     useMarketplaceConfiguration: () => ({
         data: mocks.configuration ?? { minimumPrice: 5, maximumPrice: 1000, offerTime: 48, displayTime: 7, commission: 1, credits: 1, advertisements: 5 }
     }),
@@ -102,6 +104,7 @@ import { MarketplacePostOfferView } from './MarketplacePostOfferView';
 const furni = (id: number, type = 2270) =>
     ({
         id,
+        ref: id,
         type,
         isWallItem: false,
         category: 1,
@@ -357,5 +360,53 @@ describe('MarketplacePostOfferView', () => {
         act(() => mocks.messageHandler({ getParser: () => ({ resultCode: 1, tokenCount: 5 }) }));
         expect(screen.queryByTestId('marketplace-post-offer-name')).toBeNull();
         expect(mocks.send.mock.calls.map((call) => call[0].name)).toEqual(['canMakeOffer']);
+    });
+
+    it('locks the furni while they are offered and releases them when the sale ends', () => {
+        const group = (ids: number[]) => {
+            const items = ids.map((id) => ({ ref: id, locked: false }));
+            const self = {
+                items,
+                clone: () => group(ids).with(self.items),
+                with: (next: typeof items) => {
+                    self.items = next;
+
+                    return self;
+                },
+                lockItemIds: (refs: number[]) => {
+                    self.items = self.items.map((item) => ({ ...item, locked: refs.includes(item.ref) }));
+
+                    return true;
+                }
+            };
+
+            return self;
+        };
+        let groups: any = [group([11, 12, 13])];
+
+        mocks.setGroupItems.mockImplementation((next: (value: unknown) => unknown) => {
+            groups = next(groups);
+        });
+
+        const locked = () => groups[0].items.filter((item: { locked: boolean }) => item.locked).map((item: { ref: number }) => item.ref);
+
+        render(<MarketplacePostOfferView />);
+        open([furni(11), furni(12)]);
+        expect(locked()).toEqual([11, 12]);
+
+        fireEvent.click(screen.getByText('close'));
+        expect(locked()).toEqual([]);
+
+        mocks.setGroupItems.mockReset();
+    });
+
+    it('a second sale leaves the offer that is being made alone', () => {
+        render(<MarketplacePostOfferView />);
+        open();
+        mocks.send.mockClear();
+
+        act(() => mocks.uiHandler({ item: furni(99, 5), items: [furni(99, 5)] }));
+
+        expect(mocks.send).not.toHaveBeenCalled();
     });
 });

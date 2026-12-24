@@ -8,6 +8,6 @@ describe('room password', () => {
         expect(canSaveRoomPassword('', '')).toBe(false);
         expect(canSaveRoomPassword('x'.repeat(ROOM_PASSWORD_MAX_LENGTH), 'x'.repeat(ROOM_PASSWORD_MAX_LENGTH))).toBe(true);
         // One over was refused silently, and every later change in the window carried it along.
-        expect(canSaveRoomPassword('x'.repeat(65), 'x'.repeat(65))).toBe(false);
+        expect(canSaveRoomPassword('x'.repeat(31), 'x'.repeat(31))).toBe(false);
     });
 });

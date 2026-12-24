@@ -91,7 +91,47 @@ const offer = (offerId: number, furniId: number, extra: object = {}) => ({
 
 const sent = (name: string) => mocks.send.mock.calls.map((call) => call[0]).filter((composer) => composer.name === name);
 
+const confirmation = () => document.querySelector<HTMLElement>('.octane-catalog-purchase-confirm');
+const confirmPurchase = () => fireEvent.click(document.querySelector('.octane-catalog-purchase-confirm-button.is-buy'));
+
 describe('marketplace catalog pages', () => {
+    it('asks again with the new price when somebody else bought the cheapest one first', () => {
+        render(<CatalogLayoutMarketplacePublicItemsView page={null} hideNavigation={null} />);
+        emit('offers', { offers: [offer(1, 2270)], totalItemsFound: 1 });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Buy' }));
+        confirmPurchase();
+        emit('buyResult', { result: 3, offerId: 9, newPrice: 40, requestedOfferId: 1 });
+
+        expect(within(confirmation()).getByText('Price: 40 Credits')).toBeTruthy();
+        expect(sent('buy')).toHaveLength(1);
+
+        confirmPurchase();
+        expect(sent('buy').at(-1).args).toEqual([9]);
+    });
+
+    it('buys nothing when the confirmation is cancelled', () => {
+        render(<CatalogLayoutMarketplacePublicItemsView page={null} hideNavigation={null} />);
+        emit('offers', { offers: [offer(1, 2270)], totalItemsFound: 1 });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Buy' }));
+        fireEvent.click(document.querySelector('.octane-catalog-purchase-confirm-button.is-cancel'));
+
+        expect(confirmation()).toBeNull();
+        expect(sent('buy')).toHaveLength(0);
+    });
+
+    it('says when an own offer was sold', () => {
+        const soldAt = Date.UTC(2026, 11, 20, 12, 0);
+
+        render(<CatalogLayoutMarketplaceOwnItemsView page={null} hideNavigation={null} />);
+        fireEvent.click(screen.getAllByRole('combobox')[0]);
+        fireEvent.click(screen.getByRole('option', { name: 'SOLD' }));
+        emit('ownOffers', { creditsWaiting: 0, offers: [offer(1, 2270, { status: 2, statusTime: soldAt })] });
+
+        expect(screen.getByTestId('marketplace-own-row').textContent).toContain(`Sold: ${new Date(soldAt).toLocaleString()}`);
+    });
+
     beforeEach(() => {
         mocks.send.mockClear();
         mocks.showConfirm.mockClear();
@@ -177,9 +217,9 @@ describe('marketplace catalog pages', () => {
         expect(within(row).getByText('Price: 100 Emeralds (Average: 90)')).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Buy' }));
-        expect(mocks.showConfirm.mock.calls[0][0]).toContain('Price: 100 Emeralds');
+        expect(within(confirmation()).getByText('Price: 100 Emeralds')).toBeTruthy();
 
-        act(() => mocks.showConfirm.mock.calls[0][1]());
+        confirmPurchase();
         expect(sent('buyNft')[0].args).toEqual(['nft_throne', 100]);
         expect(sent('buy')).toHaveLength(0);
 
@@ -191,7 +231,7 @@ describe('marketplace catalog pages', () => {
 
         // A success searches again with the same filter.
         fireEvent.click(screen.getByRole('button', { name: 'Buy' }));
-        act(() => mocks.showConfirm.mock.calls.at(-1)[1]());
+        confirmPurchase();
         emit('nftBuyResult', { result: 'SUCCESS', offerId: 41, price: 100 });
         expect(sent('getOffers').at(-1).args).toEqual([-1, -1, '', 3, true, 1]);
     });
@@ -205,7 +245,12 @@ describe('marketplace catalog pages', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Back to the Marketplace' }));
         fireEvent.click(screen.getByRole('button', { name: 'Buy' }));
-        act(() => mocks.showConfirm.mock.calls[0][1]());
+        expect(within(confirmation()).getByText('Troon')).toBeTruthy();
+        expect(within(confirmation()).getByText('Average price in last 7 days: 20 Credits')).toBeTruthy();
+        expect(within(confirmation()).getByText('Offers: 3')).toBeTruthy();
+        expect(sent('buy')).toHaveLength(0);
+
+        confirmPurchase();
         expect(sent('buy')[0].args).toEqual([1]);
 
         emit('buyResult', { result: 1 });

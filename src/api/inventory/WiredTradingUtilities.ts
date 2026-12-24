@@ -111,13 +111,19 @@ export interface IWiredTradeSlot<T> {
  * Groups the table into slots the way the client groups trade items: one per furni type (a poster per poster id),
  * and one of its own for anything that does not stack.
  */
-export const groupWiredTradeItems = <T extends { itemId: number; isWallItem: boolean; spriteId: number; isGroupable: boolean; posterId?: string }>(
+export const groupWiredTradeItems = <
+    T extends { itemId: number; isWallItem: boolean; spriteId: number; isGroupable: boolean; posterId?: string; stackKey?: string }
+>(
     items: T[]
 ): IWiredTradeSlot<T>[] => {
     const slots = new Map<string, IWiredTradeSlot<T>>();
 
     for (const item of items ?? []) {
-        const key = !item.isGroupable ? `item:${item.itemId}` : `${item.isWallItem ? 'I' : 'S'}${item.spriteId}${item.posterId ? `:${item.posterId}` : ''}`;
+        const key = item.stackKey
+            ? item.stackKey
+            : !item.isGroupable
+              ? `item:${item.itemId}`
+              : `${item.isWallItem ? 'I' : 'S'}${item.spriteId}${item.posterId ? `:${item.posterId}` : ''}`;
         const slot = slots.get(key) ?? { key, items: [] };
 
         slot.items.push(item);

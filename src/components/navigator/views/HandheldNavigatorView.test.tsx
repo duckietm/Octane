@@ -103,6 +103,7 @@ const view = (overrides: Partial<HandheldNavigatorViewProps> = {}) => (
     <HandheldNavigatorView
         activeTabCode="official_view"
         isCreatorOpen={false}
+        savedSearches={[]}
         isFetching={false}
         liftedRooms={[]}
         resultsRef={createRef<HTMLDivElement>()}
@@ -151,13 +152,26 @@ describe('HandheldNavigatorView', () => {
         expect(sheet.lastElementChild).toHaveClass('octane-handheld-nav__body');
         // The same three children serve portrait (stacked) and landscape (search and buttons left of the rooms).
         expect([...container.querySelector('.octane-handheld-nav__body').children].map((child) => child.className.split(' ')[0])).toEqual([
-            'octane-handheld-nav__search',
+            'octane-handheld-nav__find',
             'octane-handheld-nav__results',
             'octane-handheld-nav__actions'
         ]);
         expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual(['Public', 'All Rooms', 'Events', 'My World']);
         expect(screen.getByRole('tab', { name: 'Public' })).toHaveClass('is-active');
         expect(screen.getByPlaceholderText('filter rooms by...')).toBeInTheDocument();
+    });
+
+    it('shows the saved searches as chips that open and forget them', () => {
+        const savedSearches = [{ id: 9, code: 'hotel_view', filter: 'tag:chat', localization: '' }] as any;
+        const { container } = render(view({ savedSearches }));
+
+        fireEvent.click(container.querySelector('.octane-handheld-nav__saved-open'));
+
+        expect(useNavigatorUiStore.getState()).toMatchObject({ currentTabCode: 'hotel_view', currentFilter: 'tag:chat' });
+        expect(container.querySelectorAll('.octane-handheld-nav__saved-delete')).toHaveLength(1);
+
+        cleanup();
+        expect(render(view()).container.querySelector('.octane-handheld-nav__saved')).toBeNull();
     });
 
     it('enters a room on a tap on its card and opens the room info from the i button only', () => {

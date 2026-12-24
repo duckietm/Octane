@@ -28,4 +28,8 @@ export interface IRoomData {
     moderationSettings: IRoomModerationSettings;
     /** Hidden because it holds Builders Club furni while the owner has no membership. */
     hiddenByBc?: boolean;
+    /** The group whose room this is; 0 or absent for an ordinary room. */
+    groupId?: number;
+    /** The room keeps a password, also while its door is open. */
+    hasPassword?: boolean;
 }

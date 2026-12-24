@@ -22,6 +22,32 @@ export const getGuildFurniType = (spriteId: number, stuffData: IObjectData) => {
     return type;
 };
 
+const isChestCategory = (category: number): boolean => category === FurniCategory.FURNI_CHEST || category === FurniCategory.COINS_CHEST;
+
+const isPlainChest = (stuffData: IObjectData): boolean => !(stuffData?.contentsCount > 0) && !stuffData?.chestName;
+
+type StackedFurni = Pick<FurnitureItem, 'type' | 'isWallItem' | 'category' | 'stuffData' | 'isGroupable'>;
+
+/**
+ * Whether a furni goes on an existing stack (AIR FurniModel.addOrUpdateGroupableItem): the same furni, and the same
+ * poster, the same group, a seed of the same rarity, and of the chests only the empty ones without a name.
+ */
+export const stacksWithGroup = (group: StackedFurni, item: StackedFurni): boolean => {
+    if (group.type !== item.type || group.isWallItem !== item.isWallItem) return false;
+
+    if (item.category === FurniCategory.MONSTERPLANT_SEED) return group.stuffData?.rarityLevel === item.stuffData?.rarityLevel;
+
+    if (isChestCategory(item.category)) return isPlainChest(group.stuffData) && isPlainChest(item.stuffData);
+
+    if (!group.isGroupable || !item.isGroupable) return false;
+
+    if (item.category === FurniCategory.POSTER) return group.stuffData.getLegacyString() === item.stuffData.getLegacyString();
+
+    if (item.category === FurniCategory.GUILD_FURNI) return item.stuffData.compare(group.stuffData);
+
+    return true;
+};
+
 export const getGroupItemKey = (group: GroupItem): string => {
     let key = `${group.type}:${group.isWallItem ? 1 : 0}:${group.stuffData?.getLegacyString?.() ?? ''}`;
 
@@ -29,7 +55,9 @@ export const getGroupItemKey = (group: GroupItem): string => {
         key = `${key}:${getGuildFurniType(group.type, group.stuffData)}`;
     }
 
-    if (!group.isGroupable) {
+    if (group.category === FurniCategory.MONSTERPLANT_SEED) key = `${key}:rarity${group.stuffData?.rarityLevel}`;
+
+    if (!group.isGroupable || (isChestCategory(group.category) && !isPlainChest(group.stuffData))) {
         const itemId = group.getLastItem?.()?.id;
 
         if (itemId != null) key = `${key}:${itemId}`;
@@ -65,29 +93,7 @@ const addSingleFurnitureItem = (set: GroupItem[], item: FurnitureItem, unseen: b
 };
 
 const addGroupableFurnitureItem = (set: GroupItem[], item: FurnitureItem, unseen: boolean) => {
-    let existingGroup: GroupItem = null;
-
-    for (const groupItem of set) {
-        if (groupItem.type === item.type && groupItem.isWallItem === item.isWallItem && groupItem.isGroupable) {
-            if (item.category === FurniCategory.POSTER) {
-                if (groupItem.stuffData.getLegacyString() === item.stuffData.getLegacyString()) {
-                    existingGroup = groupItem;
-
-                    break;
-                }
-            } else if (item.category === FurniCategory.GUILD_FURNI) {
-                if (item.stuffData.compare(groupItem.stuffData)) {
-                    existingGroup = groupItem;
-
-                    break;
-                }
-            } else {
-                existingGroup = groupItem;
-
-                break;
-            }
-        }
-    }
+    let existingGroup: GroupItem = set.find((groupItem) => stacksWithGroup(groupItem, item)) ?? null;
 
     if (existingGroup) {
         const index = set.indexOf(existingGroup);
@@ -127,7 +133,7 @@ const addGroupableFurnitureItem = (set: GroupItem[], item: FurnitureItem, unseen
 };
 
 export const addFurnitureItem = (set: GroupItem[], item: FurnitureItem, unseen: boolean) => {
-    if (!item.isGroupable) {
+    if (!item.isGroupable && item.category !== FurniCategory.MONSTERPLANT_SEED && !isChestCategory(item.category)) {
         addSingleFurnitureItem(set, item, unseen);
     } else {
         addGroupableFurnitureItem(set, item, unseen);
@@ -161,22 +167,18 @@ export const mergeFurniFragments = (
     return merged;
 };
 
-export const getAllItemIds = (groupItems: GroupItem[]) => {
-    const itemIds: number[] = [];
+export const getAllItemIds = (groupItems: GroupItem[]) => groupItems.flatMap((groupItem) => groupItem.items.map((item) => item.id));
 
-    for (const groupItem of groupItems) {
-        let totalCount = groupItem.getTotalCount();
+/**
+ * The key one stack of a trade is kept under, as AIR's TradingModel builds it: the furni, its poster or its group, a
+ * seed's rarity; anything that does not stack (photos too) has a key of its own.
+ */
+export const getTradeItemKey = (item: StackedFurni & { id: number }, isExternalImage: boolean = false): string => {
+    if (item.category === FurniCategory.MONSTERPLANT_SEED) return `S${item.type}rarity${item.stuffData?.rarityLevel}`;
+    if (isChestCategory(item.category) && isPlainChest(item.stuffData)) return `S${item.type}`;
+    if (!item.isGroupable || isExternalImage || isChestCategory(item.category)) return `itemid${item.id}`;
+    if (item.category === FurniCategory.POSTER) return `${item.type}poster${item.stuffData.getLegacyString()}`;
+    if (item.category === FurniCategory.GUILD_FURNI) return getGuildFurniType(item.type, item.stuffData);
 
-        if (groupItem.category === FurniCategory.POST_IT) totalCount = 1;
-
-        let i = 0;
-
-        while (i < totalCount) {
-            itemIds.push(groupItem.getItemByIndex(i).id);
-
-            i++;
-        }
-    }
-
-    return itemIds;
+    return `${item.isWallItem ? 'I' : 'S'}${item.type}`;
 };

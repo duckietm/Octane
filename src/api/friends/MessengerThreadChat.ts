@@ -48,6 +48,13 @@ export class MessengerThreadChat {
         return Object.assign(Object.create(MessengerThreadChat.prototype), this);
     }
 
+    /** The text as the hotel's word filter left it. */
+    public setMessage(message: string): void {
+        this._message = message;
+        this._originalMessage = message;
+        this._showTranslation = false;
+    }
+
     public setTranslation(originalMessage: string, translatedMessage: string, detectedLanguage: string, targetLanguage: string): void {
         this._showTranslation = true;
         this._originalMessage = originalMessage || this._message || '';

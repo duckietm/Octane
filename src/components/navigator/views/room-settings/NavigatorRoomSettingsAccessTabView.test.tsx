@@ -56,4 +56,23 @@ describe('NavigatorRoomSettingsAccessTabView', () => {
 
         expect(screen.queryAllByPlaceholderText(/navigator\.roomsettings\.password/)).toHaveLength(0);
     });
+
+    it("tells that members always enter a group's room", () => {
+        const { rerender } = render(<NavigatorRoomSettingsAccessTabView roomData={roomData()} handleChange={vi.fn()} />);
+
+        expect(screen.queryByText('navigator.roomsettings.roomaccess.guild.disclaimer')).toBeNull();
+
+        rerender(<NavigatorRoomSettingsAccessTabView roomData={roomData({ groupId: 4 })} handleChange={vi.fn()} />);
+
+        expect(screen.getByText('navigator.roomsettings.roomaccess.guild.disclaimer')).toBeInTheDocument();
+    });
+
+    it('goes straight back to the password mode in a room that kept its password', () => {
+        const handleChange = vi.fn();
+        render(<NavigatorRoomSettingsAccessTabView roomData={roomData({ hasPassword: true })} handleChange={handleChange} />);
+
+        fireEvent.click(screen.getAllByRole('radio')[4]);
+
+        expect(handleChange).toHaveBeenCalledWith('lock_state', 2);
+    });
 });

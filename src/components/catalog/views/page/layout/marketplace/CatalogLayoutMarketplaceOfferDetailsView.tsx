@@ -4,11 +4,13 @@ import {
     getMarketplaceOfferText,
     getMarketplaceStatsCategory,
     isMarketplaceChartAvailable,
+    isMarketplacePosterOffer,
     localizeWithFallback,
     type MarketplaceChartType,
     type MarketplaceOfferData,
     ProductTypeEnum
 } from '../../../../../../api';
+import { isAccountSafetyLocked } from '../../../../../../api/user/accountSafetyLock';
 import { Button, LayoutFurniImageView, LayoutLimitedEditionCompactPlateView, Text } from '../../../../../../common';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 import { useMarketplaceConfiguration, useMarketplaceItemStats, useNftMarketplaceItemStats } from '../../../../../../hooks';
@@ -37,7 +39,8 @@ export const CatalogLayoutMarketplaceOfferDetailsView: FC<CatalogLayoutMarketpla
     // AIR MarketPlaceLogic.requestItemStats: a collectible asks for its prices by product code.
     const furniStats = useMarketplaceItemStats(
         offerData && !isNft ? getMarketplaceStatsCategory(offerData.furniType, offerData.isUniqueLimitedItem) : 0,
-        offerData && !isNft ? offerData.furniId : 0
+        offerData && !isNft ? offerData.furniId : 0,
+        isMarketplacePosterOffer(offerData) ? offerData.extraData : ''
     );
     const nftStats = useNftMarketplaceItemStats(isNft ? offerData.productCode : null);
     const stats = isNft ? nftStats : furniStats;
@@ -123,7 +126,7 @@ export const CatalogLayoutMarketplaceOfferDetailsView: FC<CatalogLayoutMarketpla
                                   )}
                         </Text>
                     </div>
-                    <Button className="marketplace-details-buy" onClick={() => onBuy(offerData)}>
+                    <Button className="marketplace-details-buy" disabled={isAccountSafetyLocked()} onClick={() => onBuy(offerData)}>
                         {localizeWithFallback('buy', 'Buy')}
                     </Button>
                 </div>

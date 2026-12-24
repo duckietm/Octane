@@ -1,3 +1,4 @@
+export * from './CanInviteToGroup';
 export * from './GetGroupInformation';
 export * from './GetGroupManager';
 export * from './GetGroupMembers';
@@ -5,6 +6,7 @@ export * from './GroupBadgePart';
 export * from './GroupFailureTexts';
 export * from './GroupInvitationTexts';
 export * from './GroupListDataSource';
+export * from './GroupListSort';
 export * from './GroupMembershipType';
 export * from './GroupsOverviewTexts';
 export * from './GroupType';

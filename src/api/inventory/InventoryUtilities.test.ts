@@ -3,7 +3,17 @@ import { GetRoomEngine, GetRoomSessionManager } from '@octane/renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GroupItem } from './GroupItem';
 import type { IBotItem } from './IBotItem';
-import { attemptBotPlacement, attemptItemPlacement, attemptPetPlacement, cancelRoomObjectPlacement } from './InventoryUtilities';
+import {
+    attemptBotPlacement,
+    attemptItemPlacement,
+    attemptPetPlacement,
+    cancelRoomObjectPlacement,
+    getPlacingItemId,
+    isObjectMoverRequested,
+    PLACEMENT_ANSWER_MS,
+    setPlacingItemId,
+    settlePlacement
+} from './InventoryUtilities';
 import type { IPetItem } from './IPetItem';
 
 const processRoomObjectPlacement = vi.fn(() => true);
@@ -86,5 +96,62 @@ describe('inventory placement of a stack with a locked item', () => {
 
         expect(attemptItemPlacement(stack)).toBe(true);
         expect((processRoomObjectPlacement.mock.calls[0] as unknown[])[1]).toBe(7);
+    });
+});
+
+describe('an object put down from the inventory', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+        cancelRoomObjectPlacement();
+        processRoomObjectPlacement.mockReset();
+        processRoomObjectPlacement.mockReturnValue(true);
+        vi.mocked(GetRoomSessionManager).mockReset();
+        vi.mocked(GetRoomEngine).mockReset();
+    });
+
+    it('brings the inventory back when the server refuses the spot', () => {
+        vi.useFakeTimers();
+        setUp(false);
+        attemptItemPlacement(furni());
+        const onReturn = vi.fn();
+
+        settlePlacement(true, onReturn);
+        expect(onReturn).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(PLACEMENT_ANSWER_MS);
+
+        expect(onReturn).toHaveBeenCalledTimes(1);
+        expect(getPlacingItemId()).toBe(-1);
+    });
+
+    it('leaves the inventory closed when the server took the object', () => {
+        vi.useFakeTimers();
+        setUp(false);
+        attemptItemPlacement(furni());
+        const onReturn = vi.fn();
+
+        settlePlacement(true, onReturn);
+        setPlacingItemId(-1);
+        vi.advanceTimersByTime(PLACEMENT_ANSWER_MS);
+
+        expect(onReturn).not.toHaveBeenCalled();
+    });
+
+    it('brings it back at once for a spot outside the room', () => {
+        setUp(false);
+        attemptBotPlacement(bot);
+        const onReturn = vi.fn();
+
+        settlePlacement(false, onReturn);
+
+        expect(onReturn).toHaveBeenCalledTimes(1);
+    });
+
+    it('starts nothing when the room engine holds no object', () => {
+        setUp(false);
+        processRoomObjectPlacement.mockReturnValue(false);
+
+        expect(attemptItemPlacement(furni())).toBe(false);
+        expect(isObjectMoverRequested()).toBe(false);
+        expect(getPlacingItemId()).toBe(-1);
     });
 });

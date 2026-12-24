@@ -4,8 +4,8 @@
  * confirmation text.
  */
 
-/** The server takes at most this many items in one multi-offer packet (SellMultipleItemsEvent). */
-export const MARKETPLACE_MAX_OFFER_AMOUNT = 100;
+/** The server takes at most this many items in one multi-offer packet (SellMultipleItemsEvent), AIR's own bulk limit. */
+export const MARKETPLACE_MAX_OFFER_AMOUNT = 500;
 
 /** AIR MarketplaceView.showMakeOffer: `restrict = "0-9"` on both inputs. */
 export const sanitizeMarketplaceDigits = (text: string): string => (text ?? '').replace(/[^0-9]/g, '');

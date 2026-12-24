@@ -10,6 +10,7 @@ import {
     localizeWithFallback,
     OpenUrl,
     PostHotelSessionLoggedOut,
+    removeRememberedKeys,
     SendMessageComposer
 } from '../../api';
 import earningsIcon from '../../assets/images/purse-swf/icons/1747_icon_earnings_png$5e39e03f65fbbb9a85bedd0d577dc12d307477063.png';
@@ -177,6 +178,7 @@ export const PurseView: FC = () => {
         ClearRememberLogin();
         clearAccessToken();
         ClearStoredChatHistory();
+        removeRememberedKeys();
         if (window.OctaneConfig) window.OctaneConfig['sso.ticket'] = '';
 
         try {

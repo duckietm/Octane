@@ -1,5 +1,5 @@
 {
-    // Features switched on and off, wired, radio, camera and the staff tools.
+    // Features switched on and off, wired, soundboard, camera and the staff tools.
 
 
     // ==== Features on and off ====
@@ -69,6 +69,9 @@
     // Timezones the room and the time / date wired conditions offer, e.g. ["Europe/Rome"]; empty: every zone the browser knows.
     "wired.timezones": [],
 
+    // Shows "Skip custom window warnings" in the Other settings.
+    "wired.ui.safety.ignore.enabled": true,
+
     // Shows the self-donation button in the wired tools settings tab.
     "wired.selfdonation.enabled": false,
 
@@ -107,21 +110,14 @@
     "wired.webapi.hotels": null,
 
 
-    // ==== Radio and soundboard ====
-    // Radio stations and the soundboard.
+    // ==== Soundboard ====
+    // The soundboard.
 
     // Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%.
     "soundboard.asset.url": "",
 
     // Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json.
     "soundboard.manifest.url": "",
-
-    // Shows the radio player (not on touch devices).
-    "radio_ui.enabled": false,
-
-    // Address of the radio station list; empty: the list bundled with the client.
-    // Older name, still read: radio.url.
-    "radio.stations.url": "",
 
     // Address of the soundboard pad layout.
     "soundboard.layout.url": "configuration/soundboard-layout.jsonc",

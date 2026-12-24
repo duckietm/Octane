@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({ handheld: false }));
 vi.mock('../../../../hooks/handheld/useHandheldLayout', () => ({ useIsHandheld: () => mocks.handheld }));
 
 import { useWiredUIStore } from '../../../../hooks/wired/wiredUIStore';
-import { WIRED_UI_SAFETY_COUNTDOWN_SECONDS, WiredUISafetyWarningView } from './WiredUISafetyWarningView';
+import { WIRED_UI_SAFETY_COUNTDOWN_SECONDS, WiredUIIgnoreWarningsView, WiredUISafetyWarningView } from './WiredUISafetyWarningView';
 
 const countDown = () => {
     for (let second = 0; second < WIRED_UI_SAFETY_COUNTDOWN_SECONDS; second++)
@@ -55,5 +55,22 @@ describe('WiredUISafetyWarningView', () => {
         expect(screen.getByTestId('handheld-wired-ui-safety')).toBeInTheDocument();
         countDown();
         expect(screen.getByRole('button', { name: 'I understand' })).toBeEnabled();
+    });
+
+    it.each([false, true])('asks before the warnings are turned off: the same countdown, with a way back (phone: %s)', (handheld) => {
+        mocks.handheld = handheld;
+        const onConfirm = vi.fn();
+        const onCancel = vi.fn();
+        render(<WiredUIIgnoreWarningsView onCancel={onCancel} onConfirm={onConfirm} />);
+
+        fireEvent.click(screen.getByRole('button', { name: /Turn off warnings \(5 s\)/ }));
+        expect(onConfirm).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Keep warnings on' }));
+        expect(onCancel).toHaveBeenCalledTimes(1);
+
+        countDown();
+        fireEvent.click(screen.getByRole('button', { name: 'Turn off warnings' }));
+        expect(onConfirm).toHaveBeenCalledTimes(1);
     });
 });

@@ -135,6 +135,20 @@ describe('wired chest on a phone', () => {
         expect(screen.queryByTestId('handheld-chest')).toBeNull();
     });
 
+    it('shows a chosen capacity of 0 as 0, not as the maximum', () => {
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        stuff.capacity = '0';
+
+        try {
+            render(<FurnitureChestView />);
+            openCoins();
+
+            expect(document.querySelector<HTMLInputElement>('.octane-chest__capacity-input')?.value).toBe('0');
+        } finally {
+            stuff.capacity = '500';
+        }
+    });
+
     it('opens as a sheet and withdraws coins with the desktop packet', () => {
         render(<FurnitureChestView />);
         openCoins();

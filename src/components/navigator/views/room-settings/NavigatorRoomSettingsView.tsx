@@ -1,4 +1,11 @@
-import { RoomDataParser, RoomSettingsDataEvent, RoomSettingsSavedEvent, RoomSettingsSaveErrorEvent, SaveRoomSettingsComposer } from '@octane/renderer';
+import {
+    RoomDataParser,
+    RoomSessionEvent,
+    RoomSettingsDataEvent,
+    RoomSettingsSavedEvent,
+    RoomSettingsSaveErrorEvent,
+    SaveRoomSettingsComposer
+} from '@octane/renderer';
 import { type FC, useRef, useState } from 'react';
 import {
     CreateLinkEvent,
@@ -10,7 +17,7 @@ import {
 } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useMessageEvent } from '../../../../hooks';
+import { useMessageEvent, useOctaneEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsView, type RoomSettingsSaveState } from './HandheldRoomSettingsView';
 import { NavigatorRoomSettingsAccessTabView } from './NavigatorRoomSettingsAccessTabView';
@@ -103,7 +110,9 @@ export const NavigatorRoomSettingsView: FC = () => {
                 allowKick: data.roomModerationSettings.allowKick,
                 allowBan: data.roomModerationSettings.allowBan
             },
-            hiddenByBc: data.hiddenByBc
+            hiddenByBc: data.hiddenByBc,
+            groupId: data.groupId,
+            hasPassword: data.hasPassword
         });
 
         setFieldErrors({});
@@ -120,6 +129,11 @@ export const NavigatorRoomSettingsView: FC = () => {
         setSaveState('idle');
         pendingSaveRoomId.current = 0;
     };
+
+    /** The window of a room goes away with it: the settings of another room (opened from the navigator) stay. */
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, (event) => {
+        if (latestRoomData.current && event.session?.roomId === latestRoomData.current.roomId) onClose();
+    });
 
     const handleChange = (field: string, value: string | number | boolean | string[]) => {
         // AIR clears every field error before it sends a save.
@@ -202,6 +216,7 @@ export const NavigatorRoomSettingsView: FC = () => {
             case 'password':
                 newValue.lockState = RoomDataParser.PASSWORD_STATE;
                 newValue.password = String(value);
+                newValue.hasPassword = true;
                 break;
             case 'moderation_mute':
                 newValue.moderationSettings.allowMute = Number(value);

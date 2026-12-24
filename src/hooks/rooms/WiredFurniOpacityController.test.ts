@@ -153,6 +153,29 @@ describe('WiredFurniOpacityController', () => {
         controller.dispose();
     });
 
+    it('ends the opacity a snapshot after a reconnect leaves out, and only then', () => {
+        const objects = new TestObjects();
+        const ended = objects.add(10, 5, RoomObjectCategory.FLOOR);
+        const kept = objects.add(10, 6, RoomObjectCategory.FLOOR);
+        const controller = new WiredFurniOpacityController(objects, new TestFrames());
+        const opacity = (model: TestModel) => model.getValue<number>(RoomObjectVariable.FURNITURE_WIRED_OPACITY);
+
+        controller.setRoom(10);
+        controller.apply(10, [update(5, 20), update(6, 30)]);
+        controller.apply(10, [update(6, 40)]);
+        expect(opacity(ended)).toBe(0.2);
+
+        controller.expectSnapshot();
+        controller.apply(10, [update(6, 40)]);
+        expect(opacity(ended)).toBe(1);
+        expect(opacity(kept)).toBe(0.4);
+
+        controller.expectSnapshot();
+        controller.apply(10, []);
+        expect(opacity(kept)).toBe(1);
+        controller.dispose();
+    });
+
     it('clamps inputs and freezes the documented easing curves', () => {
         expect(clampWiredOpacity(Number.NaN)).toBe(100);
         expect(clampWiredOpacity(-1)).toBe(0);

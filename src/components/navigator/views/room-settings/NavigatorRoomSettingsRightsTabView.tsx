@@ -11,7 +11,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import { type IRoomData, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { BaseButton, Button, Column, Flex, Grid, Text, UserProfileIconView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { useActiveRoomSessionSnapshot, useFriends, useMessageEvent } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useFriends, useMessageEvent, useNotificationActions } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldRoomSettingsRightsView } from './HandheldRoomSettingsTabs';
 import { NavigatorRoomSettingsSectionView } from './NavigatorRoomSettingsSectionView';
@@ -29,8 +29,10 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
     const { roomData = null } = props;
     const [usersWithRights, setUsersWithRights] = useState<Map<number, string>>(new Map());
     const { onlineFriends = [], offlineFriends = [] } = useFriends('onlineFriends', 'offlineFriends');
+    const [filter, setFilter] = useState('');
     const pendingActionsRef = useRef<Set<string>>(new Set());
     const isHandheld = useIsHandheld();
+    const { showConfirm = null } = useNotificationActions();
     const activeRoom = useActiveRoomSessionSnapshot();
     // Giving and taking rights name no room: the server applies them to the room the player is in, so from the settings
     // of another room they would change the wrong one.
@@ -54,6 +56,20 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
         setTimeout(() => pendingActionsRef.current.delete(key), 2000);
     };
 
+    /** AIR asks before it takes the rights of everybody. */
+    const askClearRights = () => {
+        if (!inThisRoom) return;
+
+        showConfirm(
+            LocalizeText('navigator.flatctrls.removeconfirm.info'),
+            () => guardedSend('removeAll', new RemoveAllRightsMessageComposer(roomData.roomId)),
+            null,
+            null,
+            null,
+            LocalizeText('navigator.flatctrls.removeconfirm.title')
+        );
+    };
+
     const allFriendsRaw = [...onlineFriends, ...offlineFriends];
 
     const allFriends = allFriendsRaw.filter((friend) => {
@@ -75,6 +91,12 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
     );
 
     const friendsWithoutRights = allFriends.filter((friend) => !filteredUsersWithRights.has(friend.id));
+
+    /** AIR RoomSettingsCtrl.onUserFilterChange: one field for both lists, the counters say how many are shown. */
+    const filterText = filter.trim().toLowerCase();
+    const matchesFilter = (name: string) => !filterText || (name ?? '').toLowerCase().includes(filterText);
+    const shownUsersWithRights = Array.from(filteredUsersWithRights.entries()).filter(([, name]) => matchesFilter(name));
+    const shownFriends = friendsWithoutRights.filter((friend) => matchesFilter(friend.name));
 
     useMessageEvent<FlatControllersEvent>(FlatControllersEvent, (event) => {
         const parser = event.getParser();
@@ -121,10 +143,13 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
     if (isHandheld) {
         return (
             <HandheldRoomSettingsRightsView
-                friendsTotal={allFriends.length}
-                friendsWithoutRights={friendsWithoutRights}
-                usersWithRights={Array.from(filteredUsersWithRights.entries())}
-                onClearRights={() => roomData && guardedSend('removeAll', new RemoveAllRightsMessageComposer(roomData.roomId))}
+                filter={filter}
+                friendsTotal={friendsWithoutRights.length}
+                friendsWithoutRights={shownFriends}
+                usersTotal={filteredUsersWithRights.size}
+                usersWithRights={shownUsersWithRights}
+                onFilter={setFilter}
+                onClearRights={askClearRights}
                 notInRoomNote={notInRoomNote}
                 onGiveRights={giveRights}
                 onTakeRights={takeRights}
@@ -134,6 +159,16 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
 
     return (
         <NativeTextTree>
+            <Flex alignItems="center" className="mb-1" gap={1}>
+                <Text small>{LocalizeText('navigator.flatctrls.filter')}</Text>
+                <input
+                    aria-label={LocalizeText('navigator.flatctrls.filter')}
+                    className="form-control form-control-sm"
+                    type="text"
+                    value={filter}
+                    onChange={(event) => setFilter(event.target.value)}
+                />
+            </Flex>
             <Grid>
                 <Column size={6}>
                     <NavigatorRoomSettingsSectionView
@@ -142,12 +177,12 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                         title={LocalizeText(
                             'navigator.flatctrls.userswithrights',
                             ['displayed', 'total'],
-                            [filteredUsersWithRights.size.toString(), filteredUsersWithRights.size.toString()]
+                            [shownUsersWithRights.length.toString(), filteredUsersWithRights.size.toString()]
                         )}
                     >
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
-                                {Array.from(filteredUsersWithRights.entries()).map(([id, name], index) => {
+                                {shownUsersWithRights.map(([id, name], index) => {
                                     return (
                                         <Flex key={`${id}-${index}`} shrink alignItems="center" gap={1} overflow="hidden">
                                             <UserProfileIconView userId={id} />
@@ -167,11 +202,7 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                             </Column>
                         </Flex>
 
-                        <Button
-                            classNames={['octane-room-settings-clear-rights']}
-                            variant="secondary"
-                            onClick={() => roomData && guardedSend('removeAll', new RemoveAllRightsMessageComposer(roomData.roomId))}
-                        >
+                        <Button classNames={['octane-room-settings-clear-rights']} variant="secondary" disabled={!inThisRoom} onClick={askClearRights}>
                             {LocalizeText('navigator.flatctrls.clear')}
                         </Button>
                     </NavigatorRoomSettingsSectionView>
@@ -184,13 +215,13 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                         title={LocalizeText(
                             'navigator.flatctrls.friends',
                             ['displayed', 'total'],
-                            [friendsWithoutRights.length.toString(), allFriends.length.toString()]
+                            [shownFriends.length.toString(), friendsWithoutRights.length.toString()]
                         )}
                     >
                         {notInRoomNote && <Text small>{notInRoomNote}</Text>}
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
-                                {friendsWithoutRights.map((friend, index) => {
+                                {shownFriends.map((friend, index) => {
                                     return (
                                         <Flex key={`${friend.id}-${index}`} shrink alignItems="center" gap={1} overflow="hidden">
                                             <UserProfileIconView userId={friend.id} />

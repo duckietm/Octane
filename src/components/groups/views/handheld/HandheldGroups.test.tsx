@@ -26,6 +26,12 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         CreateLinkEvent: (link: string) => h.links.push(link),
         AddLinkEventTracker: (tracker: (typeof h.trackers)[number]) => h.trackers.push(tracker),
         RemoveLinkEventTracker: (tracker: (typeof h.trackers)[number]) => h.trackers.splice(h.trackers.indexOf(tracker), 1),
+        GroupInformationComposer: class GroupInformationComposer {
+            args: unknown[];
+            constructor(...args: unknown[]) {
+                this.args = args;
+            }
+        },
         GroupRank: { OWNER: 0, ADMIN: 1, MEMBER: 2, REQUESTED: 3, DELETED: 4, BLOCKED: 4, INVITED: 5 },
         GroupInvitationAction: { ACCEPT: 0, REJECT: 1, CANCEL: 2, REJECT_ALL: 3 },
         GetSessionDataManager: () => ({
@@ -340,7 +346,37 @@ describe('groups on a phone', () => {
 
             fireEvent.click(screen.getByRole('radio', { name: 'group.edit.settings.type.exclusive.label' }));
             fireEvent.click(button('Save'));
-            expect(sent('GroupSavePreferencesComposer')[0].args).toEqual([7, 1, 0, true]);
+            expect(sent('GroupSavePreferencesComposer')[0].args).toEqual([7, 1, 0, true, false]);
+        });
+
+        it('lets the admins invite only while the group is private, and keeps the choice otherwise', () => {
+            openManager();
+            fireEvent.click(screen.getByRole('tab', { name: 'group.edit.tab.5' }));
+
+            const invitations = () => screen.getByRole('checkbox', { name: 'Allow admins to invite users when the group is private' });
+
+            expect(invitations()).toHaveAttribute('aria-disabled', 'true');
+            fireEvent.click(screen.getByRole('radio', { name: 'group.edit.settings.type.private.label' }));
+            fireEvent.click(invitations());
+            fireEvent.click(button('Save'));
+            expect(sent('GroupSavePreferencesComposer').at(-1).args).toEqual([7, 2, 0, false, true]);
+
+            fireEvent.click(screen.getByRole('radio', { name: 'group.edit.settings.type.regular.label' }));
+            expect(invitations()).toHaveAttribute('aria-checked', 'true');
+            fireEvent.click(button('Save'));
+            expect(sent('GroupSavePreferencesComposer').at(-1).args).toEqual([7, 0, 0, false, true]);
+        });
+
+        it('resets the colours to how the manager opened, also after a save', () => {
+            openManager();
+            fireEvent.click(screen.getByRole('tab', { name: 'group.edit.tab.3' }));
+            fireEvent.click(button('group.edit.color.primary.color #008000'));
+            fireEvent.click(button('Save'));
+            expect(sent('GroupSaveColorsComposer').at(-1).args).toEqual([7, 22, 31]);
+
+            fireEvent.click(button('group.edit.reset.color'));
+            fireEvent.click(button('Save'));
+            expect(sent('GroupSaveColorsComposer').at(-1).args).toEqual([7, 21, 31]);
         });
     });
 
@@ -482,6 +518,19 @@ describe('groups on a phone', () => {
             fireEvent.click(button('group.created.ok'));
             expect(onClose).toHaveBeenCalledTimes(2);
         });
+    });
+
+    it('hides the invite buttons when only the owner invites, and asks a changed group again', () => {
+        openInfo({ isAdmin: true, membershipType: 1 });
+        expect(screen.getByTestId('group-info-invite-friends')).toBeInTheDocument();
+
+        fire('GroupDetailsChangedMessageEvent', { groupId: 8 });
+        expect(sent('GroupInformationComposer')).toHaveLength(0);
+        fire('GroupDetailsChangedMessageEvent', { groupId: 7 });
+        expect(sent('GroupInformationComposer')[0].args).toEqual([7, false]);
+
+        fire('GroupInformationEvent', { ...INFO, isAdmin: true, membershipType: 1, ownerOnlyInvitations: true });
+        expect(screen.queryByTestId('group-info-invite-friends')).toBeNull();
     });
 
     it('leaves the desktop windows as they are', () => {

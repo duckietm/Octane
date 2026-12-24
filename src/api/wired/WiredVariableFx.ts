@@ -469,8 +469,8 @@ export const WIRED_FX_WIDTH_NAMES: Record<number, string> = {
     100: 'Huge'
 };
 
-/** AIR's colour label: the colour's text, with the metallic or dynamic prefix. */
-export const wiredVariableFxColorLabel = (colorId: number, localize: (key: string, fallback: string) => string): string => {
+/** AIR's colour label: the colour's text, with the metallic or dynamic prefix. A number has no metallic look, so there that prefix is left out. */
+export const wiredVariableFxColorLabel = (colorId: number, localize: (key: string, fallback: string) => string, category?: number): string => {
     const entry = Object.entries(WIRED_FX_COLOR).find(([, id]) => id === colorId);
     const fallback =
         colorId === WIRED_FX_COLOR_NOT_APPLICABLE
@@ -485,7 +485,8 @@ export const wiredVariableFxColorLabel = (colorId: number, localize: (key: strin
     const name = localize(`wiredfurni.params.variablefx.color.${colorId}`, fallback);
 
     if (colorId >= 1000) return `${localize('wiredfurni.params.variablefx.color.prefix.dynamic', '[Dynamic]')} ${name}`;
-    if (colorId >= 100) return `${localize('wiredfurni.params.variablefx.color.prefix.metallic', '[Metallic]')} ${name}`;
+    if (colorId >= 100 && category !== WIRED_FX_CATEGORY.NUMBER_DISPLAY)
+        return `${localize('wiredfurni.params.variablefx.color.prefix.metallic', '[Metallic]')} ${name}`;
 
     return name;
 };

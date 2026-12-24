@@ -1,12 +1,11 @@
 import { type ClubOfferData, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     CatalogPurchaseState,
     GetConfigurationValue,
     handleInternalLinkClick,
     LocalizeText,
     localizeWithFallback,
-    notEnoughBalanceAlert,
     SanitizeHtmlWithInternalLinks,
     SendMessageComposer
 } from '../../../../../api';
@@ -29,6 +28,7 @@ import {
     usePurse,
     useUiEvent
 } from '../../../../../hooks';
+import { createCatalogPurchaseAlerts } from '../../../../../hooks/catalog/catalogPurchaseAlerts';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CLUB_PURCHASE_TIMEOUT_MS } from './CatalogLayoutVipBuyView';
 
@@ -85,6 +85,8 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
     const isMember = secondsLeft > 0;
     const description = page?.localization?.getText(0) || page?.localization?.getText(1) || '';
 
+    const alerts = useMemo(() => createCatalogPurchaseAlerts({ simpleAlert }), [simpleAlert]);
+
     const finishPurchase = useCallback((state: number) => {
         if (purchaseTimeoutRef.current) clearTimeout(purchaseTimeoutRef.current);
 
@@ -98,8 +100,12 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
             if (!isPurchasingRef.current) return;
 
             finishPurchase(event.type === CatalogPurchasedEvent.PURCHASE_SUCCESS ? CatalogPurchaseState.NONE : CatalogPurchaseState.FAILED);
+
+            if (event.type === CatalogPurchaseFailureEvent.PURCHASE_FAILED) alerts.failed((event as CatalogPurchaseFailureEvent).code);
+            else if (event.type === CatalogPurchaseNotAllowedEvent.NOT_ALLOWED) alerts.notAllowed((event as CatalogPurchaseNotAllowedEvent).code);
+            else if (event.type === CatalogPurchaseSoldOutEvent.SOLD_OUT) alerts.soldOut();
         },
-        [finishPurchase]
+        [alerts, finishPurchase]
     );
 
     // "Failed" used to stay on the button for good; it now clears after a moment so the offer can be bought again.
@@ -125,15 +131,8 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
     useMessageEvent<NotEnoughBalanceMessageEvent>(NotEnoughBalanceMessageEvent, (event) => {
         if (!isPurchasingRef.current) return;
 
-        const parser = event.getParser();
-
         finishPurchase(CatalogPurchaseState.FAILED);
-
-        if (!parser) return;
-
-        const { title, message } = notEnoughBalanceAlert(parser);
-
-        simpleAlert?.(message, null, null, null, title);
+        alerts.notEnoughBalance(event.getParser());
     });
 
     useUiEvent(CatalogPurchasedEvent.PURCHASE_SUCCESS, onCatalogEvent);

@@ -18,6 +18,21 @@ describe('wiredLabelStore', () => {
         expect(useWiredLabelStore.getState().openIds).toEqual([2]);
     });
 
+    it('puts a label on top when it opens or is raised, not when it closes', () => {
+        const store = useWiredLabelStore.getState();
+
+        store.replace([label(1), label(2)]);
+        store.toggle(1);
+        store.toggle(2);
+        expect(useWiredLabelStore.getState().stackIds).toEqual([1, 2]);
+
+        store.raise(1);
+        expect(useWiredLabelStore.getState().stackIds).toEqual([2, 1]);
+
+        store.toggle(2);
+        expect(useWiredLabelStore.getState().stackIds).toEqual([2, 1]);
+    });
+
     it('applies changes and removals', () => {
         const store = useWiredLabelStore.getState();
 

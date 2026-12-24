@@ -1433,6 +1433,10 @@
     white-space: nowrap;
 }
 
+:root[data-handheld] .octane-handheld-groups__choice[data-disabled] {
+    opacity: 0.5;
+}
+
 :root[data-handheld] .octane-handheld-groups__search {
     flex: none;
 }

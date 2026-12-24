@@ -69,6 +69,7 @@ const trading = (overrides: Record<string, unknown> = {}) => ({
     ...overrides
 });
 
+const setListNeeded = vi.fn();
 const chair = group(30, 'Chair', [11, 12]);
 const goldBar = group(90, 'Gold bar', [21, 22, 23]);
 
@@ -80,10 +81,20 @@ beforeEach(() => {
         getFloorItemData: (id: number) => ({ className: CLASS_BY_TYPE[id] ?? '' }),
         getWallItemData: () => null
     } as any);
-    vi.mocked(useInventoryFurni).mockReturnValue({ groupItems: [chair, goldBar] } as any);
+    vi.mocked(useInventoryFurni).mockReturnValue({ groupItems: [chair, goldBar], setListNeeded } as any);
 });
 
 describe('InventoryWiredTradeView', () => {
+    it('asks for the furni list while it is open', () => {
+        vi.mocked(useWiredTrading).mockReturnValue(trading() as any);
+
+        const { unmount } = render(<InventoryWiredTradeView />);
+        expect(setListNeeded).toHaveBeenLastCalledWith(true);
+
+        unmount();
+        expect(setListNeeded).toHaveBeenLastCalledWith(false);
+    });
+
     it('a coin chest deposit offers credit furni from the inventory and shows the payment picture', () => {
         const state = trading({ offeredItems: [tableItem(21, 90), tableItem(22, 90)], offeredCredits: 100, canAccept: true });
         vi.mocked(useWiredTrading).mockReturnValue(state as any);
@@ -130,7 +141,7 @@ describe('InventoryWiredTradeView', () => {
         expect(screen.getByRole('button', { name: 'Accept' })).toBeDisabled();
     });
 
-    it('a contract with a reward shows what you receive and double click takes one back off the table', () => {
+    it('a contract with a reward shows what you receive, its coins as a tile, and one click takes an item back off the table', () => {
         const state = trading({
             requirementType: 4,
             giveRules: [{ nodes: [{ type: 1, amount: 1, itemType: { isWallItem: false, typeId: 30, legacyPosterId: '' } }] }],
@@ -145,7 +156,9 @@ describe('InventoryWiredTradeView', () => {
         expect(container.querySelector('.octane-wired-trade-offers.is-receive')).not.toBeNull();
         expect(container.querySelector('.octane-wired-trade-offers.is-payment')).toBeNull();
 
-        fireEvent.doubleClick(container.querySelector('.octane-wired-trade-offers.is-own .octane-wired-trade-slot.is-filled'));
+        expect(container.querySelector('.octane-wired-trade-offers.is-receive .octane-wired-trade-slot-count')?.textContent).toBe('5');
+
+        fireEvent.click(container.querySelector('.octane-wired-trade-offers.is-own .octane-wired-trade-slot.is-filled'));
         expect(state.withdrawItem).toHaveBeenCalledWith(11);
     });
 

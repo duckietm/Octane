@@ -1,9 +1,9 @@
-import { GetAvatarRenderManager, GetSessionDataManager, RoomObjectVariable, Vector3d } from '@octane/renderer';
+import { GetAvatarRenderManager, GetRoomEngine, GetSessionDataManager, RoomObjectVariable, Vector3d } from '@octane/renderer';
 import { type FC, useEffect } from 'react';
-import { FurniCategory, GetProductIconUrl, Offer, ProductTypeEnum } from '../../../../../api';
+import { CatalogType, FurniCategory, GetProductIconUrl, Offer, ProductTypeEnum } from '../../../../../api';
 import { AutoGrid, Column, LayoutChatStyleImageView, LayoutGridItem, LayoutHabbiconImageView, LayoutRoomPreviewerView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
+import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../../hooks';
 
 const PREVIEW_LIFT = 21;
 
@@ -17,10 +17,22 @@ const NEUTRAL_FLOOR = 'default';
 const NEUTRAL_WALL = 'default';
 const NEUTRAL_LANDSCAPE = 'default';
 
+/** AIR ProductViewCatalogWidget: a wallpaper, floor or view is shown together with the other surfaces of the room the player is in. */
+const roomSurface = (variable: string, fallback: string): string => {
+    const roomEngine = GetRoomEngine();
+
+    return roomEngine.getRoomInstanceVariable<string>(roomEngine.activeRoomId, variable) || fallback;
+};
+
+const currentFloor = () => roomSurface(RoomObjectVariable.ROOM_FLOOR_TYPE, '101');
+const currentWall = () => roomSurface(RoomObjectVariable.ROOM_WALL_TYPE, '101');
+const currentLandscape = () => roomSurface(RoomObjectVariable.ROOM_LANDSCAPE_TYPE, '1.1');
+
 export const CatalogViewProductWidgetView: FC<{ height?: number }> = (props) => {
     const { height = 240 } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
-    const { purchaseOptions = null } = useCatalogUiState();
+    const { currentType = CatalogType.NORMAL, purchaseOptions = null } = useCatalogUiState();
+    const { requestOfferToMover = null } = useCatalogActions();
     const { previewStuffData = null } = purchaseOptions;
 
     useEffect(() => {
@@ -97,14 +109,14 @@ export const CatalogViewProductWidgetView: FC<{ height?: number }> = (props) => 
                     switch (product.furnitureData.specialType) {
                         case FurniCategory.FLOOR:
                             roomPreviewer.reset(true);
-                            roomPreviewer.updateObjectRoom(product.extraParam, NEUTRAL_WALL, NEUTRAL_LANDSCAPE);
+                            roomPreviewer.updateObjectRoom(product.extraParam, currentWall(), currentLandscape());
                             return;
                         case FurniCategory.WALL_PAPER:
                             roomPreviewer.reset(true);
-                            roomPreviewer.updateObjectRoom(NEUTRAL_FLOOR, product.extraParam, NEUTRAL_LANDSCAPE);
+                            roomPreviewer.updateObjectRoom(currentFloor(), product.extraParam, currentLandscape());
                             return;
                         case FurniCategory.LANDSCAPE: {
-                            roomPreviewer.updateObjectRoom(NEUTRAL_FLOOR, NEUTRAL_WALL, product.extraParam);
+                            roomPreviewer.updateObjectRoom(currentFloor(), currentWall(), product.extraParam);
 
                             const furniData = GetSessionDataManager().getWallItemDataByName('window_double_default');
 
@@ -197,5 +209,9 @@ export const CatalogViewProductWidgetView: FC<{ height?: number }> = (props) => 
         );
     }
 
-    return <LayoutRoomPreviewerView height={height} roomPreviewer={roomPreviewer} />;
+    const placeInRoom = () => {
+        if (currentType === CatalogType.NORMAL) requestOfferToMover?.(currentOffer);
+    };
+
+    return <LayoutRoomPreviewerView height={height} roomPreviewer={roomPreviewer} onDragOut={placeInRoom} />;
 };

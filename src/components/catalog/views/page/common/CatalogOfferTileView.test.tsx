@@ -2,6 +2,11 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { CatalogOfferTileView } from './CatalogOfferTileView';
 
+vi.mock('@octane/renderer', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('@octane/renderer')>()),
+    MouseEventType: { MOUSE_CLICK: 'click', MOUSE_DOWN: 'mousedown', MOUSE_UP: 'mouseup', ROLL_OUT: 'mouseout' }
+}));
+
 const offer = (getIconUrl?: () => string) =>
     ({
         offerId: 90,
@@ -73,5 +78,21 @@ describe('catalog offer tile', () => {
 
         expect(container.querySelector('.layout-grid-item')).toHaveClass('uses-base-grid-template');
         expect(container.querySelector('.octane-catalog-grid-price')).toBeNull();
+    });
+
+    it('is dragged out of the grid with the mouse held, whether or not the inventory is open', () => {
+        const requestOfferToMover = vi.fn();
+        const item = offer();
+
+        render(<CatalogOfferTileView itemActive offer={item} requestOfferToMover={requestOfferToMover} selectOffer={() => undefined} />);
+
+        const tile = screen.getAllByRole('option').at(-1).querySelector('.layout-grid-item');
+
+        fireEvent.mouseOut(tile, { buttons: 1, relatedTarget: document.body });
+        expect(requestOfferToMover).not.toHaveBeenCalled();
+
+        fireEvent.mouseDown(tile, { buttons: 1 });
+        fireEvent.mouseOut(tile, { buttons: 1, relatedTarget: document.body });
+        expect(requestOfferToMover).toHaveBeenCalledWith(item);
     });
 });

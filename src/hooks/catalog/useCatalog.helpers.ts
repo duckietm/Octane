@@ -70,6 +70,13 @@ export const findNodeByName = (name: string, node: ICatalogNode | null, rootNode
     return null;
 };
 
+/** CatalogNavigator.loadFrontPage: the first page the player sees. */
+export const openFrontPage = (rootNode: ICatalogNode, activateNode: (node: ICatalogNode) => void): void => {
+    const front = rootNode.isBranch ? rootNode.children.find((child) => child?.isVisible) : null;
+
+    if (front) activateNode(front);
+};
+
 export const getNodesByOfferIdFromMap = (
     offerId: number,
     offersToNodes: Map<number, ICatalogNode[]> | null | undefined,
@@ -210,5 +217,20 @@ export const findDeepLinkedOffer = (offers: readonly IPurchasableOffer[] | null 
                 return !!furniture && (furniture.purchaseOfferId === offerId || furniture.rentOfferId === offerId);
             })
         ) ?? null
+    );
+};
+
+/**
+ * Whether the server's offer (ProductOfferEvent) is the one a search result waits for. The result asks with the furni's
+ * own offer id (furnidata `offerid`) and the answer carries the catalogue item's id, so the furni itself decides.
+ */
+export const isAnswerToSearchResult = (result: IPurchasableOffer | null | undefined, answer: IPurchasableOffer): boolean => {
+    if (!result?.isLazy) return false;
+    if (result.offerId === answer.offerId) return true;
+
+    const wanted = result.product;
+
+    return (
+        !!wanted && (answer.products ?? []).some((product) => product.productType === wanted.productType && product.productClassId === wanted.productClassId)
     );
 };
