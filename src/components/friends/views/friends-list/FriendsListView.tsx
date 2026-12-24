@@ -396,6 +396,7 @@ export const FriendsListView: FC = () => {
                                         <Collapsible.Trigger className={`hfl-section-header${isOnlineExpanded ? '' : ' collapsed'}`}>
                                             <span>{`${LocalizeText('friendlist.friends')} (${filteredOnlineFriends.length})`}</span>
                                             {showSelectAll && (
+                                                // biome-ignore lint/a11y/useKeyWithClickEvents: sits inside the section's trigger, which is a button, so it cannot be one itself
                                                 <span
                                                     className="hfl-select-all"
                                                     onClick={(event) => {

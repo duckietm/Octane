@@ -58,6 +58,7 @@ export const WheelWinReveal: FC<WheelWinRevealProps> = ({ prize, onDismiss, hand
     if (tier === 'none') {
         return (
             <NativeTextTree>
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents: the reveal lifts on a click anywhere, and by itself after a few seconds */}
                 <div className={`wheel-win-reveal is-quiet absolute inset-0 z-40${phone}`} onClick={onDismiss}>
                     <div className="wheel-win-card is-quiet">
                         <div className="wheel-win-icon">{renderPrizeIcon(prize, true)}</div>
@@ -78,6 +79,7 @@ export const WheelWinReveal: FC<WheelWinRevealProps> = ({ prize, onDismiss, hand
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: the reveal lifts on a click anywhere, and by itself after a few seconds */}
             <div className={`wheel-win-reveal absolute inset-0 z-40 ${isRare ? 'is-rare' : ''}${phone}`} onClick={onDismiss}>
                 {isRare &&
                     CONFETTI.map((piece, i) => (

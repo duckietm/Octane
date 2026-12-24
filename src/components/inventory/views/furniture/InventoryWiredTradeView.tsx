@@ -317,6 +317,7 @@ export const InventoryWiredTradeView: FC = () => {
                             <InventoryItemPlaquesView groupItem={group} />
                             {slot.items.length > 1 && <span className="octane-wired-trade-slot-count">{slot.items.length}</span>}
                             {active && canChangeOffer && (
+                                // biome-ignore lint/a11y/useKeyWithClickEvents: sits inside the slot's button, so it cannot be one; it shows on the phone layout, where a double tap on the slot withdraws too
                                 <span
                                     className="octane-wired-trade-slot-remove"
                                     onClick={(event) => {

@@ -104,6 +104,7 @@ export const FurnitureStickieView: FC = () => {
                     </div>
                     <div className="stickie-context">
                         {!isEditing || !canModify ? (
+                            // biome-ignore lint/a11y/useKeyWithClickEvents: a click on the note's text turns it into the text field; the note has no other control to put it on
                             <div className="context-text" onClick={() => canModify && setIsEditing(true)}>
                                 {text}
                             </div>
