@@ -71,7 +71,7 @@ const HolderPicker: FC<HolderPickerProps> = ({ label, target, targets, userSourc
         <div className="flex flex-col gap-1" data-testid={testId}>
             <div className="flex items-center justify-between gap-1">
                 <Text>{label}</Text>
-                <div className="flex gap-1" role="group" aria-label={label}>
+                <fieldset className="flex gap-1 min-w-auto" aria-label={label}>
                     {targets.map((value) => (
                         <ToggleButton
                             key={value}
@@ -85,7 +85,7 @@ const HolderPicker: FC<HolderPickerProps> = ({ label, target, targets, userSourc
                             {localizeWithFallback(WIRED_CONTEXT_MENU_TARGET_LABELS[value].key, WIRED_CONTEXT_MENU_TARGET_LABELS[value].fallback)}
                         </ToggleButton>
                     ))}
-                </div>
+                </fieldset>
             </div>
             {target === WIRED_PREDICATE_TARGET_USER && userSources.length > 1 && (
                 <Select

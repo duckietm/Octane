@@ -72,14 +72,14 @@ export const HandheldGroupInvitationPopupView: FC<HandheldGroupInvitationPopupVi
                 </label>
             </div>
             {suppress && canScopeRoom && (
-                <div aria-label={GroupInvitationText.suppress()} className="octane-handheld-groups__filters" role="group">
+                <fieldset aria-label={GroupInvitationText.suppress()} className="octane-handheld-groups__filters min-w-auto">
                     <ToggleButton className="octane-handheld-groups__filter" pressed={scope === 'room'} onPressedChange={() => onScope('room')}>
                         {GroupInvitationText.suppressRoom()}
                     </ToggleButton>
                     <ToggleButton className="octane-handheld-groups__filter" pressed={scope === 'all'} onPressedChange={() => onScope('all')}>
                         {GroupInvitationText.suppressAll()}
                     </ToggleButton>
-                </div>
+                </fieldset>
             )}
             <BaseButton className="octane-handheld-groups__row-button" onClick={onShowAll}>
                 <span>{GroupInvitationText.listTitle()}</span>

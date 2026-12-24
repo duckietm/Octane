@@ -99,10 +99,9 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                     </div>
 
                     {/* Always on screen on a phone: the empty slots show where the next pictures go, and a tap picks the one. */}
-                    <div
+                    <fieldset
                         aria-label={localizeWithFallback('octane.handheld.camera.roll', 'Your pictures')}
-                        className={`octane-handheld-camera__roll${hasPictures ? '' : ' is-empty'}`}
-                        role="group"
+                        className={`octane-handheld-camera__roll min-w-auto${hasPictures ? '' : ' is-empty'}`}
                     >
                         {Array.from({ length: rollLimit }, (_, index) => {
                             const picture = cameraRoll[index] ?? null;
@@ -124,7 +123,7 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                                 </ToggleButton>
                             );
                         })}
-                    </div>
+                    </fieldset>
 
                     <div className="octane-handheld-camera__actions">
                         <span className="octane-handheld-camera__side is-start">

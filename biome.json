@@ -48,7 +48,7 @@
                 "useButtonType": "error",
                 "useFocusableInteractive": "error",
                 "useKeyWithClickEvents": "error",
-                "useSemanticElements": "warn"
+                "useSemanticElements": "error"
             },
             "complexity": {
                 "noBannedTypes": "error",

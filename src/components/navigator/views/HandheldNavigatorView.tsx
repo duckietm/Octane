@@ -124,11 +124,11 @@ export const HandheldNavigatorView: FC<HandheldNavigatorViewProps> = (props) => 
                         <div className="octane-handheld-nav__find">
                             <NavigatorSearchView searchResult={searchResult} />
                             {savedSearches.length > 0 && (
-                                <div aria-label={LocalizeText('navigator.quick.links.title')} className="octane-handheld-nav__saved" role="group">
+                                <fieldset aria-label={LocalizeText('navigator.quick.links.title')} className="octane-handheld-nav__saved min-w-auto">
                                     {savedSearches.map((search) => (
                                         <HandheldSavedSearchView key={search.id} search={search} />
                                     ))}
-                                </div>
+                                </fieldset>
                             )}
                         </div>
                         <div ref={resultsRef} className="octane-handheld-nav__results">

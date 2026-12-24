@@ -71,7 +71,7 @@ export const HandheldModIssueBrowserView: FC<HandheldModIssueBrowserViewProps> =
                 title={title}
                 onClose={onClose}
             >
-                <div className="octane-handheld-modtools__segments" role="group">
+                <fieldset className="octane-handheld-modtools__segments min-w-auto">
                     {tabs.map((entry) => (
                         <ToggleButton
                             key={entry.tab}
@@ -83,7 +83,7 @@ export const HandheldModIssueBrowserView: FC<HandheldModIssueBrowserViewProps> =
                             {entry.label}
                         </ToggleButton>
                     ))}
-                </div>
+                </fieldset>
                 {!items.length && <HandheldModNote text={localizeWithFallback('octane.handheld.mod_tools.no_tickets', 'No tickets here.')} />}
                 <div className="octane-handheld-modtools__list">
                     {items.map((item) => (
@@ -231,7 +231,7 @@ export const HandheldModIssueHandlerView: FC<HandheldModIssueHandlerViewProps> =
                 title={title}
                 onClose={onClose}
             >
-                <div className="octane-handheld-modtools__segments" role="group">
+                <fieldset className="octane-handheld-modtools__segments min-w-auto">
                     {parts.map((entry) => (
                         <ToggleButton
                             key={entry.id}
@@ -243,7 +243,7 @@ export const HandheldModIssueHandlerView: FC<HandheldModIssueHandlerViewProps> =
                             {entry.label}
                         </ToggleButton>
                     ))}
-                </div>
+                </fieldset>
                 {shown === 'ticket' && (
                     <>
                         <div className="octane-handheld-modtools__list">

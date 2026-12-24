@@ -191,17 +191,16 @@ export const HandheldGroupMembersView: FC<HandheldGroupMembersViewProps> = (prop
                         onChange={(event) => onSearch(event.target.value)}
                     />
                 </div>
-                <div
+                <fieldset
                     aria-label={localizeWithFallback('octane.handheld.groups.member_lists', 'Member lists')}
-                    className="octane-handheld-groups__filters"
-                    role="group"
+                    className="octane-handheld-groups__filters min-w-auto"
                 >
                     {levels.map(([level, label]) => (
                         <ToggleButton key={level} className="octane-handheld-groups__filter" pressed={levelId === level} onPressedChange={() => onLevel(level)}>
                             {label}
                         </ToggleButton>
                     ))}
-                </div>
+                </fieldset>
                 <div className="octane-handheld-groups__members" data-testid="group-members-list">
                     {!membersData.result.length && (
                         <p className="octane-handheld-groups__empty">{localizeWithFallback('octane.handheld.groups.no_members', 'Nobody here.')}</p>

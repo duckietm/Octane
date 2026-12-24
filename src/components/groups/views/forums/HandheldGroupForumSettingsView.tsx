@@ -32,7 +32,7 @@ export const HandheldGroupForumSettingsView: FC<HandheldGroupForumSettingsViewPr
                 <div className="octane-handheld-forum__title">{LocalizeText('groupforum.settings.window_title')}</div>
                 <div className="octane-handheld-forum__sections">
                     {sections.map((section, sectionIndex) => (
-                        <div key={section.label} aria-label={section.label} className="octane-handheld-forum__section" role="group">
+                        <fieldset key={section.label} aria-label={section.label} className="octane-handheld-forum__section min-w-auto">
                             <div className="octane-handheld-forum__section-label">{section.label}</div>
                             {section.options.map((option) => {
                                 const locked = option.level < minimums[sectionIndex];
@@ -51,7 +51,7 @@ export const HandheldGroupForumSettingsView: FC<HandheldGroupForumSettingsViewPr
                                     </div>
                                 );
                             })}
-                        </div>
+                        </fieldset>
                     ))}
                 </div>
             </div>

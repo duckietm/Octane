@@ -272,7 +272,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
 
     const sounds = (
         <div className="octane-handheld-rx-trax__sounds">
-            <div aria-label={text('octane.handheld.room_extras.trax.tracks', 'Tracks')} className="octane-handheld-rx-trax__tracks" role="group">
+            <fieldset aria-label={text('octane.handheld.room_extras.trax.tracks', 'Tracks')} className="octane-handheld-rx-trax__tracks min-w-auto">
                 {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, slot) => {
                     const set = TraxSoundSets[slotSets[slot] - 1];
 
@@ -292,7 +292,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                         </ToggleButton>
                     );
                 })}
-            </div>
+            </fieldset>
             <BaseButton className="octane-handheld-rx-trax__set-button" data-testid="trax-open-sets" onClick={() => setPage('sets')}>
                 <Cartridge set={activeSet} />
                 <span className="octane-handheld-rx-trax__set-button-text">

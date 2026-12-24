@@ -141,7 +141,7 @@ export const HandheldRoomCreatorView: FC<HandheldRoomCreatorViewProps> = (props)
                         </div>
                         <div className="octane-handheld-rs__page octane-handheld-rs__creator-models">
                             <h3 className="octane-handheld-rs__section-title">{LocalizeText('navigator.createroom.chooselayoutcaption')}</h3>
-                            <div className="octane-handheld-rs__models" role="group" aria-label={LocalizeText('navigator.createroom.chooselayoutcaption')}>
+                            <fieldset className="octane-handheld-rs__models min-w-auto" aria-label={LocalizeText('navigator.createroom.chooselayoutcaption')}>
                                 {models.map((model) => {
                                     const selected = selectedModelName === model.name;
                                     const locked = model.clubLevel > 0 && clubLevel < model.clubLevel;
@@ -163,7 +163,7 @@ export const HandheldRoomCreatorView: FC<HandheldRoomCreatorViewProps> = (props)
                                         </ToggleButton>
                                     );
                                 })}
-                            </div>
+                            </fieldset>
                             {props.showVipPromo && (
                                 <div className="octane-handheld-rs__promo">
                                     <img alt="" height={37} src={vipIconBig} width={37} />

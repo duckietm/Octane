@@ -47,7 +47,7 @@ export const HandheldHighScoreView: FC<HandheldHighScoreViewProps> = ({ boards }
                 {!folded && (
                     <>
                         {boards.length > 1 && (
-                            <div className="octane-handheld-fw-score__chips" role="group">
+                            <fieldset className="octane-handheld-fw-score__chips min-w-auto">
                                 {boards.map((entry, index) => (
                                     <ToggleButton
                                         key={entry.objectId}
@@ -58,9 +58,10 @@ export const HandheldHighScoreView: FC<HandheldHighScoreViewProps> = ({ boards }
                                         {`${index + 1}`}
                                     </ToggleButton>
                                 ))}
-                            </div>
+                            </fieldset>
                         )}
                         {/* biome-ignore-start lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive */}
+                        {/* biome-ignore-start lint/a11y/useSemanticElements: the board is boxes its sheet lays out; table elements would bring the table layout with them */}
                         <div className="octane-handheld-fw-score__table" role="table">
                             <div className="octane-handheld-fw-score__row is-head" role="row">
                                 <span role="columnheader">#</span>
@@ -84,6 +85,7 @@ export const HandheldHighScoreView: FC<HandheldHighScoreViewProps> = ({ boards }
                                 ))}
                             </div>
                         </div>
+                        {/* biome-ignore-end lint/a11y/useSemanticElements: the board is boxes its sheet lays out; table elements would bring the table layout with them */}
                         {/* biome-ignore-end lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive */}
                     </>
                 )}

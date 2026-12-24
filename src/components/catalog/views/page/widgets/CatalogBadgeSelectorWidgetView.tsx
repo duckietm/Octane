@@ -79,6 +79,7 @@ export const CatalogBadgeSelectorWidgetView: FC<CatalogBadgeSelectorWidgetViewPr
         <NativeTextTree>
             <div className={`octane-catalog-badge-selector ${className}`.trim()}>
                 <div className="octane-catalog-badge-search">
+                    {/* biome-ignore lint/a11y/useSemanticElements: type="search" brings the browser's own clear button; the field keeps the look of a text input */}
                     <input
                         aria-label={LocalizeText('generic.search')}
                         maxLength={MAX_SEARCH_LENGTH}
