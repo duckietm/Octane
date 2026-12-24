@@ -554,6 +554,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                             <span
                                 className="flex items-center gap-1.5"
                                 aria-label={assets ? `icon ${assets.icon}, bundle ${assets.bundle}` : 'checking assets'}
+                                role="img"
                             >
                                 {(['icon', 'bundle'] as const).map((kind) => {
                                     const state: AssetPresence | 'checking' = assets ? assets[kind] : 'checking';
@@ -684,6 +685,7 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                         {(changed > 0 || invalid) && (
                                             <span
                                                 aria-label={invalid ? 'has invalid fields' : `${changed} unsaved`}
+                                                role="img"
                                                 className={`w-1.5 h-1.5 rounded-full ring-2 ring-[#ffffff] ${invalid ? 'bg-[#ef4444]' : 'bg-[#f59e0b]'}`}
                                             />
                                         )}

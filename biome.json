@@ -44,7 +44,7 @@
                 },
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "error",
-                "useAriaPropsSupportedByRole": "warn",
+                "useAriaPropsSupportedByRole": "error",
                 "useButtonType": "error",
                 "useFocusableInteractive": "warn",
                 "useKeyWithClickEvents": "error",

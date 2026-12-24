@@ -114,7 +114,7 @@ export const CatalogStudioTransferPanel: FC = () => {
                 </div>
             )}
             {!!result?.changes.length && (
-                <div className="octane-catalog-admin-validation-list" aria-label={localizeWithFallback('octane.catalog.sql_field_diff', 'SQL field diff')}>
+                <section className="octane-catalog-admin-validation-list" aria-label={localizeWithFallback('octane.catalog.sql_field_diff', 'SQL field diff')}>
                     <div className="octane-catalog-admin-publish-changes-head">
                         {localizeWithFallback('octane.catalog.dry_run_field_diff', 'Dry-run field diff')}
                     </div>
@@ -133,7 +133,7 @@ export const CatalogStudioTransferPanel: FC = () => {
                             </div>
                         </div>
                     ))}
-                </div>
+                </section>
             )}
         </div>
     );

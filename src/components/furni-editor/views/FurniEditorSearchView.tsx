@@ -296,7 +296,13 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                                     <td className="px-2 py-1.5 font-mono text-slate-500">{item.id}</td>
                                     <td className="px-2 py-1.5 font-mono text-slate-500">{item.spriteId}</td>
                                     <td className="px-2 py-1.5 text-slate-700 font-medium truncate max-w-40" title={note ?? item.itemName}>
-                                        {note && <span aria-label={note} className="inline-block w-1.5 h-1.5 rounded-full bg-[#f59e0b] mr-1.5 align-middle" />}
+                                        {note && (
+                                            <span
+                                                aria-label={note}
+                                                className="inline-block w-1.5 h-1.5 rounded-full bg-[#f59e0b] mr-1.5 align-middle"
+                                                role="img"
+                                            />
+                                        )}
                                         {item.itemName}
                                     </td>
                                     <td className="px-2 py-1.5 text-slate-500 truncate max-w-37.5" title={item.publicName}>
