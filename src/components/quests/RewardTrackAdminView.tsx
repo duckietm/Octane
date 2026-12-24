@@ -262,6 +262,7 @@ const Panel: FC<{ title: ReactNode; summary?: ReactNode; actions?: ReactNode; ch
                     <span className="octane-reward-track-admin-panel-title">{title}</span>
                     {collapsed && summary && <span className="octane-reward-track-admin-panel-summary">{summary}</span>}
                     {actions && (
+                        // biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the clicks on the panel's action buttons from folding the panel
                         <span className="octane-reward-track-admin-panel-actions" onClick={(event) => event.stopPropagation()}>
                             {actions}
                         </span>

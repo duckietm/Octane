@@ -676,6 +676,7 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                             const set = TraxSoundSets[slotSets[slot] - 1];
 
                                             return (
+                                                // biome-ignore lint/a11y/useKeyWithClickEvents: the card holds the sample buttons, so it cannot be one; each of them makes the track the active one too
                                                 <div
                                                     // biome-ignore lint/suspicious/noArrayIndexKey: the index is the track's number, one of the mixer's fixed channels.
                                                     key={slot}
@@ -861,6 +862,7 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                             />
                                             <Column gap={1}>
                                                 {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, channel) => (
+                                                    // biome-ignore lint/a11y/useKeyWithClickEvents: a track of the timeline: a click places the sample at the cell under the pointer, which has no key to stand for it
                                                     <div
                                                         // biome-ignore lint/suspicious/noArrayIndexKey: the index is the channel's number, one of the mixer's fixed channels.
                                                         key={channel}
@@ -907,6 +909,7 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                                             const sampleNumber = placement.sampleId - (cd - 1) * 9;
 
                                                             return (
+                                                                // biome-ignore lint/a11y/useKeyWithClickEvents: a block on the timeline: it only keeps its click from the track under it
                                                                 <div
                                                                     key={`${placement.position}-${placement.sampleId}`}
                                                                     title={`${TraxSoundSets[cd - 1]?.title ?? ''} #${sampleNumber} — ${localizeWithFallback('trax.editor.remove.hint', 'right-click to remove')}`}

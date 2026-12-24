@@ -47,7 +47,7 @@
                 "useAriaPropsSupportedByRole": "warn",
                 "useButtonType": "error",
                 "useFocusableInteractive": "warn",
-                "useKeyWithClickEvents": "warn",
+                "useKeyWithClickEvents": "error",
                 "useSemanticElements": "warn"
             },
             "complexity": {
@@ -158,6 +158,9 @@
             "includes": ["src/**/*.test.tsx"],
             "linter": {
                 "rules": {
+                    "a11y": {
+                        "useKeyWithClickEvents": "off"
+                    },
                     "correctness": {
                         "noComponentHookFactories": "off"
                     }

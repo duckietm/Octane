@@ -18,6 +18,7 @@ export const LoginModal: FC<LoginModalProps> = ({ title, titleId, closeLabel, di
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop: a click outside the dialog closes it, as Escape does inside it */}
             <div className="octane-login-modal" onClick={handleOverlayClick}>
                 <InlineDialog
                     aria-labelledby={titleId}
