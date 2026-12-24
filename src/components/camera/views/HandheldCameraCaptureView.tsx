@@ -85,6 +85,7 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                                             height={HANDHELD_CAMERA_VIEWFINDER_SIZE}
                                             width={HANDHELD_CAMERA_VIEWFINDER_SIZE}
                                         />
+                                        {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a video without controls takes no focus; the rule counts the tag as focusable */}
                                         <video ref={videoRef} aria-hidden="true" className="octane-camera-viewfinder__stream" muted playsInline />
                                     </>
                                 )}
