@@ -2,6 +2,7 @@ import { type FC, type UIEvent, useCallback, useLayoutEffect, useRef, useState }
 import { CatalogType, type IPurchasableOffer, localizeWithFallback } from '../../../../../api';
 import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { useCatalogStore } from '../../../../../hooks/catalog/catalogStore';
+import { getCatalogPageScrollKey, isCatalogSearchPage } from '../common/catalogAirGrid.helpers';
 import { HandheldCatalogOfferTileView } from '../common/HandheldCatalogOfferTileView';
 
 /** How many tiles a long page (or a long list of search results) draws at first, and adds each time its end comes near. */
@@ -22,8 +23,8 @@ export const HandheldCatalogGridView: FC<{ showPrices?: boolean }> = ({ showPric
     const revealedNonceRef = useRef(0);
     const [limit, setLimit] = useState(HANDHELD_CATALOG_GRID_BATCH);
     const offers = currentPage?.offers ?? [];
-    // A page refetched in place keeps its spot; a search result has no page id, so there the result itself is the key.
-    const pageKey = currentPage && currentPage.pageId > -1 ? `${currentType}:${currentPage.pageId}` : currentPage;
+    const isSearchPage = isCatalogSearchPage(currentPage);
+    const pageKey = getCatalogPageScrollKey(currentPage, currentType);
     const revealIndex = revealOffer ? offers.findIndex((offer) => offer.offerId === revealOffer.offerId) : -1;
     const revealNonce = revealOffer?.nonce ?? 0;
     const shownLimit = Math.max(limit, revealIndex + 1);
@@ -60,7 +61,7 @@ export const HandheldCatalogGridView: FC<{ showPrices?: boolean }> = ({ showPric
             <div aria-label={localizeWithFallback('octane.catalog.catalog_items', 'Catalog items')} className="octane-handheld-shop__grid" role="listbox">
                 {offers.slice(0, shownLimit).map((offer, index) => (
                     <HandheldCatalogOfferTileView
-                        key={offer.offerId}
+                        key={isSearchPage ? `result-${index}` : offer.offerId}
                         currentType={currentType}
                         index={index}
                         isActive={!!currentOffer && currentOffer.offerId === offer.offerId}

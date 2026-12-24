@@ -4,6 +4,7 @@ import { CatalogType, GetConfigurationValue, GetProductIconUrl, type IPurchasabl
 import { LayoutAvatarImageView, LayoutChatStyleImageView, LayoutGridItem, type LayoutGridItemProps, LayoutHabbiconImageView } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../../common/Tooltip';
+import { useLimitedItemsLeft } from '../../../../../hooks/catalog/useCatalog';
 import { isAirBaseCatalogOffer } from './catalogAirGrid.helpers';
 
 export interface CatalogOfferTileViewProps extends LayoutGridItemProps {
@@ -11,7 +12,6 @@ export interface CatalogOfferTileViewProps extends LayoutGridItemProps {
     selectOffer: (offer: IPurchasableOffer) => void;
     requestOfferToMover?: (offer: IPurchasableOffer) => void;
     currentType?: string;
-    inventoryVisible?: boolean;
     readOnly?: boolean;
     tintColor?: string;
     showTechnicalDetails?: boolean;
@@ -26,7 +26,6 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
         selectOffer = null,
         requestOfferToMover = null,
         currentType = CatalogType.NORMAL,
-        inventoryVisible = false,
         readOnly = false,
         itemActive = false,
         tintColor = null,
@@ -35,6 +34,7 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
         pageUsesBaseTemplate = undefined,
         ...rest
     } = props;
+    const limitedItemsLeft = useLimitedItemsLeft(offer);
     const [isMouseDown, setMouseDown] = useState(false);
     const tileRef = useRef<HTMLDivElement>(null);
     const [iconVisible, setIconVisible] = useState(false);
@@ -93,7 +93,12 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
                 setMouseDown(false);
                 return;
             case MouseEventType.ROLL_OUT:
-                if (readOnly || !isMouseDown || !itemActive || currentType === CatalogType.BUILDER || !inventoryVisible) return;
+                if (!isMouseDown || event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+
+                setMouseDown(false);
+
+                if (readOnly || !itemActive || currentType === CatalogType.BUILDER || !(event.buttons & 1)) return;
+
                 requestOfferToMover?.(offer);
                 return;
         }
@@ -127,7 +132,7 @@ export const CatalogOfferTileView: FC<CatalogOfferTileViewProps> = (props) => {
                     gap={1}
                     itemCount={offer.pricingModel === Offer.PRICING_MODEL_MULTI ? product.productCount : 1}
                     itemUniqueNumber={product.uniqueLimitedItemSeriesSize}
-                    itemUniqueSoldout={!!product.uniqueLimitedItemSeriesSize && !product.uniqueLimitedItemsLeft}
+                    itemUniqueSoldout={!!product.uniqueLimitedItemSeriesSize && !limitedItemsLeft}
                     onMouseDown={onMouseEvent}
                     onMouseOut={onMouseEvent}
                     onMouseUp={onMouseEvent}

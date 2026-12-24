@@ -1,4 +1,4 @@
-import type { NavigatorSearchResultSet, NavigatorTopLevelContext } from '@octane/renderer';
+import type { NavigatorSavedSearch, NavigatorSearchResultSet, NavigatorTopLevelContext } from '@octane/renderer';
 import type { FC, RefObject } from 'react';
 import { CreateLinkEvent, type INavigatorLiftedRoom, LocalizeText, localizeWithFallback, NAVIGATOR_LIFTED_VIEW_CODE } from '../../../api';
 import { WidgetErrorBoundary } from '../../../common';
@@ -10,6 +10,7 @@ import { NavigatorRoomCreatorView } from './NavigatorRoomCreatorView';
 import { NavigatorEmptyStateView } from './search/NavigatorEmptyStateView';
 import { NavigatorLiftedRoomsView } from './search/NavigatorLiftedRoomsView';
 import { NavigatorSearchResultView } from './search/NavigatorSearchResultView';
+import { deleteSavedSearch, openSavedSearch, savedSearchLabel } from './search/NavigatorSearchSavesResultItemView';
 import { NavigatorSearchView } from './search/NavigatorSearchView';
 
 export interface HandheldNavigatorViewProps {
@@ -19,6 +20,7 @@ export interface HandheldNavigatorViewProps {
     activeTabCode: string | null;
     searchResult: NavigatorSearchResultSet | null;
     liftedRooms: INavigatorLiftedRoom[];
+    savedSearches: NavigatorSavedSearch[];
     isFetching: boolean;
     isCreatorOpen: boolean;
     /** The second large button promotes the room instead of leading somewhere new. */
@@ -28,6 +30,30 @@ export interface HandheldNavigatorViewProps {
     onRandomRoom: () => void;
     onPromoteRoom: () => void;
 }
+
+/** One saved search: a chip that opens it, with its own cross to forget it. */
+const HandheldSavedSearchView: FC<{ search: NavigatorSavedSearch }> = ({ search }) => {
+    const title = savedSearchLabel(search);
+
+    return (
+        <NativeTextTree>
+            <span className="octane-handheld-nav__saved-chip">
+                <BaseButton className="octane-handheld-nav__saved-open" onClick={() => openSavedSearch(search)}>
+                    {title}
+                </BaseButton>
+                <BaseButton
+                    aria-label={`${LocalizeText('navigator.tooltip.remove.saved.search')} ${title}`}
+                    className="octane-handheld-nav__saved-delete"
+                    onClick={() => deleteSavedSearch(search)}
+                >
+                    <svg aria-hidden="true" viewBox="0 0 16 16">
+                        <path d="M4 4 L12 12 M12 4 L4 12" />
+                    </svg>
+                </BaseButton>
+            </span>
+        </NativeTextTree>
+    );
+};
 
 /**
  * The navigator on a phone: one full sheet with our deep-blue header (navigator icon, title, help, close), the tabs as a
@@ -41,6 +67,7 @@ export const HandheldNavigatorView: FC<HandheldNavigatorViewProps> = (props) => 
         activeTabCode,
         searchResult,
         liftedRooms,
+        savedSearches,
         isFetching,
         isCreatorOpen,
         showPromote,
@@ -94,7 +121,16 @@ export const HandheldNavigatorView: FC<HandheldNavigatorViewProps> = (props) => 
                 </TabBar>
                 {!isCreatorOpen && (
                     <main className="octane-handheld-nav__body" aria-label={localizeWithFallback('navigator.title', 'Navigator')}>
-                        <NavigatorSearchView searchResult={searchResult} />
+                        <div className="octane-handheld-nav__find">
+                            <NavigatorSearchView searchResult={searchResult} />
+                            {savedSearches.length > 0 && (
+                                <div aria-label={LocalizeText('navigator.quick.links.title')} className="octane-handheld-nav__saved" role="group">
+                                    {savedSearches.map((search) => (
+                                        <HandheldSavedSearchView key={search.id} search={search} />
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                         <div ref={resultsRef} className="octane-handheld-nav__results">
                             {isFetching && <div className="octane-handheld-nav__busy" aria-hidden="true" />}
                             {searchResult?.code === NAVIGATOR_LIFTED_VIEW_CODE && !searchResult.data && <NavigatorLiftedRoomsView rooms={liftedRooms} />}

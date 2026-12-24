@@ -564,6 +564,11 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   max-width), styles read from the bubble CSS; markup (links, mentions, colour tags), emoji, name prefixes/icons and translations
   stay browser text. `NativeTextRasterCache` reuses finished rasters (16 MB LRU). Rasters (Ubuntu and Volter) are drawn at the device pixel ratio itself (`getNativeTextRasterScale`; on a fractional ratio such as Windows 125 % at the nearest whole font size, halves down: Volter 9 px as 11 px) and shown `pixelated`, so they are never resampled; only the letter-spaced canvas path keeps the next whole scale. A one-line label in a `text-overflow: ellipsis` box that its drawn raster overflows is shortened with "..." (`fitNativeText`); boxes sized to their text are left alone. Never wrap a `.map` callback's keyed element (the key
   must stay on the returned element): the outer view's tree already covers it.
+- Catalogue purchases: every path answers through `src/hooks/catalog/catalogPurchaseAlerts.ts` (AIR's alert per refusal). A page with
+  its own buy button renders `views/CatalogConfirmedPurchaseView.tsx` (confirm, send, outcome) instead of a copy of that flow;
+  `CatalogOfferConfirmView` is the plain question for what is no catalogue offer (marketplace, targeted offer), with its phone twin.
+  A bought product flies to the toolbar through `views/flyPurchaseToToolbar.ts`. What is left of a limited furni is polled into the
+  store and read with `useLimitedItemsLeft(offer)`. `isAccountSafetyLocked()` (`src/api/user/accountSafetyLock.ts`) disables buying.
 - Phone ("handheld") shop and inventory, in the Octane handheld look (`src/css/handheld/HandheldTokens.css`): both sit in the
   shared `src/common/handheld/HandheldSheetFrame.tsx` (deep-blue header, scrolling pill tabs, cream sheet; `HandheldSheet.css`).
   Shop: `src/components/catalog/views/handheld/HandheldCatalogView.tsx` (tabs, page list, page; `useHandheldCatalogBrowser`),
@@ -641,7 +646,9 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
 - Phone camera (`src/css/handheld/HandheldCamera.css`): `CameraWidgetCaptureView` / `CameraWidgetEditorView` /
   `CameraWidgetCheckoutView` hand their state to `HandheldCamera*View` twins. The viewfinder is a full-screen layer whose only
   clear part is the unscaled 320 px viewfinder on whole pixels (the capture area is read from its place on screen); a finger
-  inside it pans the room. Editor and checkout are frame sheets; "Clear all" is the editor's `clear_effects` action.
+  inside it pans the room. Editor and checkout are frame sheets; "Clear all" is the editor's `clear_effects` action. The room thumbnail camera
+  (`common/layout/HandheldMiniCameraView`) is the same layer with a clear 110 px frame; the room info steps aside while it is open,
+  since a covered room is not drawn.
 - Day and night hotel view (`hotelview.daynight.enabled`, default off; `src/css/hotelview/HotelDayNightScene.css`): `HotelView`
   draws `hotel-view/HotelDayNightSceneView.tsx` in place of the scene's background and side artwork (slots, drape and
   Hall of Fame stay; the avatar is left out unless `hotelview.daynight.avatar.enabled`). `src/api/hotel-view/DayNightScene.ts` is the whole schedule: one stack of pictures per half hour (sky, back
@@ -752,7 +759,9 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   branch on `useIsHandheld()` after their hooks into `groups/views/handheld/Handheld*` twins. Creator and manager are sheets with a
   step bar or tab pills and a bottom bar (Back / Next / Buy with price; Save calls the tab's own `closeAction`); the badge editor
   keeps a sticky live badge and layer chips; members are cards with a "..." card of the desktop actions; created, HC required and
-  alerts are `HandheldCenterCard`s.
+  alerts are `HandheldCenterCard`s. The order of the own lists is `sortOrder` in `groupsOverviewStore`
+  (`api/groups/GroupListSort.ts`); who may invite is `canInviteToGroup` (the server's `ownerOnlyInvitations` counts for private
+  groups); the manager's Reset goes back to `openedColors` / `openedBadgeParts` of `IGroupData`.
 - Phone leftovers (`HandheldLeftovers.css`, parts in `common/handheld/HandheldPageParts.tsx`): quests, daily tasks, the account /
   translation / Discord settings and the guide tool hand their state to `Handheld*` twins in one sheet (the guide tool's views
   branch into `guide-tool/views/HandheldGuideToolPages.tsx`; report is a page over the session; an eye puts the sheet aside). The
@@ -795,6 +804,8 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   screen; a bigger one is split into islands of floor (at most 3 empty tiles between keeps them together, fewer than 4 tiles
   are left out), each toured along its top, right, bottom and left over views that floor fills to at least
   `LIVECAM_FILL` (65 %, or of the best view where the floor is too narrow), with quick hops from island to island.
+  Between two rooms floor tiles sweep over the picture (`LivecamCurtainView`, `api/livecam/LivecamCurtain.ts`): the old
+  room is left once they cover it, and they open when the new room's furniture is in (`useLivecamRoomReady`).
   Nothing in it takes the pointer. Server side: `polaris.hotel.livecam`, table `livecam_rooms`, `hotel.livecam.*`.
 - Renderer-SDK mock for Vitest: `src/octane-renderer.mock.ts`
   (aliased over `@octane/renderer` via `vitest.config.mts`).

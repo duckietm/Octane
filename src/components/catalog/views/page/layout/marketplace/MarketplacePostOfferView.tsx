@@ -138,7 +138,8 @@ export const MarketplacePostOfferView: FC = () => {
     const uniqueNumber = item?.stuffData?.uniqueNumber ?? 0;
     const furniStats = useMarketplaceItemStats(
         item && !isNft ? getMarketplaceStatsCategory(item.isWallItem ? 2 : 1, uniqueNumber > 0) : 0,
-        item && !isNft ? item.type : 0
+        item && !isNft ? item.type : 0,
+        item?.category === FurniCategory.POSTER ? (item.stuffData?.getLegacyString() ?? '') : ''
     );
     const nftStats = useNftMarketplaceItemStats(item && isNft ? productCode : null);
     const stats = isNft ? nftStats : furniStats;

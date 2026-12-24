@@ -92,7 +92,14 @@ export const CatalogRedeemVoucherView: FC<CatalogRedeemVoucherViewProps> = (prop
     return (
         <NativeTextTree>
             <div className="flex gap-1">
-                <OctaneInput placeholder={text} value={voucher} onChange={(event) => setVoucher(event.target.value)} />
+                <OctaneInput
+                    placeholder={text}
+                    value={voucher}
+                    onChange={(event) => setVoucher(event.target.value)}
+                    onKeyDown={(event) => {
+                        if (event.key === 'Enter') redeemVoucher();
+                    }}
+                />
                 <Button classNames={['octane-catalog-redeem-button']} disabled={isWaiting} onClick={redeemVoucher}>
                     {LocalizeText('redeem')}
                 </Button>

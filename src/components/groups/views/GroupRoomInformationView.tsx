@@ -1,6 +1,7 @@
 import {
     DesktopViewEvent,
     GetGuestRoomResultEvent,
+    GroupDetailsChangedMessageEvent,
     GroupInformationComposer,
     GroupInformationEvent,
     type GroupInformationParser,
@@ -116,6 +117,12 @@ export const GroupRoomInformationView: FC = () => {
 
         clearRequestRetryTimeout();
         setGroupInformation(parser);
+    });
+
+    useMessageEvent<GroupDetailsChangedMessageEvent>(GroupDetailsChangedMessageEvent, (event) => {
+        const { groupId } = event.getParser();
+
+        if (groupId > 0 && groupId === expectedGroupIdRef.current) SendMessageComposer(new GroupInformationComposer(groupId, false));
     });
 
     useEffect(() => () => clearRequestRetryTimeout(), [clearRequestRetryTimeout]);

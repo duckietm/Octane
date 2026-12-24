@@ -18,6 +18,8 @@ import { HandheldGroupBadgeEditor } from './handheld/HandheldGroupTabViews';
 interface GroupBadgeCreatorViewProps {
     badgeParts: GroupBadgePart[];
     setBadgeParts: Dispatch<SetStateAction<GroupBadgePart[]>>;
+    /** The badge with the part under the pointer (or in focus) on it, null once it is left. */
+    onPreview?: (parts: GroupBadgePart[] | null) => void;
 }
 
 // badge_editor: part_edit sits at x=128; its rows start at y=29, 49px high with 2px spacing.
@@ -34,22 +36,35 @@ export const GroupColorChip: FC<{ color: string; selected: boolean; onSelect: ()
 );
 
 export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => {
-    const { badgeParts = [], setBadgeParts = null } = props;
+    const { badgeParts = [], setBadgeParts = null, onPreview } = props;
     const [selectedIndex, setSelectedIndex] = useState<number>(-1);
     const { groupCustomize = null } = useGroup('groupCustomize');
     const isHandheld = useIsHandheld();
 
-    const setPartProperty = (partIndex: number, property: string, value: number) => {
+    const withPartProperty = (partIndex: number, property: string, value: number) => {
         const newBadgeParts = [...badgeParts];
 
         const part = newBadgeParts[partIndex];
         newBadgeParts[partIndex] = new GroupBadgePart(part.type, part.key, part.color, part.position);
         newBadgeParts[partIndex][property] = value;
 
-        setBadgeParts(newBadgeParts);
+        return newBadgeParts;
+    };
+
+    const setPartProperty = (partIndex: number, property: string, value: number) => {
+        onPreview?.(null);
+        setBadgeParts(withPartProperty(partIndex, property, value));
 
         if (property === 'key') setSelectedIndex(-1);
     };
+
+    /** The picker's handlers that try a part on the badge while it is pointed at or in focus. */
+    const previewProps = (partIndex: number, key: number) => ({
+        onBlur: () => onPreview?.(null),
+        onFocus: () => onPreview?.(withPartProperty(partIndex, 'key', key)),
+        onPointerEnter: () => onPreview?.(withPartProperty(partIndex, 'key', key)),
+        onPointerLeave: () => onPreview?.(null)
+    });
 
     const selectPosition = (partIndex: number, event: PointerEvent<HTMLDivElement>) => {
         // In the element's own pixels: on a phone the group window can be drawn smaller or bigger as a whole.
@@ -136,6 +151,7 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
                                         className="octane-group-native__part-item"
                                         type="button"
                                         onClick={() => setPartProperty(selectedIndex, 'key', 0)}
+                                        {...previewProps(selectedIndex, 0)}
                                     >
                                         <GroupBox height={41} kind="tan" width={41} x={0} y={0} />
                                         <img alt="" src={badgePartEmpty} style={{ left: 2, top: 2 }} />
@@ -148,6 +164,7 @@ export const GroupBadgeCreatorView: FC<GroupBadgeCreatorViewProps> = (props) => 
                                         className="octane-group-native__part-item"
                                         type="button"
                                         onClick={() => setPartProperty(selectedIndex, 'key', item.id)}
+                                        {...previewProps(selectedIndex, item.id)}
                                     >
                                         <GroupBox height={41} kind="tan" width={41} x={0} y={0} />
                                         <div className="octane-group-native__part-clip">

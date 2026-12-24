@@ -35,6 +35,7 @@ import {
     NotificationAlertType,
     NotificationBubbleType,
     SendMessageComposer,
+    withClubFriendLimit,
     withUpdatedFriendCategories
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
@@ -78,7 +79,16 @@ const useFriendsStore = () => {
     const lastRequestedFriendIdRef = useRef<number>(-1);
     const lastRequestedFriendAtRef = useRef<number>(0);
     const { simpleAlert = null, showSingleBubble = null } = useNotificationActions();
-    const { userId: sessionUserId } = useUserDataSnapshot();
+    const { userId: sessionUserId, clubLevel } = useUserDataSnapshot();
+    const isClub = clubLevel > 0;
+    const wasClubRef = useRef(isClub);
+
+    useEffect(() => {
+        if (wasClubRef.current === isClub) return;
+
+        wasClubRef.current = isClub;
+        setSettings((previous) => withClubFriendLimit(previous, isClub));
+    }, [isClub]);
 
     const onlineFriends = useMemo(() => {
         const onlineFriends = friends.filter((friend) => friend.online);

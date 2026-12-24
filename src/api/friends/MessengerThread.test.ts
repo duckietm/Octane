@@ -102,4 +102,16 @@ describe('MessengerThread.clone', () => {
         expect(next.groups[0].chats.map((chat) => chat.failed)).toEqual([false, true]);
         expect(previous.groups[0].chats.some((chat) => chat.failed)).toBe(false);
     });
+
+    it('shows an own line as the word filter left it, on the copy only', () => {
+        const previous = makeThread(7);
+
+        previous.addMessage(100, 'Test 1', 0, null, MessengerThreadChat.CHAT);
+
+        const next = previous.clone();
+
+        expect(next.applyFilteredText(100, 'Test 1', 'Test 2')?.message).toBe('Test 2');
+        expect(next.applyFilteredText(100, 'something else', 'x')).toBeNull();
+        expect(previous.groups[0].chats[0].message).toBe('Test 1');
+    });
 });

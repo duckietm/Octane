@@ -1,4 +1,4 @@
-import { CatalogType, type IPurchasableOffer } from '../../../../../api';
+import { CatalogType, type ICatalogPage, type IPurchasableOffer } from '../../../../../api';
 
 export const AIR_CATALOG_GRID_HORIZONTAL_SPACING = 3;
 export const AIR_GRID_WINDOW_OVERSCAN = 120;
@@ -44,10 +44,13 @@ export const getAirCatalogOfferDimensions = (
 ) => (pageUsesBaseTemplate ? { ...AIR_BASE_OFFER_DIMENSIONS } : { ...AIR_PRICED_OFFER_DIMENSIONS });
 
 /** Mirrors ItemGridController.resolveColumnForNextItem for the first visual row. */
-export const getAirCatalogColumnCount = (offers: IPurchasableOffer[], availableWidth: number, currentType: string) => {
+export const getAirCatalogColumnCount = (
+    offers: IPurchasableOffer[],
+    availableWidth: number,
+    currentType: string,
+    pageUsesBaseTemplate: boolean = catalogPageUsesAirBaseTemplate(offers, currentType)
+) => {
     if (!offers.length) return 0;
-
-    const pageUsesBaseTemplate = catalogPageUsesAirBaseTemplate(offers, currentType);
 
     let columnCount = 1;
     let right = getAirCatalogOfferDimensions(offers[0], currentType, pageUsesBaseTemplate).width;
@@ -117,4 +120,17 @@ export const getVisibleAirGridEntries = (
     const bottom = scrollTop + viewportHeight + overscan;
 
     return entries.filter((entry) => entry.y + entry.height >= top && entry.y <= bottom);
+};
+
+/** The page of the search results (HabboCatalog.performSearch), whose offers get the server's price one by one. */
+export const isCatalogSearchPage = (page: ICatalogPage | null | undefined): boolean => page?.pageId === -1;
+
+/**
+ * What a grid's scroll position belongs to. A page refetched in place keeps its spot; the search results are a new page
+ * object each time an answer of the server fills one in, but keep their header until another search is run.
+ */
+export const getCatalogPageScrollKey = (page: ICatalogPage | null | undefined, currentType: string): unknown => {
+    if (page && page.pageId > -1) return `${currentType}:${page.pageId}`;
+
+    return (isCatalogSearchPage(page) && page?.localization) || page;
 };

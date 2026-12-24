@@ -43,6 +43,8 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
         });
     };
 
+    const resetColors = () => setColors([...(groupData.openedColors ?? groupData.groupColors)]);
+
     const saveColors = useCallback(() => {
         if (!groupData) return false;
         if (
@@ -109,7 +111,7 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
                 colorHex={getGroupColor}
                 colors={colors}
                 customize={groupCustomize}
-                onReset={groupData.groupId > 0 ? () => setColors([...groupData.groupColors]) : undefined}
+                onReset={groupData.groupId > 0 ? resetColors : undefined}
                 onSelect={selectColor}
             />
         );
@@ -123,16 +125,7 @@ export const GroupTabColorsView: FC<GroupTabColorsViewProps> = (props) => {
                     <GroupSwatch color={getGroupColor(1)} x={44} y={4} />
                 </GroupBox>
             </GroupBox>
-            {groupData.groupId > 0 && (
-                <GroupButton
-                    height={29}
-                    label={LocalizeText('group.edit.reset.color')}
-                    width={90}
-                    x={15}
-                    y={85}
-                    onClick={() => setColors([...groupData.groupColors])}
-                />
-            )}
+            {groupData.groupId > 0 && <GroupButton height={29} label={LocalizeText('group.edit.reset.color')} width={90} x={15} y={85} onClick={resetColors} />}
             <GroupText align="center" text={LocalizeText('group.edit.color.primary.color')} textStyle="u_bold" width={142} x={128} y={8} />
             <GroupText align="center" text={LocalizeText('group.edit.color.secondary.color')} textStyle="u_bold" width={100} x={280} y={8} />
             <GroupBox height={277} kind="dark" width={142} x={128} y={29}>

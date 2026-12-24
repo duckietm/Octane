@@ -10,6 +10,7 @@ const { handlers, sendMessage, club, badge, simpleAlert } = vi.hoisted(() => ({
 }));
 
 vi.mock('@octane/renderer', () => ({
+    FlatCreatedEvent: class {},
     GroupBadgePartsComposer: class {},
     GroupBuyComposer: class {},
     GroupBuyDataComposer: class {},

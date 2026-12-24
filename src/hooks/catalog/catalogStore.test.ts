@@ -382,4 +382,30 @@ describe('catalogStore refresh actions', () => {
         expect(client.getQueryState(catalogIndexKey(CatalogType.NORMAL)).isInvalidated).toBe(true);
         expect(client.getQueryState(catalogPageKey(CatalogType.NORMAL, 2)).isInvalidated).toBe(true);
     });
+
+    it('the shop and the warehouse each open on the page they were left on', () => {
+        useCatalogStore.setState({ ...INITIAL_CATALOG_UI_STATE, currentType: CatalogType.NORMAL, pageId: 4 });
+
+        useCatalogStore.getState().openCatalogByType(CatalogType.BUILDER);
+        expect(useCatalogStore.getState()).toMatchObject({ currentType: CatalogType.BUILDER, pageId: -1, pendingRequest: null });
+
+        useCatalogStore.setState({ pageId: 8 });
+        useCatalogStore.getState().openCatalogByType(CatalogType.NORMAL);
+        expect(useCatalogStore.getState().pendingRequest).toEqual({ kind: 'id', id: 4 });
+
+        useCatalogStore.setState({ pageId: 4, pendingRequest: null });
+        useCatalogStore.getState().toggleCatalogByType(CatalogType.BUILDER);
+        expect(useCatalogStore.getState().pendingRequest).toEqual({ kind: 'id', id: 8 });
+    });
+
+    it('openPageByName with a name no page has opens the front page', () => {
+        const { root, chairs, tables } = buildIndex();
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map() });
+        useCatalogStore.setState({ isVisible: true });
+        useCatalogStore.getState().openPageById(tables.pageId);
+
+        useCatalogStore.getState().openPageByName('no_such_page');
+
+        expect(useCatalogStore.getState().pageId).toBe(chairs.pageId);
+    });
 });

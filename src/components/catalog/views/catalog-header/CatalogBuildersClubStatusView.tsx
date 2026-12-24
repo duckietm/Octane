@@ -42,21 +42,17 @@ export const CatalogBuildersClubStatusView: FC = () => {
         return localized && localized !== key ? localized : fallback;
     };
 
-    const remainingSeconds = useMemo(() => {
-        const baseSeconds = secondsLeft > 0 ? secondsLeft : secondsLeftWithGrace;
+    /** HabboCatalog.refreshBuilderStatus: a member, then the grace period, then the trial, each counted down here. */
+    const elapsed = updateTime > 0 ? Math.floor((ticker - updateTime) / 1000) : 0;
+    const memberSeconds = Math.max(0, secondsLeft - elapsed);
+    const graceSeconds = Math.max(0, secondsLeftWithGrace - elapsed);
 
-        if (baseSeconds <= 0) return 0;
-
-        const elapsed = updateTime > 0 ? Math.floor((ticker - updateTime) / 1000) : 0;
-
-        return Math.max(0, baseSeconds - elapsed);
-    }, [secondsLeft, secondsLeftWithGrace, ticker, updateTime]);
-
-    const isFullMember = secondsLeft > 0;
-    const membershipStatus = localizeOrDefault(
-        isFullMember ? 'builder.header.status.member' : 'builder.header.status.trial',
-        isFullMember ? localizeWithFallback('catalog.bc.member.full', 'Full Member') : localizeWithFallback('catalog.bc.member.trial', 'Free Trial')
-    );
+    const membershipStatus =
+        memberSeconds > 0
+            ? localizeOrDefault('builder.header.status.member', localizeWithFallback('catalog.bc.member.full', 'Full Member'))
+            : graceSeconds > 0
+              ? localizeOrDefault('builder.header.status.grace', 'Limited BC period')
+              : localizeOrDefault('builder.header.status.trial', localizeWithFallback('catalog.bc.member.trial', 'Free Trial'));
 
     const title = localizeOrDefault(
         'builder.header.title',
@@ -70,7 +66,7 @@ export const CatalogBuildersClubStatusView: FC = () => {
         [membershipStatus]
     );
 
-    const duration = FriendlyTime.format(remainingSeconds);
+    const duration = memberSeconds > 0 || graceSeconds > 0 ? FriendlyTime.format(memberSeconds || graceSeconds) : membershipStatus;
     const durationText = highlightBuilderValues(localizeOrDefault('builder.header.status.membership', `Days left: ${marker(0)}`, ['DURATION'], [marker(0)]), [
         duration
     ]);

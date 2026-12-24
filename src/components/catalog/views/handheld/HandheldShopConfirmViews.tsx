@@ -96,6 +96,64 @@ export const HandheldCatalogPurchaseConfirmView: FC<HandheldCatalogPurchaseConfi
     );
 };
 
+export interface HandheldOfferConfirmViewProps {
+    uniqueKey: string;
+    title: string;
+    name: string;
+    preview: ReactNode;
+    quantity: number;
+    lines: string[];
+    price: HandheldShopPricePart[];
+    disclaimer: HandheldShopDisclaimer | null;
+    onCancel: () => void;
+    onConfirm: () => void;
+}
+
+/** CatalogOfferConfirmView on a phone: a marketplace offer or the targeted offer, with what is known of its price. */
+export const HandheldOfferConfirmView: FC<HandheldOfferConfirmViewProps> = (props) => {
+    const { uniqueKey, title, name, preview, quantity, lines, price, disclaimer, onCancel, onConfirm } = props;
+
+    return (
+        <HandheldShopCard
+            actions={
+                <>
+                    <HandheldShopButton data-testid="handheld-purchase-cancel" onClick={onCancel}>
+                        {LocalizeText('catalog.purchase_confirmation.cancel')}
+                    </HandheldShopButton>
+                    <HandheldShopButton
+                        data-testid="handheld-purchase-confirm"
+                        disabled={disclaimer ? !disclaimer.accepted : false}
+                        tone="primary"
+                        onClick={onConfirm}
+                    >
+                        {LocalizeText('catalog.purchase_confirmation.buy')}
+                    </HandheldShopButton>
+                </>
+            }
+            className="is-purchase"
+            hero={<div className="octane-handheld-shop-dialog__picture">{preview}</div>}
+            testId="handheld-purchase"
+            title={title}
+            uniqueKey={uniqueKey}
+            onClose={onCancel}
+        >
+            <strong className="octane-handheld-shop-dialog__name">{name}</strong>
+            {quantity > 1 && (
+                <div className="octane-handheld-shop-dialog__chips">
+                    <span className="octane-handheld-shop-dialog__chip">X {quantity}</span>
+                </div>
+            )}
+            {lines.map((line) => (
+                <span key={line} className="octane-handheld-shop-dialog__text">
+                    {line}
+                </span>
+            ))}
+            {price.length > 0 && <HandheldShopPrice label={LocalizeText('catalog.purchase.confirmation.dialog.cost')} parts={price} />}
+            {disclaimer && <DisclaimerRow disclaimer={disclaimer} />}
+        </HandheldShopCard>
+    );
+};
+
 export interface HandheldClubPurchaseConfirmViewProps {
     title: string;
     productText: string;

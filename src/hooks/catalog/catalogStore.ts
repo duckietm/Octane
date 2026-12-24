@@ -1,16 +1,9 @@
-import {
-    CreateLinkEvent,
-    type FrontPageItem,
-    GetRoomEngine,
-    GetSessionDataManager,
-    RoomObjectPlacementSource,
-    RoomObjectVariable,
-    type RoomPreviewer
-} from '@octane/renderer';
+import { type FrontPageItem, GetRoomEngine, GetSessionDataManager, RoomObjectPlacementSource, RoomObjectVariable, type RoomPreviewer } from '@octane/renderer';
 import {
     BuilderFurniPlaceableStatus,
     CatalogPage,
     CatalogType,
+    GetClubMemberLevel,
     GetRoomSession,
     type ICatalogNode,
     type ICatalogPage,
@@ -30,6 +23,7 @@ import {
     findNodeByName,
     getNodesByOfferIdFromMap,
     normalizeCatalogType,
+    openFrontPage,
     RoomControllerLevel,
     RoomObjectCategory,
     RoomObjectType,
@@ -59,6 +53,12 @@ export interface CatalogUiState {
     currentOffer: IPurchasableOffer | null;
     searchResult: SearchResult | null;
     frontPageItems: FrontPageItem[];
+    /** The page last open in each catalogue type, gone back to when that type opens again. */
+    lastPageIds: Record<string, number>;
+    /** The page to go back to once club membership is bought; -1 when there is none. */
+    pageBeforeClub: number;
+    /** What is left of a limited offer according to the server's latest answer, by offer id. */
+    limitedItemsLeft: Record<number, number>;
     navigationHidden: boolean;
     purchaseOptions: IPurchaseOptions;
     giftReceiver: string | null;
@@ -68,6 +68,8 @@ export interface CatalogUiState {
     objectMoverRequested: boolean;
     purchasableOffer: IPurchasableOffer | null;
     placedObjectPurchaseData: PlacedObjectPurchaseData | null;
+    /** A shop furni dropped in the room whose purchase still has to be asked for (CatalogPlacementPurchaseView). */
+    placementToBuy: PlacedObjectPurchaseData | null;
     furniCount: number;
     furniLimit: number;
     maxFurniLimit: number;
@@ -98,7 +100,7 @@ export interface CatalogActions {
     /** HabboCatalog.performSearch: shows the results page and the filtered navigator, with no node active or open. */
     beginCatalogSearch: (result: SearchResult, page: ICatalogPage) => void;
     /** The server's offer for a search result (ProductOfferEvent) takes the result's place, so its tile shows it too. */
-    replaceSearchResultOffer: (offer: IPurchasableOffer) => void;
+    replaceSearchResultOffer: (offer: IPurchasableOffer, searchedOfferId?: number) => void;
     /** HabboCatalog.onClearSearch: drops the search; restorePage goes back to the page open before it. */
     endCatalogSearch: (restorePage?: boolean) => void;
     setFrontPageItems: (items: FrontPageItem[]) => void;
@@ -130,6 +132,10 @@ export interface CatalogActions {
     refreshCurrentPage: () => void;
     retryCurrentPage: () => void;
     resetVisibleCatalogState: (type?: string) => void;
+    /** AIR rememberPageDuringVipPurchase: the page the player left to buy club membership. */
+    rememberPageBeforeClub: () => void;
+    setLimitedItemsLeft: (offerId: number, left: number) => void;
+    clearLimitedItemsLeft: () => void;
 }
 
 export type CatalogStoreState = CatalogUiState & CatalogActions;
@@ -147,6 +153,9 @@ export const INITIAL_CATALOG_UI_STATE: CatalogUiState = {
     currentOffer: null,
     searchResult: null,
     frontPageItems: [],
+    lastPageIds: {},
+    pageBeforeClub: -1,
+    limitedItemsLeft: {},
     navigationHidden: false,
     purchaseOptions: DEFAULT_PURCHASE_OPTIONS,
     giftReceiver: null,
@@ -156,6 +165,7 @@ export const INITIAL_CATALOG_UI_STATE: CatalogUiState = {
     objectMoverRequested: false,
     purchasableOffer: null,
     placedObjectPurchaseData: null,
+    placementToBuy: null,
     furniCount: 0,
     furniLimit: 0,
     maxFurniLimit: 0,
@@ -183,20 +193,38 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
 
     setIsVisible: (visible) => set((state) => ({ isVisible: typeof visible === 'function' ? visible(state.isVisible) : visible })),
 
-    resetVisibleCatalogState: (type) =>
+    resetVisibleCatalogState: (type) => {
+        const { currentType, pageId, lastPageIds } = get();
+        const nextType = normalizeCatalogType(type);
+        const lastPageId = lastPageIds[nextType] ?? -1;
+
         set({
             pageId: -1,
             previousPageId: -1,
             activeNodes: [],
-            pendingRequest: null,
+            pendingRequest: nextType !== currentType && lastPageId > -1 ? { kind: 'id', id: lastPageId } : null,
             pendingOfferId: -1,
             pageOverride: null,
             currentOffer: null,
             searchResult: null,
             frontPageItems: [],
             navigationHidden: false,
-            currentType: normalizeCatalogType(type)
-        }),
+            currentType: nextType,
+            lastPageIds: { ...lastPageIds, [currentType]: pageId }
+        });
+    },
+
+    rememberPageBeforeClub: () => {
+        const { currentType, pageId } = get();
+
+        if (currentType === CatalogType.NORMAL && pageId > -1) set({ pageBeforeClub: pageId });
+    },
+
+    setLimitedItemsLeft: (offerId, left) => set((state) => ({ limitedItemsLeft: { ...state.limitedItemsLeft, [offerId]: left } })),
+
+    clearLimitedItemsLeft: () => {
+        if (Object.keys(get().limitedItemsLeft).length) set({ limitedItemsLeft: {} });
+    },
 
     openCatalogByType: (type) => {
         const catalogType = normalizeCatalogType(type);
@@ -307,6 +335,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
         const node = findNodeByName(name, index.rootNode, index.rootNode);
 
         if (node) get().activateNode(node);
+        else openFrontPage(index.rootNode, get().activateNode);
     },
 
     openPageByOfferId: (offerId) => {
@@ -351,15 +380,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
 
         if (pageId > -1 || pageOverride) return;
 
-        if (index.rootNode.isBranch) {
-            for (const child of index.rootNode.children) {
-                if (child?.isVisible) {
-                    get().activateNode(child);
-
-                    return;
-                }
-            }
-        }
+        openFrontPage(index.rootNode, get().activateNode);
     },
 
     // A page override (the search results) is a new page: AIR CatalogViewer.showSearchResults builds a fresh product view,
@@ -421,12 +442,12 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
         set({ activeNodes: [], searchResult: result, pageOverride: page, currentOffer: null });
     },
 
-    replaceSearchResultOffer: (offer) => {
+    replaceSearchResultOffer: (offer, searchedOfferId = offer.offerId) => {
         const { searchResult, pageOverride, currentType } = get();
 
         if (!searchResult || !pageOverride || pageOverride.pageId !== -1) return;
 
-        const index = searchResult.offers.findIndex((entry) => entry.offerId === offer.offerId);
+        const index = searchResult.offers.findIndex((entry) => entry.offerId === searchedOfferId);
 
         if (index === -1) return;
 
@@ -559,9 +580,11 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
                 offer.page.layoutCode !== 'sold_ltd_items' &&
                 currentType === CatalogType.NORMAL &&
                 !IsPlayTestRestricted(roomSession) &&
+                GetClubMemberLevel() >= offer.clubLevel &&
                 (roomSession.isRoomOwner || (roomSession.isGuildRoom && roomSession.controllerLevel >= RoomControllerLevel.GUILD_MEMBER))) ||
                 (currentType === CatalogType.BUILDER && get().getBuilderFurniPlaceableStatus(offer) === BuilderFurniPlaceableStatus.OKAY)) &&
             offer.pricingModel !== Offer.PRICING_MODEL_BUNDLE &&
+            offer.pricingModel !== Offer.PRICING_MODEL_MULTI &&
             offer.product.productType !== ProductTypeEnum.EFFECT &&
             offer.product.productType !== ProductTypeEnum.HABBO_CLUB &&
             offer.product.productType !== ProductTypeEnum.CHAT_STYLE
@@ -612,9 +635,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
     },
 
     resetObjectMover: (flag = true) => {
-        if (get().objectMoverRequested && flag) CreateLinkEvent('catalog/open');
-
-        set({ objectMoverRequested: false });
+        set(get().objectMoverRequested && flag ? { objectMoverRequested: false, isVisible: true } : { objectMoverRequested: false });
     },
 
     setPlacedObjectPurchaseData: (placedObjectPurchaseData) => set({ placedObjectPurchaseData }),

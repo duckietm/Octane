@@ -26,7 +26,6 @@ export * from './MarketplaceOfferState';
 export * from './MarketplaceOffers';
 export * from './MarketplacePostOffer';
 export * from './MarketplaceSearchType';
-export * from './NotEnoughBalanceAlert';
 export * from './Offer';
 export * from './PageLocalization';
 export * from './PlacedObjectPurchaseData';

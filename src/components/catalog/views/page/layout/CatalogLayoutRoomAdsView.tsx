@@ -5,15 +5,24 @@ import {
     RoomAdPurchaseInfoEvent,
     type RoomEntryData
 } from '@octane/renderer';
-import { type FC, useEffect, useId, useRef, useState } from 'react';
-import { LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../../api';
+import { type FC, useEffect, useId, useState } from 'react';
+import { GetRoomSession, LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../../common/Select';
 import { useCatalogUiState, useMessageEvent, useNavigatorData, useNotificationActions, useRoomPromote } from '../../../../../hooks';
 import { OctaneInput } from '../../../../../layout';
+import { CatalogConfirmedPurchaseView } from '../../CatalogConfirmedPurchaseView';
 import { CatalogPriceDisplayWidgetView } from '../widgets/CatalogPriceDisplayWidgetView';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
+
+/** AIR RoomAdsCatalogWidget: a shorter event name is refused. */
+const MIN_NAME_LENGTH = 5;
+
+const REFUSAL_FALLBACKS = {
+    'roomad.alert.no.available.room': 'You have no rooms without an event.',
+    'roomad.alert.name.empty': 'Give your event a name of at least 5 characters.'
+};
 
 export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
     const uid = useId();
@@ -26,7 +35,7 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
     const [categoryId, setCategoryId] = useState<number>(1);
     // The server only accepts one of its event categories (navigator.eventcategories). The menu listed the room
     // categories instead, whose ids are a different set, so a purchase could be refused without a word.
-    const { categories: roomCategories, eventCategories = null } = useNavigatorData();
+    const { categories: roomCategories, eventCategories = null, navigatorData = null } = useNavigatorData();
     const categories = eventCategories?.length ? eventCategories.filter((category) => category.visible) : roomCategories;
     const { setIsVisible = null } = useCatalogUiState();
     const { promoteInformation, isExtended, setIsExtended } = useRoomPromote('promoteInformation', 'isExtended', 'setIsExtended');
@@ -34,14 +43,20 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
 
     const [availableRooms, setAvailableRooms] = useState<RoomEntryData[]>([]);
 
-    const isPurchasingAd = useRef(false);
+    const [isPurchasing, setIsPurchasing] = useState(false);
+    const offer = page?.offers?.[0] ?? null;
 
     useMessageEvent<RoomAdPurchaseInfoEvent>(RoomAdPurchaseInfoEvent, (event) => {
         const parser = event.getParser();
 
         if (!parser) return;
 
-        setAvailableRooms(parser.rooms ?? []);
+        const rooms = parser.rooms ?? [];
+        const currentRoomId = GetRoomSession()?.roomId ?? -1;
+
+        setAvailableRooms(rooms);
+
+        if (!extended) setRoomId((rooms.find((room) => room.roomId === currentRoomId) ?? rooms[0])?.roomId ?? -1);
     });
 
     useEffect(() => {
@@ -66,20 +81,32 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
         setCategoryId(1);
         setIsExtended(false);
         setIsVisible(false);
-        isPurchasingAd.current = false;
     };
 
     const purchaseAd = () => {
-        if (isPurchasingAd.current) return;
+        if (isPurchasing) return;
 
-        isPurchasingAd.current = true;
+        const refusal =
+            roomId === -1
+                ? 'roomad.alert.no.available.room'
+                : eventName.length < MIN_NAME_LENGTH || eventName.startsWith(' ')
+                  ? 'roomad.alert.name.empty'
+                  : null;
 
-        const pageId = page.pageId;
-        const offerId = page.offers.length >= 1 ? page.offers[0].offerId : -1;
+        if (refusal) {
+            simpleAlert?.(
+                localizeWithFallback(refusal, REFUSAL_FALLBACKS[refusal]),
+                NotificationAlertType.DEFAULT,
+                null,
+                null,
+                localizeWithFallback('roomad.error.title', 'Error')
+            );
+
+            return;
+        }
 
         // Without an offer the server has nothing to sell and answers nothing: say so instead of going quiet.
-        if (offerId < 0) {
-            isPurchasingAd.current = false;
+        if (!offer) {
             simpleAlert?.(
                 localizeWithFallback('octane.catalog.roomads.no_offer', 'This page has no room event offer yet. Ask the hotel staff to add one.'),
                 NotificationAlertType.DEFAULT,
@@ -90,13 +117,8 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
 
             return;
         }
-        const flatId = roomId;
-        const name = eventName;
-        const desc = eventDesc;
-        const catId = categoryId;
 
-        SendMessageComposer(new PurchaseRoomAdMessageComposer(pageId, offerId, flatId, name, extended, desc, catId));
-        resetData();
+        setIsPurchasing(true);
     };
 
     useEffect(() => {
@@ -110,8 +132,9 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
         setCategoryId(categories[0].id);
     }, [categories, categoryId]);
 
-    const invalid = !eventName || !eventDesc || roomId === -1;
-    const offer = page?.offers?.[0] ?? null;
+    const extendedRoom = extended && roomId > -1 && !availableRooms.some((room) => room.roomId === roomId);
+    const guestRoom = navigatorData?.enteredGuestRoom ?? null;
+    const extendedRoomName = guestRoom?.roomId === roomId ? guestRoom.roomName : eventName;
 
     // AIR layout_roomads_xml, in AIR's order but stretched over the whole catalog page: the text (u_headline_small),
     // the category menu, the name box, the description box (takes the free height), the room menu, then the price
@@ -168,8 +191,11 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         onChange={(event) => setRoomId(parseInt(event.target.value, 10))}
                     >
                         <option disabled value={-1}>
-                            {LocalizeText('roomad.catalog_roomname')}
+                            {availableRooms.length || extended
+                                ? LocalizeText('roomad.catalog_roomname')
+                                : localizeWithFallback('roomad.no.available.room', 'No rooms available')}
                         </option>
+                        {extendedRoom && <option value={roomId}>{extendedRoomName}</option>}
                         {availableRooms?.map((room, index) => (
                             <option key={index} value={room.roomId}>
                                 {room.roomName}
@@ -183,10 +209,25 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                     </div>
                 )}
                 <div className="octane-catalog-air-roomads__purchase">
-                    <Button disabled={invalid} variant="success" onClick={purchaseAd}>
+                    <Button disabled={isPurchasing} variant="success" onClick={purchaseAd}>
                         {extended ? LocalizeText('roomad.extend.event') : LocalizeText('buy')}
                     </Button>
                 </div>
+                {isPurchasing && offer && (
+                    <CatalogConfirmedPurchaseView
+                        offer={offer}
+                        onOutcome={(outcome) => {
+                            setIsPurchasing(false);
+
+                            if (outcome === 'bought') resetData();
+                        }}
+                        onSend={() =>
+                            SendMessageComposer(
+                                new PurchaseRoomAdMessageComposer(page.pageId, offer.offerId, roomId, eventName, extended, eventDesc, categoryId)
+                            )
+                        }
+                    />
+                )}
             </div>
         </NativeTextTree>
     );

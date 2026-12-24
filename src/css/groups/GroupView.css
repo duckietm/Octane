@@ -1667,6 +1667,15 @@
     background: #ffffff;
 }
 
+.octane-groups-window.octane-groups-overview .octane-select-trigger.octane-groups-overview__sort {
+    flex: none;
+    width: 190px;
+    height: 29px;
+    min-height: 0;
+    padding: 0 8px;
+    border-radius: 6px !important;
+}
+
 .octane-groups-overview__search-icon {
     flex: none;
     width: 16px;

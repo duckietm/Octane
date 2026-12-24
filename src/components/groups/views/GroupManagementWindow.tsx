@@ -113,7 +113,7 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
                     />
                     <GroupText
                         background={GROUP_HEADER_SURFACE}
-                        height={24}
+                        height={30}
                         overrides={flatText(20, { bold: true, color: 0xffffff })}
                         text={caption}
                         width={263}

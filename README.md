@@ -139,7 +139,7 @@ All runtime configuration lives in `public/configuration/`. Copy `config.example
 | `config.jsonc` | `config.files`: the files below to load, in order; a key in a later file wins over the same key in an earlier one |
 | `config/server.jsonc` | Server and connection (`socket.url`, `api.url`, `url.prefix`, `hotel.name`), Assets and game data (`asset.url`, `image.library.url`, `gamedata.url`, `thumbnails.url`, `habbopages.url`, `external.texts.url`, `furnidata.url` and the other asset URLs), Login and account (`login.*`, `account.*` endpoints), Loading screen (`loading.*`), Logging and performance (`system.log.*`, `system.fps.max`) |
 | `config/hotel.jsonc` | Avatar; Rooms, furni and navigator; Catalog, purse and currencies; Chat and mentions; Friends and groups; Quests, games, talents and help; and last, "Keys this client does not read" |
-| `config/features.jsonc` | Features on and off; Wired; Radio and soundboard; Camera (`camera.url`); Staff tools |
+| `config/features.jsonc` | Features on and off; Wired; Soundboard; Camera (`camera.url`); Staff tools |
 | `config/data.jsonc` | the long tables: chat styles, camera effects, notification styles, room models, default figure data, recolorable palettes |
 | `client-mode.json` | `apiBaseUrl`, `plainConfigBaseUrl`, `plainGamedataBaseUrl` |
 | `UITexts_<lang>.jsonc` | the interface texts per language |

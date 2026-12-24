@@ -1,6 +1,6 @@
 import { NavigatorSearchComposer, type NavigatorSearchResultSet } from '@octane/renderer';
 import { type FC, type FormEvent, type KeyboardEvent, useEffect, useState } from 'react';
-import { getSearchFilterLabel, type INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer } from '../../../../api';
+import { getSearchFilterLabel, type INavigatorSearchFilter, LocalizeText, SearchFilterOptions, SendMessageComposer, withoutTagHash } from '../../../../api';
 import refreshIcon from '../../../../assets/images/navigator/air/refresh-search.png';
 import searchCloseIcon from '../../../../assets/images/navigator/air/search-close.png';
 import searchPenIcon from '../../../../assets/images/navigator/air/search-pen.png';
@@ -16,8 +16,17 @@ interface NavigatorSearchViewProps {
 
 const buildQuery = (filterIndex: number, value: string) => {
     const searchFilter: INavigatorSearchFilter = SearchFilterOptions[filterIndex] ?? SearchFilterOptions[0];
+    const text = searchFilter.query === 'tag' ? withoutTagHash(value) : value;
 
-    return (searchFilter.query ? `${searchFilter.query}:` : '') + value;
+    return (searchFilter.query ? `${searchFilter.query}:` : '') + text;
+};
+
+/** The filter and the text of a search; a text with a colon that names no filter ("12:30") is all text. */
+export const splitSearchQuery = (query: string): { filterIndex: number; text: string } => {
+    const colon = query.indexOf(':');
+    const filterIndex = colon > 0 ? SearchFilterOptions.findIndex((option) => option.query === query.slice(0, colon)) : -1;
+
+    return filterIndex > 0 ? { filterIndex, text: query.slice(colon + 1) } : { filterIndex: 0, text: query };
 };
 
 export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
@@ -38,25 +47,12 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = (props) => {
 
     useEffect(() => {
         if (resultCode === null || resultData === null) return;
+        if (!resultData && useNavigatorUiStore.getState().keepsTypedText) return;
 
-        const split = resultData.split(':');
+        const { filterIndex, text } = splitSearchQuery(resultData);
 
-        let filter: INavigatorSearchFilter = null;
-        let value: string = '';
-
-        if (split.length >= 2) {
-            const [query, ...rest] = split;
-
-            filter = SearchFilterOptions.find((option) => option.query === query);
-            value = rest.join(':');
-        } else {
-            value = resultData;
-        }
-
-        if (!filter) filter = SearchFilterOptions[0];
-
-        setSearchFilterIndex(SearchFilterOptions.indexOf(filter));
-        setInputText(value);
+        setSearchFilterIndex(filterIndex);
+        setInputText(text);
     }, [resultCode, resultData]);
 
     const submitSearch = (value = inputText) => {

@@ -4,7 +4,7 @@ import { FaFillDrip } from 'react-icons/fa';
 import { CatalogType, type IPurchasableOffer, SanitizeHotelHtml } from '../../../../../api';
 import { AutoGrid, BaseButton, Button, Column, LayoutGridItem, Text } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useCatalogData, useCatalogUiState, useInventoryFurni } from '../../../../../hooks';
+import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import { CatalogAddOnBadgeWidgetView } from '../widgets/CatalogAddOnBadgeWidgetView';
 import { CatalogLimitedItemWidgetView } from '../widgets/CatalogLimitedItemWidgetView';
@@ -15,6 +15,7 @@ import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
 import { CatalogViewProductWidgetView } from '../widgets/CatalogViewProductWidgetView';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 import { CatalogLayoutBuildersBlocksView } from './CatalogLayoutBuildersBlocksView';
+import { groupColorOffers } from './colorGrouping.helpers';
 
 export interface CatalogLayoutColorGroupViewProps extends CatalogLayoutProps {}
 
@@ -26,35 +27,10 @@ export const CatalogLayoutColorGroupingView: FC<CatalogLayoutColorGroupViewProps
     return <CatalogLayoutColorGroupingGridView {...props} />;
 };
 
-const sortyByFurnitureClassName = (a: IPurchasableOffer, b: IPurchasableOffer) => {
-    if (a.product.furnitureData.className > b.product.furnitureData.className) {
-        return 1;
-    }
-    if (a === b) {
-        return 0;
-    }
-    return -1;
-};
-
-const sortByColorIndex = (a: IPurchasableOffer, b: IPurchasableOffer) => {
-    if (!a.product.furnitureData.colorIndex || !b.product.furnitureData.colorIndex) {
-        return 1;
-    }
-    if (a.product.furnitureData.colorIndex > b.product.furnitureData.colorIndex) {
-        return 1;
-    }
-    if (a === b) {
-        return 0;
-    }
-    return -1;
-};
-
 const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> = (props) => {
     const { page = null } = props;
-    const [colorableItems, setColorableItems] = useState<Map<string, number[]>>(new Map<string, number[]>());
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const [colorsShowing, setColorsShowing] = useState<boolean>(false);
 
     const selectOffer = (offer: IPurchasableOffer) => {
@@ -64,59 +40,15 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
 
     const selectColor = (colorIndex: number, productName: string) => {
         const fullName = `${productName}*${colorIndex}`;
-        const index = page.offers.findIndex((offer) => offer.product.furnitureData.fullName === fullName);
+        const index = page.offers.findIndex((offer) => offer.product?.furnitureData?.fullName === fullName);
         if (index > -1) {
             selectOffer(page.offers[index]);
         }
     };
 
-    const offers = useMemo(() => {
-        const offers: IPurchasableOffer[] = [];
-        const addedColorableItems = new Map<string, boolean>();
-        const updatedColorableItems = new Map<string, number[]>();
-
-        page.offers.sort(sortByColorIndex);
-
-        page.offers.forEach((offer) => {
-            if (!offer.product) return;
-
-            const furniData = offer.product.furnitureData;
-
-            if (!furniData?.hasIndexedColor) {
-                offers.push(offer);
-            } else {
-                const name = furniData.className;
-                const colorIndex = furniData.colorIndex;
-
-                if (!updatedColorableItems.has(name)) {
-                    updatedColorableItems.set(name, []);
-                }
-
-                let selectedColor = 0xffffff;
-
-                if (furniData.colors) {
-                    for (const color of furniData.colors) {
-                        if (color !== 0xffffff) {
-                            // skip the white colors
-                            selectedColor = color;
-                        }
-                    }
-
-                    if (updatedColorableItems.get(name).indexOf(selectedColor) === -1) {
-                        updatedColorableItems.get(name)[colorIndex] = selectedColor;
-                    }
-                }
-
-                if (!addedColorableItems.has(name)) {
-                    offers.push(offer);
-                    addedColorableItems.set(name, true);
-                }
-            }
-        });
-        offers.sort(sortyByFurnitureClassName);
-        setColorableItems(updatedColorableItems);
-        return offers;
-    }, [page.offers]);
+    const { offers, colorableItems } = useMemo(() => groupColorOffers(page?.offers ?? []), [page?.offers]);
+    const currentFurni = currentOffer?.product?.furnitureData ?? null;
+    const currentColors = currentFurni ? colorableItems.get(currentFurni.className) : undefined;
 
     return (
         <NativeTextTree>
@@ -125,37 +57,36 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                    and the shell scrolls when there are more than two rows
                    worth of offers. */}
                 <div className="octane-catalog-color-grid-shell shrink-0">
-                    {(!colorsShowing || !currentOffer || !colorableItems.has(currentOffer.product.furnitureData.className)) && (
+                    {(!colorsShowing || !currentColors) && (
                         <AutoGrid columnCount={7} columnMinHeight={70} columnMinWidth={45}>
                             {offers.map((offer, index) => (
                                 <CatalogGridOfferView
                                     key={index}
                                     itemActive={
                                         currentOffer &&
-                                        (currentOffer.product.furnitureData.hasIndexedColor
-                                            ? currentOffer.product.furnitureData.className === offer.product.furnitureData.className
+                                        (currentFurni?.hasIndexedColor
+                                            ? currentFurni.className === offer.product.furnitureData?.className
                                             : currentOffer.offerId === offer.offerId)
                                     }
                                     offer={offer}
                                     selectOffer={selectOffer}
-                                    inventoryVisible={inventoryVisible}
                                 />
                             ))}
                         </AutoGrid>
                     )}
-                    {colorsShowing && currentOffer && colorableItems.has(currentOffer.product.furnitureData.className) && (
+                    {colorsShowing && currentColors && (
                         <div className="octane-catalog-color-swatches flex flex-wrap gap-1 p-2 overflow-auto">
-                            {colorableItems.get(currentOffer.product.furnitureData.className).map((color, index) => (
+                            {currentColors.map((color, index) => (
                                 <LayoutGridItem
                                     key={index}
                                     aria-label={ColorConverter.int2rgb(color)}
-                                    aria-pressed={currentOffer.product.furnitureData.colorIndex === index}
+                                    aria-pressed={currentFurni.colorIndex === index}
                                     itemHighlight
                                     className="clear-bg"
                                     component={BaseButton}
-                                    itemActive={currentOffer.product.furnitureData.colorIndex === index}
+                                    itemActive={currentFurni.colorIndex === index}
                                     itemColor={ColorConverter.int2rgb(color)}
-                                    onClick={() => selectColor(index, currentOffer.product.furnitureData.className)}
+                                    onClick={() => selectColor(index, currentFurni.className)}
                                 />
                             ))}
                         </div>
@@ -178,7 +109,7 @@ const CatalogLayoutColorGroupingGridView: FC<CatalogLayoutColorGroupViewProps> =
                             <CatalogPreviewControls productType={currentOffer.product.productType} roomPreviewer={roomPreviewer} />
                             <CatalogViewProductWidgetView height={348} />
                             <CatalogAddOnBadgeWidgetView className="bg-muted rounded bottom-1 inset-e-1" position="absolute" />
-                            {currentOffer.product.furnitureData.hasIndexedColor && (
+                            {currentFurni?.hasIndexedColor && (
                                 <Button className="bottom-1 inset-s-1" position="absolute" onClick={() => setColorsShowing((prev) => !prev)}>
                                     <FaFillDrip className="fa-icon" />
                                 </Button>

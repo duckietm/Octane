@@ -9,6 +9,7 @@ const { handlers, sendMessage, customize } = vi.hoisted(() => ({
 
 vi.mock('@octane/renderer', () => ({
     CreateLinkEvent: vi.fn(),
+    FlatCreatedEvent: class {},
     GroupBadgePartsComposer: class {},
     GroupBuyComposer: class {},
     GroupBuyDataComposer: class {},
@@ -48,10 +49,10 @@ vi.mock('../../../hooks', () => ({
 // The badge preview needs the renderer's badge textures, which the step-by-step flow does not check.
 vi.mock('../../../common', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../common')>()),
-    LayoutBadgeImageView: () => null
+    LayoutBadgeImageView: ({ badgeCode }: { badgeCode: string }) => <i data-code={badgeCode} data-testid="badge" />
 }));
 
-import { GroupBuyComposer, GroupBuyDataEvent } from '@octane/renderer';
+import { FlatCreatedEvent, GroupBuyComposer, GroupBuyDataEvent } from '@octane/renderer';
 import { selectOption } from '../../../test-utils/selectOption';
 import { GroupCreatorView } from './GroupCreatorView';
 
@@ -107,5 +108,63 @@ describe('group creator purchase flow', () => {
         fireEvent.click(buy);
 
         expect(buyCount()).toBe(1);
+    });
+
+    const openCreator = (parser: object = buyDataParser()) => {
+        render(<GroupCreatorView onClose={vi.fn()} />);
+        act(() => handlers.get(GroupBuyDataEvent)({ getParser: () => parser }));
+        fireEvent.change(screen.getByRole('textbox', { name: 'group.edit.name' }), { target: { value: 'Mijn groep' } });
+    };
+    const next = () => fireEvent.click(screen.getByRole('button', { name: 'group.create.nextstep' }));
+    const isOnIdentity = () => screen.queryByRole('textbox', { name: 'group.edit.name' }) !== null;
+
+    it('warns once about a room with rights and goes on the second time', () => {
+        openCreator({ ...buyDataParser(), roomsWithRights: new Set([5]) });
+        selectOption(screen.getByRole('combobox', { name: 'group.edit.base' }), 'Mijn kamer');
+
+        next();
+        expect(isOnIdentity()).toBe(true);
+        expect(screen.getByText(/Someone has rights in this room/)).toBeInTheDocument();
+
+        next();
+        expect(isOnIdentity()).toBe(false);
+    });
+
+    it('lists a room made meanwhile first and asks the home room again', () => {
+        openCreator();
+        selectOption(screen.getByRole('combobox', { name: 'group.edit.base' }), 'Mijn kamer');
+        act(() => handlers.get(FlatCreatedEvent)({ getParser: () => ({ roomId: 9, roomName: 'Nieuwe kamer' }) }));
+
+        expect(screen.getByRole('textbox', { name: 'group.edit.name' })).toHaveValue('Mijn groep');
+        next();
+        expect(isOnIdentity()).toBe(true);
+
+        selectOption(screen.getByRole('combobox', { name: 'group.edit.base' }), 'Nieuwe kamer');
+        next();
+        expect(isOnIdentity()).toBe(false);
+    });
+
+    it('shows a part on the badge while it is pointed at', () => {
+        customize.value = {
+            ...(customize.value as object),
+            badgeSymbols: [
+                { id: 10, images: ['a', 'b'] },
+                { id: 12, images: ['a', 'b'] }
+            ]
+        };
+        openCreator();
+        selectOption(screen.getByRole('combobox', { name: 'group.edit.base' }), 'Mijn kamer');
+        next();
+
+        const codes = () => screen.getAllByTestId('badge').map((badge) => badge.getAttribute('data-code'));
+
+        fireEvent.click(document.querySelectorAll('.octane-group-native__layer-part')[3]);
+        expect(codes()[0]).toBe('b01014s10014');
+
+        const items = document.querySelectorAll('.octane-group-native__part-item');
+        fireEvent.pointerEnter(items[2]);
+        expect(codes()[0]).toBe('b01014s12014');
+        fireEvent.pointerLeave(items[2]);
+        expect(codes()[0]).toBe('b01014s10014');
     });
 });

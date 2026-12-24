@@ -152,6 +152,17 @@ const useMessengerState = () => {
         if (activeThreadId === threadId) setActiveThreadId(-1);
     };
 
+    /** A friendship that ended takes its conversation along: nothing can be sent there any more. */
+    const closeRemovedFriendThreads = (friendIds: number[]) => {
+        const threadIds = messageThreadsRef.current.filter((thread) => friendIds.indexOf(thread.participant?.id) >= 0).map((thread) => thread.threadId);
+
+        if (!threadIds.length) return;
+
+        setMessageThreads((prevValue) => prevValue.filter((thread) => threadIds.indexOf(thread.threadId) === -1));
+        setHiddenThreadIds((prevValue) => prevValue.filter((threadId) => threadIds.indexOf(threadId) === -1));
+        setActiveThreadId((prevValue) => (threadIds.indexOf(prevValue) >= 0 ? -1 : prevValue));
+    };
+
     const sendMessage = (
         thread: MessengerThread,
         senderId: number,
@@ -259,8 +270,35 @@ const useMessengerState = () => {
         pendingHabbicons.current.clear();
     });
 
+    /** The word filter changed a line on its way: the sender sees what the friend got. */
+    const showFilteredText = (friendId: number, typed: string, shown: string) => {
+        const ownUserId = GetSessionDataManager().userId;
+
+        setMessageThreads((prevValue) => {
+            const index = prevValue.findIndex((thread) => thread.participant?.id === friendId);
+
+            if (index === -1) return prevValue;
+
+            const thread = prevValue[index].clone();
+
+            if (!thread.applyFilteredText(ownUserId, typed, shown)) return prevValue;
+
+            const newValue = [...prevValue];
+
+            newValue[index] = thread;
+
+            return newValue;
+        });
+    };
+
     useMessageEvent<MessengerMessageAckEvent>(MessengerMessageAckEvent, (event) => {
         const parser = event.getParser();
+
+        if (parser.filteredForUserId > 0) {
+            showFilteredText(parser.filteredForUserId, parser.typedText, parser.filteredText);
+            return;
+        }
+
         const pending = pendingHabbicons.current.get(parser.confirmationId);
         if (!pending) return;
 
@@ -374,6 +412,8 @@ const useMessengerState = () => {
 
     useMessageEvent<FriendListUpdateEvent>(FriendListUpdateEvent, (event) => {
         const parser = event.getParser();
+
+        if (parser.removedFriendIds.length) closeRemovedFriendThreads(parser.removedFriendIds);
 
         if (!parser.updatedFriends.length) return;
 

@@ -3,6 +3,8 @@ import { GetSessionDataManager } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogNode, CatalogType, SearchResult } from '../../../../../api';
+import { DESKTOP_LAYOUT } from '../../../../../api/handheld/handheldLayout';
+import { useHandheldStore } from '../../../../../state/handheldStore';
 import { CatalogSearchView } from './CatalogSearchView';
 
 const state = vi.hoisted(() => ({
@@ -189,5 +191,17 @@ describe('CatalogSearchView', () => {
 
         expect(state.beginCatalogSearch).not.toHaveBeenCalled();
         expect(input()).toHaveValue('');
+    });
+
+    it('has the cursor in the field when the shop opens, except on a phone', () => {
+        render(<CatalogSearchView />);
+        expect(input()).toHaveFocus();
+        cleanup();
+
+        useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } });
+        render(<CatalogSearchView />);
+        expect(input()).not.toHaveFocus();
+        cleanup();
+        useHandheldStore.setState({ layout: DESKTOP_LAYOUT });
     });
 });

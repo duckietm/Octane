@@ -107,4 +107,35 @@ describe('FriendsListView search answers and selection', () => {
 
         expect(container.querySelector('.hfl-footer-button.delete')).toBeDisabled();
     });
+
+    it('opens the requests from the icon while some wait, and the friends otherwise', () => {
+        vi.mocked(useFriends).mockReturnValue({ ...friends([]), requests: [{ id: 3, name: 'Anna' }] } as never);
+
+        const { baseElement, unmount } = render(<FriendsListView />);
+
+        act(() => vi.mocked(AddLinkEventTracker).mock.calls.at(-1)[0].linkReceived('friends/toggle'));
+        expect(baseElement.querySelector('[data-testid="friend-requests"]')).not.toBeNull();
+
+        act(() => vi.mocked(AddLinkEventTracker).mock.calls.at(-1)[0].linkReceived('friends/toggle'));
+        expect(baseElement.querySelector('.habbo-friend-list')).toBeNull();
+        unmount();
+
+        vi.mocked(useFriends).mockReturnValue(friends([]));
+        const other = render(<FriendsListView />);
+
+        act(() => vi.mocked(AddLinkEventTracker).mock.calls.at(-1)[0].linkReceived('friends/toggle'));
+        expect(other.baseElement.querySelector('[data-testid="friends-footer"]')).not.toBeNull();
+    });
+
+    it('takes friends out of the selection when their section is folded', () => {
+        vi.mocked(useFriends).mockReturnValue(friends([{ id: 5 }]));
+
+        const container = renderOpen();
+
+        fireEvent.click(container.querySelector<HTMLButtonElement>('[data-testid="select-5"]'));
+        expect(container.querySelector('.hfl-footer-button.delete')).not.toBeDisabled();
+
+        fireEvent.click(container.querySelector<HTMLButtonElement>('.hfl-section-header'));
+        expect(container.querySelector('.hfl-footer-button.delete')).toBeDisabled();
+    });
 });

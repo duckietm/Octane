@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MessengerRequest } from '../../../../../api';
-import { clearAnsweredFriendRequestRows, markFriendRequestRows, mergeFriendRequestRows } from './friendRequestRows';
+import { clearAnsweredFriendRequestRows, failFriendRequestRows, markFriendRequestRows, mergeFriendRequestRows } from './friendRequestRows';
 
 const request = (id: number) => ({ id, requesterUserId: id * 10, name: `user${id}` }) as MessengerRequest;
 
@@ -28,5 +28,17 @@ describe('friend request rows', () => {
         const rows = markFriendRequestRows(mergeFriendRequestRows([], [request(1), request(2)]), [2], 'declined');
 
         expect(clearAnsweredFriendRequestRows(rows).map((row) => row.request.id)).toEqual([1]);
+    });
+
+    it('shows a refused acceptance as failed, and as an open request again once the tab is clicked', () => {
+        let rows = mergeFriendRequestRows([], [request(1)]);
+
+        rows = markFriendRequestRows(rows, [1], 'accepted');
+        rows = mergeFriendRequestRows(rows, []);
+        rows = failFriendRequestRows(rows, [10]);
+        rows = mergeFriendRequestRows(rows, [request(1)]);
+
+        expect(rows.map((row) => row.state)).toEqual(['failed']);
+        expect(mergeFriendRequestRows(clearAnsweredFriendRequestRows(rows), [request(1)]).map((row) => row.state)).toEqual(['open']);
     });
 });

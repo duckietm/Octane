@@ -9,6 +9,7 @@ const h = vi.hoisted(() => ({
     links: [] as string[],
     confirms: [] as unknown[][],
     ownerId: 1,
+    canMute: false,
     permissions: [] as string[]
 }));
 
@@ -88,11 +89,13 @@ vi.mock('../../../hooks', async () => {
                     ownerName: 'Bas',
                     showOwner: true,
                     description: 'Sun',
+                    tags: ['beach'],
                     officialRoomPicRef: '',
                     habboGroupId: 0,
                     groupBadgeCode: '',
                     groupName: '',
-                    allInRoomMuted: false
+                    allInRoomMuted: false,
+                    canMute: h.canMute || h.ownerId === 1
                 },
                 homeRoomId: 0,
                 currentRoomRating: 3,
@@ -126,12 +129,26 @@ afterEach(() => {
     h.confirms.length = 0;
     h.handlers.clear();
     h.ownerId = 1;
+    h.canMute = false;
     h.permissions = [];
     act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
 });
 
 describe('room info on a phone', () => {
     beforeEach(phone);
+
+    it('searches the room tags from the phone and the desktop window', () => {
+        render(<NavigatorRoomInfoView onCloseClick={() => undefined} />);
+        fireEvent.click(screen.getByRole('button', { name: '#beach' }));
+        cleanup();
+
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        render(<NavigatorRoomInfoView onCloseClick={() => undefined} />);
+        fireEvent.click(screen.getByRole('button', { name: '#beach' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Bas' }));
+
+        expect(h.links).toEqual(['navigator/tag/beach', 'navigator/tag/beach', 'profile/1']);
+    });
 
     it("opens the owner's profile from the owner's name, as the desktop's profile icon does", () => {
         h.ownerId = 5;
@@ -140,6 +157,22 @@ describe('room info on a phone', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Bas' }));
 
         expect(h.links).toContain('profile/5');
+    });
+
+    it('shows mute all to people with rights, on the phone and the desktop', () => {
+        h.ownerId = 5;
+        h.canMute = true;
+        const { unmount } = render(<NavigatorRoomInfoView onCloseClick={() => undefined} />);
+
+        expect(screen.getByRole('button', { name: 'navigator.muteall_off' })).not.toBeNull();
+        expect(screen.queryByRole('button', { name: 'navigator.roomsettings' })).toBeNull();
+        unmount();
+
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        render(<NavigatorRoomInfoView onCloseClick={() => undefined} />);
+        fireEvent.click(screen.getByRole('button', { name: 'navigator.muteall_off' }));
+
+        expect(sent('RoomMuteComposer')).toHaveLength(1);
     });
 
     it('gives the owner the settings, word filter, floor plan and mute rows, each sending what the desktop sends', () => {

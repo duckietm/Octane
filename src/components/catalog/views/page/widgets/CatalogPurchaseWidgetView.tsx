@@ -12,16 +12,15 @@ import {
     CatalogType,
     DispatchUiEvent,
     GetClubMemberLevel,
-    GetConfigurationValue,
     LocalizeText,
     NotificationBubbleType,
     Offer,
-    OpenUrl,
     ProductTypeEnum,
     SendMessageComposer
 } from '../../../../../api';
 import { getCatalogBundlePrice } from '../../../../../api/catalog/CatalogBundleDiscount';
 import { useHabbiconCatalog } from '../../../../../api/habbicons';
+import { isAccountSafetyLocked } from '../../../../../api/user/accountSafetyLock';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
 import { LayoutLoadingSpinnerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
@@ -45,6 +44,8 @@ import {
     usePurse,
     useUiEvent
 } from '../../../../../hooks';
+import { createCatalogPurchaseAlerts } from '../../../../../hooks/catalog/catalogPurchaseAlerts';
+import { useLimitedItemsLeft } from '../../../../../hooks/catalog/useCatalog';
 import { CatalogPurchaseConfirmView } from '../../CatalogPurchaseConfirmView';
 import { CatalogClubUpgradeButton } from './CatalogClubUpgradeButton';
 import { canPurchaseCatalogOffer } from './catalogPurchase.helpers';
@@ -122,74 +123,8 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         confirmationOpenRef.current = false;
     }, []);
 
-    const alertNotEnoughCredits = useCallback(() => {
-        const description = LocalizeText('catalog.alert.notenough.credits.description');
-        const title = LocalizeText('catalog.alert.notenough.title');
-
-        if (showConfirm) {
-            const settle = () => resetPlacedOfferData?.();
-
-            showConfirm(
-                description,
-                () => {
-                    settle();
-
-                    const shopUrl = GetConfigurationValue<string>('web.shop.relativeUrl', '');
-
-                    if (shopUrl) OpenUrl(shopUrl);
-                },
-                settle,
-                null,
-                null,
-                title
-            );
-        } else {
-            simpleAlert?.(description, null, null, null, title);
-        }
-    }, [resetPlacedOfferData, showConfirm, simpleAlert]);
-
-    const alertNotEnoughActivityPoints = useCallback(
-        (activityPointType: number) => {
-            const currencyLocalization = GetConfigurationValue<string>(
-                `activitypoint.name.${activityPointType}`,
-                activityPointType === 0 ? 'tooltip.duckets' : ''
-            );
-
-            if (currencyLocalization) {
-                const currencyName = LocalizeText(currencyLocalization);
-                const description = LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]);
-                const title = LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName]);
-
-                if (activityPointType === 0 && showConfirm) {
-                    const settle = () => resetPlacedOfferData?.();
-
-                    showConfirm(
-                        description,
-                        () => {
-                            settle();
-
-                            const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
-
-                            if (ducketsUrl) OpenUrl(ducketsUrl);
-                        },
-                        settle,
-                        null,
-                        null,
-                        title
-                    );
-                } else {
-                    simpleAlert?.(description, null, null, null, title);
-                }
-            } else {
-                simpleAlert?.(
-                    LocalizeText('catalog.alert.notenough.activitypoints.description'),
-                    null,
-                    null,
-                    null,
-                    LocalizeText(`catalog.alert.notenough.activitypoints.title.${activityPointType}`)
-                );
-            }
-        },
+    const alerts = useMemo(
+        () => createCatalogPurchaseAlerts({ showConfirm, simpleAlert, settle: () => resetPlacedOfferData?.() }),
         [resetPlacedOfferData, showConfirm, simpleAlert]
     );
 
@@ -206,19 +141,19 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         ).price;
 
         if (creditPrice > getCurrencyAmount(-1)) {
-            alertNotEnoughCredits();
+            alerts.notEnoughCredits();
 
             return true;
         }
 
         if (activityPointPrice > getCurrencyAmount(currentOffer.activityPointType)) {
-            alertNotEnoughActivityPoints(currentOffer.activityPointType);
+            alerts.notEnoughActivityPoints(currentOffer.activityPointType);
 
             return true;
         }
 
         return false;
-    }, [alertNotEnoughActivityPoints, alertNotEnoughCredits, bundleDiscountRuleset, currentOffer, getCurrencyAmount, purchaseOptions]);
+    }, [alerts, bundleDiscountRuleset, currentOffer, getCurrencyAmount, purchaseOptions]);
 
     const onCatalogEvent = useCallback(
         (event: CatalogEvent) => {
@@ -235,23 +170,26 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                     setPurchaseState(CatalogPurchaseState.NONE);
                     return;
                 case CatalogPurchaseFailureEvent.PURCHASE_FAILED:
+                    alerts.failed((event as CatalogPurchaseFailureEvent).code);
                     resetPurchaseGuard();
                     setPurchaseWillBeGift(false);
                     setPurchaseState(CatalogPurchaseState.FAILED);
                     return;
                 case CatalogPurchaseNotAllowedEvent.NOT_ALLOWED:
+                    alerts.notAllowed((event as CatalogPurchaseNotAllowedEvent).code);
                     resetPurchaseGuard();
                     setPurchaseWillBeGift(false);
                     setPurchaseState(CatalogPurchaseState.FAILED);
                     return;
                 case CatalogPurchaseSoldOutEvent.SOLD_OUT:
+                    alerts.soldOut();
                     resetPurchaseGuard();
                     setPurchaseWillBeGift(false);
                     setPurchaseState(CatalogPurchaseState.SOLD_OUT);
                     return;
             }
         },
-        [resetPurchaseGuard, setRaffling]
+        [alerts, resetPurchaseGuard, setRaffling]
     );
 
     // AIR HabboCatalog event 933 -> PurchaseConfirmationDialog.ltdRaffleEnded: keep the dialog open with the
@@ -283,8 +221,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         setPurchaseWillBeGift(false);
         setPurchaseState(CatalogPurchaseState.NONE);
 
-        if (parser.notEnoughCredits) alertNotEnoughCredits();
-        else if (parser.notEnoughActivityPoints) alertNotEnoughActivityPoints(parser.activityPointType);
+        alerts.notEnoughBalance(parser);
     });
 
     useUiEvent(CatalogPurchasedEvent.PURCHASE_SUCCESS, onCatalogEvent);
@@ -292,6 +229,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
     useUiEvent(CatalogPurchaseNotAllowedEvent.NOT_ALLOWED, onCatalogEvent);
     useUiEvent(CatalogPurchaseSoldOutEvent.SOLD_OUT, onCatalogEvent);
 
+    const limitedItemsLeft = useLimitedItemsLeft(currentOffer);
     const isLimitedSoldOut = useMemo(() => {
         if (!currentOffer) return false;
 
@@ -300,11 +238,11 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         if (currentOffer.pricingModel === Offer.PRICING_MODEL_SINGLE) {
             const product = currentOffer.product;
 
-            if (product?.isUniqueLimitedItem) return !product.uniqueLimitedItemsLeft;
+            if (product?.isUniqueLimitedItem) return !limitedItemsLeft;
         }
 
         return false;
-    }, [currentOffer, purchaseOptions]);
+    }, [currentOffer, limitedItemsLeft, purchaseOptions]);
 
     const habbiconOwned =
         currentOffer?.product?.productType === ProductTypeEnum.HABBICON &&
@@ -384,6 +322,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
         };
     }, [purchaseState]);
 
+    const isSafetyLocked = isAccountSafetyLocked();
     const isBuildersClubOffer = currentType === CatalogType.BUILDER;
     const isBuildersClubPlaceable =
         isBuildersClubOffer &&
@@ -527,7 +466,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                         <BaseButton
                             type="button"
                             className={purchaseButtonClassNames.join(' ')}
-                            disabled={disabled || (purchaseOptions.extraParamRequired && !purchaseOptions.extraData?.length)}
+                            disabled={disabled || isSafetyLocked || (purchaseOptions.extraParamRequired && !purchaseOptions.extraData?.length)}
                             onClick={() => {
                                 if (catalogSkipPurchaseConfirmation && !isLimitedEditionOffer) {
                                     confirmationOpenRef.current = false;
@@ -563,6 +502,7 @@ export const CatalogPurchaseWidgetView: FC<CatalogPurchaseWidgetViewProps> = (pr
                     className="octane-catalog-standard-button octane-catalog-standard-gift-button"
                     disabled={
                         disabled ||
+                        isSafetyLocked ||
                         purchaseOptions.quantity > 1 ||
                         isOfferUnavailable ||
                         !currentOffer.giftable ||

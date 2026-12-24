@@ -232,7 +232,6 @@
 :root[data-handheld] .octane-handheld-nav__search {
     display: flex;
     box-sizing: border-box;
-    grid-area: search;
     align-items: center;
     min-width: 0;
     height: 48px;
@@ -360,6 +359,74 @@
 
 :root[data-handheld] .octane-handheld-nav__search-action:active {
     background: var(--hh-air-track-light);
+}
+
+/* The search field with the saved searches as a row of chips under it; on its side they wrap in the narrow column. */
+:root[data-handheld] .octane-handheld-nav__find {
+    display: flex;
+    flex-direction: column;
+    grid-area: search;
+    gap: var(--hh-space-2);
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-nav__saved {
+    display: flex;
+    flex: none;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+}
+
+:root[data-handheld="landscape"] .octane-handheld-nav__saved {
+    flex-wrap: wrap;
+    max-height: 96px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+:root[data-handheld] .octane-handheld-nav__saved-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    max-width: 100%;
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-white);
+    box-shadow: var(--hh-shadow-card);
+}
+
+:root[data-handheld] .octane-handheld-nav__saved-open {
+    min-width: 0;
+    min-height: var(--hh-touch);
+    padding: 0 0 0 var(--hh-space-3);
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-nav__saved-delete {
+    display: flex;
+    flex: 0 0 var(--hh-touch);
+    align-items: center;
+    justify-content: center;
+    height: var(--hh-touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+:root[data-handheld] .octane-handheld-nav__saved-delete svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--hh-air-text-muted);
+    stroke-linecap: round;
+    stroke-width: 2;
 }
 
 /* ---------------------------------------------------------------- rooms */

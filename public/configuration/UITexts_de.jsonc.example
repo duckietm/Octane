@@ -3306,14 +3306,6 @@
     // ------------------------------------------------------------------------
     // radio
     // ------------------------------------------------------------------------
-    "radio.close": "Schließen",
-    "radio.empty": "Keine Sender",
-    "radio.error": "Sender konnten nicht geladen werden",
-    "radio.hide": "Ausblenden",
-    "radio.live": "Live",
-    "radio.show": "Einblenden",
-    "radio.stop": "Stopp",
-    "radio.title": "Radio",
 
     // ------------------------------------------------------------------------
     // raid

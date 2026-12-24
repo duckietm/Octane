@@ -348,11 +348,9 @@
         {"key":"wired.webapi.hotels","comment":"Hotels the variables explorer can connect to, as [{ name, url }]; null: this hotel only.","value":null,"runtime":true}
     ],
     "audio": [
-        {"title":"Radio and soundboard","about":"Radio stations and the soundboard."},
+        {"title":"Soundboard","about":"The soundboard."},
         {"key":"soundboard.asset.url","comment":"Soundboard clip address, %file% is the file; empty: nitro-assets/sounds/soundboard/%file%.","value":""},
         {"key":"soundboard.manifest.url","comment":"Address of the sound manifest; empty: nitro-assets/gamedata/SoundData.json.","value":""},
-        {"key":"radio_ui.enabled","comment":"Shows the radio player (not on touch devices).","value":false,"runtime":true},
-        {"key":"radio.stations.url","comment":"Address of the radio station list; empty: the list bundled with the client.","value":"","replaces":[{"key":"radio.url"}],"runtime":true},
         {"key":"soundboard.layout.url","comment":"Address of the soundboard pad layout.","value":"configuration/soundboard-layout.jsonc","runtime":true},
         {"key":"soundboard.sounds.url","comment":"Address of the older soundboard sound list; empty: the list bundled with the client.","value":"","replaces":[{"key":"soundboard.url"}],"runtime":true},
         {"key":"soundboard.url.prefix","comment":"Base for relative soundboard clip addresses; empty uses asset.url.","value":""}

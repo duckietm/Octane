@@ -1,8 +1,13 @@
 import { useShallow } from 'zustand/react/shallow';
+import type { IPurchasableOffer } from '../../api';
 import { useCatalogStore } from './catalogStore';
 import { useCatalogIndexQuery, useCatalogPageQuery } from './useCatalogQueries';
 
 export { CatalogEffectsHost } from './useCatalogEffects';
+
+/** How many of a limited offer are left: the server's latest answer, else what the page said. */
+export const useLimitedItemsLeft = (offer: IPurchasableOffer | null): number =>
+    useCatalogStore((state) => (offer ? state.limitedItemsLeft[offer.offerId] : undefined)) ?? offer?.product?.uniqueLimitedItemsLeft ?? 0;
 
 /**
  * Read-only slice of server-driven catalog state. The page tree and the

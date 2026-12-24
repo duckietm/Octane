@@ -3306,14 +3306,6 @@
     // ------------------------------------------------------------------------
     // radio
     // ------------------------------------------------------------------------
-    "radio.close": "Fermer",
-    "radio.empty": "Aucune station",
-    "radio.error": "Impossible de charger les stations",
-    "radio.hide": "Masquer",
-    "radio.live": "En direct",
-    "radio.show": "Afficher",
-    "radio.stop": "Arrêter",
-    "radio.title": "Radio",
 
     // ------------------------------------------------------------------------
     // raid

@@ -1,5 +1,5 @@
 import type { IObjectData } from '@octane/renderer';
-import { type FC, type MutableRefObject, useEffect, useState } from 'react';
+import { type FC, type MutableRefObject, type ReactNode, useEffect, useState } from 'react';
 import { GetConfigurationValue, type IPurchasableOffer, LocalizeText, ProductTypeEnum } from '../../../api';
 import { getCatalogBundlePrice, type ICatalogBundleDiscountRuleset } from '../../../api/catalog/CatalogBundleDiscount';
 import { localizeWithFallback } from '../../../api/utils/localizeWithFallback';
@@ -17,7 +17,11 @@ import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { InlineDialog } from '../../../common/InlineDialog';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { CatalogPurchasedEvent } from '../../../events';
+import { useLimitedItemsLeft } from '../../../hooks/catalog/useCatalog';
+import { useUiEvent } from '../../../hooks/events';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
+import { flyPurchaseToToolbar } from './flyPurchaseToToolbar';
 import { HandheldCatalogPurchaseConfirmView } from './handheld/HandheldShopConfirmViews';
 
 interface CatalogPurchaseConfirmViewProps {
@@ -33,10 +37,15 @@ interface CatalogPurchaseConfirmViewProps {
      * colours of the group picked for a group furni.
      */
     previewStuffData?: IObjectData;
+    /** The picture of the offer, for a product that has no icon of its own (a pet). */
+    preview?: ReactNode;
+    /** False for a furni bought by dropping it in the room: it is already where it belongs. */
+    flyToInventory?: boolean;
     onConfirm: () => void;
     onCancel: () => void;
 }
 
+const PREVIEW_SELECTOR = '.octane-catalog-purchase-confirm-preview, .octane-handheld-shop-dialog__picture';
 const RAFFLE_DOT_INTERVAL = 150;
 const RAFFLE_MAX_DOTS = 14;
 
@@ -71,12 +80,21 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
         isSubmitting = false,
         isRaffling = false,
         previewStuffData = null,
+        preview: customPreview = null,
+        flyToInventory = true,
         onConfirm = null,
         onCancel = null
     } = props;
     const spendingDisclaimerEnabled = GetConfigurationValue<boolean>('disclaimer.credit_spending.enabled', false) === true;
     const [spendingDisclaimerAccepted, setSpendingDisclaimerAccepted] = useState(!spendingDisclaimerEnabled);
     const isHandheld = useIsHandheld();
+    const limitedItemsLeft = useLimitedItemsLeft(offer);
+
+    useUiEvent<CatalogPurchasedEvent>(CatalogPurchasedEvent.PURCHASE_SUCCESS, () => {
+        if (!isSubmitting || isGift || !flyToInventory) return;
+
+        flyPurchaseToToolbar(document.querySelector(PREVIEW_SELECTOR), offer?.product?.productType === ProductTypeEnum.EFFECT);
+    });
 
     if (!offer) return null;
 
@@ -97,7 +115,9 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
 
     const confirmLabel = LocalizeText(isGift ? 'catalog.purchase_confirmation.gift' : `catalog.purchase_confirmation.${offer.isRentOffer ? 'rent' : 'buy'}`);
     // Official PurchaseConfirmationDialog.setImage: the picture at its own size, centred in the 126x152 box and cut off at its edge.
-    const preview = isFurniture ? (
+    const preview = customPreview ? (
+        customPreview
+    ) : isFurniture ? (
         <LayoutFurniImageView
             aria-label={offer.localizationName}
             direction={90}
@@ -132,7 +152,7 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
                 disclaimer={spendingDisclaimerEnabled ? { accepted: spendingDisclaimerAccepted, onChange: setSpendingDisclaimerAccepted } : null}
                 freeItemCount={freeItemCount}
                 isSubmitting={isSubmitting}
-                limited={isLimited ? { left: offer.product.uniqueLimitedItemsLeft, size: offer.product.uniqueLimitedItemSeriesSize } : null}
+                limited={isLimited ? { left: limitedItemsLeft, size: offer.product.uniqueLimitedItemSeriesSize } : null}
                 name={offer.localizationName}
                 preview={preview}
                 price={price}
@@ -212,7 +232,7 @@ export const CatalogPurchaseConfirmView: FC<CatalogPurchaseConfirmViewProps> = (
                     {isLimited && !isRaffling && (
                         <div className="octane-catalog-purchase-confirm-limited" role="status">
                             <span>
-                                {LocalizeText('unique.items.left')} <strong>{offer.product.uniqueLimitedItemsLeft}</strong>
+                                {LocalizeText('unique.items.left')} <strong>{limitedItemsLeft}</strong>
                                 {' / '}
                                 {LocalizeText('unique.items.number.sold')} <strong>{offer.product.uniqueLimitedItemSeriesSize}</strong>
                             </span>

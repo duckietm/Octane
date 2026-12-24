@@ -1,5 +1,5 @@
 import { CreateLinkEvent, GetGroupListComposer, HabboClubLevelEnum } from '@octane/renderer';
-import { GetClubMemberLevel, GetGroupInformation, type GroupListRequest, SendMessageComposer, TryVisitRoom } from '../../api';
+import { GetClubMemberLevel, GetGroupInformation, type GroupListRequest, isGroupListSortable, SendMessageComposer, TryVisitRoom } from '../../api';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import { useGroupInvitationsStore } from '../../state/groupInvitationsStore';
 import { useGroupsOverviewStore } from '../../state/groupsOverviewStore';
@@ -24,9 +24,13 @@ onSessionReset(stopSearchTimer);
 
 const overview = () => useGroupsOverviewStore.getState();
 
-/** Sends the GetGroupList requests the overview store asked for (2562). */
+/** Sends the GetGroupList requests the overview store asked for (2562), the player's own lists in the chosen order. */
 export const sendGroupListRequests = (requests: GroupListRequest[]): void => {
-    for (const request of requests) SendMessageComposer(new GetGroupListComposer(request.requestId, request.listType, request.chunkIndex, request.query));
+    for (const request of requests) {
+        const sortOrder = isGroupListSortable(request.listType) ? overview().sortOrder : 0;
+
+        SendMessageComposer(new GetGroupListComposer(request.requestId, request.listType, request.chunkIndex, request.query, sortOrder));
+    }
 };
 
 /** groups/open, or groups/invites with `invitations`: shows the overview, on the invitations while any are pending. */
@@ -63,6 +67,8 @@ export const changeGroupsSearch = (text: string): void => {
     }, GROUPS_SEARCH_DELAY_MS);
 };
 
+export const selectGroupsSort = (sortOrder: number): void => sendGroupListRequests(overview().selectSort(sortOrder));
+
 export const changeGroupsPage = (delta: number): void => sendGroupListRequests(overview().changePage(delta));
 
 /** A row's badge, name or "View group": the group's information window (AIR link group/<id>). */
@@ -98,6 +104,7 @@ const ACTIONS = {
     changeGroupsSearch,
     submitGroupsSearch,
     changeGroupsPage,
+    selectGroupsSort,
     openOverviewGroup,
     openOverviewHomeRoom,
     createGroupFromOverview

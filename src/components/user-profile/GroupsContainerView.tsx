@@ -1,4 +1,11 @@
-import { CreateLinkEvent, GroupInformationComposer, GroupInformationEvent, type GroupInformationParser, type HabboGroupEntryData } from '@octane/renderer';
+import {
+    CreateLinkEvent,
+    GroupDetailsChangedMessageEvent,
+    GroupInformationComposer,
+    GroupInformationEvent,
+    type GroupInformationParser,
+    type HabboGroupEntryData
+} from '@octane/renderer';
 import { type FC, useEffect, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SanitizeHtml, SendMessageComposer, ToggleFavoriteGroup } from '../../api';
 import groupPicture from '../../assets/images/groups/swf/ext_profile_grouppic.png';
@@ -53,6 +60,12 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
         if (!selectedGroupId || selectedGroupId !== parser.id || parser.flag) return;
 
         setGroupInformation(parser);
+    });
+
+    useMessageEvent<GroupDetailsChangedMessageEvent>(GroupDetailsChangedMessageEvent, (event) => {
+        const { groupId } = event.getParser();
+
+        if (groupId > 0 && groupId === selectedGroupId) SendMessageComposer(new GroupInformationComposer(groupId, false));
     });
 
     useEffect(() => {

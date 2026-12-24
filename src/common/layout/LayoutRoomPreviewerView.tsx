@@ -39,8 +39,11 @@ export const LayoutRoomPreviewerView: FC<{
     height?: number;
     fitParent?: boolean;
     onPreviewClick?: () => void;
+    /** The picture is dragged out of the preview with the mouse button held. */
+    onDragOut?: () => void;
 }> = (props) => {
-    const { roomPreviewer = null, height = 0, fitParent = false, onPreviewClick } = props;
+    const { roomPreviewer = null, height = 0, fitParent = false, onPreviewClick, onDragOut } = props;
+    const pressedRef = useRef(false);
     const elementRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     // Consecutive render failures before the preview stops rendering: a transient bad
@@ -205,6 +208,19 @@ export const LayoutRoomPreviewerView: FC<{
                 maxHeight: fitParent ? undefined : height
             }}
             onClick={onClick}
+            onMouseDown={() => {
+                pressedRef.current = true;
+            }}
+            onMouseLeave={(event) => {
+                const dragged = pressedRef.current && !!(event.buttons & 1);
+
+                pressedRef.current = false;
+
+                if (dragged) onDragOut?.();
+            }}
+            onMouseUp={() => {
+                pressedRef.current = false;
+            }}
         >
             <canvas
                 ref={canvasRef}

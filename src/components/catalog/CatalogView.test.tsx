@@ -53,6 +53,7 @@ vi.mock('./views/catalog-header/CatalogBuildersClubStatusView', () => ({ Catalog
 vi.mock('./views/catalog-icon/CatalogIconView', () => ({
     CatalogIconView: ({ icon, className }: { icon: number; className?: string }) => <i className={className} data-icon={icon} />
 }));
+vi.mock('./views/CatalogPlacementPurchaseView', () => ({ CatalogPlacementPurchaseView: () => null }));
 vi.mock('./views/gift/CatalogGiftView', () => ({ CatalogGiftView: () => null }));
 vi.mock('./views/navigation/CatalogBreadcrumbView', () => ({ CatalogBreadcrumbView: () => null }));
 vi.mock('./views/navigation/CatalogNavigationView', () => ({ CatalogNavigationView: () => null }));

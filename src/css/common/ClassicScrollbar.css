@@ -200,6 +200,7 @@
 .has-classic-scrollbar .octane-classic-scroll-area-viewport,
 .has-classic-scrollbar .octane-handheld-sheet .octane-handheld-sheet__tabs,
 .octane-handheld-nav .octane-handheld-nav__tabs,
+.octane-handheld-nav .octane-handheld-nav__saved,
 .has-classic-scrollbar .octane-avatar-editor .octane-avatar-editor-subcategories,
 .has-classic-scrollbar .octane-catalog-window .octane-catalog-tabs-shell {
     scrollbar-width: none !important;
@@ -208,6 +209,7 @@
 .has-classic-scrollbar .octane-classic-scroll-area-viewport::-webkit-scrollbar,
 .has-classic-scrollbar .octane-handheld-sheet .octane-handheld-sheet__tabs::-webkit-scrollbar,
 .octane-handheld-nav .octane-handheld-nav__tabs::-webkit-scrollbar,
+.octane-handheld-nav .octane-handheld-nav__saved::-webkit-scrollbar,
 .has-classic-scrollbar .octane-avatar-editor .octane-avatar-editor-subcategories::-webkit-scrollbar,
 .has-classic-scrollbar .octane-catalog-window .octane-catalog-tabs-shell::-webkit-scrollbar {
     display: none !important;

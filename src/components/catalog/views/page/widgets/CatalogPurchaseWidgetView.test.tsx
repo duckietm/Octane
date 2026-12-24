@@ -12,7 +12,10 @@ import {
 } from '../../../../../hooks';
 import { CatalogPurchaseWidgetView } from './CatalogPurchaseWidgetView';
 
+const session = vi.hoisted(() => ({ isSafetyLocked: false }));
+
 vi.mock('@octane/renderer', () => ({
+    GetSessionDataManager: () => session,
     CreateLinkEvent: vi.fn(),
     LtdRaffleEnteredMessageEvent: class LtdRaffleEnteredMessageEvent {},
     LtdRaffleResultMessageEvent: class LtdRaffleResultMessageEvent {},
@@ -83,6 +86,11 @@ vi.mock('../../../../../hooks', () => ({
         uiHandlers.set(type, handler);
     }
 }));
+
+vi.mock('../../../../../hooks/catalog/useCatalog', () => ({
+    useLimitedItemsLeft: (offer: any) => offer?.product?.uniqueLimitedItemsLeft ?? 0
+}));
+vi.mock('../../../../../hooks/catalog/catalogStore', () => ({ useCatalogStore: { getState: () => ({ rememberPageBeforeClub: vi.fn() }) } }));
 
 vi.mock('../../CatalogPurchaseConfirmView', () => ({
     CatalogPurchaseConfirmView: (props: any) => {
@@ -427,5 +435,14 @@ describe('catalog purchase widget', () => {
             expect(screen.queryByRole('status')).toBeNull();
             expect(screen.getByText('builder.placement_widget.place_one')).toBeDisabled();
         });
+    });
+
+    it('sells and gifts nothing on a safety-locked account', () => {
+        session.isSafetyLocked = true;
+        render(<CatalogPurchaseWidgetView />);
+
+        expect(screen.getByRole('button', { name: 'catalog.purchase_confirmation.gift' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' })).toBeDisabled();
+        session.isSafetyLocked = false;
     });
 });

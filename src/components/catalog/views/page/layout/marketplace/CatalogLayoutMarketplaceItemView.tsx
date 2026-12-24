@@ -9,6 +9,7 @@ import {
     type MarketplaceOfferData,
     ProductTypeEnum
 } from '../../../../../../api';
+import { isAccountSafetyLocked } from '../../../../../../api/user/accountSafetyLock';
 import { BaseButton, LayoutLimitedEditionStyledNumberView, LayoutRarityLevelView } from '../../../../../../common';
 import { NativeTextTree } from '../../../../../../common/native-text/NativeTextTree';
 
@@ -33,6 +34,8 @@ const FALLBACKS: Record<string, string> = {
     'catalog.marketplace.offer_count': 'Offers: %count%',
     'catalog.marketplace.offer.sold': 'This furni has been sold!',
     'catalog.marketplace.offer.expired': 'This furni was not sold.',
+    'catalog.marketplace.offer.sold_at': 'Sold: %timestamp%',
+    'catalog.marketplace.offer.expired_at': 'Expired: %timestamp%',
     'catalog.marketplace.offer.time_left': 'Time left: %time%',
     'catalog.marketplace.offer.hours': 'hours',
     'catalog.marketplace.offer.minutes': 'minutes'
@@ -64,12 +67,16 @@ export const MarketplaceOfferImageView: FC<{ offerData: MarketplaceOfferData }> 
     );
 };
 
+/** AIR MarketPlaceOwnItemsCatalogWidget: the day and time an offer ended, else the plain line. */
+const getEndedText = (key: string, statusTime: number): string =>
+    statusTime > 0 ? marketplaceText(`${key}_at`).replace('%timestamp%', new Date(statusTime).toLocaleString()) : marketplaceText(key);
+
 const getOwnStateText = (offerData: MarketplaceOfferData): string => {
     switch (offerData.status) {
         case MarketPlaceOfferState.SOLD:
-            return marketplaceText('catalog.marketplace.offer.sold');
+            return getEndedText('catalog.marketplace.offer.sold', offerData.statusTime);
         case MarketPlaceOfferState.EXPIRED:
-            return marketplaceText('catalog.marketplace.offer.expired');
+            return getEndedText('catalog.marketplace.offer.expired', offerData.statusTime);
         default:
             return getMarketplaceTimeLeftText(marketplaceText, offerData.timeLeftMinutes);
     }
@@ -141,7 +148,7 @@ export const CatalogLayoutMarketplaceItemView: FC<MarketplaceItemViewProps> = (p
                 <span className="marketplace-row-count">
                     {marketplaceText('catalog.marketplace.offer_count').replace('%count%', String(offerData.offerCount))}
                 </span>
-                <BaseButton className="octane-marketplace-button marketplace-row-buy" onClick={() => onClick?.(offerData)}>
+                <BaseButton className="octane-marketplace-button marketplace-row-buy" disabled={isAccountSafetyLocked()} onClick={() => onClick?.(offerData)}>
                     {marketplaceText('buy')}
                 </BaseButton>
                 <BaseButton className="octane-marketplace-button marketplace-row-more" disabled={!onMore} onClick={() => onMore?.(offerData)}>

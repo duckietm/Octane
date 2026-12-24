@@ -53,7 +53,11 @@ vi.mock('../../../../../../api', () => ({
     SanitizeHtml: (value: string) => value,
     SanitizeHotelHtml: (value: string) => value,
     SendMessageComposer: vi.fn(),
-    localizeWithFallback: (_key: string, fallback: string) => fallback
+    localizeWithFallback: (key: string, fallback: string, _names?: string[], values?: string[]) => {
+        if (key === 'pet.breed.8.10') return 'Spider';
+
+        return key.startsWith('catalog.alert.petname') ? [key, ...(values ?? [])].join(' ') : fallback;
+    }
 }));
 
 vi.mock('../../../../../../common', () => ({
@@ -75,14 +79,15 @@ vi.mock('../../../../../../common', () => ({
     LayoutRoomPreviewerView: () => <div data-testid="pet-preview" />
 }));
 
-const notificationState = vi.hoisted(() => ({ simpleAlert: vi.fn() }));
+const simpleAlert = vi.hoisted(() => vi.fn());
 const userDataState = vi.hoisted(() => ({ clubLevel: 0 }));
 
 vi.mock('../../../../../../hooks', () => ({
     useCatalogData: vi.fn(),
     useCatalogUiState: vi.fn(),
+    useCatalogSkipPurchaseConfirmation: () => [false, vi.fn()],
     useMessageEvent: vi.fn(),
-    useNotificationActions: () => ({ simpleAlert: notificationState.simpleAlert }),
+    useNotificationActions: () => ({ simpleAlert }),
     useOctaneEvent: vi.fn(),
     useSellablePetPalette: vi.fn(),
     useUiEvent: vi.fn(),
@@ -96,6 +101,15 @@ vi.mock('../../../../../../events', () => ({
     CatalogPurchaseSoldOutEvent: { SOLD_OUT: 'purchase-sold-out' }
 }));
 
+const confirmedPurchase = vi.hoisted(() => ({ props: null as any }));
+
+vi.mock('../../../CatalogConfirmedPurchaseView', () => ({
+    CatalogConfirmedPurchaseView: (props: any) => {
+        confirmedPurchase.props = props;
+
+        return <div data-testid="pet-confirm">{props.preview}</div>;
+    }
+}));
 vi.mock('../../widgets/CatalogAddOnBadgeWidgetView', () => ({ CatalogAddOnBadgeWidgetView: () => null }));
 vi.mock('../../widgets/CatalogTotalPriceWidget', () => ({ CatalogTotalPriceWidget: () => <div data-testid="pet-price" /> }));
 vi.mock('../../widgets/CatalogViewProductWidgetView', () => ({ CatalogViewProductWidgetView: () => <div data-testid="generic-product-preview" /> }));
@@ -120,7 +134,6 @@ const roomPreviewer = {
     setAutomaticStateChange: vi.fn()
 };
 
-let notEnoughHandler: ((event: { getParser: () => { notEnoughCredits: boolean; activityPointType: number } }) => void) | null = null;
 let approveNameHandler: ((event: { getParser: () => { result: number } }) => void) | null = null;
 let contentLoadedHandler: ((event: { contentType: string }) => void) | null = null;
 const uiEventHandlers = new Map<string, () => void>();
@@ -135,10 +148,8 @@ beforeEach(() => {
     petAssetState.colorsReady = true;
     userDataState.clubLevel = 0;
     vi.mocked(useCatalogUiState).mockReturnValue({ setCurrentOffer: vi.fn(), setPurchaseOptions: vi.fn() } as any);
-    notEnoughHandler = null;
     vi.mocked(useMessageEvent).mockImplementation((event: any, handler: any) => {
-        if (event?.name === 'NotEnoughBalanceMessageEvent') notEnoughHandler = handler;
-        else approveNameHandler = handler;
+        if (event?.name !== 'NotEnoughBalanceMessageEvent') approveNameHandler = handler;
     });
     vi.mocked(useOctaneEvent).mockImplementation((_type: any, handler: any) => {
         contentLoadedHandler = handler;
@@ -277,7 +288,7 @@ describe('pet catalog layout', () => {
         expect(screen.getByRole('button', { name: 'catalog.pets.choose.color 1' })).toBeInTheDocument();
     });
 
-    it('sends one approval request and purchases only after the matching approval succeeds', async () => {
+    it('sends one approval request and asks to buy only after the matching approval succeeds', async () => {
         const currentOffer = offer(8);
         vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
         vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
@@ -292,13 +303,17 @@ describe('pet catalog layout', () => {
         expect(approveNameHandler).not.toBeNull();
         approveNameHandler?.({ getParser: () => ({ result: 0 }) });
 
-        await waitFor(() => expect(vi.mocked(SendMessageComposer)).toHaveBeenCalledTimes(2));
+        await waitFor(() => expect(screen.getByTestId('pet-confirm')).toBeInTheDocument());
+        expect(vi.mocked(SendMessageComposer)).toHaveBeenCalledTimes(1);
+
+        act(() => confirmedPurchase.props.onSend());
+        expect(vi.mocked(SendMessageComposer)).toHaveBeenCalledTimes(2);
         expect(vi.mocked(SendMessageComposer).mock.calls[1][0]).toBeInstanceOf(composerTypes.PurchaseFromCatalogComposer);
         expect(vi.mocked(SendMessageComposer).mock.calls[1][0]).toMatchObject({ extraData: 'Nova\n10\nFFFFFF' });
         expect(screen.getByRole('textbox')).toBeDisabled();
         expect(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' })).toBeDisabled();
 
-        uiEventHandlers.get('purchase-success')?.();
+        act(() => confirmedPurchase.props.onOutcome('bought'));
 
         await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());
     });
@@ -322,31 +337,6 @@ describe('pet catalog layout', () => {
         expect(container.querySelector('.octane-catalog-pet-name-error')).toBeNull();
     });
 
-    it('ends the purchase and says so when the server finds the balance too low', async () => {
-        const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
-
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
-
-        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nova' } });
-        fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
-        approveNameHandler?.({ getParser: () => ({ result: 0 }) });
-
-        await waitFor(() => expect(screen.getByRole('textbox')).toBeDisabled());
-        expect(notEnoughHandler).not.toBeNull();
-        notEnoughHandler?.({ getParser: () => ({ notEnoughCredits: true, activityPointType: -1 }) });
-
-        await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());
-        expect(notificationState.simpleAlert).toHaveBeenCalledWith(
-            'catalog.alert.notenough.credits.description',
-            null,
-            null,
-            null,
-            'catalog.alert.notenough.title'
-        );
-    });
-
     it('drops an approval result when the user has already changed catalog page', async () => {
         const currentOffer = offer(8);
         vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
@@ -363,5 +353,33 @@ describe('pet catalog layout', () => {
 
         await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());
         expect(vi.mocked(SendMessageComposer)).toHaveBeenCalledTimes(1);
+    });
+
+    it('asks for a name when it is empty, and says which part of a refused name is wrong', async () => {
+        const currentOffer = offer(8);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
+
+        const { container } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
+
+        fireEvent.click(await screen.findByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
+        expect(simpleAlert).toHaveBeenCalledWith('catalog.alert.petname.empty', null, null, null, 'catalog.alert.purchaseerror.title');
+        expect(SendMessageComposer).not.toHaveBeenCalled();
+
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Test 1' } });
+        fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
+        act(() => approveNameHandler?.({ getParser: () => ({ result: 3, validationInfo: '_' }) } as any));
+
+        expect(container.querySelector('.octane-catalog-pet-name-error')).toHaveTextContent('catalog.alert.petname.chars.additionalInfo _');
+    });
+
+    it('names the breed of a newer pet when the hotel has a name for it', async () => {
+        const currentOffer = offer(8);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
+
+        const { container } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
+
+        await waitFor(() => expect(container.querySelector('.octane-catalog-pet-breed-name')).toHaveTextContent('Spider'));
     });
 });

@@ -83,6 +83,12 @@ export const NavigatorView: FC = () => {
         useNavigatorRoomInfoPopupStore.getState().hide();
     });
 
+    /** The windows about the room the player was in close when they leave it. */
+    useOctaneEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, () => {
+        useNavigatorUiStore.getState().setRoomInfoOpen(false);
+        useNavigatorUiStore.getState().setRoomLinkOpen(false);
+    });
+
     useMessageEvent<NavigatorSettingsEvent>(NavigatorSettingsEvent, (event) => {
         const parser = event.getParser();
         useNavigatorUiStore.getState().applyServerSettings({
@@ -326,6 +332,7 @@ export const NavigatorView: FC = () => {
                             activeTabCode={isCreatorOpen ? null : ((currentTabCode ? currentTabCode : topLevelContext?.code) ?? null)}
                             isCreatorOpen={isCreatorOpen}
                             isFetching={isFetching}
+                            savedSearches={navigatorSearches ?? []}
                             liftedRooms={liftedRooms}
                             resultsRef={elementRef}
                             searchResult={searchResult}

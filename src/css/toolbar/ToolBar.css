@@ -579,3 +579,14 @@
 .octane-toolbar-hint {
     animation: octane-toolbar-hint 800ms ease-in-out 5;
 }
+
+/* A bought product or photo on its way to a toolbar icon (AIR HabboToolbar.createTransitionToIcon). */
+.toolbar-icon-animation {
+    position: fixed;
+    z-index: 1000;
+    max-width: 120px;
+    max-height: 150px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    pointer-events: none;
+}

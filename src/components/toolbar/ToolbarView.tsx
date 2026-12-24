@@ -4,7 +4,6 @@ import {
     Dispose,
     DropBounce,
     EaseOut,
-    FindNewFriendsMessageComposer,
     type ILinkEventTracker,
     JumpBy,
     Motions,
@@ -13,6 +12,7 @@ import {
     PerkEnum,
     Queue,
     RemoveLinkEventTracker,
+    ToolbarIconEnum,
     Wait,
     YouTubeRoomSettingsEvent
 } from '@octane/renderer';
@@ -26,7 +26,6 @@ import {
     localizeWithFallback,
     MessengerIconState,
     OpenMessengerChat,
-    SendMessageComposer,
     setYoutubeRoomEnabled,
     VisitDesktop
 } from '../../api';
@@ -427,7 +426,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
             Motions.runMotion(motion);
         };
 
-        animationIconToToolbar('icon-inventory', event.image, event.x, event.y);
+        animationIconToToolbar(event.iconName === ToolbarIconEnum.ME_MENU ? 'tb-memenu-avatar' : 'icon-inventory', event.image, event.x, event.y);
     });
 
     // The phone's room chat button: only where the player can write (ChatInputView draws nothing for a spectator).
@@ -464,7 +463,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
         addExtra(isInRoom && buildHeightAvailable, 'build_height', 'buildheight', 'Build height', toggleBuildHeight);
         addExtra(isMod, 'mod_tools', 'modtools', 'Mod tools', () => CreateLinkEvent('mod-tools/show'), openTicketsCount);
         addExtra(isHk && hkEnabled, 'housekeeping', 'housekeeping', 'Housekeeping', () => CreateLinkEvent('housekeeping/toggle'));
-        addExtra(true, 'find_friends', 'friendsearch', 'Find friends', () => SendMessageComposer(new FindNewFriendsMessageComposer()));
+        addExtra(true, 'find_friends', 'friendsearch', 'Find friends', () => CreateLinkEvent('friends/search'));
         addExtra(
             mentionsEnabled,
             'mentions',
@@ -731,7 +730,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                         {requests.length > 0 && <LayoutItemCountView count={requests.length} className="octane-toolbar-count absolute -right-2 -top-1" />}
                     </motion.div>
                     <motion.div variants={itemVariants} className="tb-slot">
-                        <ToolbarItemView icon="friendsearch" onClick={() => SendMessageComposer(new FindNewFriendsMessageComposer())} className="tb-icon" />
+                        <ToolbarItemView icon="friendsearch" onClick={() => CreateLinkEvent('friends/search')} className="tb-icon" />
                     </motion.div>
                     {iconState !== MessengerIconState.HIDDEN && (
                         <motion.div variants={itemVariants} className="tb-slot tb-slot-messenger">
@@ -936,7 +935,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                 )}
                 {socialInSideStack && (
                     <motion.div variants={itemVariants}>
-                        <ToolbarItemView icon="friendsearch" onClick={() => SendMessageComposer(new FindNewFriendsMessageComposer())} className="tb-icon" />
+                        <ToolbarItemView icon="friendsearch" onClick={() => CreateLinkEvent('friends/search')} className="tb-icon" />
                     </motion.div>
                 )}
                 {socialInSideStack && mentionsEnabled && (

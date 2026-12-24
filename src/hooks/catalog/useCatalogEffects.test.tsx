@@ -2,23 +2,31 @@
 import {
     BuildersClubFurniCountMessageEvent,
     CatalogPublishedMessageEvent,
+    GetSessionDataManager,
     LimitedEditionSoldOutEvent,
     ProductOfferEvent,
     PurchaseNotAllowedMessageEvent,
     PurchaseOKMessageEvent,
+    RoomEngineObjectEvent,
     RoomEngineObjectPlacedEvent,
-    RoomSessionEvent
+    RoomEngineObjectPlacedOnUserEvent,
+    RoomObjectType,
+    RoomSessionEvent,
+    UserSubscriptionEvent
 } from '@octane/renderer';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CatalogNode, CatalogType } from '../../api';
+import { CatalogNode, CatalogPage, CatalogType, DispatchUiEvent, PageLocalization, SearchResult } from '../../api';
+import { CatalogInitGiftEvent } from '../../events';
 import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useBuildersClubPlaceMoreStore } from './buildersClubPlaceMore';
 import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from './catalogStore';
 import { useCatalogEffects } from './useCatalogEffects';
 import { catalogIndexKey, catalogPageKey } from './useCatalogQueries';
+
+const session = vi.hoisted(() => ({ room: null as any }));
 
 vi.mock('../events', async (importOriginal) => {
     const actual = await importOriginal<typeof import('../events')>();
@@ -37,13 +45,13 @@ vi.mock('../events', async (importOriginal) => {
 });
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn(), showConfirm: vi.fn() }) }));
 vi.mock('./useCatalogPlaceMultipleItems', () => ({ useCatalogPlaceMultipleItems: () => [false, vi.fn()] }));
-vi.mock('./useCatalogSkipPurchaseConfirmation', () => ({ useCatalogSkipPurchaseConfirmation: () => [false, vi.fn()] }));
 vi.mock('../../api', async (importOriginal) => {
     const actual = await importOriginal<typeof import('../../api')>();
 
     return {
         ...actual,
         DispatchUiEvent: vi.fn(),
+        GetRoomSession: () => session.room,
         GetProductDataForLocalization: () => ({ id: 1 }),
         GetFurnitureData: () => ({ className: 'chair', id: 10 })
     };
@@ -110,6 +118,89 @@ const productOfferParser = (offerId: number) => ({
 });
 
 describe('useCatalogEffects', () => {
+    it('keeps what is left of a limited offer live without touching the page', () => {
+        const parser = productOfferParser(5);
+
+        Object.assign(parser.offer.products[0], { uniqueLimitedItem: true, uniqueLimitedSeriesSize: 100, uniqueLimitedItemsLeft: 42 });
+        useCatalogStore.setState({ currentOffer: { offerId: 5, isLazy: false } as any, pageId: 2 });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        const before = useCatalogStore.getState().currentOffer;
+
+        act(() => mockEventDispatcher.dispatchEvent(makeEvent(ProductOfferEvent, parser)));
+
+        expect(useCatalogStore.getState().limitedItemsLeft).toEqual({ 5: 42 });
+        expect(useCatalogStore.getState().currentOffer).toBe(before);
+    });
+
+    it('reads the shop anew when club membership is bought and goes back to the page left for it', () => {
+        const root = node(-1, 'root', null);
+
+        node(2, 'chairs', root);
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: root, offersToNodes: new Map() });
+        client.setQueryData(catalogPageKey(CatalogType.NORMAL, 9), { page: null, frontPageItems: [], offerId: -1 });
+        useCatalogStore.setState({ isVisible: true, pageId: 9, pageBeforeClub: 2 });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        act(() => mockEventDispatcher.dispatchEvent(makeEvent(UserSubscriptionEvent, { responseType: 0 })));
+        expect(useCatalogStore.getState().pageId).toBe(9);
+
+        act(() => mockEventDispatcher.dispatchEvent(makeEvent(UserSubscriptionEvent, { responseType: 2 })));
+
+        expect(client.getQueryState(catalogPageKey(CatalogType.NORMAL, 9)).isInvalidated).toBe(true);
+        expect(useCatalogStore.getState().pageId).toBe(2);
+        expect(useCatalogStore.getState().pageBeforeClub).toBe(-1);
+    });
+
+    describe('a shop furni dropped on a player', () => {
+        const drop = (userData: object | null, giftable = true, droppedObjectId = -5) => {
+            vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1 } as any);
+            session.room = { userDataManager: { getUserDataByIndex: () => userData } };
+            useCatalogStore.setState({
+                objectMoverRequested: true,
+                purchasableOffer: { offerId: 5, giftable, page: { pageId: 2 }, product: {} } as any,
+                isVisible: false
+            });
+            renderHook(() => useCatalogEffects(), { wrapper });
+
+            const event = new RoomEngineObjectPlacedOnUserEvent(RoomEngineObjectEvent.PLACED_ON_USER, 9, 3, 100, droppedObjectId, 10);
+
+            act(() => mockEventDispatcher.dispatchEvent(event as any));
+        };
+
+        const gifts = () =>
+            vi
+                .mocked(DispatchUiEvent)
+                .mock.calls.map(([event]) => event)
+                .filter((event) => event instanceof CatalogInitGiftEvent);
+
+        it('opens the gift wrapping for that player', () => {
+            drop({ type: RoomObjectType.USER, webID: 2, name: 'Test 1' });
+
+            expect(gifts()).toHaveLength(1);
+            expect(gifts()[0]).toMatchObject({ pageId: 2, offerId: 5, receiverName: 'Test 1' });
+            expect(useCatalogStore.getState()).toMatchObject({ objectMoverRequested: false, isVisible: true });
+        });
+
+        it.each([
+            ['the player themselves', { type: RoomObjectType.USER, webID: 1, name: 'Test 1' }, true],
+            ['a pet', { type: RoomObjectType.PET, webID: 2, name: 'Test 1' }, true],
+            ['a player, but it cannot be a gift', { type: RoomObjectType.USER, webID: 2, name: 'Test 1' }, false]
+        ])('only brings the shop back for %s', (_who, userData, giftable) => {
+            drop(userData, giftable);
+
+            expect(gifts()).toHaveLength(0);
+            expect(useCatalogStore.getState()).toMatchObject({ objectMoverRequested: false, isVisible: true });
+        });
+
+        it('leaves another placement alone', () => {
+            drop({ type: RoomObjectType.USER, webID: 2, name: 'Test 1' }, true, 77);
+
+            expect(gifts()).toHaveLength(0);
+            expect(useCatalogStore.getState().objectMoverRequested).toBe(true);
+        });
+    });
+
     it('binds the query client and creates one room previewer', () => {
         const { unmount } = renderHook(() => useCatalogEffects(), { wrapper });
 
@@ -157,6 +248,62 @@ describe('useCatalogEffects', () => {
         expect(useCatalogStore.getState().purchasableOffer).toBeNull();
     });
 
+    it('asks to buy a shop furni dropped in the room', () => {
+        useCatalogStore.setState({
+            objectMoverRequested: true,
+            currentType: CatalogType.NORMAL,
+            purchasableOffer: { offerId: 40, product: { productClassId: 7, extraParam: 'x', furnitureData: { className: 'chair' } } } as never,
+            resetPlacedOfferData: vi.fn()
+        });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        act(() =>
+            mockEventDispatcher.dispatchEvent({
+                type: RoomEngineObjectPlacedEvent.PLACED,
+                category: 99,
+                objectId: -40,
+                roomId: 5,
+                x: 2,
+                y: 3,
+                placedInRoom: true
+            } as never)
+        );
+
+        expect(useCatalogStore.getState().placementToBuy).toMatchObject({ roomId: 5, objectId: -40, x: 2, y: 3, extraParam: 'x' });
+    });
+
+    it.each([
+        ['one copy', false, false],
+        ['more copies', true, true]
+    ])('Builders Club, placing %s: the warehouse comes back once nothing is left to place', (_name, many, moverAgain) => {
+        const requestOfferToMover = vi.fn();
+        useCatalogStore.setState({
+            objectMoverRequested: true,
+            isVisible: false,
+            currentType: CatalogType.BUILDER,
+            furniCount: 1,
+            furniLimit: 50,
+            purchasableOffer: {
+                offerId: 40,
+                page: { pageId: 3 },
+                product: { productClassId: 7, extraParam: '', furnitureData: { className: 'chair' } }
+            } as never,
+            resetPlacedOfferData: vi.fn(),
+            requestOfferToMover
+        });
+        renderHook(() => useCatalogEffects(), { wrapper });
+        act(() => useCatalogStore.setState({ catalogPlaceMultipleObjects: many }));
+
+        act(() => mockEventDispatcher.dispatchEvent({ type: RoomEngineObjectPlacedEvent.PLACED, category: 10, objectId: -40, placedInRoom: true } as never));
+
+        expect(requestOfferToMover).toHaveBeenCalledTimes(moverAgain ? 1 : 0);
+        expect(useCatalogStore.getState().isVisible).toBe(!moverAgain);
+        if (!moverAgain) {
+            expect(useCatalogStore.getState().objectMoverRequested).toBe(false);
+            expect(useCatalogStore.getState().purchasableOffer).toBeNull();
+        }
+    });
+
     it('leaving the room drops a catalogue drag and a pending place more', () => {
         useCatalogStore.setState({ objectMoverRequested: true, purchasableOffer: { offerId: 40 } as never });
         useBuildersClubPlaceMoreStore.getState().setPending({ offerId: 12, classId: 1, wall: false, extraParam: '' });
@@ -165,6 +312,7 @@ describe('useCatalogEffects', () => {
         act(() => mockEventDispatcher.dispatchEvent({ type: RoomSessionEvent.ENDED } as never));
 
         expect(useCatalogStore.getState().objectMoverRequested).toBe(false);
+        expect(useCatalogStore.getState().placementToBuy).toBeNull();
         expect(useBuildersClubPlaceMoreStore.getState().pending).toBeNull();
     });
 
@@ -195,6 +343,37 @@ describe('useCatalogEffects', () => {
         expect(currentOffer.page.pageId).toBe(2);
     });
 
+    it('a search result is buyable once the server answers with the catalogue item id of that furni', () => {
+        const root = node(-1, 'root', null);
+        const chairs = node(2, 'chairs', root, [900]);
+        const other = node(3, 'other', root, [100]);
+        const lazy = (offerId: number, productClassId: number) => ({ offerId, isLazy: true, activate: vi.fn(), product: { productType: 's', productClassId } });
+        const wanted = lazy(900, 10);
+
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), {
+            rootNode: root,
+            offersToNodes: new Map([
+                [900, [chairs]],
+                [100, [other]]
+            ])
+        });
+
+        const offers = [lazy(901, 11), wanted] as any[];
+        const results = new CatalogPage(-1, 'default_3x3', new PageLocalization([], []), offers, false, 1);
+
+        useCatalogStore.setState({ currentOffer: wanted as never, searchResult: new SearchResult('chair', offers, []), pageOverride: results });
+        renderHook(() => useCatalogEffects(), { wrapper });
+
+        act(() => mockEventDispatcher.dispatchEvent(makeEvent(ProductOfferEvent, productOfferParser(100))));
+
+        const state = useCatalogStore.getState();
+
+        expect(state.currentOffer.isLazy).toBe(false);
+        expect(state.currentOffer.offerId).toBe(100);
+        expect(state.currentOffer.page.pageId).toBe(2);
+        expect(state.searchResult.offers.map((offer) => offer.offerId)).toEqual([901, 100]);
+    });
+
     it('a late product offer does not replace what the player opened meanwhile', () => {
         const root = node(-1, 'root', null);
         const chairs = node(2, 'chairs', root, [100]);
@@ -207,7 +386,7 @@ describe('useCatalogEffects', () => {
 
         expect(useCatalogStore.getState().currentOffer).toBeNull();
 
-        useCatalogStore.setState({ currentOffer: { offerId: 200, isLazy: true } as never });
+        useCatalogStore.setState({ currentOffer: { offerId: 200, isLazy: true, product: { productType: 's', productClassId: 11 } } as never });
         act(() => mockEventDispatcher.dispatchEvent(makeEvent(ProductOfferEvent, productOfferParser(100))));
 
         expect(useCatalogStore.getState().currentOffer.offerId).toBe(200);

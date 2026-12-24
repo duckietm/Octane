@@ -84,13 +84,15 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[]; requestsCount
     // AIR HabboFriendBarData.setFriendAt(friend, 0): a friend with new activity moves to the front.
     const notifiedOrder = useFriendBarNotificationsStore((state) => state.order);
     const validFriends = orderFriendsForBar(onlineFriends.filter(Boolean), notifiedOrder);
-    const maxOffset = maxVisible > 0 ? Math.max(0, validFriends.length - maxVisible) : 0;
+    /** AIR HabboFriendBarView: "Find new friends" always has one tab after the last friend, more while the bar is short. */
+    const maxOffset = maxVisible > 0 ? Math.max(0, validFriends.length + 1 - maxVisible) : 0;
     const safeOffset = Math.min(indexOffset, maxOffset);
     const canScrollLeft = safeOffset > 0;
     const canScrollRight = safeOffset < maxOffset;
     const showArrows = maxOffset > 0;
     const visibleFriends = validFriends.slice(safeOffset, safeOffset + maxVisible);
-    const findFriendsSlotCount = Math.max(0, Math.min(AIR_MIN_VISIBLE_SLOTS, maxVisible) - visibleFriends.length);
+    const freeSlots = Math.max(0, maxVisible - visibleFriends.length);
+    const findFriendsSlotCount = Math.min(freeSlots, Math.max(1, AIR_MIN_VISIBLE_SLOTS - visibleFriends.length));
 
     return (
         <NativeTextTree>
@@ -114,7 +116,7 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[]; requestsCount
                             disabled={!canScrollLeft}
                             aria-label={localizeWithFallback('friendbar.scroll.left', 'Previous friends')}
                             className={`friend-bar-button left ${!canScrollLeft ? 'is-disabled' : ''}`}
-                            onClick={() => setIndexOffset(safeOffset - 1)}
+                            onClick={() => setIndexOffset(Math.max(0, safeOffset - maxVisible))}
                         >
                             <img src={friendsBrowseBg} alt="" className="friend-bar-browse-bg" />
                             <img src={friendsBrowseArrowLeft} alt="" className="friend-bar-browse-arrow" />
@@ -142,7 +144,7 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[]; requestsCount
                             disabled={!canScrollRight}
                             aria-label={localizeWithFallback('friendbar.scroll.right', 'Next friends')}
                             className={`friend-bar-button right ${!canScrollRight ? 'is-disabled' : ''}`}
-                            onClick={() => setIndexOffset(safeOffset + 1)}
+                            onClick={() => setIndexOffset(Math.min(maxOffset, safeOffset + maxVisible))}
                         >
                             <img src={friendsBrowseBg} alt="" className="friend-bar-browse-bg" />
                             <img src={friendsBrowseArrowRight} alt="" className="friend-bar-browse-arrow" />

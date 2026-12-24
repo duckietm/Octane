@@ -10,7 +10,16 @@ import {
     UpdateHomeRoomMessageComposer
 } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
-import { DispatchUiEvent, GetGroupInformation, isHousekeepingEnabled, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';
+import {
+    DispatchUiEvent,
+    GetGroupInformation,
+    GetUserProfile,
+    isHousekeepingEnabled,
+    LocalizeText,
+    localizeWithFallback,
+    ReportType,
+    SendMessageComposer
+} from '../../../api';
 import weblinkIcon from '../../../assets/images/navigator/air/icon-weblink.png';
 import removeRightsIcon from '../../../assets/images/navigator/air/remove-rights.png';
 import {
@@ -78,6 +87,8 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
         switch (permission) {
             case 'settings':
                 return userId === navigatorData.enteredGuestRoom.ownerId || canManageAnyRoom;
+            case 'mute_all':
+                return !!navigatorData.enteredGuestRoom.canMute;
             case 'staff_pick':
                 return canStaffPick;
             case 'floor':
@@ -166,6 +177,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
             <HandheldRoomInfoView
                 access={{
                     settings: hasPermission('settings'),
+                    muteAll: hasPermission('mute_all'),
                     camera: hasPermission('settings') && canUseRoomThumbnailCamera,
                     favourite: userId !== navigatorData.enteredGuestRoom.ownerId,
                     removeRights: hasPermission('guest'),
@@ -180,7 +192,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                 isPicked={isRoomPicked}
                 rating={navigatorData.currentRoomRating}
                 room={navigatorData.enteredGuestRoom}
-                onAction={(action) => processAction(action)}
+                onAction={processAction}
                 onHousekeeping={() => CreateLinkEvent(`housekeeping/room/${enteredRoomId}`)}
             />
         );
@@ -217,7 +229,14 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                                 {LocalizeText('navigator.roomownercaption')}
                             </Text>
                             <UserProfileIconView userId={navigatorData.enteredGuestRoom.ownerId} />
-                            <Text>{navigatorData.enteredGuestRoom.ownerName}</Text>
+                            <Text
+                                underline
+                                className="border-0 bg-transparent p-0 text-left"
+                                component={BaseButton}
+                                onClick={() => GetUserProfile(navigatorData.enteredGuestRoom.ownerId)}
+                            >
+                                {navigatorData.enteredGuestRoom.ownerName}
+                            </Text>
                         </Flex>
                     )}
                     <Flex alignItems="center" gap={1} className="octane-room-info__meta">
@@ -226,6 +245,15 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                         </Text>
                         <Text>{navigatorData.currentRoomRating}</Text>
                     </Flex>
+                    {navigatorData.enteredGuestRoom.tags?.length > 0 && (
+                        <div className="octane-room-info__tags">
+                            {navigatorData.enteredGuestRoom.tags.map((tag) => (
+                                <BaseButton key={tag} className="octane-navigator-air__tag" onClick={() => processAction('navigator_search_tag', tag)}>
+                                    #{tag}
+                                </BaseButton>
+                            ))}
+                        </div>
+                    )}
                     <Text className="octane-room-info__description">{navigatorData.enteredGuestRoom.description}</Text>
                     <LayoutRoomThumbnailView
                         className="octane-room-info__thumbnail"
@@ -333,7 +361,7 @@ export const NavigatorRoomInfoView: FC<NavigatorRoomInfoViewProps> = (props) => 
                         <BaseButton type="button" className="octane-room-info__action habbo-btn-danger" onClick={() => processAction('report_room')}>
                             {LocalizeText('help.emergency.main.report.room')}
                         </BaseButton>
-                        {hasPermission('settings') && (
+                        {hasPermission('mute_all') && (
                             <BaseButton type="button" className="octane-room-info__action habbo-btn-primary" onClick={() => processAction('toggle_mute')}>
                                 {LocalizeText(isRoomMuted ? 'navigator.muteall_on' : 'navigator.muteall_off')}
                             </BaseButton>

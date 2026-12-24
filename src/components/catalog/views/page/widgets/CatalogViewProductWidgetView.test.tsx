@@ -1,10 +1,11 @@
-import { GetAvatarRenderManager, GetSessionDataManager } from '@octane/renderer';
-import { cleanup, render, waitFor } from '@testing-library/react';
+import { GetAvatarRenderManager, GetRoomEngine, GetSessionDataManager, RoomObjectVariable } from '@octane/renderer';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { CatalogViewProductWidgetView } from './CatalogViewProductWidgetView';
 
 vi.mock('../../../../../api', () => ({
+    CatalogType: { NORMAL: 'NORMAL', BUILDER: 'BUILDERS_CLUB' },
     FurniCategory: {
         FLOOR: 3,
         WALL_PAPER: 2,
@@ -20,14 +21,17 @@ vi.mock('../../../../../api', () => ({
     }
 }));
 
+const mover = vi.hoisted(() => vi.fn());
+
 vi.mock('../../../../../common', () => ({
     AutoGrid: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
     Column: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
     LayoutGridItem: () => <div />,
-    LayoutRoomPreviewerView: () => <div data-testid="product-preview" />
+    LayoutRoomPreviewerView: ({ onDragOut }: { onDragOut?: () => void }) => <button type="button" data-testid="product-preview" onClick={onDragOut} />
 }));
 
 vi.mock('../../../../../hooks', () => ({
+    useCatalogActions: () => ({ requestOfferToMover: mover }),
     useCatalogData: vi.fn(),
     useCatalogUiState: vi.fn()
 }));
@@ -219,7 +223,14 @@ describe('catalog product preview', () => {
         });
     });
 
-    it('previews a landscape on neutral floor and walls', async () => {
+    it('previews a landscape with the floor and walls of the room the player is in', async () => {
+        const surfaces: Record<string, string> = { [RoomObjectVariable.ROOM_FLOOR_TYPE]: '205', [RoomObjectVariable.ROOM_WALL_TYPE]: '1301' };
+
+        vi.mocked(GetRoomEngine).mockReturnValue({
+            activeRoomId: 4,
+            getRoomInstanceVariable: (_roomId: number, variable: string) => surfaces[variable]
+        } as any);
+
         const roomPreviewer = createRoomPreviewer();
 
         vi.mocked(GetSessionDataManager).mockReturnValue({
@@ -230,8 +241,27 @@ describe('catalog product preview', () => {
         render(<CatalogViewProductWidgetView />);
 
         await waitFor(() => {
-            expect(roomPreviewer.updateObjectRoom).toHaveBeenCalledWith('default', 'default', 'landscape');
+            expect(roomPreviewer.updateObjectRoom).toHaveBeenCalledWith('205', '1301', 'landscape');
         });
+    });
+
+    it('takes the picture out of the shop into the room, but not in the Builders Club', () => {
+        const offer = createFloorOffer(1);
+        const drag = (currentType: string) => {
+            vi.mocked(GetSessionDataManager).mockReturnValue({ getFloorItemData: () => null } as any);
+            vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer: createRoomPreviewer() } as any);
+            vi.mocked(useCatalogUiState).mockReturnValue({ currentType, purchaseOptions: {} } as any);
+            render(<CatalogViewProductWidgetView />);
+            fireEvent.click(screen.getByTestId('product-preview'));
+            cleanup();
+        };
+
+        mover.mockClear();
+        drag('BUILDERS_CLUB');
+        expect(mover).not.toHaveBeenCalled();
+
+        drag('NORMAL');
+        expect(mover).toHaveBeenCalledWith(offer);
     });
 
     it('keeps landscape previews static after the wall object is loaded', async () => {

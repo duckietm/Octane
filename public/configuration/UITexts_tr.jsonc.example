@@ -3306,14 +3306,6 @@
     // ------------------------------------------------------------------------
     // radio
     // ------------------------------------------------------------------------
-    "radio.close": "Kapat",
-    "radio.empty": "İstasyon yok",
-    "radio.error": "İstasyonlar yüklenemedi",
-    "radio.hide": "Gizle",
-    "radio.live": "Canlı",
-    "radio.show": "Göster",
-    "radio.stop": "Durdur",
-    "radio.title": "Radyo",
 
     // ------------------------------------------------------------------------
     // raid

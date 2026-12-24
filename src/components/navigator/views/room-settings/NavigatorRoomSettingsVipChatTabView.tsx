@@ -173,16 +173,21 @@ export const NavigatorRoomSettingsVipChatTabView: FC<NavigatorRoomSettingsTabVie
                         <Flex alignItems="center" gap={1}>
                             <Checkbox
                                 checked={!roomData.leaveOnDoorTileEnabled}
+                                disabled={!isHC}
                                 onCheckedChange={(nextChecked) => handleChange('leave_on_door_tile_enabled', !nextChecked)}
                             />
                             <Text small>{LocalizeText('navigator.roomsettings.do_not_leave_on_door_tile')}</Text>
                         </Flex>
                         <Flex alignItems="center" gap={1}>
-                            <Checkbox checked={roomData.idleSleepEnabled} onCheckedChange={(nextChecked) => handleChange('idle_sleep_enabled', nextChecked)} />
+                            <Checkbox
+                                checked={roomData.idleSleepEnabled}
+                                disabled={!isHC}
+                                onCheckedChange={(nextChecked) => handleChange('idle_sleep_enabled', nextChecked)}
+                            />
                             <Text small>{LocalizeText('navigator.roomsettings.idle_sleep')}</Text>
                             <OctaneInput
                                 className="form-control-sm w-20"
-                                disabled={!roomData.idleSleepEnabled}
+                                disabled={!isHC || !roomData.idleSleepEnabled}
                                 min="30"
                                 max="3600"
                                 type="number"
@@ -196,12 +201,13 @@ export const NavigatorRoomSettingsVipChatTabView: FC<NavigatorRoomSettingsTabVie
                         <Flex alignItems="center" gap={1}>
                             <Checkbox
                                 checked={roomData.idleAutokickEnabled}
+                                disabled={!isHC}
                                 onCheckedChange={(nextChecked) => handleChange('idle_autokick_enabled', nextChecked)}
                             />
                             <Text small>{LocalizeText('navigator.roomsettings.idle_autokick')}</Text>
                             <OctaneInput
                                 className="form-control-sm w-20"
-                                disabled={!roomData.idleAutokickEnabled}
+                                disabled={!isHC || !roomData.idleAutokickEnabled}
                                 min={minimumAutokickTimeoutSeconds}
                                 max="36000"
                                 type="number"

@@ -23,6 +23,15 @@ const LIST_DESCRIPTION_FALLBACKS: Record<number, string> = {
     5: 'Discover freshly created groups!'
 };
 
+const SORT_TEXTS: Record<number, [string, string]> = {
+    0: ['groups.sort.name_ascending', 'Alphabetical [A-Z]'],
+    1: ['groups.sort.name_descending', 'Alphabetical [Z-A]'],
+    2: ['groups.sort.oldest_join', 'Oldest join date'],
+    3: ['groups.sort.newest_join', 'Newest join date'],
+    4: ['groups.sort.member_count', 'Member count (highest first)'],
+    5: ['groups.sort.member_count_lowest', 'Member count (lowest first)']
+};
+
 const ROLE_FALLBACKS: Record<number, string> = {
     1: 'Member',
     2: 'Admin',
@@ -48,6 +57,8 @@ export const GroupsOverviewText = {
     discover: () => localizeWithFallback('groups.navigation.discover', 'Discover'),
     yours: () => localizeWithFallback('groups.navigation.yours', 'Your groups'),
     search: () => localizeWithFallback('groups.search', 'Search by group name...'),
+    sortBy: () => localizeWithFallback('groups.sort', 'Sort by'),
+    sort: (sortOrder: number) => localizeWithFallback(...(SORT_TEXTS[sortOrder] ?? SORT_TEXTS[3])),
     loading: () => localizeWithFallback('groups.loading', 'Loading groups...'),
     empty: emptyText,
     page: (page: number, pages: number, total: number) =>
@@ -78,6 +89,13 @@ export const GroupInformationText = {
     forum: () => localizeWithFallback('group.info.forum', 'Group forum'),
     forumDescription: () => localizeWithFallback('group.info.forum.description', 'Join discussions'),
     notMember: () => localizeWithFallback('group.info.not_member', 'Not a member yet')
+};
+
+/** The invitation setting of a private group (group manager, Settings). */
+export const GroupSettingsText = {
+    invitations: () => localizeWithFallback('group.edit.settings.invitations.caption', 'Group invitations'),
+    allowPrivateInvitations: () =>
+        localizeWithFallback('group.edit.settings.invitations.allow_private', 'Allow admins to invite users when the group is private')
 };
 
 /** How a row of the overview looks (AIR GroupRowView.updateGroup). */

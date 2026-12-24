@@ -298,8 +298,6 @@
     "wired.webapi.url": "",
     "wired.webapi.docs_url": "",
     "wired.webapi.hotels": null,
-    "radio_ui.enabled": false,
-    "radio.stations.url": "",
     "soundboard.layout.url": "configuration/soundboard-layout.jsonc",
     "soundboard.sounds.url": "",
     "housekeeping.enabled": false,

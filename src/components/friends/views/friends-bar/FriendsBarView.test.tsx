@@ -69,6 +69,19 @@ describe('AIR friend bar paging', () => {
         await waitFor(() => expect(container).not.toHaveTextContent('Staff Chat'));
     });
 
+    it('keeps one find-friends tab after the last friend when the bar is full', async () => {
+        const friends = [makeFriend(1, 'Alice'), makeFriend(2, 'Bruno'), makeFriend(3, 'Carla')];
+        const { container } = render(<FriendBarView onlineFriends={friends} />);
+
+        await waitFor(() => expect(container.querySelectorAll('.friend-bar-friend')).toHaveLength(3));
+        expect(container.querySelector('.friend-bar-find-friends')).toBeNull();
+
+        fireEvent.click(container.querySelector<HTMLButtonElement>('.friend-bar-button.right'));
+
+        await waitFor(() => expect(container.querySelectorAll('.friend-bar-find-friends')).toHaveLength(1));
+        expect(container).toHaveTextContent('Carla');
+    });
+
     it('fills the three AIR slots with find-friends entries when contacts are missing', async () => {
         const { container } = render(<FriendBarView onlineFriends={[makeFriend(-1, 'Staff Chat')]} />);
 

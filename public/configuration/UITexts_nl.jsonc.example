@@ -3306,14 +3306,6 @@
     // ------------------------------------------------------------------------
     // radio
     // ------------------------------------------------------------------------
-    "radio.close": "Sluiten",
-    "radio.empty": "Geen zenders",
-    "radio.error": "Kan zenders niet laden",
-    "radio.hide": "Verbergen",
-    "radio.live": "Live",
-    "radio.show": "Tonen",
-    "radio.stop": "Stoppen",
-    "radio.title": "Radio",
 
     // ------------------------------------------------------------------------
     // raid

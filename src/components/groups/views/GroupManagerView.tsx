@@ -80,9 +80,12 @@ export const GroupManagerView: FC = () => {
             groupState: parser.state,
             groupCanMembersDecorate: parser.canMembersDecorate,
             groupHasForum: parser.hasForum,
+            groupAllowPrivateInvitations: parser.allowPrivateInvitations ?? false,
             groupMembersCount: parser.membersCount,
             groupColors: [parser.colorA, parser.colorB],
-            groupBadgeParts
+            groupBadgeParts,
+            openedColors: [parser.colorA, parser.colorB],
+            openedBadgeParts: groupBadgeParts
         });
     });
 

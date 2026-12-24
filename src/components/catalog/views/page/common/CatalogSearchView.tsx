@@ -45,6 +45,16 @@ export const CatalogSearchView: FC = () => {
     const searchRootRef = useRef(rootNode);
     const previousSearchResult = useRef(searchResult);
 
+    /** HabboCatalog.focusSearchInput: opening the shop puts the cursor in the search field. A phone would open its keyboard. */
+    const focusOnOpen = useEffectEvent(() => {
+        if (isHandheld) return;
+
+        inputRef.current?.focus({ preventScroll: true });
+        inputRef.current?.select();
+    });
+
+    useEffect(() => focusOnOpen(), []);
+
     const cancelTimer = useCallback(() => {
         if (searchTimeout.current) clearTimeout(searchTimeout.current);
 

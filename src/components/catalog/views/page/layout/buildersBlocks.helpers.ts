@@ -17,13 +17,14 @@ export const swatchColor = (offer: IPurchasableOffer): number => {
     return color;
 };
 
+/** The shapes of the page in page order, each with its colours; a furni without colours is a shape of its own. */
 export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFamily[] => {
     const families = new Map<string, BuildersBlockFamily>();
 
     for (const offer of offers ?? []) {
         const furniData = offer?.product?.furnitureData;
 
-        if (!furniData?.hasIndexedColor) continue;
+        if (!furniData) continue;
 
         let family = families.get(furniData.className);
 
@@ -32,7 +33,9 @@ export const groupBlockFamilies = (offers: IPurchasableOffer[]): BuildersBlockFa
             families.set(furniData.className, family);
         }
 
-        if (!family.variants.has(furniData.colorIndex)) family.variants.set(furniData.colorIndex, offer);
+        const colorIndex = furniData.colorIndex ?? 0;
+
+        if (!family.variants.has(colorIndex)) family.variants.set(colorIndex, offer);
     }
 
     for (const family of families.values()) family.colorIndexes = [...family.variants.keys()].sort((a, b) => a - b);

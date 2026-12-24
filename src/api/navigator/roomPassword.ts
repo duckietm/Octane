@@ -1,5 +1,5 @@
 /** The emulator refuses a room password longer than this (RoomSettingsSaveEvent.MAX_ROOM_PASSWORD_LENGTH), silently. */
-export const ROOM_PASSWORD_MAX_LENGTH = 64;
+export const ROOM_PASSWORD_MAX_LENGTH = 30;
 
 /**
  * Whether a typed password may be saved: both fields filled, the same, and short enough for the emulator. A longer one

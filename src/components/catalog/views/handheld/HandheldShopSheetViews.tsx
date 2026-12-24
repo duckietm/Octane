@@ -238,6 +238,8 @@ export interface HandheldOfferWindowViewProps {
     warning: string | null;
     buyLabel: string;
     buyDisabled: boolean;
+    /** The way to the credits page for a purse that is short, or null. */
+    creditsButton?: { label: string; onClick: () => void } | null;
     onBuy: () => void;
     onMinimize: () => void;
 }
@@ -247,13 +249,32 @@ export interface HandheldOfferWindowViewProps {
  * its currency icons and the green Buy at the bottom. Close minimises it to its bubble, as on the desktop.
  */
 export const HandheldOfferWindowView: FC<HandheldOfferWindowViewProps> = (props) => {
-    const { title, imageUrl, descriptionHtml, timeLeft, priceLabel, price, quantity, warning, buyLabel, buyDisabled, onBuy, onMinimize } = props;
+    const {
+        title,
+        imageUrl,
+        descriptionHtml,
+        timeLeft,
+        priceLabel,
+        price,
+        quantity,
+        warning,
+        buyLabel,
+        buyDisabled,
+        creditsButton = null,
+        onBuy,
+        onMinimize
+    } = props;
 
     return (
         <HandheldShopSheet
             actions={
                 <>
                     <HandheldShopPrice className="is-bar" parts={price} />
+                    {creditsButton && (
+                        <HandheldShopButton data-testid="handheld-offer-credits" onClick={creditsButton.onClick}>
+                            {creditsButton.label}
+                        </HandheldShopButton>
+                    )}
                     <HandheldShopButton data-testid="handheld-offer-buy" disabled={buyDisabled} tone="primary" onClick={onBuy}>
                         {buyLabel}
                     </HandheldShopButton>

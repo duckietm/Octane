@@ -4,7 +4,7 @@ import { type IPurchasableOffer, LocalizeText } from '../../../../../api';
 import { AutoGrid, LayoutRoomPreviewerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import { useCatalogData, useCatalogUiState, useInventoryFurni } from '../../../../../hooks';
+import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
 import { CatalogTotalPriceWidget } from '../widgets/CatalogTotalPriceWidget';
@@ -23,7 +23,6 @@ export const CatalogLayoutSpacesView: FC<CatalogLayoutProps> = (props) => {
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null, setPurchaseOptions = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const groups = useMemo(() => groupSpacesOffers(page?.offers ?? []), [page]);
     const [groupIndex, setGroupIndex] = useState(0);
     const [chosen, setChosen] = useState<IPurchasableOffer[]>([]);
@@ -112,7 +111,6 @@ export const CatalogLayoutSpacesView: FC<CatalogLayoutProps> = (props) => {
                                 itemActive={!!currentOffer && currentOffer === offer}
                                 offer={offer}
                                 selectOffer={choose}
-                                inventoryVisible={inventoryVisible}
                             />
                         ))}
                     </AutoGrid>

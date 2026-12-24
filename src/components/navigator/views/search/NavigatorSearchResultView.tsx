@@ -1,6 +1,6 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { type NavigatorSearchResultList, NavigatorSearchSaveComposer, PerkEnum } from '@octane/renderer';
-import type { FC } from 'react';
+import { type FC, useState } from 'react';
 import { LocalizeText, localizeServerText, localizeWithFallback, NavigatorSearchResultViewDisplayMode, SendMessageComposer } from '../../../../api';
 import categoryCollapse from '../../../../assets/images/navigator/air/category-collapse.png';
 import categoryExpand from '../../../../assets/images/navigator/air/category-expand.png';
@@ -8,6 +8,7 @@ import categoryShowMore from '../../../../assets/images/navigator/air/category-s
 import navViewMini from '../../../../assets/images/navigator/air/nav-view-mini.png';
 import navViewRow from '../../../../assets/images/navigator/air/nav-view-row.png';
 import navViewThumbs from '../../../../assets/images/navigator/air/nav-view-thumbs.png';
+import quicklinkAdd from '../../../../assets/images/navigator/air/quicklink-add.png';
 import { LayoutSearchSavesView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
@@ -28,8 +29,11 @@ const isEventView = (code: string) => code === 'roomads_view' || code === 'new_a
 export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (props) => {
     const { searchResult = null, parentCode = '', parentFilter = '', forceOpen = false } = props;
     const { topLevelContext } = useNavigatorData();
+    /** AIR BlockResultsView: a search with one result list always opens it; folding it counts for that search alone. */
+    const searchKey = `${parentCode}/${parentFilter}/${searchResult.code}`;
+    const [foldedSearch, setFoldedSearch] = useState<string | null>(null);
     const isExtended = useNavigatorUiStore((state) => {
-        if (forceOpen && !state.collapsedResultCodes.includes(searchResult.code)) return true;
+        if (forceOpen) return foldedSearch !== searchKey;
 
         return state.expandedResultCodes.includes(searchResult.code) || (!state.collapsedResultCodes.includes(searchResult.code) && !searchResult.closed);
     });
@@ -63,6 +67,11 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
         useNavigatorUiStore.getState().setResultViewMode(searchResult.code, nextMode);
     };
 
+    const toggleOpen = () => {
+        if (forceOpen) setFoldedSearch(isExtended ? searchKey : null);
+        else useNavigatorUiStore.getState().setResultCollapsed(searchResult.code, isExtended);
+    };
+
     const showMore = () => {
         if (searchResult.action === 1) {
             useNavigatorUiStore.getState().setSearch(searchResult.code, parentFilter);
@@ -75,6 +84,13 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
 
         if (store.searchHistoryOffset > 0) store.goBack();
         else if (topLevelContext) store.setSearch(topLevelContext.code, '');
+    };
+
+    /** The saved searches open with it, so the player sees where it went. */
+    const saveSearch = () => {
+        SendMessageComposer(new NavigatorSearchSaveComposer(searchResult.code, parentFilter));
+
+        if (!isHandheld && !useNavigatorUiStore.getState().isOpenSavesSearches) useNavigatorUiStore.getState().toggleSavesSearches();
     };
 
     const isTileMode = displayMode >= NavigatorSearchResultViewDisplayMode.THUMBNAILS;
@@ -93,7 +109,7 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                     render={<section />}
                     className={`octane-handheld-nav__block${isExtended ? '' : ' is-collapsed'}`}
                     open={isExtended}
-                    onOpenChange={() => useNavigatorUiStore.getState().setResultCollapsed(searchResult.code, isExtended)}
+                    onOpenChange={toggleOpen}
                 >
                     <header className="octane-handheld-nav__block-head">
                         <Collapsible.Trigger className="octane-handheld-nav__block-toggle" aria-label={resultTitle}>
@@ -115,6 +131,15 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                                 <img src={navViewMini} alt="" />
                             </BaseButton>
                         )}
+                        {!hideSave && (
+                            <BaseButton
+                                aria-label={LocalizeText('navigator.tooltip.add.saved.search')}
+                                className="octane-handheld-nav__block-tool"
+                                onClick={saveSearch}
+                            >
+                                <img src={quicklinkAdd} alt="" />
+                            </BaseButton>
+                        )}
                     </header>
                     <Collapsible.Panel className="octane-handheld-nav__cards">
                         {searchResult.rooms.map((room, index) => (
@@ -132,7 +157,7 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                 render={<section />}
                 className={`octane-navigator-air__category${isExtended ? '' : ' is-collapsed'}`}
                 open={isExtended}
-                onOpenChange={() => useNavigatorUiStore.getState().setResultCollapsed(searchResult.code, isExtended)}
+                onOpenChange={toggleOpen}
             >
                 <header className="octane-navigator-air__category-header">
                     <Collapsible.Trigger className="octane-navigator-air__category-toggle" aria-label={resultTitle}>
@@ -178,12 +203,7 @@ export const NavigatorSearchResultView: FC<NavigatorSearchResultViewProps> = (pr
                                 </BaseButton>
                             </Hint>
                         )}
-                        {!hideSave && (
-                            <LayoutSearchSavesView
-                                title={LocalizeText('navigator.tooltip.add.saved.search')}
-                                onClick={() => SendMessageComposer(new NavigatorSearchSaveComposer(searchResult.code, parentFilter))}
-                            />
-                        )}
+                        {!hideSave && <LayoutSearchSavesView title={LocalizeText('navigator.tooltip.add.saved.search')} onClick={saveSearch} />}
                     </div>
                 </header>
                 <Collapsible.Panel className={isTileMode ? 'octane-navigator-air__tiles' : 'octane-navigator-air__rows'}>

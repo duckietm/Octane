@@ -6,7 +6,6 @@ const readSource = (path: string) => readFileSync(join(process.cwd(), path), 'ut
 
 describe('UI CSS ownership', () => {
     it('keeps static widget styles in css files instead of React style tags', () => {
-        const radioView = readSource('src/components/radio/RadioView.tsx');
         const toolbarView = readSource('src/components/toolbar/ToolbarView.tsx');
         const friendsBarView = readSource('src/components/friends/views/friends-bar/FriendsBarView.tsx');
         const wheelWinReveal = readSource('src/components/fortune-wheel/WheelWinReveal.tsx');
@@ -16,7 +15,6 @@ describe('UI CSS ownership', () => {
         const prefixEffectsCss = readSource('src/css/common/PrefixEffects.css');
         const chatsCss = readSource('src/css/chat/Chats.css');
 
-        expect(radioView).not.toContain('RADIO_STYLES');
         expect(toolbarView).not.toContain('TOOLBAR_STYLES');
         expect(toolbarView).not.toContain("backgroundPosition: '-25px -38px'");
         expect(toolbarView).toContain('airMeMenu');

@@ -9,7 +9,7 @@ import {
 } from '@octane/renderer';
 import { AnimatePresence, motion } from 'framer-motion';
 import { type FC, useEffect, useState } from 'react';
-import { GetConfigurationValue, IsTouchDevice, OpenUrl } from '../api';
+import { GetConfigurationValue, OpenUrl } from '../api';
 import { WidgetErrorBoundary } from '../common/error-boundary/WidgetErrorBoundary';
 import { NativeTextTree } from '../common/native-text/NativeTextTree';
 import { useAirLinkAliases, useMentionMessages, useNewUserPromos, useOctaneEventReducer } from '../hooks';
@@ -54,7 +54,6 @@ import { OctanepediaView } from './octanepedia/OctanepediaView';
 import { ExternalPluginLoader } from './plugins/ExternalPluginLoader';
 import { PluginChannelListener } from './plugins/PluginChannelListener';
 import { DailyTasksView, NextQuestTimerView, QuestCompletedView, QuestsView, QuestTrackerView, RewardTrackView, SeasonalCalendarView } from './quests';
-import { RadioView } from './radio/RadioView';
 import { RareValuesView } from './rare-values/RareValuesView';
 import { RightSideView } from './right-side/RightSideView';
 import { RoomView } from './room/RoomView';
@@ -374,11 +373,6 @@ export const MainView: FC = () => {
             <WidgetErrorBoundary name="TraxEditorView">
                 <TraxEditorView />
             </WidgetErrorBoundary>
-            {GetConfigurationValue<boolean>('radio_ui.enabled', false) && !IsTouchDevice() && (
-                <WidgetErrorBoundary name="RadioView">
-                    <RadioView />
-                </WidgetErrorBoundary>
-            )}
             {GetConfigurationValue<boolean>('mentions_ui.enabled', true) && mentionsVisible && (
                 <WidgetErrorBoundary name="MentionsView">
                     <MentionsView onClose={() => setMentionsVisible(false)} />

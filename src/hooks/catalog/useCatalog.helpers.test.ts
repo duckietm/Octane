@@ -349,14 +349,6 @@ describe('resolveOfferPageId', () => {
     it('answers -1 when no page holds the offer', () => {
         expect(resolveOfferPageId({ offerId: 5, page: null } as any, offersToNodes)).toBe(-1);
     });
-
-    it('is what a skip-confirm placement buys with', async () => {
-        const { readFileSync } = await import('node:fs');
-        const source = readFileSync('src/hooks/catalog/useCatalogEffects.ts', 'utf8');
-
-        expect(source).not.toContain('new PurchaseFromCatalogComposer(state.pageId,');
-        expect(source).toContain('resolveOfferPageId(purchasableOffer, readCatalogIndex(state.currentType)?.offersToNodes)');
-    });
 });
 
 describe('findDeepLinkedOffer', () => {

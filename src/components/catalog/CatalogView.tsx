@@ -17,6 +17,7 @@ import { CatalogAdminManagerView } from './views/admin/CatalogAdminManagerView';
 import { CatalogAdminOfferEditView } from './views/admin/CatalogAdminOfferEditView';
 import { CatalogAdminPageEditView } from './views/admin/CatalogAdminPageEditView';
 import { CatalogLoadingStateView } from './views/CatalogLoadingStateView';
+import { CatalogPlacementPurchaseView } from './views/CatalogPlacementPurchaseView';
 import { CatalogBuildersClubStatusView } from './views/catalog-header/CatalogBuildersClubStatusView';
 import { CatalogIconView } from './views/catalog-icon/CatalogIconView';
 import { CatalogGiftView } from './views/gift/CatalogGiftView';
@@ -159,6 +160,8 @@ const CatalogViewInner: FC = () => {
                         setIsVisible((prevValue) => !prevValue);
                         return;
                     case 'open':
+                        openCatalogByType(CatalogType.NORMAL);
+
                         if (parts.length > 2) {
                             if (parts.length === 4 && parts[2] === 'offerId') {
                                 openPageByOfferId(parseInt(parts[3], 10));
@@ -171,8 +174,6 @@ const CatalogViewInner: FC = () => {
                                 if (Number.isInteger(pageId) && pageId > 0) openPageById(pageId);
                                 else openPageByName(parts[2]);
                             }
-                        } else {
-                            setIsVisible(true);
                         }
 
                         return;
@@ -383,6 +384,7 @@ const CatalogViewInner: FC = () => {
             <CatalogAdminPageEditView />
             <CatalogAdminOfferEditView />
             <CatalogGiftView />
+            <CatalogPlacementPurchaseView />
             <MarketplacePostOfferView />
             <VipBenefitsView />
         </>

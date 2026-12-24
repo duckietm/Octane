@@ -12,14 +12,7 @@ import {
 import { AutoGrid, Column, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
-import {
-    pickRecolorableColor,
-    recolorableObjectData,
-    useCatalogData,
-    useCatalogUiState,
-    useInventoryFurni,
-    useRecolorableColorStore
-} from '../../../../../hooks';
+import { pickRecolorableColor, recolorableObjectData, useCatalogData, useCatalogUiState, useRecolorableColorStore } from '../../../../../hooks';
 import { CatalogGridOfferView } from '../common/CatalogGridOfferView';
 import { CatalogPreviewControls } from '../widgets/CatalogPreviewControls';
 import { CatalogPurchaseWidgetView } from '../widgets/CatalogPurchaseWidgetView';
@@ -35,7 +28,6 @@ export const CatalogLayoutRecolorableFurnitureView: FC<CatalogLayoutProps> = (pr
     const { page = null } = props;
     const { currentOffer = null, roomPreviewer = null } = useCatalogData();
     const { setCurrentOffer = null, setPurchaseOptions = null } = useCatalogUiState();
-    const { isVisible: inventoryVisible = false } = useInventoryFurni('isVisible');
     const colors = useRecolorableColorStore((state) => state.colors);
     const setColor = useRecolorableColorStore((state) => state.setColor);
 
@@ -95,7 +87,6 @@ export const CatalogLayoutRecolorableFurnitureView: FC<CatalogLayoutProps> = (pr
                                 itemActive={offer === currentOffer}
                                 offer={offer}
                                 selectOffer={() => selectOffer(offer)}
-                                inventoryVisible={inventoryVisible}
                             />
                         ))}
                     </AutoGrid>

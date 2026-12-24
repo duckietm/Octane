@@ -147,7 +147,23 @@ export class MessengerThread {
      * Marks the newest own chat line with this text as failed, as the server reports refused
      * messages by their text. Returns the marked line, or null when none matches.
      */
+    public applyFilteredText(senderId: number, typed: string, shown: string): MessengerThreadChat {
+        const chat = this.findOwnMessage(senderId, typed);
+
+        chat?.setMessage(shown);
+
+        return chat;
+    }
+
     public markOwnMessageFailed(senderId: number, message: string, failureText: string): MessengerThreadChat {
+        const chat = this.findOwnMessage(senderId, message);
+
+        chat?.setFailed(failureText);
+
+        return chat;
+    }
+
+    private findOwnMessage(senderId: number, message: string): MessengerThreadChat {
         const text = (message ?? '').trim();
 
         for (let groupIndex = this._groups.length - 1; groupIndex >= 0; groupIndex--) {
@@ -157,11 +173,7 @@ export class MessengerThread {
                 const chat = chats[chatIndex];
 
                 if (chat.senderId !== senderId || chat.type !== MessengerThreadChat.CHAT || chat.failed) continue;
-                if ((chat.message ?? '').trim() !== text) continue;
-
-                chat.setFailed(failureText);
-
-                return chat;
+                if ((chat.message ?? '').trim() === text) return chat;
             }
         }
 

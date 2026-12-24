@@ -2,6 +2,7 @@ import { CreateLinkEvent, GetSessionDataManager, GroupDeleteComposer, type Group
 import { type FC, type ReactNode, useLayoutEffect, useRef } from 'react';
 import {
     CatalogPageName,
+    canInviteToGroup,
     GetGroupManager,
     GetGroupMembers,
     GroupInformationText,
@@ -66,7 +67,7 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
     // GroupDetailsCtrl: delete_guild_region shows for the owner, or for staff with security level 5.
     const canDelete = groupInformation.isOwner || GetSessionDataManager().hasSecurity(5);
     // GroupDetailsCtrl: the invite friends link shows for the owner and the admins of a group.
-    const canInviteFriends = groupInformation.isOwner || groupInformation.isAdmin;
+    const canInviteFriends = canInviteToGroup(groupInformation);
 
     const deleteGroup = () => {
         let isSent = false;
@@ -112,7 +113,7 @@ export const GroupInformationNativeView: FC<GroupInformationNativeViewProps> = (
                 break;
             case 'invite_friends':
                 // GroupDetailsCtrl: invite_friends_link_region, for the group's owner and admins.
-                if (groupInformation.isOwner || groupInformation.isAdmin)
+                if (canInviteFriends)
                     useGroupInvitationsStore.getState().openInviteFriends(groupInformation.id, groupInformation.title, groupInformation.badge);
                 break;
         }

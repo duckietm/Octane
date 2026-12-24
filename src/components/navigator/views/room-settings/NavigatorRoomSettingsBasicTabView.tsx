@@ -1,4 +1,4 @@
-import { RoomDeleteComposer, YouTubeRoomSettingsComposer, YouTubeRoomSettingsEvent } from '@octane/renderer';
+import { GetSessionDataManager, RoomDeleteComposer, YouTubeRoomSettingsComposer, YouTubeRoomSettingsEvent } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import {
@@ -7,10 +7,10 @@ import {
     getYoutubeRoomEnabled,
     type IRoomData,
     LocalizeText,
-    localizeWithFallback,
     type RoomSettingsSaveErrorResult,
     SendMessageComposer,
-    setYoutubeRoomEnabled
+    setYoutubeRoomEnabled,
+    withoutTagHash
 } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -41,7 +41,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
     const [roomTag1, setRoomTag1] = useState<string>('');
     const [roomTag2, setRoomTag2] = useState<string>('');
     const [youtubeEnabled, setYoutubeEnabled] = useState(getYoutubeRoomEnabled());
-    const { showConfirm = null } = useNotificationActions();
+    const { showConfirm = null, simpleAlert = null } = useNotificationActions();
     const { categories, navigatorData } = useNavigatorData();
     const {
         roomMode: soundboardRoomMode,
@@ -64,31 +64,37 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
         SendMessageComposer(new YouTubeRoomSettingsComposer(enabled));
     };
 
-    /** The delete question (text, title and what confirming does): the desktop asks it in a confirm window, the phone as a card. */
-    const getDeleteConfirm = (): RoomDeleteConfirm => {
-        const enteredRoom = navigatorData?.enteredGuestRoom;
-        const isGroupBase = !!enteredRoom && enteredRoom.roomId === roomData.roomId && enteredRoom.habboGroupId > 0;
-        const confirmMessage = LocalizeText('navigator.roomsettings.deleteroom.confirm.message', ['room_name'], [roomData.roomName]);
+    /** AIR onDeleteButtonClick: the player's home room and a group's room are not deleted; why is said instead. */
+    const refuseDelete = (): boolean => {
+        /** AIR showDeleteButton: an account with a safety lock deletes nothing. */
+        if (GetSessionDataManager()?.isSafetyLocked) {
+            simpleAlert(LocalizeText('notifications.text.safety_locked'), null, null, null, LocalizeText('generic.alert.title'));
 
-        const isHomeRoom = !!navigatorData?.homeRoomId && roomData.roomId === navigatorData.homeRoomId;
-        const warnings: string[] = [];
-
-        // Deleting the home room leaves the user without one.
-        if (isHomeRoom) {
-            warnings.push(
-                localizeWithFallback(
-                    'navigator.delete.homeroom.body',
-                    'Warning: this is your home room. If you delete it you will have no home room until you choose another.'
-                )
-            );
+            return true;
         }
 
-        // Deleting a group's room deletes the group with it.
-        if (isGroupBase) warnings.push(localizeWithFallback('group.deletebase.body', 'This room is the home of a group: the group will be deleted too.'));
+        const enteredRoom = navigatorData?.enteredGuestRoom;
+        const isGroupBase = roomData.groupId > 0 || (enteredRoom?.roomId === roomData.roomId && enteredRoom.habboGroupId > 0);
+        const isHomeRoom = !!navigatorData?.homeRoomId && roomData.roomId === navigatorData.homeRoomId;
+
+        if (!isHomeRoom && !isGroupBase) return false;
+
+        const [title, body] = isHomeRoom
+            ? ['navigator.delete.homeroom.title', 'navigator.delete.homeroom.body']
+            : ['group.deletebase.title', 'group.deletebase.body'];
+
+        simpleAlert(LocalizeText(body), null, null, null, LocalizeText(title));
+
+        return true;
+    };
+
+    /** The delete question (the desktop asks it in a confirm window, the phone as a card); null when the room may not go. */
+    const getDeleteConfirm = (): RoomDeleteConfirm | null => {
+        if (refuseDelete()) return null;
 
         return {
             title: LocalizeText('navigator.roomsettings.deleteroom.confirm.title'),
-            message: [confirmMessage, ...warnings].join('\n\n'),
+            message: LocalizeText('navigator.roomsettings.deleteroom.confirm.message', ['room_name'], [roomData.roomName]),
             onConfirm: () => {
                 SendMessageComposer(new RoomDeleteComposer(roomData.roomId));
 
@@ -101,6 +107,8 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
 
     const deleteRoom = () => {
         const confirm = getDeleteConfirm();
+
+        if (!confirm) return;
 
         showConfirm(confirm.message, confirm.onConfirm, null, null, null, confirm.title);
     };
@@ -127,7 +135,7 @@ export const NavigatorRoomSettingsBasicTabView: FC<NavigatorRoomSettingsTabViewP
 
         handleChange(
             'tags',
-            [roomTag1, roomTag2].filter((tag) => tag !== '')
+            [roomTag1, roomTag2].map(withoutTagHash).filter((tag) => tag !== '')
         );
     };
 

@@ -67,7 +67,7 @@ const renderTwin = (overrides: Partial<HandheldHcCenterViewProps> = {}) => {
         statusTitle: 'Member',
         statusInfoHtml: 'You have <b>5 days</b> left',
         payday: { time: '3 days', amount: '120 credits' },
-        gifts: { infoHtml: '2 gifts to claim' },
+        gifts: { canRedeem: true, infoHtml: '2 gifts to claim' },
         benefitsInfoHtml: 'Lots of <i>benefits</i>',
         onBuy: vi.fn(),
         onPaydayInfo: vi.fn(),
@@ -182,5 +182,14 @@ describe('HcCenterView on a phone', () => {
 
         expect(document.querySelector('.octane-handheld-club')).toBeNull();
         expect(document.querySelector('.octane-hc-center-window')).toBeTruthy();
+    });
+
+    it('offers to redeem only a gift that is waiting, and shows no payday of nothing', () => {
+        phone();
+        open();
+
+        expect(screen.getByTestId('hc-center-gifts-button').textContent).toBe('hccenter.btn.gifts.view');
+        expect(screen.queryByTestId('hc-center-payday-breakdown')).toBeNull();
+        expect(screen.queryByText('hccenter.special.amount.title')).toBeNull();
     });
 });

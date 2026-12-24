@@ -69,6 +69,8 @@ export interface GroupInvitationsState {
     inviteFriendsAwaitGroupId: number;
     /** Key `${groupId}:${userId}`. */
     friendInviteStates: Record<string, FriendInviteStateValue>;
+    /** Private groups where only the owner invites, and this player is not the owner (from the group details). */
+    ownerOnlyGroupIds: number[];
     /** Room users with an invite (1451) in flight. */
     roomInvitePendingUserIds: number[];
 
@@ -103,6 +105,8 @@ export interface GroupInvitationsState {
     awaitInviteFriends: (groupId: number) => void;
     /** Group details arrived: true when the link waited for this group (the caller then opens or refuses). */
     claimInviteFriendsAwait: (groupId: number) => boolean;
+    /** Group details say whether this player may not invite there. */
+    setOwnerOnlyInvitations: (groupId: number, ownerOnly: boolean) => void;
     /** Marks a friend invite sending; false unless it was in state none. */
     beginFriendInvite: (groupId: number, userId: number) => boolean;
     /** Marks a room user invite in flight; false when one already is. */
@@ -137,6 +141,7 @@ const initialData = (): Pick<GroupInvitationsState, DataKeys> => ({
     inviteFriendsGroupBadge: '',
     inviteFriendsAwaitGroupId: 0,
     friendInviteStates: {},
+    ownerOnlyGroupIds: [],
     roomInvitePendingUserIds: []
 });
 
@@ -352,6 +357,13 @@ export const useGroupInvitationsStore = createOctaneStore<GroupInvitationsState>
                     : state.friendInviteStates;
 
             return { friendInviteStates, roomInvitePendingUserIds: without(state.roomInvitePendingUserIds, userId) };
+        }),
+
+    setOwnerOnlyInvitations: (groupId, ownerOnly) =>
+        set((state) => {
+            if (state.ownerOnlyGroupIds.includes(groupId) === ownerOnly) return state;
+
+            return { ownerOnlyGroupIds: ownerOnly ? [...state.ownerOnlyGroupIds, groupId] : without(state.ownerOnlyGroupIds, groupId) };
         }),
 
     reset: () => set(initialData())

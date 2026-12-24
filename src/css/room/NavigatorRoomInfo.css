@@ -56,6 +56,12 @@
     height: 12px;
 }
 
+.octane-room-info__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
 .octane-room-info__description {
     min-height: 0;
     overflow-wrap: anywhere;

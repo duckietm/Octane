@@ -68,6 +68,40 @@ describe.each([30, 120])('catalogue grid scroll position (%i offers)', (count) =
         expect(viewport.scrollTop).toBe(150);
     });
 
+    it('stays when the server fills in the price of a chosen search result', () => {
+        const localization = {};
+        const results = makeOffers(count).map((offer) => ({ ...offer, priceInCredits: 0 }));
+
+        state.currentPage = { offers: results, pageId: -1, localization };
+
+        const { rerender, container } = render(<CatalogItemGridWidgetView className="octane-catalog-grid-density-standard" />);
+        const viewport = viewportOf(container);
+
+        viewport.scrollTop = 150;
+
+        const answer = { ...results[count - 1], offerId: 9000, priceInCredits: 25 };
+
+        state.currentPage = { offers: [...results.slice(0, -1), answer], pageId: -1, localization };
+        state.currentOffer = answer;
+        rerender(<CatalogItemGridWidgetView className="octane-catalog-grid-density-standard" />);
+
+        expect(viewportOf(container)).toBe(viewport);
+        expect(viewport.scrollTop).toBe(150);
+    });
+
+    it.skipIf(count > 90)('goes back to the top for another search', () => {
+        state.currentPage = { offers: makeOffers(count), pageId: -1, localization: {} };
+
+        const { rerender, container } = render(<CatalogItemGridWidgetView className="octane-catalog-grid-density-standard" />);
+        const viewport = viewportOf(container);
+
+        viewport.scrollTop = 150;
+        state.currentPage = { offers: makeOffers(count), pageId: -1, localization: {} };
+        rerender(<CatalogItemGridWidgetView className="octane-catalog-grid-density-standard" />);
+
+        expect(viewport.scrollTop).toBe(0);
+    });
+
     // The long page is virtualised: its scroll is moved by the virtualiser, which has nothing to measure in jsdom.
     it.skipIf(count > 90)('goes back to the top for another page', () => {
         const { rerender, viewport } = open();

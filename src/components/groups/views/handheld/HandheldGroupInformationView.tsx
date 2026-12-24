@@ -1,6 +1,6 @@
 import type { GroupInformationParser } from '@octane/renderer';
 import type { FC } from 'react';
-import { GroupInvitationText, GroupMembershipType, GroupType, LocalizeText } from '../../../../api';
+import { canInviteToGroup, GroupInvitationText, GroupMembershipType, GroupType, LocalizeText } from '../../../../api';
 import decorateIcon from '../../../../assets/images/groups/native/group_decorate_icon.png';
 import adminIcon from '../../../../assets/images/groups/native/group_icon_big_admin.png';
 import memberIcon from '../../../../assets/images/groups/native/group_icon_big_member.png';
@@ -105,7 +105,7 @@ export const HandheldGroupInformationView: FC<HandheldGroupInformationViewProps>
                     {groupInformation.hasForum && (
                         <HandheldGroupRow icon="forum" label={LocalizeText('group.showforum')} testId="group-info-forum" onClick={() => onAction('forum')} />
                     )}
-                    {(groupInformation.isOwner || groupInformation.isAdmin) && (
+                    {canInviteToGroup(groupInformation) && (
                         <HandheldGroupRow
                             icon="plus"
                             label={GroupInvitationText.inviteFriendsTitle()}
