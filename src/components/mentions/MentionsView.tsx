@@ -193,7 +193,7 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
                         />
                     </div>
                     <div className="mentions-toolbar">
-                        <div className="mentions-filters" role="group" aria-label={LocalizeText('mentions.window.title')}>
+                        <fieldset className="mentions-filters min-w-auto" aria-label={LocalizeText('mentions.window.title')}>
                             {FILTERS.map(({ key, label }) => {
                                 const active = filter === key;
                                 const showCount = key === 'unread' && unreadCount > 0;
@@ -211,11 +211,12 @@ export const MentionsView: FC<MentionsViewProps> = (props) => {
                                     </ToggleButton>
                                 );
                             })}
-                        </div>
+                        </fieldset>
                         <BaseButton type="button" className="mentions-refresh" disabled={isLoading} aria-busy={isLoading} onClick={requestMentions}>
                             {localizeWithFallback('mentions.action.refresh', 'Refresh')}
                         </BaseButton>
                     </div>
+                    {/* biome-ignore lint/a11y/useSemanticElements: the list holds an empty state and the day groups between itself and its rows, which a ul cannot */}
                     <div className="mentions-list" role="list" aria-busy={isLoading}>
                         {!hasAny && (
                             <div className="mentions-empty">

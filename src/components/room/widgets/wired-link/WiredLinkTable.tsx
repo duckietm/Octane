@@ -25,6 +25,7 @@ export const WiredLinkTable = <T,>(props: WiredLinkTableProps<T>) => {
 
     return (
         // biome-ignore-start lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive
+        // biome-ignore-start lint/a11y/useSemanticElements: every row is a CSS grid with the column template; table elements would bring the table layout with them
         <div className="flex flex-col rounded border border-[#b8b2a4] bg-white text-[12px]" role="table">
             <div className="grid border-b border-[#d6d1c4] px-1 py-0.75 font-bold" role="row" style={template}>
                 {columns.map((column) => (
@@ -51,6 +52,7 @@ export const WiredLinkTable = <T,>(props: WiredLinkTableProps<T>) => {
                 ))}
             </div>
         </div>
+        // biome-ignore-end lint/a11y/useSemanticElements: every row is a CSS grid with the column template; table elements would bring the table layout with them
         // biome-ignore-end lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive
     );
 };

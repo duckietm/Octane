@@ -111,7 +111,7 @@ export const HandheldWiredChoices = <T extends string>({
     onChange: (key: T) => void;
     label: string;
 }) => (
-    <div aria-label={label} className="octane-handheld-wired__choices" role="group">
+    <fieldset aria-label={label} className="octane-handheld-wired__choices min-w-auto">
         {choices.map((choice) => (
             <ToggleButton
                 key={choice.key}
@@ -125,7 +125,7 @@ export const HandheldWiredChoices = <T extends string>({
                 <span>{choice.label}</span>
             </ToggleButton>
         ))}
-    </div>
+    </fieldset>
 );
 
 /** A labelled field row (a select, a number) of a phone form. */

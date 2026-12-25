@@ -82,9 +82,8 @@ export const HandheldStickieView: FC<HandheldStickieViewProps> = (props) => {
                 )}
             </div>
             {canModify && !themeName && colors.length > 0 && (
-                <div
-                    className="octane-handheld-fd-stickie__colors"
-                    role="group"
+                <fieldset
+                    className="octane-handheld-fd-stickie__colors min-w-auto"
                     aria-label={localizeWithFallback('octane.handheld.furni_dialogs.stickie.colour', 'Colour')}
                 >
                     {colors.map((swatch) => (
@@ -96,7 +95,7 @@ export const HandheldStickieView: FC<HandheldStickieViewProps> = (props) => {
                             onClick={() => onColor(swatch)}
                         />
                     ))}
-                </div>
+                </fieldset>
             )}
         </HandheldFurniCard>
     );

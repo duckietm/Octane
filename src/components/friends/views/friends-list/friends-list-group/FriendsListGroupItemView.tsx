@@ -48,6 +48,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/useSemanticElements: the row holds its own relationship button, and a button cannot contain a button */}
             <div
                 className={`hfl-friend ${friend.online ? 'online' : 'offline'}${odd ? ' hfl-row-odd' : ''}${selected ? ' selected' : ''}`}
                 role="button"

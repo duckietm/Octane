@@ -200,13 +200,13 @@ export const SoundboardContentView: FC<SoundboardContentViewProps> = ({
                     <SoundboardShelfView label={shelfLabel} sounds={shelfSounds} disabled={isCoolingDown} playingSoundId={playingSoundId} onPlay={onPlay} />
                 )}
 
-                <div className="soundboard-chips" role="group" aria-label={LocalizeText('soundboard.categories')}>
+                <fieldset className="soundboard-chips min-w-auto" aria-label={LocalizeText('soundboard.categories')}>
                     {chips.map((chip) => (
                         <ToggleButton key={chip.id} pressed={categoryId === chip.id} onClick={() => selectCategory(chip.id)} className="soundboard-chip">
                             {chip.label}
                         </ToggleButton>
                     ))}
-                </div>
+                </fieldset>
 
                 {!filteredSounds.length ? (
                     <div className="soundboard-empty">{LocalizeText('soundboard.empty')}</div>

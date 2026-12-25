@@ -27,6 +27,7 @@ export const CatalogLayoutCategoryIndexView: FC<CatalogLayoutCategoryIndexViewPr
         <NativeTextTree>
             <div className="octane-catalog-category-index">
                 {hasText && <HtmlContent html={text} policy="hotel" render={<div className="octane-catalog-category-index__text" />} />}
+                {/* biome-ignore lint/a11y/useSemanticElements: the items are the buttons themselves, laid out by the list's grid; a ul needs an li around each */}
                 <div className="octane-catalog-category-index__list" role="list">
                     {children.map((child) => (
                         <BaseButton

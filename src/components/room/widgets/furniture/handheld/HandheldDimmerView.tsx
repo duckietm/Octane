@@ -76,10 +76,9 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
             >
                 {isOn ? (
                     <>
-                        <div
+                        <fieldset
                             aria-label={localizeWithFallback('octane.handheld.furni_widgets.presets', 'Presets')}
-                            className="octane-handheld-fw__pills"
-                            role="group"
+                            className="octane-handheld-fw__pills min-w-auto"
                         >
                             {presetIds.map((presetId) => (
                                 <ToggleButton
@@ -91,7 +90,7 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
                                     {LocalizeText(`widget.dimmer.tab.${presetId}`)}
                                 </ToggleButton>
                             ))}
-                        </div>
+                        </fieldset>
                         {freeColorMode ? (
                             <label className="octane-handheld-fw__colour-field">
                                 <span className="octane-handheld-fw__label">{localizeWithFallback('octane.handheld.furni_widgets.colour', 'Colour')}</span>
@@ -103,10 +102,9 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
                                 />
                             </label>
                         ) : (
-                            <div
+                            <fieldset
                                 aria-label={localizeWithFallback('octane.handheld.furni_widgets.colour', 'Colour')}
-                                className="octane-handheld-fw__swatches"
-                                role="group"
+                                className="octane-handheld-fw__swatches min-w-auto"
                             >
                                 {FurnitureDimmerUtilities.AVAILABLE_COLORS.map((value, index) => (
                                     <ToggleButton
@@ -118,7 +116,7 @@ export const HandheldDimmerView: FC<FurnitureDimmerLayoutProps> = ({
                                         onPressedChange={() => onSelectColor(value)}
                                     />
                                 ))}
-                            </div>
+                            </fieldset>
                         )}
                         {hexColorEnabled && (
                             <HexColorField

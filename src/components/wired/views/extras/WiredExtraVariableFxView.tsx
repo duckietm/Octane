@@ -329,7 +329,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
 
     // AIR keeps the source type in the header: whose variable the fx draws.
     const sourceSwitch = (
-        <div className="octane-wired__give-var-targets" role="group">
+        <fieldset className="octane-wired__give-var-targets min-w-auto">
             {SOURCE_OPTIONS.map((option) => (
                 <BaseButton
                     key={option.value}
@@ -353,7 +353,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                     <img alt="" src={option.icon} />
                 </BaseButton>
             ))}
-        </div>
+        </fieldset>
     );
 
     const sectionTitle = (key: string, fallback: string) => <Text bold>{localizeWithFallback(key, fallback)}</Text>;

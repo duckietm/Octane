@@ -26,6 +26,7 @@ export const MentionRowView: FC<MentionRowViewProps> = (props) => {
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/useSemanticElements: an item of the mentions list, which is not a ul (see MentionsView) */}
             <div className={`mention-row ${mention.read ? '' : 'is-unread'}`} role="listitem">
                 {!mention.read && <span className="mention-row-unread-dot" aria-hidden />}
                 <BaseButton

@@ -339,6 +339,7 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
                                 html={LocalizeText('catalog.vip.buy.hccenter')}
                                 policy="hotel"
                                 render={
+                                    // biome-ignore lint/a11y/useSemanticElements: the text is hotel markup that can bring an anchor of its own, and an anchor cannot hold another
                                     <div
                                         className="octane-club-center-link"
                                         role="link"

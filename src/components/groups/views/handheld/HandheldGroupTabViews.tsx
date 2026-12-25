@@ -193,7 +193,7 @@ export const HandheldGroupBadgeEditor: FC<HandheldGroupBadgeEditorProps> = ({ ba
 
     return (
         <>
-            <div aria-label={localizeWithFallback('octane.handheld.groups.layers', 'Badge layers')} className="octane-handheld-groups__layers" role="group">
+            <fieldset aria-label={localizeWithFallback('octane.handheld.groups.layers', 'Badge layers')} className="octane-handheld-groups__layers min-w-auto">
                 {badgeParts.map((item, partIndex) => (
                     <ToggleButton
                         // biome-ignore lint/suspicious/noArrayIndexKey: the layers are the fixed slots of a badge, base first, and are addressed by position.
@@ -213,7 +213,7 @@ export const HandheldGroupBadgeEditor: FC<HandheldGroupBadgeEditorProps> = ({ ba
                         <span className="octane-handheld-groups__layer-name">{partIndex === 0 ? LocalizeText('group.edit.badge.base') : partIndex}</span>
                     </ToggleButton>
                 ))}
-            </div>
+            </fieldset>
             <div className="octane-handheld-groups__layer-options">
                 <section className="octane-handheld-groups__section is-colors">
                     <h3 className="octane-handheld-groups__section-title">{LocalizeText('group.edit.badge.colors')}</h3>
@@ -232,7 +232,7 @@ export const HandheldGroupBadgeEditor: FC<HandheldGroupBadgeEditorProps> = ({ ba
                 {!isBase && (
                     <section className="octane-handheld-groups__section is-position">
                         <h3 className="octane-handheld-groups__section-title">{LocalizeText('group.edit.badge.position')}</h3>
-                        <div aria-label={LocalizeText('group.edit.badge.position')} className="octane-handheld-groups__positions" role="group">
+                        <fieldset aria-label={LocalizeText('group.edit.badge.position')} className="octane-handheld-groups__positions min-w-auto">
                             {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((position) => (
                                 <ToggleButton
                                     key={position}
@@ -244,7 +244,7 @@ export const HandheldGroupBadgeEditor: FC<HandheldGroupBadgeEditorProps> = ({ ba
                                     <span className="octane-handheld-groups__position-dot" />
                                 </ToggleButton>
                             ))}
-                        </div>
+                        </fieldset>
                     </section>
                 )}
             </div>

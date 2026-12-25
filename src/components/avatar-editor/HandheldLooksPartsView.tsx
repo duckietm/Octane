@@ -34,9 +34,9 @@ export const HandheldLooksPartsView: FC<HandheldLooksPartsViewProps> = (props) =
             <div className="octane-handheld-looks__model">
                 <div className="octane-handheld-looks__parts-column">
                     {chips && (
-                        <div aria-label={chipsLabel} className="octane-handheld-looks__chips" role="group">
+                        <fieldset aria-label={chipsLabel} className="octane-handheld-looks__chips min-w-auto">
                             {chips}
-                        </div>
+                        </fieldset>
                     )}
                     <div className="octane-handheld-looks__parts">
                         <AvatarEditorFigureSetView category={category} columnCount={5} />

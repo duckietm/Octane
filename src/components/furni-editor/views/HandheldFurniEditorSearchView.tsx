@@ -106,7 +106,7 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                             </BaseButton>
                         )}
                     </div>
-                    <div className="octane-handheld-staff__chips" role="group" aria-label={localizeWithFallback('octane.furni_editor.type', 'Type')}>
+                    <fieldset className="octane-handheld-staff__chips min-w-auto" aria-label={localizeWithFallback('octane.furni_editor.type', 'Type')}>
                         {TYPE_KEYS.map((type) => (
                             <ToggleButton
                                 key={type || 'all'}
@@ -118,8 +118,11 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                                 {furniEditorTypeLabel(type)}
                             </ToggleButton>
                         ))}
-                    </div>
-                    <div className="octane-handheld-staff__chips is-scroll" role="group" aria-label={localizeWithFallback('octane.furni_editor.sort', 'Sort')}>
+                    </fieldset>
+                    <fieldset
+                        className="octane-handheld-staff__chips is-scroll min-w-auto"
+                        aria-label={localizeWithFallback('octane.furni_editor.sort', 'Sort')}
+                    >
                         {sortFields.map((column) => {
                             const active = column.field === sortField;
 
@@ -136,7 +139,7 @@ export const HandheldFurniEditorSearchView: FC<HandheldFurniEditorSearchViewProp
                                 </ToggleButton>
                             );
                         })}
-                    </div>
+                    </fieldset>
                     <div className="octane-handheld-staff-furni__count">
                         <span role="status">
                             {total > 0

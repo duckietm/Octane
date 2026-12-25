@@ -128,7 +128,7 @@ export const HandheldPollQuestionView: FC<HandheldPollQuestionViewProps> = (prop
             </div>
             <p className="octane-handheld-poll__question">{questionText}</p>
             {isChoice ? (
-                <div className="octane-handheld-poll__choices" role="group" aria-label={questionText}>
+                <fieldset className="octane-handheld-poll__choices min-w-auto" aria-label={questionText}>
                     {choices.map((choice, index) => (
                         // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its position in the question, which is what the selection holds
                         // biome-ignore lint/a11y/noLabelWithoutControl: the control is the check box or the radio the label picks between
@@ -141,7 +141,7 @@ export const HandheldPollQuestionView: FC<HandheldPollQuestionViewProps> = (prop
                             <span className="octane-handheld-poll__choice-text">{choice}</span>
                         </label>
                     ))}
-                </div>
+                </fieldset>
             ) : (
                 <input
                     aria-label={questionText}
