@@ -1,11 +1,13 @@
 import { NowPlayingEvent } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../../api/handheld/handheldLayout';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../../../../octane-renderer.mock';
 import { useHandheldStore } from '../../../../../state/handheldStore';
 
-const w = vi.hoisted(() => ({ state: null as any, played: [] as number[], stopped: 0 }));
+type EditorState = Record<string, unknown> & { addToPlaylist: Mock; removeFromPlaylist: Mock; togglePlayPause: Mock };
+
+const w = vi.hoisted(() => ({ state: null as EditorState | null, played: [] as number[], stopped: 0 }));
 
 vi.mock('../../../../../api/utils/LocalizeText', () => ({
     LocalizeText: (key: string) => key
