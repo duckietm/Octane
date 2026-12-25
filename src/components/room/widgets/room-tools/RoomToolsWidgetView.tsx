@@ -9,7 +9,7 @@ import {
     RoomEngineEvent,
     RoomGeometry
 } from '@octane/renderer';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { type FC, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     addRoomToHistory,
