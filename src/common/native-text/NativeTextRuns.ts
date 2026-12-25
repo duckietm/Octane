@@ -153,9 +153,12 @@ export function compositeRetainedUnderline(pixels: BytePixels, width: number, he
         const pixelX = x + index;
         if (pixelX < 0 || pixelX >= width) continue;
         const offset = (y * width + pixelX) * 4;
-        color[3] === 255
-            ? ((pixels[offset] = color[0]), (pixels[offset + 1] = color[1]), (pixels[offset + 2] = color[2]), (pixels[offset + 3] = 255))
-            : compositeRetainedCoverage(pixels, offset, color, 255);
+        if (color[3] === 255) {
+            pixels[offset] = color[0];
+            pixels[offset + 1] = color[1];
+            pixels[offset + 2] = color[2];
+            pixels[offset + 3] = 255;
+        } else compositeRetainedCoverage(pixels, offset, color, 255);
     }
     const fraction = length - wholePixels;
     if (fraction <= 0) return;

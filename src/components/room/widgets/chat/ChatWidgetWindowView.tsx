@@ -96,7 +96,7 @@ export const ChatWidgetWindowView: FC = () => {
                 const chat = roomChatHistory[virtualRow.index];
                 const isOwnMessage = chat.webId === ownUserId;
                 // Padding, not margin: the measured height must include the gap between rows.
-                const rowClassName = `absolute left-0 w-full pb-1 flex items-start gap-1 break-words ${isOwnMessage ? 'justify-end' : ''}`;
+                const rowClassName = `absolute left-0 w-full pb-1 flex items-start gap-1 wrap-break-word ${isOwnMessage ? 'justify-end' : ''}`;
                 const isNotice = isNotificationChatStyle(chat.style);
                 const messageClassName = `message${chat.chatType === 1 && !isNotice ? ' italic text-[#595959]' : ''}${chat.chatType === 2 ? ' font-bold' : ''}`;
 

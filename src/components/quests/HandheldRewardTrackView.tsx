@@ -365,6 +365,7 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
                 <span
                     aria-label={`${track.points} ${localizeWithFallback('reward_track.profile.points_collected', 'Points collected')}`}
                     className="octane-handheld-rt__purse"
+                    role="img"
                 >
                     <img alt="" draggable={false} src={pointSmallIcon} />
                     <span>{track.points}</span>

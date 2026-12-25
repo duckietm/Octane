@@ -572,7 +572,7 @@ export const UserAccountSettingsView: FC = () => {
                 <OctaneCardHeaderView headerText={localizeWithFallback('usersettings.title', 'User Settings')} onCloseClick={close} />
 
                 <div className="user-account-settings__hero relative flex items-center gap-3 px-3 py-2 bg-[linear-gradient(180deg,#5ba4c4_0%,#418db0_100%)] text-white">
-                    <div className="absolute inset-0 opacity-20 pointer-events-none [background-image:radial-gradient(rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:6px_6px]" />
+                    <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.5)_1px,transparent_1px)] bg-size-[6px_6px]" />
                     {session.figure && (
                         <div className="relative w-15 h-15 shrink-0 rounded-full bg-white/20 border-2 border-white/40 overflow-hidden">
                             <LayoutAvatarImageView
@@ -663,7 +663,7 @@ export const UserAccountSettingsView: FC = () => {
                                 <FaChevronRight className="text-black/40 group-hover:text-[#a37800]" />
                             </BaseButton>
 
-                            <div className="flex items-center gap-3 rounded-md border border-dashed border-black/15 bg-black/[0.02] px-3 py-2 opacity-70">
+                            <div className="flex items-center gap-3 rounded-md border border-dashed border-black/15 bg-black/2 px-3 py-2 opacity-70">
                                 <div className="flex items-center justify-center w-9 h-9 rounded-full bg-black/10 text-black/40 shrink-0">
                                     <FaShieldAlt />
                                 </div>

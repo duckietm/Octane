@@ -158,6 +158,7 @@ export const FurniPreview: FC<FurniPreviewProps> = ({ item, width, length, modes
                 <LayoutFurniImageView productType={item.type} productClassId={item.spriteId} direction={direction} state={state} className="relative" />
                 <div
                     className="absolute top-1 right-1 grid gap-px"
+                    role="img"
                     style={{ gridTemplateColumns: `repeat(${cols}, 6px)` }}
                     aria-label={localizeWithFallback(
                         'octane.furni_editor.footprint_width_by_length',

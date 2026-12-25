@@ -997,7 +997,7 @@ export const HotelView: FC = () => {
                     </div>
                 )}
                 {slot.type === 'communitygoal' && (
-                    <div className="hotelview-progress hotelview-community-progress" aria-label={`${voteTotal} votes`}>
+                    <div className="hotelview-progress hotelview-community-progress" aria-label={`${voteTotal} votes`} role="img">
                         {voteOptions.slice(0, 2).map((option, index) => (
                             <span
                                 key={option.id}
@@ -1944,7 +1944,7 @@ export const HotelView: FC = () => {
                                         ))}
                                 </main>
                                 {scene.hallOfFameEnabled && scene.hallOfFameUsers.length > 0 && (
-                                    <div
+                                    <section
                                         className="hotelview-hall-of-fame"
                                         style={getScenePositionStyle('hallOfFame')}
                                         aria-label={localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame')}
@@ -1987,7 +1987,7 @@ export const HotelView: FC = () => {
                                                 </BaseButton>
                                             </Hint>
                                         )}
-                                    </div>
+                                    </section>
                                 )}
                                 {editingSlot && renderSlotEditor('hotelview-editor')}
                                 {editingScene && renderSceneEditor('hotelview-editor hotelview-scene-editor')}

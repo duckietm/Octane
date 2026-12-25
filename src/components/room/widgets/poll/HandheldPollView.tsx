@@ -131,6 +131,7 @@ export const HandheldPollQuestionView: FC<HandheldPollQuestionViewProps> = (prop
                 <fieldset className="octane-handheld-poll__choices min-w-auto" aria-label={questionText}>
                     {choices.map((choice, index) => (
                         // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its position in the question, which is what the selection holds
+                        // biome-ignore lint/a11y/noLabelWithoutControl: the control is the check box or the radio the label picks between
                         <label key={index} className="octane-handheld-poll__choice" data-selected={selected.includes(index) || undefined}>
                             {multi ? (
                                 <Checkbox checked={selected.includes(index)} onCheckedChange={() => onToggle(index)} />

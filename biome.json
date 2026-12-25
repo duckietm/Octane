@@ -37,14 +37,14 @@
                 "noAriaHiddenOnFocusable": "error",
                 "noAutofocus": "off",
                 "noLabelWithoutControl": {
-                    "level": "warn",
+                    "level": "error",
                     "options": {
                         "inputComponents": ["Checkbox", "Radio", "Select", "NumberInput", "Slider", "SuggestInput"]
                     }
                 },
                 "noStaticElementInteractions": "warn",
                 "noSvgWithoutTitle": "error",
-                "useAriaPropsSupportedByRole": "warn",
+                "useAriaPropsSupportedByRole": "error",
                 "useButtonType": "error",
                 "useFocusableInteractive": "error",
                 "useKeyWithClickEvents": "error",
@@ -117,7 +117,7 @@
             "suspicious": {
                 "noApproximativeNumericConstant": "error",
                 "noArrayIndexKey": "error",
-                "noAssignInExpressions": "warn",
+                "noAssignInExpressions": "error",
                 "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
@@ -160,6 +160,7 @@
             "linter": {
                 "rules": {
                     "a11y": {
+                        "noLabelWithoutControl": "off",
                         "useKeyWithClickEvents": "off"
                     },
                     "correctness": {

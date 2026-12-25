@@ -169,7 +169,7 @@ export const HousekeepingListView: FC<{ lists: HousekeepingListChoice[]; targetI
                                         {shown.columns.map((column, columnIndex) => (
                                             <td
                                                 key={column}
-                                                className={`px-1.5 py-0.5 ${column === 'message' || column === 'reason' ? 'break-words' : 'whitespace-nowrap'} text-zinc-800`}
+                                                className={`px-1.5 py-0.5 ${column === 'message' || column === 'reason' ? 'wrap-break-word' : 'whitespace-nowrap'} text-zinc-800`}
                                             >
                                                 {formatHousekeepingListCell(column, row[columnIndex])}
                                             </td>
