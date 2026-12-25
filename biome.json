@@ -34,7 +34,7 @@
         "rules": {
             "preset": "recommended",
             "a11y": {
-                "noAriaHiddenOnFocusable": "warn",
+                "noAriaHiddenOnFocusable": "error",
                 "noAutofocus": "off",
                 "noLabelWithoutControl": {
                     "level": "warn",
@@ -43,7 +43,7 @@
                     }
                 },
                 "noStaticElementInteractions": "warn",
-                "noSvgWithoutTitle": "warn",
+                "noSvgWithoutTitle": "error",
                 "useAriaPropsSupportedByRole": "warn",
                 "useButtonType": "error",
                 "useFocusableInteractive": "error",
@@ -122,6 +122,7 @@
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
                 "noExplicitAny": "error",
+                "noFocusedTests": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",

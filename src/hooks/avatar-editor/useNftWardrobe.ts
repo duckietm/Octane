@@ -142,8 +142,14 @@ export const useNftWardrobe = (enabled: boolean, activeModelKey: string) => {
         return false;
     }, [enabled, pendingOutfit]);
 
+    /** AIR WardrobeSlot: another look put on in the editor replaces a collectible only picked, so saving wears that look. */
+    const dropOutfit = useCallback(() => {
+        setPendingOutfit(null);
+        previousLookRef.current = null;
+    }, []);
+
     // The NftWardrobeParamView label: the picked look, else the worn one while the NFT tab is open.
     const selectedOutfit = pendingOutfit ?? (activeModelKey === AvatarEditorFigureCategory.NFT ? wornOutfit : null);
 
-    return { enabled, outfits, wornOutfit, pendingOutfit, selectedOutfit, selectOutfit, onTabChange, save };
+    return { enabled, outfits, wornOutfit, pendingOutfit, selectedOutfit, selectOutfit, onTabChange, dropOutfit, save };
 };

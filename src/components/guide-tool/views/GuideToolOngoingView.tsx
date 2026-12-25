@@ -9,7 +9,7 @@ import { type FC, type KeyboardEvent, useCallback, useEffect, useRef, useState }
 import { canSendGuideChat, GUIDE_CHAT_MAX_LENGTH, type GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useGuideSessionTyping, useMessageEvent, useUserDataSnapshot } from '../../../hooks';
+import { useGuideSessionTyping, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { classNames, OctaneInput } from '../../../layout';
 import { HandheldGuideOngoingPage } from './HandheldGuideToolPages';
@@ -31,6 +31,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
 
     const [messageText, setMessageText] = useState<string>('');
     const lastSentAtRef = useRef<number | null>(null);
+    const { simpleAlert = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
     const { userId: ownUserId, userName: ownUserName, figure: ownFigure } = useUserDataSnapshot();
     const { restart: restartTyping } = useGuideSessionTyping(messageText.length);
@@ -53,6 +54,11 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
 
     useMessageEvent<GuideSessionRequesterRoomMessageEvent>(GuideSessionRequesterRoomMessageEvent, (event) => {
         const parser = event.getParser();
+
+        if (parser.requesterRoomId <= 0) {
+            simpleAlert?.(LocalizeText('guide.help.request.guide.ongoing.user.not.in.room.error'));
+            return;
+        }
 
         TryVisitRoom(parser.requesterRoomId);
     });

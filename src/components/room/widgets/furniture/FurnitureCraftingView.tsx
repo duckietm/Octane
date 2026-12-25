@@ -305,8 +305,8 @@ export const FurnitureCraftingView: FC = () => {
                                                         elements.push(
                                                             <LayoutGridItem
                                                                 key={i}
-                                                                className={`${ingredientData.count - i <= 0 ? 'opacity-50 ' : ''}cursor-default`}
-                                                                itemImage={ingredientData.iconUrl}
+                                                                className={`${(ingredientData?.count ?? 0) - i <= 0 ? 'opacity-50 ' : ''}cursor-default`}
+                                                                itemImage={ingredientData?.iconUrl ?? ''}
                                                             />
                                                         );
                                                     }

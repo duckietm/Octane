@@ -27,7 +27,7 @@ export const useWiredLabelEvents = () => {
     });
 
     useObjectSelectedEvent((event) => {
-        if (event.category === RoomObjectCategory.FLOOR) toggle(event.id);
+        if (event.category === RoomObjectCategory.FLOOR && !event.modifierKey) toggle(event.id);
     });
 
     useObjectRollOverEvent((event) => {

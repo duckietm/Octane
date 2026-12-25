@@ -1,9 +1,10 @@
 import { OctaneEventType } from '@octane/renderer';
 import { type FC, type MouseEventHandler, useEffect, useRef, useState } from 'react';
-import { AvatarEditorThumbnailsHelper, GetClubMemberLevel, GetRenamedSwitch, type IAvatarEditorCategoryPartItem } from '../../../api';
+import { AvatarEditorThumbnailsHelper, GetRenamedSwitch, type IAvatarEditorCategoryPartItem, localizeWithFallback } from '../../../api';
 import hcSmallSrc from '../../../assets/images/avatareditor/air/hc-small.png';
+import getMoreSrc from '../../../assets/images/room-widgets/room-tools/zoom-in.png';
 import { LayoutCurrencyIcon } from '../../../common';
-import { useAvatarEditor } from '../../../hooks';
+import { useAvatarEditor, useClubMemberLevel } from '../../../hooks';
 import { useOctaneEvent } from '../../../hooks/events';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { InfiniteGrid } from '../../../layout';
@@ -23,12 +24,13 @@ export const AvatarEditorFigureSetItemView: FC<{
     const selectedColors = selectedColorParts?.[setType] ?? null;
     // Phone layout: the tile has its own class, so the AIR tile's rules (and their !important) do not reach it.
     const isHandheld = useIsHandheld();
+    const clubMemberLevel = useClubMemberLevel();
 
     const clubLevel = partItem.partSet?.clubLevel ?? 0;
     const isHC = GetRenamedSwitch('hc.enabled', 'hc.disabled') && clubLevel > 0;
     const isSellableNotOwned = partItem.isSellableNotOwned ?? false;
     const isHead = setType === 'hd';
-    const isPartLocked = (isHC && GetClubMemberLevel() < clubLevel) || isSellableNotOwned;
+    const isPartLocked = (isHC && clubMemberLevel < clubLevel) || isSellableNotOwned;
     const faceFigureString = isHead && partItem ? getFigureStringWithFace?.(partItem.id) : null;
     const [retryId, setRetryId] = useState(0);
     const requestIdRef = useRef(0);
@@ -61,7 +63,7 @@ export const AvatarEditorFigureSetItemView: FC<{
     useEffect(() => {
         const requestId = ++requestIdRef.current;
 
-        if (!setType?.length || !partItem || partItem.isClear) {
+        if (!setType?.length || !partItem || partItem.isClear || partItem.isGetMore) {
             setLoadingState({ partKey, isLoading: false });
 
             return;
@@ -76,7 +78,7 @@ export const AvatarEditorFigureSetItemView: FC<{
         const loadImage = async () => {
             const partClubLevel = partItem.partSet?.clubLevel ?? 0;
             const partIsHC = GetRenamedSwitch('hc.enabled', 'hc.disabled') && partClubLevel > 0;
-            const partIsLocked = partIsHC && GetClubMemberLevel() < partClubLevel;
+            const partIsLocked = partIsHC && clubMemberLevel < partClubLevel;
 
             let url: string = null;
 
@@ -101,9 +103,22 @@ export const AvatarEditorFigureSetItemView: FC<{
             disposed = true;
             clearTimeout(loadingTimeout);
         };
-    }, [setType, partItem, partKey, selectedColors, faceFigureString, isHead, isSellableNotOwned, retryId]);
+    }, [setType, partItem, partKey, selectedColors, faceFigureString, isHead, isSellableNotOwned, retryId, clubMemberLevel]);
 
     if (!partItem) return null;
+
+    if (partItem.isGetMore) {
+        return (
+            <InfiniteGrid.Item
+                aria-label={localizeWithFallback('octane.avatar_editor.get_more', 'Get more')}
+                className={`${isHandheld ? 'octane-handheld-looks__part' : 'avatar-parts mx-auto'} is-get-more`}
+                itemActive={false}
+                {...rest}
+            >
+                <img src={getMoreSrc} alt="" className="pointer-events-none image-rendering-pixelated" draggable={false} />
+            </InfiniteGrid.Item>
+        );
+    }
 
     const showLoading = !partItem.isClear && isLoading && !assetUrl?.length;
 

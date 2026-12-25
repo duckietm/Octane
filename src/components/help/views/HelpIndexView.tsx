@@ -10,6 +10,7 @@ import {
     ReportType,
     SendMessageComposer
 } from '../../../api';
+import { createHelpReport } from '../../../api/help/createHelpReport';
 import bullyImage from '../../../assets/images/help/help-bully.png';
 import confusedImage from '../../../assets/images/help/help-confused.png';
 import needHelpImage from '../../../assets/images/help/help-need-help.png';
@@ -35,12 +36,11 @@ export const HelpIndexView: FC = () => {
             return;
         }
 
-        setActiveReport((prevValue) => ({
-            ...prevValue,
+        setActiveReport({
+            ...createHelpReport(reportType),
             currentStep: ReportState.SELECT_USER,
-            reportType,
             leaveRoom: reportType === ReportType.EMERGENCY && leaveRoom
-        }));
+        });
     };
 
     const openFaq = () => CreateLinkEvent('habbopages/help');

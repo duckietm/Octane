@@ -35,4 +35,47 @@ describe('sticky note text', () => {
         expect(modifyRoomObjectData.mock.calls[0][3]).toHaveLength(366);
         expect(result.current.text).toHaveLength(366);
     });
+
+    it('sends the colour picked while typing after the text, with that text', () => {
+        vi.useFakeTimers();
+
+        const modifyRoomObjectData = vi.fn();
+        vi.mocked(GetRoomEngine).mockReturnValue({ modifyRoomObjectData } as never);
+
+        const { result } = renderHook(() => useFurnitureStickieWidget());
+
+        act(() => {
+            result.current.updateText('hello');
+            result.current.updateColor('9CCEFF');
+            result.current.updateColor('9CFF9C');
+        });
+
+        expect(modifyRoomObjectData).toHaveBeenCalledTimes(1);
+
+        act(() => result.current.onClose());
+        act(() => vi.advanceTimersByTime(1000));
+
+        expect(modifyRoomObjectData).toHaveBeenCalledTimes(2);
+        expect(modifyRoomObjectData.mock.calls[1].slice(2)).toEqual(['9CFF9C', 'hello']);
+        vi.useRealTimers();
+    });
+
+    it('does not save a note that is thrown away', () => {
+        vi.useFakeTimers();
+
+        const modifyRoomObjectData = vi.fn();
+        vi.mocked(GetRoomEngine).mockReturnValue({ modifyRoomObjectData, deleteRoomObject: vi.fn() } as never);
+
+        const { result } = renderHook(() => useFurnitureStickieWidget());
+
+        act(() => {
+            result.current.updateText('hello');
+            result.current.updateColor('9CCEFF');
+            result.current.trash();
+        });
+        act(() => vi.advanceTimersByTime(1000));
+
+        expect(modifyRoomObjectData).toHaveBeenCalledTimes(1);
+        vi.useRealTimers();
+    });
 });

@@ -369,7 +369,7 @@ const useAvatarInfoWidgetState = () => {
     });
 
     useObjectRollOverEvent((event) => {
-        if (avatarInfo || event.category !== RoomObjectCategory.UNIT) return;
+        if ((avatarInfo && !(avatarInfo instanceof AvatarInfoFurni)) || event.category !== RoomObjectCategory.UNIT) return;
 
         getObjectName(event.id, event.category);
     });

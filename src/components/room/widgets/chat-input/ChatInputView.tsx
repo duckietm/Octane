@@ -198,9 +198,10 @@ export const ChatInputView: FC = () => {
         (emoji: string) => {
             setChatValue((prev) => prev + emoji);
             setIsTyping(true);
+            setIsIdle(true);
             inputRef.current?.focus();
         },
-        [setIsTyping, inputRef, setChatValue]
+        [setIsTyping, setIsIdle, inputRef, setChatValue]
     );
 
     const onKeyDownEvent = useCallback(
@@ -321,6 +322,10 @@ export const ChatInputView: FC = () => {
                 }
 
                 setChatValue(`${chatModeIdWhisper} ${event.userName} `);
+                /* Once the field shows the text: the cursor goes behind the name, ready to type. */
+                window.requestAnimationFrame(() => {
+                    if (inputRef.current) setInputFocus();
+                });
                 return;
             }
             case RoomWidgetUpdateChatInputContentEvent.SHOUT:

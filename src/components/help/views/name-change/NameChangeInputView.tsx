@@ -18,11 +18,11 @@ const TAKEN_WITH_SUGGESTIONS: number = 5;
 const DISABLED: number = 6;
 
 export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
-    const { onAction = null } = props;
-    const [newUsername, setNewUsername] = useState<string>('');
+    const { username: refusedName = '', onAction = null } = props;
+    const [newUsername, setNewUsername] = useState<string>(refusedName);
     const [canProceed, setCanProceed] = useState<boolean>(false);
     const [isChecking, setIsChecking] = useState<boolean>(false);
-    const [errorCode, setErrorCode] = useState<string>(null);
+    const [errorCode, setErrorCode] = useState<string>(refusedName ? 'invalid' : null);
     const [suggestions, setSuggestions] = useState<string[]>([]);
     const isHandheld = useIsHandheld();
     // The name the last check asked about, or null once the field changed: a late answer for an older name used to

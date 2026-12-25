@@ -9,8 +9,6 @@ import {
     GetCraftableProductsComposer,
     GetCraftingRecipeComposer,
     GetCraftingRecipesAvailableComposer,
-    GetRoomContentLoader,
-    GetRoomEngine,
     LimitedEditionSoldOutEvent,
     RoomEngineTriggerWidgetEvent,
     RoomWidgetEnum
@@ -21,6 +19,7 @@ import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useInventoryFurni } from '../../../inventory';
 import { useNotificationActions } from './../../../notification';
 import { useFurniRemovedEvent } from '../../engine';
+import { craftingFurniIconUrl, craftingFurniName, craftingInventoryIds, resolveCraftingFurni } from './furnitureCraftingFurni';
 import { type CraftingMixerItem, type CraftingMixerVerdict, craftingMixerVerdict, pickMixerInventoryId } from './furnitureCraftingMixer';
 
 const useFurnitureCraftingWidgetState = () => {
@@ -35,12 +34,9 @@ const useFurnitureCraftingWidgetState = () => {
     const [mixerItems, setMixerItems] = useState<CraftingMixerItem[]>([]);
     const [mixerVerdict, setMixerVerdict] = useState<{ verdict: CraftingMixerVerdict; count: number } | null>(null);
     const requestedRecipesRef = useRef<string[]>([]);
-    const {
-        groupItems = [],
-        getItemsByType = null,
-        activate = null,
-        deactivate = null
-    } = useInventoryFurni('groupItems', 'getItemsByType', 'activate', 'deactivate');
+    /** The table that was clicked: its window opens once the server says it has something to craft, as in AIR. */
+    const pendingObjectIdRef = useRef(-1);
+    const { groupItems = [], activate = null, deactivate = null } = useInventoryFurni('groupItems', 'activate', 'deactivate');
     const { simpleAlert = null } = useNotificationActions();
 
     const requiredIngredients = (selectedRecipe && cachedIngredients.get(selectedRecipe.name)) || null;
@@ -58,6 +54,7 @@ const useFurnitureCraftingWidgetState = () => {
     };
 
     const onClose = () => {
+        pendingObjectIdRef.current = -1;
         setObjectId(-1);
         resetData();
     };
@@ -91,13 +88,7 @@ const useFurnitureCraftingWidgetState = () => {
 
     /** Lays one more furni of this kind from the inventory in the mixer; leaves the recipe view, as the official widget does. */
     const addToMixer = (ingredient: ICraftingIngredient) => {
-        const itemId = GetRoomContentLoader().getFurnitureFloorTypeIdForName(ingredient.name);
-        const inventoryIds: number[] = [];
-
-        for (const group of getItemsByType(itemId) ?? []) {
-            for (const item of group.items) inventoryIds.push(item.id);
-        }
-
+        const inventoryIds = craftingInventoryIds(groupItems, resolveCraftingFurni(ingredient.name));
         const inventoryId = pickMixerInventoryId(inventoryIds, mixerItems);
 
         if (inventoryId === null) return;
@@ -137,8 +128,7 @@ const useFurnitureCraftingWidgetState = () => {
     useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.OPEN_WIDGET, (event) => {
         if (event.widget !== RoomWidgetEnum.CRAFTING) return;
 
-        setObjectId(event.objectId);
-        resetData();
+        pendingObjectIdRef.current = event.objectId;
         SendMessageComposer(new GetCraftableProductsComposer(event.objectId));
     });
 
@@ -146,22 +136,29 @@ const useFurnitureCraftingWidgetState = () => {
         const parser = event.getParser();
 
         if (!parser.isActive()) {
-            setObjectId(-1);
+            onClose();
 
             return;
+        }
+
+        const openedObjectId = pendingObjectIdRef.current;
+
+        if (openedObjectId !== -1) {
+            pendingObjectIdRef.current = -1;
+            resetData();
+            setObjectId(openedObjectId);
         }
 
         setRecipes(() => {
             const newValue: ICraftingRecipe[] = [];
 
             for (const recipe of parser.recipes) {
-                const itemId = GetRoomContentLoader().getFurnitureFloorTypeIdForName(recipe.itemName);
-                const iconUrl = GetRoomEngine().getFurnitureFloorIconUrl(itemId);
+                const furni = resolveCraftingFurni(recipe.itemName);
 
                 newValue.push({
                     name: recipe.recipeName,
-                    localizedName: LocalizeText(`roomItem.name.${itemId}`),
-                    iconUrl
+                    localizedName: craftingFurniName(furni),
+                    iconUrl: craftingFurniIconUrl(furni)
                 });
             }
 
@@ -198,7 +195,11 @@ const useFurnitureCraftingWidgetState = () => {
 
         const parser = event.getParser();
 
-        if (parser.result) simpleAlert(LocalizeText('crafting.info.result.ok'));
+        if (!parser.result) return;
+
+        simpleAlert(LocalizeText('crafting.info.result.ok'));
+
+        if (objectId !== -1) SendMessageComposer(new GetCraftableProductsComposer(objectId));
     });
 
     // A limited recipe that sold out meanwhile is refused with only the sold-out packet, no crafting result: the
@@ -238,25 +239,18 @@ const useFurnitureCraftingWidgetState = () => {
             const newValue: ICraftingIngredient[] = [];
 
             for (const name of ingredientNames) {
-                const itemId = GetRoomContentLoader().getFurnitureFloorTypeIdForName(name);
-                const iconUrl = GetRoomEngine().getFurnitureFloorIconUrl(itemId);
-
-                const inventoryItems = getItemsByType(itemId);
-
-                let amountAvailable = 0;
-
-                if (inventoryItems) for (const inventoryItem of inventoryItems) amountAvailable += inventoryItem.items.length;
+                const furni = resolveCraftingFurni(name);
 
                 newValue.push({
-                    name: name,
-                    iconUrl,
-                    count: amountAvailable
+                    name,
+                    iconUrl: craftingFurniIconUrl(furni),
+                    count: craftingInventoryIds(groupItems, furni).length
                 });
             }
 
             return newValue;
         });
-    }, [groupItems, ingredientNames, getItemsByType]);
+    }, [groupItems, ingredientNames]);
 
     useEffect(() => {
         if (objectId === -1) return;

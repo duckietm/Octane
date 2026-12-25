@@ -1,17 +1,18 @@
 import type { FC, RefObject } from 'react';
 import { LocalizeText } from '../../../api';
 import creditIcon from '../../../assets/images/camera/checkout/credit.png';
-import ducketIcon from '../../../assets/images/camera/checkout/ducket.png';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { DraggableWindow } from '../../../common/draggable-window';
 import { HandheldSheetFrame } from '../../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import type { CameraPrice } from '../../../hooks/camera/useCamera';
+import { CameraPointsIcon } from './CameraPointsIcon';
 
 export type HandheldCameraCheckoutAction = 'close' | 'buy' | 'publish' | 'competition' | 'cancel';
 
 export interface HandheldCameraCheckoutViewProps {
-    price: { credits: number; duckets: number; publishDucketPrice: number };
+    price: CameraPrice;
     pictureUrl: string;
     isImageLoaded: boolean;
     hasRenderingFailed: boolean;
@@ -27,6 +28,8 @@ export interface HandheldCameraCheckoutViewProps {
     competitionDisabled: boolean;
     picturesBought: number;
     buyDisabled: boolean;
+    /** Buy, or buy another once this picture was bought. */
+    buyLabel: string;
     publishEnabled: boolean;
     wasPicturePublished: boolean;
     publishedPhotoUrl: string;
@@ -40,10 +43,14 @@ export interface HandheldCameraCheckoutViewProps {
     onOpenInventory: () => void;
 }
 
-const Price: FC<{ amount: number; icon: string }> = ({ amount, icon }) => (
+const Price: FC<{ amount: number; currency?: number }> = ({ amount, currency = -1 }) => (
     <span className="octane-handheld-camera-checkout__amount">
         <span className="octane-handheld-camera-checkout__amount-value">{amount}</span>
-        <img alt="" className="octane-handheld-camera-checkout__amount-icon" draggable={false} src={icon} />
+        {currency < 0 ? (
+            <img alt="" className="octane-handheld-camera-checkout__amount-icon" draggable={false} src={creditIcon} />
+        ) : (
+            <CameraPointsIcon className="octane-handheld-camera-checkout__amount-icon" type={currency} />
+        )}
     </span>
 );
 
@@ -69,6 +76,7 @@ export const HandheldCameraCheckoutView: FC<HandheldCameraCheckoutViewProps> = (
         competitionDisabled = true,
         picturesBought = 0,
         buyDisabled = true,
+        buyLabel,
         publishEnabled = false,
         wasPicturePublished = false,
         publishedPhotoUrl = '',
@@ -135,8 +143,8 @@ export const HandheldCameraCheckoutView: FC<HandheldCameraCheckoutViewProps> = (
                                 <h3 className="octane-handheld-camera-checkout__card-title">{LocalizeText('camera.purchase.header')}</h3>
                                 <div className="octane-handheld-camera-checkout__price">
                                     <span className="octane-handheld-camera-checkout__price-label">{costLabel}</span>
-                                    <Price amount={price.credits} icon={creditIcon} />
-                                    {price.duckets > 0 && <Price amount={price.duckets} icon={ducketIcon} />}
+                                    <Price amount={price.credits} />
+                                    {price.duckets > 0 && <Price amount={price.duckets} currency={price.currency ?? 0} />}
                                 </div>
                                 {picturesBought > 0 && (
                                     <div className="octane-handheld-camera-checkout__bought">
@@ -153,7 +161,7 @@ export const HandheldCameraCheckoutView: FC<HandheldCameraCheckoutViewProps> = (
                                     disabled={buyDisabled}
                                     onClick={() => onAction('buy')}
                                 >
-                                    {LocalizeText('catalog.purchase_confirmation.buy')}
+                                    {buyLabel}
                                 </BaseButton>
                             </section>
 
@@ -168,7 +176,7 @@ export const HandheldCameraCheckoutView: FC<HandheldCameraCheckoutViewProps> = (
                                     {!wasPicturePublished && (
                                         <div className="octane-handheld-camera-checkout__price">
                                             <span className="octane-handheld-camera-checkout__price-label">{costLabel}</span>
-                                            <Price amount={price.publishDucketPrice} icon={ducketIcon} />
+                                            <Price amount={price.publishDucketPrice} currency={price.publishCurrency ?? 0} />
                                         </div>
                                     )}
                                     {wasPicturePublished && !!publishedPhotoUrl && (

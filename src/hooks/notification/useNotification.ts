@@ -22,7 +22,7 @@ import {
     SimpleAlertMessageEvent,
     UserBannedMessageEvent
 } from '@octane/renderer';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
     EscapeHtml,
@@ -128,10 +128,23 @@ export const chestNotificationText = (key: string, chestName: string, actorName:
         [chestName ? EscapeHtml(chestName) : LocalizeText('wiredchests.notification.unnamed'), EscapeHtml(actorName), String(amount)]
     );
 
+/** Bubbles on screen at once; the ones after them wait until there is room. */
+export const MAX_VISIBLE_BUBBLES = 5;
+
+const isSameBubble = (first: NotificationBubbleItem, second: NotificationBubbleItem): boolean =>
+    first.notificationType === second.notificationType &&
+    first.message === second.message &&
+    first.iconUrl === second.iconUrl &&
+    first.linkUrl === second.linkUrl;
+
 export const addSingleBubble = (alerts: NotificationBubbleItem[], item: NotificationBubbleItem): NotificationBubbleItem[] => {
     const shouldReplace = item.notificationType === NotificationBubbleType.CLUBGIFT || item.notificationType === NotificationBubbleType.SOUNDBOARD;
 
-    return [...(shouldReplace ? alerts.filter((value) => value.notificationType !== item.notificationType) : alerts), item];
+    if (shouldReplace) return [...alerts.filter((value) => value.notificationType !== item.notificationType), item];
+
+    if (alerts.length >= MAX_VISIBLE_BUBBLES) return [...alerts.filter((value) => !isSameBubble(value, item)), item];
+
+    return [...alerts, item];
 };
 
 /** AIR's bubble notices for a hotel whose `notification` config does not list them. */
@@ -151,6 +164,19 @@ const useNotificationStore = () => {
     const [confirms, setConfirms] = useState<NotificationConfirmItem[]>([]);
     const [bubblesDisabled, setBubblesDisabled] = useState(false);
     const [modDisclaimerShown, setModDisclaimerShown] = useState(false);
+
+    useEffect(
+        () =>
+            onSessionReset((reason) => {
+                if (reason !== 'user-changed') return;
+
+                setAlerts([]);
+                setBubbleAlerts([]);
+                setConfirms([]);
+                setModDisclaimerShown(false);
+            }),
+        []
+    );
 
     const getMainNotificationConfig = () =>
         GetConfigurationValue<{ [key: string]: { delivery?: string; display?: string; title?: string; image?: string } }>('notification', {});
@@ -545,7 +571,7 @@ const useNotificationStore = () => {
         if (!productData) return;
 
         showSingleBubble(
-            LocalizeText('notifications.text.club_gift.selected'),
+            localizeWithFallback('notifications.text.club_gift.received', 'Gift added to your Inventory!'),
             NotificationBubbleType.INFO,
             ProductImageUtility.getProductImageUrl(productData.productType, productData.furniClassId, productData.extraParam)
         );

@@ -1,6 +1,7 @@
 import { type FC, useCallback, useEffect, useRef } from 'react';
-import { CHAT_MODE_LINE_BY_LINE, type ChatBubbleMessage, GetConfigurationValue, resolveChatBubbleWidth } from '../../../../api';
-import { useChatWidget, useChatWindow } from '../../../../hooks';
+import { CHAT_MODE_LINE_BY_LINE, type ChatBubbleMessage, GetConfigurationValue, lineByLineBounds, resolveChatBubbleWidth } from '../../../../api';
+import { useChatBubbleTracking, useChatWidget, useChatWindow } from '../../../../hooks';
+import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { selectCinematicRoomSpeechHidden, useWiredCinematicStore } from '../../../../hooks/wired/wiredCinematicStore';
 import IntervalWebWorker from '../../../../workers/IntervalWebWorker';
 import { WorkerBuilder } from '../../../../workers/WorkerBuilder';
@@ -29,17 +30,25 @@ export const ChatWidgetView: FC = () => {
     const cinematicSpeechHidden = useWiredCinematicStore(selectCinematicRoomSpeechHidden);
     const elementRef = useRef<HTMLDivElement>(null);
     const isLineByLine = chatMode === CHAT_MODE_LINE_BY_LINE;
+    const isHandheld = useIsHandheld();
     const nextScrollAtRef = useRef(0);
     const lastPlacedIdRef = useRef(0);
 
     // Read through refs so the layout callbacks, and the effects that use them, stay the same across messages.
     const chatMessagesRef = useRef(chatMessages);
     const isLineByLineRef = useRef(isLineByLine);
+    const isHandheldRef = useRef(isHandheld);
     const scrollSpeedRef = useRef(getScrollSpeed);
 
     chatMessagesRef.current = chatMessages;
     isLineByLineRef.current = isLineByLine;
+    isHandheldRef.current = isHandheld;
     scrollSpeedRef.current = getScrollSpeed;
+
+    useChatBubbleTracking(chatMessagesRef, chatMessages.length > 0 && !chatWindowEnabled);
+
+    /* AIR keeps line-by-line bubbles on the screen; in free flow they stay over their speaker. */
+    const getBounds = useCallback(() => (isLineByLineRef.current ? lineByLineBounds(window.innerWidth, isHandheldRef.current) : null), []);
 
     const removeHiddenChats = useCallback(() => {
         setChatMessages((prevValue) => {
@@ -103,10 +112,16 @@ export const ChatWidgetView: FC = () => {
     const layoutPass = useCallback(
         (passes: number = 1, measureAll: boolean = false) => {
             refreshChatMeasurements(measureAll);
+
+            const bounds = getBounds();
+
+            chatMessagesRef.current.forEach((chat) => {
+                chat.setBounds(bounds);
+            });
             resolveOverlappingChats(passes);
             removeHiddenChats();
         },
-        [refreshChatMeasurements, removeHiddenChats, resolveOverlappingChats]
+        [getBounds, refreshChatMeasurements, removeHiddenChats, resolveOverlappingChats]
     );
 
     // A crowded room asks for room many times a frame: the requests are laid out together once per frame. The +1
@@ -117,21 +132,24 @@ export const ChatWidgetView: FC = () => {
 
     useEffect(() => () => batcherRef.current?.dispose(), []);
 
-    const makeRoom = useCallback((chat: ChatBubbleMessage) => {
-        // Like Habbo, a new line-by-line message restarts the scroll timer.
-        if (chat && chat.id > lastPlacedIdRef.current) {
-            lastPlacedIdRef.current = chat.id;
+    const makeRoom = useCallback(
+        (chat: ChatBubbleMessage) => {
+            if (chat && chat.id > lastPlacedIdRef.current) {
+                lastPlacedIdRef.current = chat.id;
 
-            if (isLineByLineRef.current) nextScrollAtRef.current = Date.now() + scrollSpeedRef.current;
-        }
+                if (isLineByLineRef.current) nextScrollAtRef.current = Date.now() + scrollSpeedRef.current;
+            }
 
-        batcherRef.current.request();
-    }, []);
+            chat?.setBounds(getBounds());
+            batcherRef.current.request();
+        },
+        [getBounds]
+    );
 
-    // As before, every new message in free flow pushes the next scroll back.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: another chat mode or layout has other bounds.
     useEffect(() => {
-        nextScrollAtRef.current = Date.now() + getScrollSpeed;
-    }, [chatMessages, getScrollSpeed]);
+        batcherRef.current.request();
+    }, [isLineByLine, isHandheld]);
 
     useEffect(() => {
         const resize = () => {
@@ -225,7 +243,6 @@ export const ChatWidgetView: FC = () => {
                         bubbleWidth={resolveChatBubbleWidth(chat.bubbleWidthOverride, chatSettings.weight)}
                         chat={chat}
                         makeRoom={makeRoom}
-                        showPointer={false}
                     />
                 ))}
             {chatWindowEnabled && <ChatWidgetWindowView />}
