@@ -372,7 +372,7 @@ export const InventoryWiredTradeView: FC = () => {
                                     >
                                         {offerable && groupItem === group && canChangeOffer && (
                                             <Button
-                                                className="bottom-1 inset-e-1 z-5 min-h-0 text-[8px] px-0.5 py-0.25"
+                                                className="bottom-1 inset-e-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
                                                 position="absolute"
                                                 variant="success"
                                                 onClick={() => offer(group, 1)}

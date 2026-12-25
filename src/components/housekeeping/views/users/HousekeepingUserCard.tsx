@@ -39,7 +39,7 @@ export const HousekeepingUserCard: FC<{ user: IHousekeepingUser; onClear: () => 
 
     return (
         <NativeTextTree>
-            <div className="rounded-lg border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-emerald-50 p-2.5 shadow-sm">
+            <div className="rounded-lg border border-sky-200 bg-linear-to-br from-sky-50 via-white to-emerald-50 p-2.5 shadow-sm">
                 <div className="flex items-start gap-2.5">
                     <div className="relative h-21 w-14 shrink-0 overflow-hidden rounded-md bg-sky-100/70 ring-1 ring-sky-200">
                         {user.figure ? (

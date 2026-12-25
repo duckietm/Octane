@@ -46,7 +46,7 @@ export const HousekeepingAuditEntryDetails: FC<{ entry: IHousekeepingActionLogEn
                 {rows.map(([label, value]) => (
                     <div key={label} className="contents">
                         <dt className="font-semibold text-zinc-500">{label}</dt>
-                        <dd className="m-0 break-words text-zinc-800">{value}</dd>
+                        <dd className="m-0 wrap-break-word text-zinc-800">{value}</dd>
                     </div>
                 ))}
                 <dt className="font-semibold text-zinc-500">{LocalizeText('housekeeping.audit.detail.result')}</dt>

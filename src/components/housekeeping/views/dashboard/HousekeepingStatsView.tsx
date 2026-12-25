@@ -60,7 +60,7 @@ const HousekeepingBarChart: FC<{
                     {points.map((point, index) => (
                         <div key={point.bucket} className="flex h-full min-w-0 flex-1 cursor-default items-end" onMouseEnter={() => setHovered(index)}>
                             <div
-                                className={`w-full rounded-t-[4px] ${hovered === index ? 'bg-sky-800' : 'bg-sky-600'}`}
+                                className={`w-full rounded-t-sm ${hovered === index ? 'bg-sky-800' : 'bg-sky-600'}`}
                                 style={{ height: point.value > 0 ? `${Math.max(4, (point.value / max) * 100)}%` : '0' }}
                             />
                         </div>

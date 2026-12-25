@@ -194,7 +194,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     }, [chat]);
 
     const speechIndicatorColor = getSpeechIndicatorColor(chat.speechIndicatorColor);
-    const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 2 ? ' font-bold' : ''}`;
+    const messageClassName = `message wrap-break-word${chat.type === 2 ? ' font-bold' : ''}`;
 
     return (
         // biome-ignore lint/a11y/useKeyWithClickEvents: a click on a bubble selects its speaker in the room, the pointer's shortcut for a click on the avatar

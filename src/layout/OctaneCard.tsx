@@ -146,7 +146,7 @@ const OctaneCardTabItem = ({ ref, isActive = false, count = 0, className = null,
         <div
             ref={ref}
             className={classNames(
-                'octane-card-tab-item overflow-hidden relative cursor-pointer rounded-t-[8px] flex px-3 py-1.5 z-1',
+                'octane-card-tab-item overflow-hidden relative cursor-pointer rounded-t-lg flex px-3 py-1.5 z-1',
                 isActive && 'octane-card-tab-item-active -mb-px',
                 className
             )}
