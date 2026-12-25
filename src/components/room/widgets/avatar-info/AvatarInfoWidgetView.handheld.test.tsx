@@ -316,7 +316,7 @@ vi.mock('../../../../hooks', () => ({
     }),
     useRoom: () => ({ roomSession: mocks.roomSession }),
     useUserDataSnapshot: () => ({ userId: 1, userName: 'Octavia', tags: [] as string[] }),
-    useFriends: () => ({ canRequestFriend: () => mocks.canRequestFriend }),
+    useFriends: () => ({ canRequestFriend: () => mocks.canRequestFriend, getFriend: () => (mocks.canRequestFriend ? null : { id: 5 }) }),
     useHelp: () => ({ report: vi.fn() }),
     useIsUserBlocked: () => false,
     useIsUserIgnored: () => false,

@@ -904,6 +904,21 @@
     white-space: nowrap;
 }
 
+:root[data-handheld] .octane-handheld-fw-playlist__label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__creator {
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 :root[data-handheld] .octane-handheld-fw-playlist__pick {
     display: flex;
     flex: 1 1 auto;

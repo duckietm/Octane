@@ -18,9 +18,21 @@
             /* whisper */
             .message {
                 font-weight: 400;
-                font-style: italic;
-                color: #595959;
             }
+        }
+
+        /* Whispers and other lines that are not said aloud: AIR draws name and text in italics at 60 %, in the
+           bubble's own colour, so they stay readable on a dark bubble. */
+        &.is-aside .chat-content {
+            font-style: italic;
+            opacity: 0.6;
+        }
+
+        /* AIR: a player's bubble is at most 108 px high at text size 11 and grows with the size. Only the text is cut,
+           the head and the pointer are not. */
+        &.is-clipped .chat-content {
+            max-height: calc(var(--chat-text-size, 14px) / 11 * 108);
+            overflow: hidden;
         }
 
         &.type-2 {

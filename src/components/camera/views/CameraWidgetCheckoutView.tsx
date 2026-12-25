@@ -1,5 +1,6 @@
 import {
     CameraPublishStatusMessageEvent,
+    CameraPurchaseFailedMessageEvent,
     CameraPurchaseOKMessageEvent,
     CameraStorageUrlMessageEvent,
     CompetitionStatusMessageEvent,
@@ -30,15 +31,16 @@ import {
 } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import creditIcon from '../../../assets/images/camera/checkout/credit.png';
-import ducketIcon from '../../../assets/images/camera/checkout/ducket.png';
 import { OctaneCardView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useMessageEvent, useNotificationActions, usePurse } from '../../../hooks';
+import type { CameraPrice } from '../../../hooks/camera/useCamera';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { joinCameraPhotoUrl } from '../CameraAirUtilities';
 import { CAMERA_BOX_COLOR, CAMERA_COMPETITION_COLOR, CameraCenteredText, CameraNativeText } from './CameraNativeText';
+import { CameraPointsIcon } from './CameraPointsIcon';
 import { CameraSkinButton } from './CameraSkinButton';
 import { HandheldCameraCheckoutView } from './HandheldCameraCheckoutView';
 
@@ -46,7 +48,7 @@ export interface CameraWidgetCheckoutViewProps {
     base64Url: string;
     onCloseClick: () => void;
     onCancelClick: () => void;
-    price: { credits: number; duckets: number; publishDucketPrice: number };
+    price: CameraPrice;
     // camera.render.mode "server": the photo (with the scene captured at the shutter), its effects and zoom.
     picture?: CameraPicture;
     effects?: IRoomCameraWidgetSelectedEffect[];
@@ -54,7 +56,8 @@ export interface CameraWidgetCheckoutViewProps {
     availableEffects?: IRoomCameraWidgetEffect[];
 }
 
-const CAMERA_POINT_CURRENCY_TYPE = 0;
+/** The server gives up on a picture long before this. */
+const RENDER_TIMEOUT_MS = 45_000;
 
 export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (props) => {
     const {
@@ -73,6 +76,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     // create and charge twice); set in the same task as the send.
     const pendingRef = useRef(false);
     const pendingTimerRef = useRef<number>(null);
+    /** The server refused this picture: an address that still arrives belongs to an earlier one. */
+    const isRefusedRef = useRef(false);
     const [pictureUrl, setPictureUrl] = useState<string>(null);
     const [publishId, setPublishId] = useState<string>(null);
     const [picturesBought, setPicturesBought] = useState(0);
@@ -132,13 +137,26 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         []
     );
 
-    const reportRenderingFailure = useCallback(() => {
+    /** The server says in an alert of its own why it made no picture. */
+    const failRendering = useCallback(() => {
         setPictureUrl(null);
         setIsImageLoaded(false);
         setHasRenderingFailed(true);
-        setStatusLocalization('');
+        setStatusLocalization('generic.failed');
+    }, []);
+
+    const reportRenderingFailure = useCallback(() => {
+        failRendering();
         simpleAlert(LocalizeText('camera.render.count.info'), null, null, null, LocalizeText('generic.alert.title'));
-    }, [simpleAlert]);
+    }, [failRendering, simpleAlert]);
+
+    useEffect(() => {
+        if (pictureUrl || hasRenderingFailed) return;
+
+        const timer = window.setTimeout(failRendering, RENDER_TIMEOUT_MS);
+
+        return () => window.clearTimeout(timer);
+    }, [failRendering, hasRenderingFailed, pictureUrl]);
 
     // Official: not enough credits offers the shop; not enough duckets offers the duckets page.
     const showNotEnoughCreditsAlert = useCallback(() => {
@@ -159,31 +177,34 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         );
     }, [showConfirm, simpleAlert]);
 
-    const showNotEnoughDucketsAlert = useCallback(() => {
-        const currencyLocalization = GetConfigurationValue<string>(`activitypoint.name.${CAMERA_POINT_CURRENCY_TYPE}`, 'duckets');
-        const currencyName = LocalizeText(currencyLocalization);
-        const ducketsUrl = GetConfigurationValue<string>('link.format.duckets', '');
+    const showNotEnoughPointsAlert = useCallback(
+        (type: number) => {
+            const nameFallback = type ? `purse.seasonal.currency.${type}` : 'duckets';
+            const currencyName = LocalizeText(GetConfigurationValue<string>(`activitypoint.name.${type}`, nameFallback));
+            const ducketsUrl = type ? '' : GetConfigurationValue<string>('link.format.duckets', '');
 
-        if (ducketsUrl && showConfirm) {
-            showConfirm(
+            if (ducketsUrl && showConfirm) {
+                showConfirm(
+                    LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
+                    () => OpenUrl(ducketsUrl),
+                    () => undefined,
+                    null,
+                    null,
+                    LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
+                );
+                return;
+            }
+
+            simpleAlert(
                 LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
-                () => OpenUrl(ducketsUrl),
-                () => undefined,
+                null,
                 null,
                 null,
                 LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
             );
-            return;
-        }
-
-        simpleAlert(
-            LocalizeText('catalog.alert.notenough.activitypoints.description', ['currencyname'], [currencyName]),
-            null,
-            null,
-            null,
-            LocalizeText('catalog.alert.notenough.activitypoints.title', ['currencyname'], [currencyName])
-        );
-    }, [showConfirm, simpleAlert]);
+        },
+        [showConfirm, simpleAlert]
+    );
 
     const animatePictureToInventory = useCallback(() => {
         const sourceImage = productImageRef.current;
@@ -209,12 +230,18 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         finishPending();
     });
 
+    useMessageEvent<CameraPurchaseFailedMessageEvent>(CameraPurchaseFailedMessageEvent, () => {
+        setStatusLocalization('generic.failed');
+        setIsWaiting(false);
+        finishPending();
+    });
+
     useMessageEvent<CameraPublishStatusMessageEvent>(CameraPublishStatusMessageEvent, (event) => {
         const parser = event.getParser();
         const secondsToWait = Math.max(0, parser.secondsToWait);
 
         setWasPicturePublished(parser.ok);
-        setStatusLocalization(parser.ok ? 'camera.publish.successful' : '');
+        setStatusLocalization(parser.ok ? 'camera.publish.successful' : secondsToWait > 0 ? '' : 'generic.failed');
         setIsWaiting(false);
         finishPending();
 
@@ -225,6 +252,9 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         }
 
         setPublishCooldown(secondsToWait);
+
+        if (secondsToWait <= 0) return;
+
         simpleAlert(
             LocalizeText('camera.publish.wait', ['minutes'], [(Math.floor(secondsToWait / 60) + 1).toString()]),
             null,
@@ -274,6 +304,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
     });
 
     useMessageEvent<CameraStorageUrlMessageEvent>(CameraStorageUrlMessageEvent, (event) => {
+        if (isRefusedRef.current) return;
+
         const parser = event.getParser();
         const imageBaseUrl = GetConfigurationValue<string>('stories.image_url_base', '') || GetConfigurationValue<string>('camera.url', '');
         const nextPictureUrl = joinCameraPhotoUrl(imageBaseUrl, parser.url);
@@ -282,7 +314,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         setHasRenderingFailed(false);
 
         if (!nextPictureUrl) {
-            reportRenderingFailure();
+            isRefusedRef.current = true;
+            failRendering();
             return;
         }
 
@@ -295,16 +328,15 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                 onCloseClick();
                 return;
             case 'buy':
-                // One purchase per photo: the server ignores a second one without an answer (CameraPurchaseEvent).
-                if (pendingRef.current || isWaiting || !isImageLoaded || !disclaimerAccepted || picturesBought > 0) return;
+                if (pendingRef.current || isWaiting || !isImageLoaded || !disclaimerAccepted) return;
 
                 if (price.credits > getCurrencyAmount(-1)) {
                     showNotEnoughCreditsAlert();
                     return;
                 }
 
-                if (price.duckets > getCurrencyAmount(CAMERA_POINT_CURRENCY_TYPE)) {
-                    showNotEnoughDucketsAlert();
+                if (price.duckets > getCurrencyAmount(price.currency ?? 0)) {
+                    showNotEnoughPointsAlert(price.currency ?? 0);
                     return;
                 }
 
@@ -317,8 +349,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
             case 'publish':
                 if (pendingRef.current || isWaiting || !isImageLoaded || publishCooldown > 0) return;
 
-                if (price.publishDucketPrice > getCurrencyAmount(CAMERA_POINT_CURRENCY_TYPE)) {
-                    showNotEnoughDucketsAlert();
+                if (price.publishDucketPrice > getCurrencyAmount(price.publishCurrency ?? 0)) {
+                    showNotEnoughPointsAlert(price.publishCurrency ?? 0);
                     return;
                 }
 
@@ -372,7 +404,8 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
 
     if (!price) return null;
 
-    const buyDisabled = isWaiting || !isImageLoaded || !disclaimerAccepted || picturesBought > 0;
+    const buyDisabled = isWaiting || !isImageLoaded || !disclaimerAccepted;
+    const buyLabel = LocalizeText(picturesBought > 0 ? 'camera.buy.another.button.text' : 'catalog.purchase_confirmation.buy');
     const publishButtonDisabled = isWaiting || !isImageLoaded || publishCooldown > 0;
     const competitionDisabled = isWaiting || !isImageLoaded || ['submitted', 'limit', 'error'].includes(competitionState);
     const costLabel = LocalizeText('catalog.purchase.confirmation.dialog.cost');
@@ -387,6 +420,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
         return (
             <HandheldCameraCheckoutView
                 buyDisabled={buyDisabled}
+                buyLabel={buyLabel}
                 cancelLabel={cancelLabel}
                 competitionDisabled={competitionDisabled}
                 competitionEnabled={competitionEnabled}
@@ -515,7 +549,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                             {price.duckets > 0 && (
                                 <>
                                     <CameraNativeText background={CAMERA_BOX_COLOR} size={14} text={String(price.duckets)} textStyle="u_bold" />
-                                    <img alt="" className="octane-camera-checkout__icon" src={ducketIcon} />
+                                    <CameraPointsIcon className="octane-camera-checkout__icon" type={price.currency} />
                                 </>
                             )}
                         </div>
@@ -533,9 +567,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                                 </BaseButton>
                             </div>
                         )}
-                        {renderButton('buy', 'is-buy-button', LocalizeText('catalog.purchase_confirmation.buy'), buyDisabled, 'green', () =>
-                            processAction('buy')
-                        )}
+                        {renderButton('buy', 'is-buy-button', buyLabel, buyDisabled, 'green', () => processAction('buy'))}
                     </section>
 
                     {!publishDisabled && (
@@ -560,7 +592,7 @@ export const CameraWidgetCheckoutView: FC<CameraWidgetCheckoutViewProps> = (prop
                                 <div className="octane-camera-checkout__price-row is-publish-price">
                                     <CameraNativeText background={CAMERA_BOX_COLOR} size={14} text={costLabel} />
                                     <CameraNativeText background={CAMERA_BOX_COLOR} size={14} text={String(price.publishDucketPrice)} textStyle="u_bold" />
-                                    <img alt="" className="octane-camera-checkout__icon" src={ducketIcon} />
+                                    <CameraPointsIcon className="octane-camera-checkout__icon" type={price.publishCurrency} />
                                 </div>
                             )}
                             {wasPicturePublished && !!publishedPhotoUrl && (

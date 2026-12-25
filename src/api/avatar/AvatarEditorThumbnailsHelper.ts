@@ -50,6 +50,7 @@ export class AvatarEditorThumbnailsHelper {
     private static THUMB_BOX: number = 50;
     private static ALPHA_FILTER: OctaneAlphaFilter = new OctaneAlphaFilter({ alpha: 0.2 });
     private static DRAW_ORDER: string[] = [
+        'mcu',
         AvatarFigurePartType.LEFT_HAND_ITEM,
         AvatarFigurePartType.LEFT_HAND,
         AvatarFigurePartType.LEFT_SLEEVE,
@@ -80,7 +81,8 @@ export class AvatarEditorThumbnailsHelper {
         AvatarFigurePartType.EYE_ACCESSORY,
         AvatarFigurePartType.HEAD_ACCESSORY,
         AvatarFigurePartType.HEAD_ACCESSORY_EXTRA,
-        AvatarFigurePartType.RIGHT_HAND_ITEM
+        AvatarFigurePartType.RIGHT_HAND_ITEM,
+        'mco'
     ];
 
     private static async cacheCanvas(key: string, canvas: HTMLCanvasElement): Promise<string> {

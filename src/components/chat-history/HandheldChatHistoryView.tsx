@@ -1,6 +1,6 @@
 import { type FC, type RefObject, type UIEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { FaArrowDown, FaUserSlash } from 'react-icons/fa';
-import { buildChatHistorySections, ChatEntryType, type IChatEntry, localizeWithFallback } from '../../api';
+import { buildChatHistorySections, ChatEntryType, chatHistoryMinute, type IChatEntry, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -100,7 +100,7 @@ export const HandheldChatHistoryView: FC<HandheldChatHistoryViewProps> = ({ entr
                                 >
                                     <span aria-hidden="true" className="octane-icon icon-small-room" />
                                     <span className="octane-handheld-chat-history__room-name">{section.name ?? earlierLabel}</span>
-                                    <span className="octane-handheld-chat-history__room-meta">{section.timestamp}</span>
+                                    <span className="octane-handheld-chat-history__room-meta">{chatHistoryMinute(section.timestamp)}</span>
                                 </BaseButton>
                             ))}
                         </nav>
@@ -123,14 +123,14 @@ export const HandheldChatHistoryView: FC<HandheldChatHistoryViewProps> = ({ entr
                                     <header className="octane-handheld-chat-history__section-head" data-earlier={section.name === null || undefined}>
                                         <span aria-hidden="true" className="octane-icon icon-small-room" />
                                         <span className="octane-handheld-chat-history__section-name">{section.name ?? earlierLabel}</span>
-                                        <span className="octane-handheld-chat-history__section-time">{section.timestamp}</span>
+                                        <span className="octane-handheld-chat-history__section-time">{chatHistoryMinute(section.timestamp)}</span>
                                     </header>
-                                    {section.rows.map(({ entry, index, showTime }) =>
+                                    {section.rows.map(({ entry, key, showTime }) =>
                                         entry.type === ChatEntryType.TYPE_CHAT ? (
-                                            <div key={`${entry.id}-${index}`} className="octane-handheld-chat-history__line" data-type={entry.chatType ?? 0}>
-                                                <span className="octane-handheld-chat-history__time">{showTime ? entry.timestamp : ''}</span>
+                                            <div key={key} className="octane-handheld-chat-history__line" data-type={entry.chatType ?? 0}>
+                                                <span className="octane-handheld-chat-history__time">{showTime ? chatHistoryMinute(entry.timestamp) : ''}</span>
                                                 <div className="octane-handheld-chat-history__bubble">
-                                                    <ChatHistoryBubbleView entry={entry} />
+                                                    <ChatHistoryBubbleView entry={entry} onSelected={onClose} />
                                                 </div>
                                                 {canIgnore(entry) ? (
                                                     <BaseButton
@@ -145,8 +145,8 @@ export const HandheldChatHistoryView: FC<HandheldChatHistoryViewProps> = ({ entr
                                                 )}
                                             </div>
                                         ) : entry.type === ChatEntryType.TYPE_ROOM_INFO ? (
-                                            <div key={`${entry.id}-${index}`} className="octane-handheld-chat-history__event">
-                                                <span className="octane-handheld-chat-history__time">{showTime ? entry.timestamp : ''}</span>
+                                            <div key={key} className="octane-handheld-chat-history__event">
+                                                <span className="octane-handheld-chat-history__time">{showTime ? chatHistoryMinute(entry.timestamp) : ''}</span>
                                                 <span className="octane-handheld-chat-history__event-text">
                                                     <i aria-hidden="true" className="octane-icon icon-small-room" />
                                                     <span>{entry.message || entry.name}</span>

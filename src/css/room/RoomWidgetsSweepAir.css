@@ -133,6 +133,28 @@
 }
 
 /* pet_name: il_heading_2, 12 px bold. */
+.octane-pet-breeding .octane-pet-breeding__picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 80px;
+    overflow: hidden;
+}
+
+.octane-pet-breeding .octane-pet-breeding__picture > *,
+.octane-pet-breeding .octane-pet-breeding__babies > * {
+    flex: none;
+    background-repeat: no-repeat;
+}
+
+.octane-pet-breeding .octane-pet-breeding__babies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+}
+
 .octane-pet-breeding .octane-pet-breeding__pet-name {
     font-size: 12px;
     font-weight: 700;

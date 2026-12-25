@@ -1,11 +1,11 @@
 import { AvatarEditorFigureCategory, AvatarFigurePartType, FigureDataContainer } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { CreateLinkEvent, GetClubMemberLevel, type IAvatarEditorCategory, LocalizeText, localizeWithFallback } from '../../api';
+import { CreateLinkEvent, getCategoryPaletteCount, type IAvatarEditorCategory, LocalizeText, localizeWithFallback } from '../../api';
 import { LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
-import { useAvatarEditor } from '../../hooks';
+import { useAvatarEditor, useClubMemberLevel } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { AvatarEditorIcon } from './AvatarEditorIcon';
 import { AvatarEditorFigureSetView } from './figure-set';
@@ -31,19 +31,21 @@ const HANDHELD_PART_NAMES: Record<string, string> = {
 export const AvatarEditorModelView: FC<{
     name: string;
     categories: IAvatarEditorCategory[];
+    /** The kind of clothing last shown on this tab (AIR keeps it per main tab); the first one when there is none. */
+    activeSetType?: string;
+    onSetType: (setType: string) => void;
 }> = (props) => {
-    const { name = '', categories = [] } = props;
-    const [activeSetType, setActiveSetType] = useState<string>(() => categories[0]?.setType ?? '');
+    const { name = '', categories = [], activeSetType = '', onSetType } = props;
     const [advancedColorMode, setAdvancedColorMode] = useState<boolean>(false);
-    const hasHC = GetClubMemberLevel() > 0;
+    const hasHC = useClubMemberLevel() > 0;
     const {
-        maxPaletteCount = 1,
+        selectedParts = null,
         gender = null,
         setGender = null,
         selectedColorParts = null,
         getFirstSelectableColor = null,
         selectEditorColor = null
-    } = useAvatarEditor('maxPaletteCount', 'gender', 'setGender', 'selectedColorParts', 'getFirstSelectableColor', 'selectEditorColor');
+    } = useAvatarEditor('selectedParts', 'gender', 'setGender', 'selectedColorParts', 'getFirstSelectableColor', 'selectEditorColor');
 
     const resolvedSetType = useMemo(() => {
         if (categories.some((category) => category.setType === activeSetType)) return activeSetType;
@@ -61,20 +63,18 @@ export const AvatarEditorModelView: FC<{
 
             if (!selectedPalettes?.length) selectEditorColor?.(setType, 0, getFirstSelectableColor?.(setType));
 
-            setActiveSetType(setType);
+            onSetType(setType);
         },
-        [getFirstSelectableColor, selectEditorColor, selectedColorParts]
+        [onSetType, getFirstSelectableColor, selectEditorColor, selectedColorParts]
     );
 
     useEffect(() => {
         if (!resolvedSetType) return;
 
-        const selectedPalettes = selectedColorParts?.[resolvedSetType];
+        if (!selectedColorParts?.[resolvedSetType]?.length) selectEditorColor?.(resolvedSetType, 0, getFirstSelectableColor?.(resolvedSetType));
+    }, [getFirstSelectableColor, resolvedSetType, selectEditorColor, selectedColorParts]);
 
-        if (resolvedSetType === activeSetType && selectedPalettes?.length) return;
-
-        selectSet(resolvedSetType);
-    }, [activeSetType, resolvedSetType, selectSet, selectedColorParts]);
+    const maxPaletteCount = getCategoryPaletteCount(activeCategory, selectedParts?.[resolvedSetType], selectedColorParts?.[resolvedSetType]?.length ?? 0);
 
     // Phone layout: the same choices as finger-sized chips over the phone's part grid (HandheldLooksPartsView).
     const isHandheld = useIsHandheld();

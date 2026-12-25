@@ -1,27 +1,22 @@
 import { GetAvatarRenderManager, HabboClubLevelEnum, type IAvatarFigureContainer, SaveWardrobeOutfitMessageComposer } from '@octane/renderer';
 import { type FC, useCallback, useMemo } from 'react';
-import { GetClubMemberLevel, LocalizeText, SendMessageComposer } from '../../api';
+import { CreateLinkEvent, LocalizeText, SendMessageComposer } from '../../api';
 import { getWardrobeSlotCount } from '../../api/avatar/wardrobeSlots';
 import hcIconSrc from '../../assets/images/avatareditor/air/wardrobe-hc.png';
 import emptySlotSrc from '../../assets/images/avatareditor/wardrobe-empty-slot.png';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useAvatarEditor } from '../../hooks';
+import { useAvatarEditor, useClubMemberLevel } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 
 const SLOTS_PER_COL = 7;
 const HC_SLOT_LIMIT = 5;
 
-const isWardrobeSlotEnabled = (slotId: number): boolean => {
-    const level = GetClubMemberLevel();
+const isWardrobeSlotEnabled = (slotId: number, level: number): boolean => level >= (slotId <= HC_SLOT_LIMIT ? HabboClubLevelEnum.CLUB : HabboClubLevelEnum.VIP);
 
-    if (slotId <= HC_SLOT_LIMIT) return level >= HabboClubLevelEnum.CLUB;
-
-    return level >= HabboClubLevelEnum.VIP;
-};
-
-export const AvatarEditorWardrobeView: FC = () => {
+export const AvatarEditorWardrobeView: FC<{ onWear: () => void }> = ({ onWear }) => {
+    const clubLevel = useClubMemberLevel();
     const {
         savedFigures = [],
         setSavedFigures = null,
@@ -53,20 +48,33 @@ export const AvatarEditorWardrobeView: FC = () => {
 
     const wearFigureAtIndex = useCallback(
         (index: number) => {
-            if (!isWardrobeSlotEnabled(index + 1) || index >= slots.length) return;
+            if (index >= slots.length) return;
+
+            if (!isWardrobeSlotEnabled(index + 1, clubLevel)) {
+                CreateLinkEvent('habboUI/open/hccenter');
+
+                return;
+            }
 
             const [figure] = slots[index];
 
             if (!figure) return;
 
+            onWear();
             loadAvatarData(figure.getFigureString(), slots[index][1]);
         },
-        [loadAvatarData, slots]
+        [clubLevel, loadAvatarData, onWear, slots]
     );
 
     const saveFigureAtWardrobeIndex = useCallback(
         (index: number) => {
-            if (!isWardrobeSlotEnabled(index + 1) || index >= slots.length) return;
+            if (index >= slots.length) return;
+
+            if (!isWardrobeSlotEnabled(index + 1, clubLevel)) {
+                CreateLinkEvent('habboUI/open/hccenter');
+
+                return;
+            }
 
             const newFigures = [...slots];
             const figure = getFigureString;
@@ -76,7 +84,7 @@ export const AvatarEditorWardrobeView: FC = () => {
             setSavedFigures(newFigures);
             SendMessageComposer(new SaveWardrobeOutfitMessageComposer(index + 1, figure, gender));
         },
-        [gender, getFigureString, setSavedFigures, slots]
+        [clubLevel, gender, getFigureString, setSavedFigures, slots]
     );
 
     // Phone layout: every slot is a card with its look and two labelled buttons (HandheldLooks.css).
@@ -95,13 +103,13 @@ export const AvatarEditorWardrobeView: FC = () => {
                     </div>
                     <div className="octane-handheld-looks__slots">
                         {slots.map(([figureContainer, slotGender], index) => {
-                            const enabled = isWardrobeSlotEnabled(index + 1);
+                            const enabled = isWardrobeSlotEnabled(index + 1, clubLevel);
 
                             return (
                                 // biome-ignore lint/suspicious/noArrayIndexKey: the wardrobe is a fixed row of numbered slots, empty ones included.
                                 <div key={index} className={`octane-handheld-looks__slot${enabled ? '' : ' is-locked'}`}>
                                     <div className="octane-handheld-looks__slot-figure">
-                                        {figureContainer ? (
+                                        {enabled && figureContainer ? (
                                             <LayoutAvatarImageView direction={4} figure={figureContainer.getFigureString()} gender={slotGender} fit small />
                                         ) : (
                                             <img src={emptySlotSrc} alt="" draggable={false} />
@@ -109,16 +117,12 @@ export const AvatarEditorWardrobeView: FC = () => {
                                     </div>
                                     <BaseButton
                                         className="octane-handheld-looks__slot-button is-wear"
-                                        disabled={!enabled || !figureContainer}
+                                        disabled={enabled && !figureContainer}
                                         onClick={() => wearFigureAtIndex(index)}
                                     >
                                         {wearLabel}
                                     </BaseButton>
-                                    <BaseButton
-                                        className="octane-handheld-looks__slot-button"
-                                        disabled={!enabled}
-                                        onClick={() => saveFigureAtWardrobeIndex(index)}
-                                    >
+                                    <BaseButton className="octane-handheld-looks__slot-button" onClick={() => saveFigureAtWardrobeIndex(index)}>
                                         {saveLabel}
                                     </BaseButton>
                                 </div>
@@ -144,20 +148,18 @@ export const AvatarEditorWardrobeView: FC = () => {
                             {column.map((item, rowIndex) => {
                                 const index = columnIndex * SLOTS_PER_COL + rowIndex;
                                 const [figureContainer, slotGender] = item;
-                                const enabled = isWardrobeSlotEnabled(index + 1);
+                                const enabled = isWardrobeSlotEnabled(index + 1, clubLevel);
                                 const figureString = figureContainer?.getFigureString() ?? '';
 
                                 return (
                                     <div className={`octane-avatar-editor-wardrobe-slot${enabled ? '' : ' is-locked'}`} key={`wardrobe-slot-${index}`}>
                                         <div className="octane-avatar-editor-wardrobe-slot-shade" />
-                                        {enabled && (
-                                            <BaseButton
-                                                type="button"
-                                                className="octane-avatar-editor-wardrobe-slot-set"
-                                                aria-label={LocalizeText('avatareditor.wardrobe.save')}
-                                                onClick={() => saveFigureAtWardrobeIndex(index)}
-                                            />
-                                        )}
+                                        <BaseButton
+                                            type="button"
+                                            className="octane-avatar-editor-wardrobe-slot-set"
+                                            aria-label={LocalizeText('avatareditor.wardrobe.save')}
+                                            onClick={() => saveFigureAtWardrobeIndex(index)}
+                                        />
                                         {enabled && figureContainer && (
                                             <BaseButton
                                                 type="button"
@@ -169,11 +171,11 @@ export const AvatarEditorWardrobeView: FC = () => {
                                         <BaseButton
                                             type="button"
                                             className="octane-avatar-editor-wardrobe-slot-figure"
-                                            disabled={!enabled || !figureContainer}
+                                            disabled={enabled && !figureContainer}
                                             aria-label={LocalizeText('widget.generic_usable.button.use')}
                                             onClick={() => wearFigureAtIndex(index)}
                                         >
-                                            {figureContainer ? (
+                                            {enabled && figureContainer ? (
                                                 <LayoutAvatarImageView direction={4} figure={figureString} gender={slotGender} fit small />
                                             ) : (
                                                 <img src={emptySlotSrc} alt="" draggable={false} className="octane-avatar-editor-wardrobe-empty" />

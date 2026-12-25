@@ -5,6 +5,7 @@ vi.mock('../../../../../api', () => ({
 }));
 
 import {
+    BRANDING_NUMBER_RANGES,
     customVariablesSaveMap,
     infostandCustomVariableLabel,
     infostandCustomVariables,
@@ -112,5 +113,12 @@ describe('custom variables save', () => {
     it('marks the values changed since they were loaded or saved', () => {
         expect(unsavedCustomVariables(['8889', 'a'], ['8889', 'b'])).toEqual([false, true]);
         expect(unsavedCustomVariables([''], [])).toEqual([false]);
+    });
+});
+
+describe('BRANDING_NUMBER_RANGES', () => {
+    it('lets the depth of a room background pass ten thousand', () => {
+        expect(BRANDING_NUMBER_RANGES.offsetZ.max).toBeGreaterThanOrEqual(15000);
+        expect(BRANDING_NUMBER_RANGES.offsetZ.min).toBeLessThanOrEqual(-15000);
     });
 });

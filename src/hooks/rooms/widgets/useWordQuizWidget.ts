@@ -45,11 +45,11 @@ const useWordQuizWidgetState = () => {
     };
 
     useOctaneEvent<RoomSessionWordQuizEvent>(RoomSessionWordQuizEvent.ANSWERED, (event) => {
+        setAnswerCounts(event.answerCounts);
+
         const userData = roomSession.userDataManager.getUserData(event.userId);
 
         if (!userData) return;
-
-        setAnswerCounts(event.answerCounts);
 
         setUserAnswers((prevValue) => {
             // Bug fix: previously this read the closure-captured `userAnswers`

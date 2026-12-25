@@ -67,4 +67,30 @@ describe('dimmer presets', () => {
 
         expect(dimmer.savePreset).not.toHaveBeenCalled();
     });
+
+    it('keeps the changes of a preset when another tab is picked, without switching the lamp', () => {
+        const { result } = open();
+
+        act(() => result.current.setSelectedBrightness(120));
+        act(() => result.current.selectPresetId(2));
+
+        expect(dimmer.savePreset).toHaveBeenCalledWith(1, 1, 0xff0000, 120, false, false);
+
+        act(() => result.current.selectPresetId(1));
+        expect(result.current.selectedBrightness).toBe(120);
+
+        act(() => result.current.applyChanges());
+        expect(dimmer.savePreset).toHaveBeenLastCalledWith(1, 1, 0xff0000, 120, true, false);
+    });
+
+    it('leaves the open window alone when somebody else changes the lamp', () => {
+        const { result } = open();
+
+        act(() => result.current.setSelectedBrightness(120));
+        emit('ROOM_COLOR', { roomId: 1, state: 1, presetId: 3, effectId: 2, color: 0x0000ff, brightness: 90, keepLights: false });
+
+        expect(result.current.selectedPresetId).toBe(1);
+        expect(result.current.selectedBrightness).toBe(120);
+        expect(result.current.color).toBe(0x0000ff);
+    });
 });

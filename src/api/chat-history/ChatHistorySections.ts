@@ -1,10 +1,11 @@
 import { ChatEntryType } from './ChatEntryType';
+import { buildChatEntryKeys, chatHistoryMinute } from './ChatHistoryEntries';
 import type { IChatEntry } from './IChatEntry';
 
 export interface ChatHistorySectionRow {
     entry: IChatEntry;
-    /** Place in the whole history: the desktop keys its rows by `${id}-${index}`, the phone list does the same. */
-    index: number;
+    /** The line's list key (buildChatEntryKeys), the same one the desktop list uses. */
+    key: string;
     /** The line starts a new minute in its room, so its time is shown; later lines of the same minute leave it out. */
     showTime: boolean;
 }
@@ -33,13 +34,14 @@ export const isChatHistoryRoomEntry = (entry: Pick<IChatEntry, 'type' | 'message
 export const buildChatHistorySections = (entries: ReadonlyArray<IChatEntry>): ChatHistorySection[] => {
     const sections: ChatHistorySection[] = [];
     let current: ChatHistorySection | null = null;
+    const keys = buildChatEntryKeys(entries);
     let lastTime: string | null = null;
 
     entries.forEach((entry, index) => {
         if (isChatHistoryRoomEntry(entry)) {
-            current = { key: `room-${entry.id}-${index}`, roomId: entry.roomId, name: entry.name ?? '', timestamp: entry.timestamp, rows: [], chatCount: 0 };
+            current = { key: `room-${keys[index]}`, roomId: entry.roomId, name: entry.name ?? '', timestamp: entry.timestamp, rows: [], chatCount: 0 };
             sections.push(current);
-            lastTime = entry.timestamp;
+            lastTime = chatHistoryMinute(entry.timestamp);
 
             return;
         }
@@ -49,9 +51,9 @@ export const buildChatHistorySections = (entries: ReadonlyArray<IChatEntry>): Ch
             sections.push(current);
         }
 
-        current.rows.push({ entry, index, showTime: entry.timestamp !== lastTime });
+        current.rows.push({ entry, key: keys[index], showTime: chatHistoryMinute(entry.timestamp) !== lastTime });
         if (entry.type === ChatEntryType.TYPE_CHAT) current.chatCount++;
-        lastTime = entry.timestamp;
+        lastTime = chatHistoryMinute(entry.timestamp);
     });
 
     return sections;

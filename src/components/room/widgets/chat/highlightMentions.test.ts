@@ -39,6 +39,10 @@ describe('highlightMentions', () => {
         expect(out).toBe(`hi ${TAG('@Charlie')}`);
     });
 
+    it('leaves a colour tag inside a line as plain text', () => {
+        expect(highlightMentions('@pipo hi hi @red@', 'pipo')).toBe(`${SELF('@pipo')} hi hi @red@`);
+    });
+
     it('leaves non-mention text untouched', () => {
         const text = 'just a normal sentence with no at signs';
 
