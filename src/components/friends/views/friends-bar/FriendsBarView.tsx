@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { AnimatePresence, motion, type Variants } from 'motion/react';
 import { type FC, useLayoutEffect, useRef, useState } from 'react';
 import { localizeWithFallback, type MessengerFriend } from '../../../../api';
 import friendsBrowseArrowLeft from '../../../../assets/images/toolbar/air/friend-browse-arrow-left.png';

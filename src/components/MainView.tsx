@@ -7,7 +7,7 @@ import {
     RemoveLinkEventTracker,
     RoomSessionEvent
 } from '@octane/renderer';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { type FC, useEffect, useState } from 'react';
 import { GetConfigurationValue, OpenUrl } from '../api';
 import { WidgetErrorBoundary } from '../common/error-boundary/WidgetErrorBoundary';

@@ -16,7 +16,7 @@ import {
     Wait,
     YouTubeRoomSettingsEvent
 } from '@octane/renderer';
-import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { AnimatePresence, motion, type Variants } from 'motion/react';
 import { type CSSProperties, type FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     GetConfigurationValue,

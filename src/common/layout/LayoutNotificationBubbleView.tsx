@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { type FC, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Flex, type FlexProps } from '../Flex';
 

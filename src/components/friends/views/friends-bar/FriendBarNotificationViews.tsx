@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import type { FC } from 'react';
 import { LocalizeBadgeName, LocalizeText, localizeWithFallback } from '../../../../api';
 import eventIcon from '../../../../assets/images/friends/air/friend_bar_event_notification_icon.png';
