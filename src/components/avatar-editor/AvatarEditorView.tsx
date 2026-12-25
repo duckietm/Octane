@@ -80,6 +80,8 @@ const MAIN_TAB_NAMES: Record<string, [key: string, fallback: string]> = {
     [AvatarEditorFigureCategory.PETS]: ['octane.handheld.looks.tab.companions', 'Companions']
 };
 
+const isEffectsTabOn = () => GetConfigurationValue<boolean>('effects.in.avatar.editor', true);
+
 export const AvatarEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isWardrobeOpen, setIsWardrobeOpen] = useState(false);
@@ -98,6 +100,7 @@ export const AvatarEditorView: FC = () => {
         avatarModels,
         activeModelKey,
         setActiveModelKey,
+        openOnTab,
         loadAvatarData,
         getFigureStringWithFace,
         gender,
@@ -111,6 +114,7 @@ export const AvatarEditorView: FC = () => {
         'avatarModels',
         'activeModelKey',
         'setActiveModelKey',
+        'openOnTab',
         'loadAvatarData',
         'getFigureStringWithFace',
         'gender',
@@ -132,7 +136,7 @@ export const AvatarEditorView: FC = () => {
     const isPetsOpen = activeModelKey === AvatarEditorFigureCategory.PETS;
     const isNftOpen = activeModelKey === AvatarEditorFigureCategory.NFT;
     // Official effects.in.avatar.editor; not for a clothing change booth.
-    const effectsEnabled = !clothingChangeData && GetConfigurationValue<boolean>('effects.in.avatar.editor', true);
+    const effectsEnabled = !clothingChangeData && isEffectsTabOn();
     const isEffectsOpen = effectsEnabled && activeModelKey === AVATAR_EDITOR_EFFECTS_TAB;
     // AIR HotLooksModel: not part of a clothing change booth's restricted categories.
     const hotLooksEnabled = !clothingChangeData;
@@ -206,6 +210,8 @@ export const AvatarEditorView: FC = () => {
                         } else {
                             setClothingChangeData(null);
                             setIsWardrobeOpen(true);
+
+                            if (parts[2] === AVATAR_EDITOR_EFFECTS_TAB && isEffectsTabOn()) openOnTab(AVATAR_EDITOR_EFFECTS_TAB);
                         }
                         setIsVisible(true);
                         return;
@@ -229,7 +235,7 @@ export const AvatarEditorView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, [setClothingChangeData]);
+    }, [setClothingChangeData, openOnTab]);
 
     useEffect(() => {
         setEditorVisibility(isVisible);

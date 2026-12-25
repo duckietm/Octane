@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     manager: { isLoaded: false, effects: new Map(), init: vi.fn() },
-    send: vi.fn()
+    send: vi.fn(),
+    reset: null as null | (() => void)
 }));
 
 vi.mock('@octane/renderer', () => ({
@@ -14,12 +15,23 @@ vi.mock('@octane/renderer', () => ({
 }));
 vi.mock('@/state/useSharedHook', () => ({ registerSharedHook: vi.fn(), useSharedHook: (hook: () => unknown) => hook() }));
 vi.mock('../../api', () => ({ SendMessageComposer: mocks.send }));
+vi.mock('../../api/octane/session/SessionLifecycle', () => ({
+    onSessionReset: (handler: () => void) => {
+        mocks.reset = handler;
+
+        return () => {
+            mocks.reset = null;
+        };
+    }
+}));
 vi.mock('../events', () => ({ useMessageEvent: vi.fn(), useOctaneEvent: vi.fn() }));
 
 import { useCamera } from './useCamera';
 
+let camera: ReturnType<typeof useCamera>;
+
 const Probe = () => {
-    useCamera();
+    camera = useCamera();
 
     return null;
 };
@@ -36,6 +48,23 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.useRealTimers();
+});
+
+describe('the photo roll', () => {
+    it('is empty for the next player who signs in', () => {
+        render(<Probe />);
+        const destroy = vi.fn();
+
+        act(() => {
+            camera.setCameraRoll([{ texture: { destroy } }, null, null, null, null] as never);
+            camera.setSelectedPictureIndex(0);
+        });
+        act(() => mocks.reset?.());
+
+        expect(destroy).toHaveBeenCalledWith(true);
+        expect(camera.cameraRoll).toEqual([null, null, null, null, null]);
+        expect(camera.selectedPictureIndex).toBe(-1);
+    });
 });
 
 describe('useCamera effect loading', () => {

@@ -22,12 +22,21 @@ const getStickieColor = (color: string) => {
 };
 
 export const FurnitureSpamWallPostItView: FC = () => {
-    const { objectId = -1, color = '0', setColor = null, text = '', setText = null, canModify = false, onClose = null } = useFurnitureSpamWallPostItWidget();
+    const {
+        objectId = -1,
+        color = '0',
+        setColor = null,
+        text = '',
+        setText = null,
+        canModify = false,
+        onClose = null,
+        discard = null
+    } = useFurnitureSpamWallPostItWidget();
     const isHandheld = useIsHandheld();
 
     if (objectId === -1) return null;
 
-    // On a phone the note is a card; closing it posts the note, as the desktop's close (and its trash) do.
+    /** On a phone the note is a card; closing it posts the note and Delete throws it away, as on the desktop. */
     if (isHandheld) {
         return (
             <HandheldStickieView
@@ -40,6 +49,7 @@ export const FurnitureSpamWallPostItView: FC = () => {
                 onClose={onClose}
                 onColor={setColor}
                 onText={setText}
+                onTrash={discard}
             />
         );
     }
@@ -57,7 +67,7 @@ export const FurnitureSpamWallPostItView: FC = () => {
                         <div className="flex items-center grow! h-full">
                             {canModify && (
                                 <>
-                                    <BaseButton type="button" className="octane-stickie-image stickie-trash header-trash" onClick={onClose}></BaseButton>
+                                    <BaseButton type="button" className="octane-stickie-image stickie-trash header-trash" onClick={discard}></BaseButton>
                                     {STICKIE_COLORS.map((stickieColor) => {
                                         return (
                                             <BaseButton

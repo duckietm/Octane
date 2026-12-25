@@ -108,6 +108,21 @@ describe('useAvatarEditor', () => {
         expect(view.result.current.activeModelKey).toBe('hd');
     });
 
+    it('opens on the tab a link asked for, once', () => {
+        const view = open();
+
+        act(() => view.result.current.setIsVisible(false));
+        act(() => {
+            view.result.current.openOnTab('effects');
+            view.result.current.setIsVisible(true);
+        });
+        expect(view.result.current.activeModelKey).toBe('effects');
+
+        act(() => view.result.current.setIsVisible(false));
+        act(() => view.result.current.setIsVisible(true));
+        expect(view.result.current.activeModelKey).toBe('hd');
+    });
+
     it('keeps one colour per layer of the part that is picked', () => {
         const view = open();
 

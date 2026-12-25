@@ -15,6 +15,8 @@ export interface HandheldYoutubePlaylist {
 export interface HandheldYoutubeDisplayViewProps {
     /** Whether this player may choose what the screen shows. */
     hasControl: boolean;
+    /** Whether a playlist is on: without one there is nothing to go back or forward in. */
+    hasPlaylist: boolean;
     /** The desktop's own player element (same props and player API), drawn as wide as the screen. */
     player: ReactNode;
     playlists: HandheldYoutubePlaylist[];
@@ -31,6 +33,7 @@ export interface HandheldYoutubeDisplayViewProps {
  */
 export const HandheldYoutubeDisplayView: FC<HandheldYoutubeDisplayViewProps> = ({
     hasControl,
+    hasPlaylist,
     player,
     playlists,
     selectedVideo,
@@ -44,11 +47,20 @@ export const HandheldYoutubeDisplayView: FC<HandheldYoutubeDisplayViewProps> = (
             bar={
                 hasControl && (
                     <>
-                        <HandheldFurniButton aria-label={localizeWithFallback('octane.handheld.furni_widgets.previous', 'Previous')} onClick={onPrevious}>
+                        <HandheldFurniButton
+                            aria-label={localizeWithFallback('octane.handheld.furni_widgets.previous', 'Previous')}
+                            disabled={!hasPlaylist}
+                            onClick={onPrevious}
+                        >
                             <FaStepBackward aria-hidden="true" />
                             <span>{localizeWithFallback('octane.handheld.furni_widgets.previous', 'Previous')}</span>
                         </HandheldFurniButton>
-                        <HandheldFurniButton aria-label={localizeWithFallback('octane.handheld.furni_widgets.next', 'Next')} tone="primary" onClick={onNext}>
+                        <HandheldFurniButton
+                            aria-label={localizeWithFallback('octane.handheld.furni_widgets.next', 'Next')}
+                            disabled={!hasPlaylist}
+                            tone="primary"
+                            onClick={onNext}
+                        >
                             <span>{localizeWithFallback('octane.handheld.furni_widgets.next', 'Next')}</span>
                             <FaStepForward aria-hidden="true" />
                         </HandheldFurniButton>

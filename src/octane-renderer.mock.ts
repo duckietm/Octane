@@ -172,6 +172,7 @@ export class PerkEnum {
     static readonly USE_GUIDE_TOOL = 'USE_GUIDE_TOOL';
     static readonly JUDGE_CHAT_REVIEWS = 'JUDGE_CHAT_REVIEWS';
     static readonly NAVIGATOR_ROOM_THUMBNAIL_CAMERA = 'NAVIGATOR_ROOM_THUMBNAIL_CAMERA';
+    static readonly CAMERA = 'CAMERA';
 }
 
 export class PerkAllowancesMessageEvent {}
@@ -529,6 +530,9 @@ export class RenamePetComposer {
         public readonly petId: number,
         public readonly name: string
     ) {}
+}
+export class SetPetCommandNamesComposer {
+    constructor(public readonly names: string) {}
 }
 export class TeleportRelinkResultEvent extends StubClass {}
 export class WornCollectiblesEvent extends StubClass {}

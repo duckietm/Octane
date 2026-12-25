@@ -1,5 +1,6 @@
 export * from './furniture';
 export * from './useAvatarInfoWidget';
+export * from './useChatBubbleTracking';
 export * from './useChatCommandSelector';
 export * from './useChatInputWidget';
 export * from './useChatMentions';
@@ -16,7 +17,9 @@ export * from './useFurniChooserState';
 export * from './useFurniChooserWidget';
 export * from './useFurniPickupGuard';
 export * from './useObjectRemoveConfirm';
+export * from './usePetCommandNames';
 export * from './usePetPackageWidget';
+export * from './usePlantSeedActions';
 export * from './usePollActions';
 export * from './usePollSubscriptions';
 export * from './useRoomQueueWidget';

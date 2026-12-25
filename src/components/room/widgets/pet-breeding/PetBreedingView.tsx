@@ -10,7 +10,7 @@ import {
 } from '@octane/renderer';
 import { type FC, useCallback, useState } from 'react';
 import { GetPetNameMaxLength, localizeWithFallback, SendMessageComposer } from '../../../../api';
-import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
+import { Button, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
 import { useOctaneEvent, useRoom } from '../../../../hooks';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
@@ -25,6 +25,7 @@ interface BreedingRequest {
     pet1: BreedingPetInfo;
     pet2: BreedingPetInfo;
     rarities: RarityCategoryData[];
+    babyTypeId: number;
 }
 
 const RESULT_OK = 0;
@@ -32,9 +33,17 @@ const RESULT_NO_NEST = 1;
 const RESULT_PETS_MISSING = 2;
 const RESULT_NAME_INVALID = 3;
 
-const PetSummary: FC<{ pet: BreedingPetInfo }> = ({ pet }) => (
+/** AIR ConfirmPetBreedingView draws every breed of a category as `[resultPetTypeId, breed]` in its own colours. */
+const babyFigures = (rarity: RarityCategoryData, typeId: number): string[] => (rarity.breeds ?? []).map((breed) => `${typeId} ${breed} ffffff`);
+
+const PetSummary: FC<{ pet: BreedingPetInfo; figure: string }> = ({ pet, figure }) => (
     <NativeTextTree>
         <div className="flex flex-col items-center grow rounded bg-black/10 p-2 min-w-0">
+            {figure && (
+                <div className="octane-pet-breeding__picture">
+                    <LayoutPetImageView direction={2} figure={figure} />
+                </div>
+            )}
             <Text bold truncate className="octane-pet-breeding__pet-name">
                 {pet.name}
             </Text>
@@ -68,7 +77,7 @@ export const PetBreedingView: FC = () => {
     useFurniWindowLifetime(request?.nestId ?? -1, RoomObjectCategory.FLOOR, closeRequest);
 
     useOctaneEvent<RoomSessionConfirmPetBreedingEvent>(RoomSessionConfirmPetBreedingEvent.CONFIRM_PET_BREEDING, (event) => {
-        setRequest({ nestId: event.nestId, pet1: event.pet1, pet2: event.pet2, rarities: event.rarityCategories ?? [] });
+        setRequest({ nestId: event.nestId, pet1: event.pet1, pet2: event.pet2, rarities: event.rarityCategories ?? [], babyTypeId: event.resultPetTypeId });
         setBabyName('');
         setError('');
         setIsSending(false);
@@ -167,6 +176,9 @@ export const PetBreedingView: FC = () => {
         );
     }
 
+    /* The packet's own figure is only a colour; the pets stand in the room. */
+    const figureOf = (pet: BreedingPetInfo): string => roomSession?.userDataManager?.getPetData(pet.webId)?.figure ?? '';
+
     const cancel = () => {
         SendMessageComposer(new CancelPetBreedingComposer(request.nestId));
         setRequest(null);
@@ -193,20 +205,21 @@ export const PetBreedingView: FC = () => {
         return (
             <HandheldPetBreedingConfirmView
                 babyName={babyName}
-                chances={request.rarities.map((rarity, index) =>
-                    localizeWithFallback(
+                chances={request.rarities.map((rarity, index) => ({
+                    text: localizeWithFallback(
                         `breedpets.confirmation.widget.raritycategory.${index + 1}`,
                         `${rarity.chance}%`,
                         ['percent'],
                         [rarity.chance.toString()]
-                    )
-                )}
+                    ),
+                    figures: babyFigures(rarity, request.babyTypeId)
+                }))}
                 error={error}
                 isSending={isSending}
                 maxNameLength={GetPetNameMaxLength()}
                 parents={[request.pet1, request.pet2].map((pet, index) => ({
                     key: `${index}-${pet.webId}`,
-                    figure: pet.figure,
+                    figure: figureOf(pet),
                     name: pet.name,
                     level: localizeWithFallback('breedpets.widget.pet1.level', `Level ${pet.level}`, ['level'], [pet.level.toString()]),
                     owner: pet.owner
@@ -225,8 +238,8 @@ export const PetBreedingView: FC = () => {
                 <OctaneCardContentView gap={2} overflow="auto">
                     <Text small>{localizeWithFallback('breedpets.confirmation.widget.request', 'Do you want to breed these pets?')}</Text>
                     <div className="flex gap-2">
-                        <PetSummary pet={request.pet1} />
-                        <PetSummary pet={request.pet2} />
+                        <PetSummary figure={figureOf(request.pet1)} pet={request.pet1} />
+                        <PetSummary figure={figureOf(request.pet2)} pet={request.pet2} />
                     </div>
                     {request.rarities.length > 0 && (
                         <div className="flex flex-col gap-0.5">
@@ -234,14 +247,21 @@ export const PetBreedingView: FC = () => {
                                 {localizeWithFallback('breedpets.confirmation.widget.breeding.info', 'BREEDING INFO')}
                             </Text>
                             {request.rarities.map((rarity, index) => (
-                                <Text key={index} small>
-                                    {localizeWithFallback(
-                                        `breedpets.confirmation.widget.raritycategory.${index + 1}`,
-                                        `${rarity.chance}%`,
-                                        ['percent'],
-                                        [rarity.chance.toString()]
-                                    )}
-                                </Text>
+                                <div key={index}>
+                                    <Text small>
+                                        {localizeWithFallback(
+                                            `breedpets.confirmation.widget.raritycategory.${index + 1}`,
+                                            `${rarity.chance}%`,
+                                            ['percent'],
+                                            [rarity.chance.toString()]
+                                        )}
+                                    </Text>
+                                    <div className="octane-pet-breeding__babies">
+                                        {babyFigures(rarity, request.babyTypeId).map((figure) => (
+                                            <LayoutPetImageView key={figure} headOnly direction={2} figure={figure} />
+                                        ))}
+                                    </div>
+                                </div>
                             ))}
                         </div>
                     )}

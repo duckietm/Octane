@@ -81,6 +81,8 @@ const useAvatarEditorState = () => {
     const [clothingChangeData, setClothingChangeData] = useState<IClothingChangeData>(null);
     const [avatarModels, setAvatarModels] = useState<{ [index: string]: IAvatarEditorCategory[] }>({});
     const [activeModelKey, setActiveModelKey] = useState<string>('');
+    /** The tab the editor goes to when it opens next, instead of the first one. */
+    const openingTabRef = useRef<string | null>(null);
     const [figureSetIds, setFigureSetIds] = useState<number[]>([]);
     const [boundFurnitureNames, setBoundFurnitureNames] = useState<string[]>([]);
     // A clothing furni being used: its look is saved once the server lists the furni as bound.
@@ -376,6 +378,7 @@ const useAvatarEditorState = () => {
     useEffect(() => {
         if (!isVisible) {
             openedForRef.current = null;
+            openingTabRef.current = null;
 
             return;
         }
@@ -484,7 +487,9 @@ const useAvatarEditorState = () => {
 
         setAvatarModels(newAvatarModels);
 
-        if (isOpening) setActiveModelKey(AvatarEditorFigureCategory.GENERIC);
+        if (isOpening) setActiveModelKey(openingTabRef.current ?? AvatarEditorFigureCategory.GENERIC);
+
+        openingTabRef.current = null;
     }, [isVisible, gender, figureSetIds, clothingChangeData, clubLevel]);
 
     useEffect(() => {
@@ -510,9 +515,16 @@ const useAvatarEditorState = () => {
         pendingClothingWear.current = { furniName, figure, gender, requestedAt: Date.now() };
     }, []);
 
+    /** Opens the tab in an open editor, or makes it the one the editor opens on. */
+    const openOnTab = useCallback((modelKey: string) => {
+        openingTabRef.current = modelKey;
+        setActiveModelKey(modelKey);
+    }, []);
+
     return {
         isVisible,
         setIsVisible,
+        openOnTab,
         boundFurnitureNames,
         wearClothingOnceBound,
         clothingChangeData,

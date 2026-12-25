@@ -6,13 +6,19 @@ import {
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable
 } from '@octane/renderer';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CanManipulateFurniture, GetRoomSession, IsPlayTestRestricted, SendMessageComposer } from '../../../../api';
 import { useMessageEvent, useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 
 // The server's Room.MAXIMUM_FURNI_HEIGHT: a stack may reach 80, as in client build 116.
 const MAX_HEIGHT: number = 80;
+/** AIR `CustomStackHeightWidget.SLIDER_RANGE`: the slider covers the first 10, anything higher is typed. */
+const SLIDER_RANGE: number = 10;
+/** How often the tile's own height is read while the window is open. */
+const HEIGHT_POLL_MS = 100;
+/** How long the player's own edit is left alone before the tile's height may replace it. */
+const EDIT_HOLD_MS = 600;
 const WALK_HEIGHT_HELPER_MODEL_KEY = 'furniture_is_walk_height_helper';
 // Official `CustomStackHeightWidgetHandler`: a walk tile is a furni whose class name starts with
 // `tile_walkmagic`, and its multi-walk checkbox starts from `furniture_extra === 1`.
@@ -30,6 +36,9 @@ const useFurnitureStackHeightWidgetState = () => {
     const [isWalkHeightHelper, setIsWalkHeightHelper] = useState(false);
     const [isWalkTile, setIsWalkTile] = useState(false);
     const [multiWalk, setMultiWalkState] = useState(false);
+    const [roomId, setRoomId] = useState(-1);
+    const lastTileHeightRef = useRef(Number.NaN);
+    const editedAtRef = useRef(0);
 
     const onClose = () => {
         setObjectId(-1);
@@ -67,7 +76,10 @@ const useFurnitureStackHeightWidgetState = () => {
         setHeight(parseFloat(height.toFixed(2)));
 
         // Rounded: 1.15 * 100 is 114.999..., which the send below truncated to 114.
-        if (!server) setPendingHeight(Math.round(height * 100));
+        if (!server) {
+            editedAtRef.current = Date.now();
+            setPendingHeight(Math.round(height * 100));
+        }
     };
 
     useMessageEvent<FurnitureStackHeightEvent>(FurnitureStackHeightEvent, (event) => {
@@ -90,7 +102,10 @@ const useFurnitureStackHeightWidgetState = () => {
 
         setObjectId(event.objectId);
         setCategory(event.category);
+        setRoomId(event.roomId);
         setHeight(roomObject.getLocation().z);
+        lastTileHeightRef.current = roomObject.getLocation().z;
+        editedAtRef.current = 0;
         setPendingHeight(-1);
         setIsWalkHeightHelper(roomObject.model?.getValue<number>(WALK_HEIGHT_HELPER_MODEL_KEY) > 0);
         setIsWalkTile(isWalkMagicType(roomObject.type));
@@ -102,6 +117,24 @@ const useFurnitureStackHeightWidgetState = () => {
 
         onClose();
     });
+
+    /** AIR `FurnitureCustomStackHeightWidgetHandler.update`: a tile that is moved shows the height it stands at now. */
+    useEffect(() => {
+        if (objectId === -1) return;
+
+        const interval = setInterval(() => {
+            if (Date.now() - editedAtRef.current < EDIT_HOLD_MS) return;
+
+            const tileHeight = GetRoomEngine().getRoomObject(roomId, objectId, category)?.getLocation()?.z;
+
+            if (tileHeight === undefined || Number.isNaN(tileHeight) || tileHeight === lastTileHeightRef.current) return;
+
+            lastTileHeightRef.current = tileHeight;
+            setHeight(parseFloat(Math.max(0, tileHeight).toFixed(2)));
+        }, HEIGHT_POLL_MS);
+
+        return () => clearInterval(interval);
+    }, [objectId, category, roomId]);
 
     useEffect(() => {
         if (objectId === -1 || pendingHeight === -1) return;
@@ -115,6 +148,7 @@ const useFurnitureStackHeightWidgetState = () => {
         objectId,
         height,
         maxHeight: MAX_HEIGHT,
+        sliderMax: SLIDER_RANGE,
         isWalkHeightHelper: isWalkHeightHelper || isWalkTile,
         isWalkTile,
         multiWalk,

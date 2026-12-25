@@ -430,12 +430,13 @@
     // Shows each page's icon in front of its name on the catalog's top tabs; false: labels only, as in AIR.
     "catalog.tab.icons": false,
 
-    // Catalog page names that club, gift and pet buttons open (hc.buy_hc, hc.hc_gifts, pets.buy_food...).
+    // Catalog page names that club, gift and pet buttons open (hc.buy_hc, hc.hc_gifts, pets.buy_food...); "a|b" opens the first page that exists.
     "catalog.links": {
         "hc.buy_hc": "habbo_club",
         "hc.hc_gifts": "club_gifts",
-        "pets.buy_food": "pet_food",
-        "pets.buy_saddle": "saddles"
+        "avatar.costumes": "costumes|temp_effects|temporary_effects",
+        "pets.buy_food": "pet_accessories",
+        "pets.buy_saddle": "horse_saddle"
     },
 
     // Club benefits button opens the built-in benefits window; off opens link.format.club instead.

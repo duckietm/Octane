@@ -17,7 +17,7 @@ export interface HandheldStickieViewProps {
     colors: string[];
     onColor: (color: string) => void;
     onClose: () => void;
-    /** Removes the note from the wall (red); none on a note that is still being written. */
+    /** Removes the note from the wall, or throws a new one away (red). */
     onTrash?: () => void;
     /**
      * `commit`: the text is saved when the field is left (a note on the wall, tapped to write); `live`: every key goes

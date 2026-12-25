@@ -8,6 +8,8 @@ import { RoomThumbnailWidgetView } from './RoomThumbnailWidgetView';
 
 const mocks = vi.hoisted(() => ({
     captureCameraRenderMessage: vi.fn((): unknown => ({ id: 'thumbnail-scene' })),
+    viewFits: true,
+    octaneHandler: null as null | ((event: { roomId: number }) => void),
     renderMode: 'upload' as 'upload' | 'server',
     messageHandler: null as null | ((event: any) => void),
     refreshRoomThumbnail: vi.fn(),
@@ -29,6 +31,7 @@ vi.mock('@octane/renderer', async () => {
 vi.mock('../../../../api', () => ({
     CaptureCameraRenderMessage: mocks.captureCameraRenderMessage,
     GetCameraRenderMode: () => mocks.renderMode,
+    isRoomViewFitForCamera: () => mocks.viewFits,
     LocalizeText: (key: string) => key,
     RefreshRoomThumbnail: mocks.refreshRoomThumbnail,
     SendMessageComposer: mocks.sendMessageComposer
@@ -55,6 +58,9 @@ vi.mock('../../../../hooks', () => ({
     useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
         mocks.messageHandler = handler;
     },
+    useOctaneEvent: (_type: string, handler: (event: { roomId: number }) => void) => {
+        mocks.octaneHandler = handler;
+    },
     useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }),
     useRoom: () => ({ roomSession: { roomId: 42 }, roomBackgroundColor: 0x123456 }),
     useUiEvent: (_types: string[], handler: (event: { type: string }) => void) => {
@@ -67,6 +73,7 @@ afterEach(() => {
     cleanup();
     mocks.messageHandler = null;
     mocks.renderMode = 'upload';
+    mocks.viewFits = true;
     mocks.captureCameraRenderMessage.mockClear();
     mocks.refreshRoomThumbnail.mockClear();
     mocks.saveTextureAsScreenshot.mockClear();
@@ -116,6 +123,25 @@ describe('the room info the camera was opened from', () => {
         toggle();
         fireEvent.click(screen.getByRole('button', { name: 'cancel' }));
         expect(isRoomInfoOpen()).toBe(false);
+    });
+});
+
+describe('the room view the thumbnail is taken of', () => {
+    it('has to be upright and not zoomed out', () => {
+        mocks.viewFits = false;
+        openCamera();
+
+        expect(screen.queryByRole('dialog', { name: 'room-thumbnail-camera' })).not.toBeInTheDocument();
+        expect(mocks.simpleAlert).toHaveBeenCalledWith('camera.zoom.missing.body', null, null, null, 'camera.zoom.missing.header');
+    });
+
+    it('closes the camera when it changes', () => {
+        openCamera();
+        act(() => mocks.octaneHandler?.({ roomId: 42 }));
+        expect(screen.getByRole('dialog', { name: 'room-thumbnail-camera' })).toBeInTheDocument();
+        mocks.viewFits = false;
+        act(() => mocks.octaneHandler?.({ roomId: 42 }));
+        expect(screen.queryByRole('dialog', { name: 'room-thumbnail-camera' })).not.toBeInTheDocument();
     });
 });
 

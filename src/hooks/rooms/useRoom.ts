@@ -165,7 +165,8 @@ const useRoomState = () => {
                             RoomWidgetUpdateRoomObjectEvent.OBJECT_SELECTED,
                             event.objectId,
                             event.category,
-                            event.roomId
+                            event.roomId,
+                            event.modifierKey
                         );
                     break;
                 case RoomEngineObjectEvent.DESELECTED:

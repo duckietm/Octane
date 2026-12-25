@@ -67,10 +67,13 @@ export const FurnitureYoutubeDisplayView: FC = () => {
             />
         ) : null;
 
+    const hasPlaylist = !!selectedVideo?.length;
+
     if (isHandheld)
         return (
             <HandheldYoutubeDisplayView
                 hasControl={hasControl}
+                hasPlaylist={hasPlaylist}
                 player={player}
                 playlists={playlists ?? []}
                 selectedVideo={selectedVideo}
@@ -98,8 +101,18 @@ export const FurnitureYoutubeDisplayView: FC = () => {
                         <div className="playlist-container col-span-3 flex flex-col">
                             {hasControl && (
                                 <span className="playlist-controls justify-center flex">
-                                    <BaseButton type="button" className="icon icon-youtube-prev cursor-pointer" onClick={previous} />
-                                    <BaseButton type="button" className="icon icon-youtube-next cursor-pointer" onClick={next} />
+                                    <BaseButton
+                                        type="button"
+                                        className={`icon icon-youtube-prev ${hasPlaylist ? 'cursor-pointer' : 'opacity-50'}`}
+                                        disabled={!hasPlaylist}
+                                        onClick={previous}
+                                    />
+                                    <BaseButton
+                                        type="button"
+                                        className={`icon icon-youtube-next ${hasPlaylist ? 'cursor-pointer' : 'opacity-50'}`}
+                                        disabled={!hasPlaylist}
+                                        onClick={next}
+                                    />
                                 </span>
                             )}
                             <div className="mb-1">{LocalizeText('widget.furni.video_viewer.playlists')}</div>

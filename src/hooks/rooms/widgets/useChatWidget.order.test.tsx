@@ -25,7 +25,6 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     GetRoomEngine: () => ({ getRoomObject: () => ({ id: 1, model: { getValue: () => '' } }) }),
     GetGuestRoomResultEvent: class {},
     RoomChatSettingsEvent: class {},
-    RoomDragEvent: class {},
     RoomSessionChatEvent: class {
         static CHAT_EVENT = 'chat';
         static CHAT_TYPE_SPEAK = 0;
@@ -118,5 +117,29 @@ describe('room chat order', () => {
         });
 
         expect(result.current.chatMessages.map((message) => /<b>|<strong>|font-weight/.test(message.formattedText))).toEqual([false, true]);
+    });
+
+    it('lets a bot speak in its own bubble, with the bot bubble as default', () => {
+        h.users.set(3, { ...user(3, 'bot'), type: RoomObjectType.BOT });
+        const { result } = renderHook(() => useChatWidget());
+
+        act(() => {
+            h.handlers.get('chat')({ ...say(3, 'a'), style: 33 });
+            h.handlers.get('chat')(say(3, 'b'));
+        });
+
+        expect(result.current.chatMessages.map((message) => message.styleId)).toEqual([33, 2]);
+    });
+
+    it('puts bots in the history too, without a figure or a picture', () => {
+        h.addChatEntry.mockClear();
+        h.users.set(3, { ...user(3, 'bot'), type: RoomObjectType.RENTABLE_BOT });
+        renderHook(() => useChatWidget());
+
+        act(() => h.handlers.get('chat')(say(3, 'welcome')));
+
+        expect(h.addChatEntry.mock.calls.map(([entry]) => entry)).toMatchObject([
+            { text: 'welcome', entityType: RoomObjectType.RENTABLE_BOT, look: undefined, imageUrl: null }
+        ]);
     });
 });
