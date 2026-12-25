@@ -85,7 +85,7 @@ describe('BadgeLeaderboardView loading', () => {
             open();
 
             expect(await screen.findByRole('combobox')).toHaveTextContent('badge_leaderboard.title.total_badges');
-            expect(document.querySelector('.octane-badge-leaderboard__info-card')).not.toBeNull();
+            await waitFor(() => expect(document.querySelector('.octane-badge-leaderboard__info-card')).not.toBeNull());
         } finally {
             vi.mocked(api.getCachedBadgeLeaderboard).mockImplementation(() => response);
         }
