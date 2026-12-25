@@ -1,8 +1,8 @@
-export class MessengerIconState {
-    public static HIDDEN: number = 0;
-    public static SHOW: number = 1;
-    public static UNREAD: number = 2;
-}
+export const MessengerIconState = {
+    HIDDEN: 0,
+    SHOW: 1,
+    UNREAD: 2
+};
 
 /**
  * AIR HabboFriendBarView: the messenger icon shows only while conversations are open in the window

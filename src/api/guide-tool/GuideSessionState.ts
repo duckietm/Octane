@@ -1,22 +1,22 @@
-export class GuideSessionState {
-    public static readonly NONE: string = 'NONE';
-    public static readonly ERROR: string = 'ERROR';
-    public static readonly REJECTED: string = 'REJECTED';
-    public static readonly USER_CREATE: string = 'USER_CREATE';
-    public static readonly USER_PENDING: string = 'USER_PENDING';
-    public static readonly USER_ONGOING: string = 'USER_ONGOING';
-    public static readonly USER_FEEDBACK: string = 'USER_FEEDBACK';
-    public static readonly USER_NO_HELPERS: string = 'USER_NO_HELPERS';
-    public static readonly USER_SOMETHING_WRONG: string = 'USER_SOMETHING_WRONG';
-    public static readonly USER_THANKS: string = 'USER_THANKS';
-    public static readonly USER_GUIDE_DISCONNECTED: string = 'USER_GUIDE_DISCONNECTED';
-    public static readonly GUIDE_TOOL_MENU: string = 'GUIDE_TOOL_MENU';
-    public static readonly GUIDE_ACCEPT: string = 'GUIDE_ACCEPT';
-    public static readonly GUIDE_ONGOING: string = 'GUIDE_ONGOING';
-    public static readonly GUIDE_CLOSED: string = 'GUIDE_CLOSED';
-    public static readonly GUARDIAN_CHAT_REVIEW_ACCEPT: string = 'GUARDIAN_CHAT_REVIEW_ACCEPT';
-    public static readonly GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS: string = 'GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS';
-    public static readonly GUARDIAN_CHAT_REVIEW_VOTE: string = 'GUARDIAN_CHAT_REVIEW_VOTE';
-    public static readonly GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS: string = 'GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS';
-    public static readonly GUARDIAN_CHAT_REVIEW_RESULTS: string = 'GUARDIAN_CHAT_REVIEW_RESULTS';
-}
+export const GuideSessionState = {
+    NONE: 'NONE',
+    ERROR: 'ERROR',
+    REJECTED: 'REJECTED',
+    USER_CREATE: 'USER_CREATE',
+    USER_PENDING: 'USER_PENDING',
+    USER_ONGOING: 'USER_ONGOING',
+    USER_FEEDBACK: 'USER_FEEDBACK',
+    USER_NO_HELPERS: 'USER_NO_HELPERS',
+    USER_SOMETHING_WRONG: 'USER_SOMETHING_WRONG',
+    USER_THANKS: 'USER_THANKS',
+    USER_GUIDE_DISCONNECTED: 'USER_GUIDE_DISCONNECTED',
+    GUIDE_TOOL_MENU: 'GUIDE_TOOL_MENU',
+    GUIDE_ACCEPT: 'GUIDE_ACCEPT',
+    GUIDE_ONGOING: 'GUIDE_ONGOING',
+    GUIDE_CLOSED: 'GUIDE_CLOSED',
+    GUARDIAN_CHAT_REVIEW_ACCEPT: 'GUARDIAN_CHAT_REVIEW_ACCEPT',
+    GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS: 'GUARDIAN_CHAT_REVIEW_WAIT_FOR_VOTERS',
+    GUARDIAN_CHAT_REVIEW_VOTE: 'GUARDIAN_CHAT_REVIEW_VOTE',
+    GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS: 'GUARDIAN_CHAT_REVIEW_WAIT_FOR_RESULTS',
+    GUARDIAN_CHAT_REVIEW_RESULTS: 'GUARDIAN_CHAT_REVIEW_RESULTS'
+};

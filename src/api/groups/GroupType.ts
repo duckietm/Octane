@@ -1,5 +1,5 @@
-export class GroupType {
-    public static REGULAR: number = 0;
-    public static EXCLUSIVE: number = 1;
-    public static PRIVATE: number = 2;
-}
+export const GroupType = {
+    REGULAR: 0,
+    EXCLUSIVE: 1,
+    PRIVATE: 2
+};

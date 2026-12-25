@@ -1,5 +1,5 @@
-export class ChatMessageTypeEnum {
-    public static CHAT_DEFAULT: number = 0;
-    public static CHAT_WHISPER: number = 1;
-    public static CHAT_SHOUT: number = 2;
-}
+export const ChatMessageTypeEnum = {
+    CHAT_DEFAULT: 0,
+    CHAT_WHISPER: 1,
+    CHAT_SHOUT: 2
+};

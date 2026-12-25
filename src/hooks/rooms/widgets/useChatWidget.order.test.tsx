@@ -25,13 +25,7 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     GetRoomEngine: () => ({ getRoomObject: () => ({ id: 1, model: { getValue: () => '' } }) }),
     GetGuestRoomResultEvent: class {},
     RoomChatSettingsEvent: class {},
-    RoomSessionChatEvent: class {
-        static CHAT_EVENT = 'chat';
-        static CHAT_TYPE_SPEAK = 0;
-        static CHAT_TYPE_WHISPER = 1;
-        static CHAT_TYPE_SHOUT = 2;
-        static CHAT_TYPE_RESPECT = 3;
-    },
+    RoomSessionChatEvent: { CHAT_EVENT: 'chat', CHAT_TYPE_SPEAK: 0, CHAT_TYPE_WHISPER: 1, CHAT_TYPE_SHOUT: 2, CHAT_TYPE_RESPECT: 3 },
     RoomUserData: class {
         constructor(public roomIndex: number) {}
     },

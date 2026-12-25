@@ -54,6 +54,7 @@
                 "noBannedTypes": "error",
                 "noCommaOperator": "error",
                 "noImportantStyles": "off",
+                "noStaticOnlyClass": "error",
                 "noThisInStatic": "error",
                 "noUselessConstructor": "error",
                 "noUselessFragments": "error",

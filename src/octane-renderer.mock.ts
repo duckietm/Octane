@@ -136,22 +136,22 @@ export const RoomWidgetEnumItemExtradataParameter = makeEnumProxy('RoomWidgetEnu
 // (`controllerLevel >= GUILD_ADMIN`, category branching) keep working.
 
 // Mirrors `packages/communication/src/messages/parser/roomsettings/RoomChatSettings.ts`.
-export class RoomChatSettings {
-    static readonly CHAT_MODE_FREE_FLOW = 0;
-    static readonly CHAT_MODE_LINE_BY_LINE = 1;
-    static readonly CHAT_BUBBLE_WIDTH_WIDE = 0;
-    static readonly CHAT_BUBBLE_WIDTH_NORMAL = 1;
-    static readonly CHAT_BUBBLE_WIDTH_THIN = 2;
-}
+export const RoomChatSettings = {
+    CHAT_MODE_FREE_FLOW: 0,
+    CHAT_MODE_LINE_BY_LINE: 1,
+    CHAT_BUBBLE_WIDTH_WIDE: 0,
+    CHAT_BUBBLE_WIDTH_NORMAL: 1,
+    CHAT_BUBBLE_WIDTH_THIN: 2
+} as const;
 
-export class RoomControllerLevel {
-    static readonly NONE = 0;
-    static readonly GUEST = 1;
-    static readonly GUILD_MEMBER = 2;
-    static readonly GUILD_ADMIN = 3;
-    static readonly ROOM_OWNER = 4;
-    static readonly MODERATOR = 5;
-}
+export const RoomControllerLevel = {
+    NONE: 0,
+    GUEST: 1,
+    GUILD_MEMBER: 2,
+    GUILD_ADMIN: 3,
+    ROOM_OWNER: 4,
+    MODERATOR: 5
+} as const;
 
 // Mirrors `packages/api/src/ui/enums/AvatarExpressionEnum.ts` (the ordinals the room object stores).
 export class AvatarExpressionEnum {
@@ -168,47 +168,45 @@ export class AvatarExpressionEnum {
 }
 
 // Mirrors the perk codes of `packages/communication/.../perk/common/PerkEnum.ts` that the client checks.
-export class PerkEnum {
-    static readonly USE_GUIDE_TOOL = 'USE_GUIDE_TOOL';
-    static readonly JUDGE_CHAT_REVIEWS = 'JUDGE_CHAT_REVIEWS';
-    static readonly NAVIGATOR_ROOM_THUMBNAIL_CAMERA = 'NAVIGATOR_ROOM_THUMBNAIL_CAMERA';
-    static readonly CAMERA = 'CAMERA';
-}
+export const PerkEnum = {
+    USE_GUIDE_TOOL: 'USE_GUIDE_TOOL',
+    JUDGE_CHAT_REVIEWS: 'JUDGE_CHAT_REVIEWS',
+    NAVIGATOR_ROOM_THUMBNAIL_CAMERA: 'NAVIGATOR_ROOM_THUMBNAIL_CAMERA',
+    CAMERA: 'CAMERA'
+} as const;
 
 export class PerkAllowancesMessageEvent {}
 
 // Mirrors `packages/api/src/octane/session/enum/SecurityLevel.ts`. Kept
 // around so any consumer that still imports the renderer enum
 // (non-deprecated code path) compiles cleanly under the mock.
-export class SecurityLevel {
-    static readonly NONE = 0;
-    static readonly CELEBRITY = 1;
-    static readonly PARTNER = 2;
-    static readonly BUS_PARTNER = 3;
-    static readonly EMPLOYEE = 4;
-    static readonly MODERATOR = 5;
-    static readonly PLAYER_SUPPORT = 6;
-    static readonly COMMUNITY = 7;
-    static readonly ADMINISTRATOR = 8;
-    static readonly SUPER_USER = 9;
-}
+export const SecurityLevel = {
+    NONE: 0,
+    CELEBRITY: 1,
+    PARTNER: 2,
+    BUS_PARTNER: 3,
+    EMPLOYEE: 4,
+    MODERATOR: 5,
+    PLAYER_SUPPORT: 6,
+    COMMUNITY: 7,
+    ADMINISTRATOR: 8,
+    SUPER_USER: 9
+} as const;
 
-export class RoomObjectCategory {
-    static readonly MINIMUM = 0;
-    static readonly ROOM = 10;
-    static readonly UNIT = 20;
-    static readonly FLOOR = 30;
-    static readonly WALL = 40;
-    static readonly MAXIMUM = 50;
-}
+export const RoomObjectCategory = {
+    MINIMUM: 0,
+    ROOM: 10,
+    UNIT: 20,
+    FLOOR: 30,
+    WALL: 40,
+    MAXIMUM: 50
+} as const;
 
 // ---------------------------------------------------------------------------
 // Doorbell event class
 // ---------------------------------------------------------------------------
 
-export class SongInfoReceivedEvent {
-    static SIR_TRAX_SONG_INFO_RECEIVED = 'SIR_TRAX_SONG_INFO_RECEIVED';
-}
+export const SongInfoReceivedEvent = { SIR_TRAX_SONG_INFO_RECEIVED: 'SIR_TRAX_SONG_INFO_RECEIVED' };
 export class RoomSessionDoorbellEvent {
     // Wire strings copied from the real class so any consumer that
     // ignores the indirection through the `.DOORBELL` static still
@@ -345,11 +343,11 @@ const emptyHabbiconAssets = {
     getPreviewUrl: (_id: number) => ''
 } satisfies Pick<import('@octane/renderer').HabbiconAssetManager, 'preload' | 'getNameKey' | 'getDirection' | 'getCollectionIconUrl' | 'getPreviewUrl'>;
 
-export class HabbiconAssetManager {
-    public static getInstance() {
+export const HabbiconAssetManager = {
+    getInstance() {
         return emptyHabbiconAssets;
     }
-}
+};
 
 // Mentions system — incoming events extend MessageEvent (they expose
 // getParser()); the request/mark composers are symbol-only constructors.
@@ -494,13 +492,13 @@ export class RoomAreaSelectionManager extends StubClass {
 }
 
 // The operations of the selected room object the handheld room input checks (placing / moving an item).
-export class RoomObjectOperationType {
-    static readonly OBJECT_UNDEFINED = 'OBJECT_UNDEFINED';
-    static readonly OBJECT_MOVE = 'OBJECT_MOVE';
-    static readonly OBJECT_MOVE_TO = 'OBJECT_MOVE_TO';
-    static readonly OBJECT_PLACE = 'OBJECT_PLACE';
-    static readonly OBJECT_PICKUP = 'OBJECT_PICKUP';
-}
+export const RoomObjectOperationType = {
+    OBJECT_UNDEFINED: 'OBJECT_UNDEFINED',
+    OBJECT_MOVE: 'OBJECT_MOVE',
+    OBJECT_MOVE_TO: 'OBJECT_MOVE_TO',
+    OBJECT_PLACE: 'OBJECT_PLACE',
+    OBJECT_PICKUP: 'OBJECT_PICKUP'
+} as const;
 
 // Generic plugin channel: the message event and the action composer, which keeps what it sends.
 export class PluginChannelMessageEvent extends StubClass {}
@@ -703,11 +701,11 @@ export class Vector3d extends StubClass {
 export class ObjectDataFactory extends StubClass {}
 
 // RoomDataParser — real static constants needed by useDoorState and its tests.
-export class RoomDataParser {
-    static readonly DOORBELL_STATE = 1;
-    static readonly PASSWORD_STATE = 2;
-    static readonly FRIENDS_ONLY_STATE = 7;
-}
+export const RoomDataParser = {
+    DOORBELL_STATE: 1,
+    PASSWORD_STATE: 2,
+    FRIENDS_ONLY_STATE: 7
+} as const;
 
 export class RoomModerationSettings extends StubClass {
     public static MODERATION_LEVEL_NONE = 0;
@@ -732,10 +730,10 @@ export class CantConnectMessageParser extends StubClass {
     static readonly REASON_BLOCKED = 5;
 }
 
-export class LegacyExternalInterface {
-    static readonly available = false;
-    static call(..._args: unknown[]): void {}
-}
+export const LegacyExternalInterface = {
+    available: false,
+    call(..._args: unknown[]): void {}
+};
 export class SellablePetPaletteData extends StubClass {}
 export class PetFigureData extends StubClass {}
 export class PetData extends StubClass {}
@@ -812,15 +810,15 @@ export const GroupInvitationAnswer = { ACCEPT: 0, REJECT: 1 } as const;
 export const GroupInvitationAction = { ACCEPT: 0, REJECT: 1, CANCEL: 2, REJECT_ALL: 3 } as const;
 export const GroupInvitationChangeType = { ADDED: 0, REMOVED: 1 } as const;
 export const GroupInvitationSettingsMode = { FRIENDS: 0, RELATIONSHIP: 1, NOBODY: 2 } as const;
-export class GroupRank {
-    public static readonly OWNER: number = 0;
-    public static readonly ADMIN: number = 1;
-    public static readonly MEMBER: number = 2;
-    public static readonly REQUESTED: number = 3;
-    public static readonly DELETED: number = 4;
-    public static readonly BLOCKED: number = 4;
-    public static readonly INVITED: number = 5;
-}
+export const GroupRank = {
+    OWNER: 0,
+    ADMIN: 1,
+    MEMBER: 2,
+    REQUESTED: 3,
+    DELETED: 4,
+    BLOCKED: 4,
+    INVITED: 5
+};
 export class GroupInvitationActionResultEvent extends MessageEvent {}
 export class GroupInvitationChangedEvent extends MessageEvent {}
 export class GroupInvitationCountEvent extends MessageEvent {}
@@ -1110,10 +1108,10 @@ export const GetRoomObjectVisualizationFactory = vi.fn(stubManager);
 
 // RoomGeometry — only the discrete zoom scale constants the room-zoom helper
 // reads (SCALE_ZOOMED_IN = 64, SCALE_ZOOMED_OUT = 32).
-export class RoomGeometry {
-    static readonly SCALE_ZOOMED_IN = 64;
-    static readonly SCALE_ZOOMED_OUT = 32;
-}
+export const RoomGeometry = {
+    SCALE_ZOOMED_IN: 64,
+    SCALE_ZOOMED_OUT: 32
+} as const;
 
 // RoomPreviewer — only the bits the editor's FloorplanRoomPreview
 // component touches. PREVIEW_COUNTER is a static field that the
@@ -1678,21 +1676,21 @@ export class RoomEngineObjectPlacedEvent extends StubClass {
 }
 
 /** The real RoomId (packages/utils/src/RoomId.ts): preview rooms live at 0x7FFF0000 and up. */
-export class RoomId {
-    public static makeRoomPreviewerId(roomId: number): number {
+export const RoomId = {
+    makeRoomPreviewerId(roomId: number): number {
         return (roomId & 0xffff) + 0x7fff0000;
-    }
+    },
 
-    public static isRoomPreviewerId(roomId: number): boolean {
+    isRoomPreviewerId(roomId: number): boolean {
         return roomId >= 0x7fff0000;
     }
-}
+};
 
 export class UserSubscriptionEvent extends MessageEvent {}
-export class UserSubscriptionParser {
-    static readonly RESPONSE_TYPE_PURCHASE = 2;
-    static readonly RESPONSE_TYPE_DISCOUNT_AVAILABLE = 3;
-}
+export const UserSubscriptionParser = {
+    RESPONSE_TYPE_PURCHASE: 2,
+    RESPONSE_TYPE_DISCOUNT_AVAILABLE: 3
+} as const;
 export class GetTargetedOfferComposer extends RecordingComposer {}
 export class PurchaseTargetedOfferComposer extends RecordingComposer {}
 export class SetTargetedOfferStateComposer extends RecordingComposer {}
@@ -1710,10 +1708,10 @@ export class RoomEngineObjectPlacedOnUserEvent {
     ) {}
 }
 
-export class ToolbarIconEnum {
-    static readonly INVENTORY = 'inventory';
-    static readonly ME_MENU = 'me_menu';
-}
+export const ToolbarIconEnum = {
+    INVENTORY: 'inventory',
+    ME_MENU: 'me_menu'
+} as const;
 
 export class OctaneToolbarAnimateIconEvent {
     static readonly ANIMATE_ICON = 'NTAIE_ANIMATE_ICON';

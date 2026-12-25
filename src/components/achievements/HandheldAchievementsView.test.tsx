@@ -9,15 +9,15 @@ import { useHandheldStore } from '../../state/handheldStore';
 vi.mock('../../api', async () => {
     const actual = await vi.importActual<typeof import('../../api')>('../../api');
 
-    class TestAchievementUtilities extends actual.AchievementUtilities {
-        public static getAchievementBadgeCode(achievement: { badgeId: string }): string {
+    const TestAchievementUtilities = {
+        ...actual.AchievementUtilities,
+        getAchievementBadgeCode(achievement: { badgeId: string }): string {
             return achievement?.badgeId ?? null;
-        }
-
-        public static getAchievementImageUrl(name: string): string {
+        },
+        getAchievementImageUrl(name: string): string {
             return `/img/${name}.png`;
         }
-    }
+    };
 
     const fill = (text: string, params: string[] = [], values: string[] = []) =>
         (params ?? []).reduce((result, param, index) => result.replace(`%${param}%`, values[index]), text);

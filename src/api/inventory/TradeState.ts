@@ -1,9 +1,9 @@
-export class TradeState {
-    public static TRADING_STATE_READY: number = 0;
-    public static TRADING_STATE_RUNNING: number = 1;
-    public static TRADING_STATE_COUNTDOWN: number = 2;
-    public static TRADING_STATE_CONFIRMING: number = 3;
-    public static TRADING_STATE_CONFIRMED: number = 4;
-    public static TRADING_STATE_COMPLETED: number = 5;
-    public static TRADING_STATE_CANCELLED: number = 6;
-}
+export const TradeState = {
+    TRADING_STATE_READY: 0,
+    TRADING_STATE_RUNNING: 1,
+    TRADING_STATE_COUNTDOWN: 2,
+    TRADING_STATE_CONFIRMING: 3,
+    TRADING_STATE_CONFIRMED: 4,
+    TRADING_STATE_COMPLETED: 5,
+    TRADING_STATE_CANCELLED: 6
+};

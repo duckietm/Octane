@@ -41,9 +41,7 @@ vi.mock('@octane/renderer', () => ({
         getPetColorResult: (_type: number, paletteId: number) => (petAssetState.colorsReady ? { primaryColor: paletteId, secondaryColor: paletteId + 1 } : null)
     }),
     PurchaseFromCatalogComposer: composerTypes.PurchaseFromCatalogComposer,
-    RoomContentLoadedEvent: class {
-        public static RCLE_SUCCESS = 'RCLE_SUCCESS';
-    }
+    RoomContentLoadedEvent: { RCLE_SUCCESS: 'RCLE_SUCCESS' }
 }));
 
 vi.mock('../../../../../../api', () => ({

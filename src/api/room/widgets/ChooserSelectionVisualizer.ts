@@ -1,31 +1,31 @@
 import { ChooserSelectionFilter, GetRoomEngine, type IRoomObjectSpriteVisualization, RoomObjectCategory } from '@octane/renderer';
 
-export class chooserSelectionVisualizer {
-    private static activeFilters: Map<string, ChooserSelectionFilter> = new Map();
-    private static animationFrameId: number | null = null;
+const activeFilters: Map<string, ChooserSelectionFilter> = new Map();
+let animationFrameId: number | null = null;
 
-    private static startAnimation(): void {
-        if (chooserSelectionVisualizer.animationFrameId !== null) return;
+const startAnimation = (): void => {
+    if (animationFrameId !== null) return;
 
-        const animate = (time: number) => {
-            const elapsed = time / 1000; // Convert to seconds
-            chooserSelectionVisualizer.activeFilters.forEach((filter) => {
-                filter.time = elapsed; // Update time uniform
-            });
-            chooserSelectionVisualizer.animationFrameId = requestAnimationFrame(animate);
-        };
+    const animate = (time: number) => {
+        const elapsed = time / 1000; // Convert to seconds
+        activeFilters.forEach((filter) => {
+            filter.time = elapsed; // Update time uniform
+        });
+        animationFrameId = requestAnimationFrame(animate);
+    };
 
-        chooserSelectionVisualizer.animationFrameId = requestAnimationFrame(animate);
+    animationFrameId = requestAnimationFrame(animate);
+};
+
+const stopAnimation = (): void => {
+    if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
     }
+};
 
-    private static stopAnimation(): void {
-        if (chooserSelectionVisualizer.animationFrameId !== null) {
-            cancelAnimationFrame(chooserSelectionVisualizer.animationFrameId);
-            chooserSelectionVisualizer.animationFrameId = null;
-        }
-    }
-
-    public static show(id: number, category: number = RoomObjectCategory.FLOOR): void {
+export const chooserSelectionVisualizer = {
+    show(id: number, category: number = RoomObjectCategory.FLOOR): void {
         const roomObject = GetRoomEngine().getRoomObject(GetRoomEngine().activeRoomId, id, category);
         if (!roomObject) return;
 
@@ -34,7 +34,7 @@ export class chooserSelectionVisualizer {
 
         const filter = new ChooserSelectionFilter([0.7, 0.88, 0.95], [0.29, 0.35, 0.39]);
         const key = `${id}_${category}`;
-        chooserSelectionVisualizer.activeFilters.set(key, filter);
+        activeFilters.set(key, filter);
 
         for (const sprite of visualization.sprites) {
             if (sprite.blendMode === 'add') continue;
@@ -42,10 +42,10 @@ export class chooserSelectionVisualizer {
             sprite.filters = [...existing, filter];
         }
 
-        chooserSelectionVisualizer.startAnimation();
-    }
+        startAnimation();
+    },
 
-    public static hide(id: number, category: number = RoomObjectCategory.FLOOR): void {
+    hide(id: number, category: number = RoomObjectCategory.FLOOR): void {
         const roomObject = GetRoomEngine().getRoomObject(GetRoomEngine().activeRoomId, id, category);
         if (!roomObject) return;
 
@@ -53,18 +53,18 @@ export class chooserSelectionVisualizer {
         if (!visualization) return;
 
         const key = `${id}_${category}`;
-        chooserSelectionVisualizer.activeFilters.delete(key);
+        activeFilters.delete(key);
 
         for (const sprite of visualization.sprites) {
             sprite.filters = (sprite.filters || []).filter((f) => !(f instanceof ChooserSelectionFilter));
         }
 
-        if (chooserSelectionVisualizer.activeFilters.size === 0) {
-            chooserSelectionVisualizer.stopAnimation();
+        if (activeFilters.size === 0) {
+            stopAnimation();
         }
-    }
+    },
 
-    public static clearAll(): void {
+    clearAll(): void {
         const roomEngine = GetRoomEngine();
 
         const roomObjects = [
@@ -81,7 +81,7 @@ export class chooserSelectionVisualizer {
             }
         }
 
-        chooserSelectionVisualizer.activeFilters.clear();
-        chooserSelectionVisualizer.stopAnimation();
+        activeFilters.clear();
+        stopAnimation();
     }
-}
+};

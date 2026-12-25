@@ -13,15 +13,9 @@ const { handlers, on } = vi.hoisted(() => {
 vi.mock('@octane/renderer', async (importOriginal) => {
     const real = await importOriginal<Record<string, unknown>>();
     const stubs = new Map<string, unknown>();
-    // Classes the shared mock leaves out: only their identity matters here.
+    // Classes the shared mock leaves out: only their identity matters here, and that they can still be constructed.
     const stub = (name: string) => {
-        if (!stubs.has(name))
-            stubs.set(
-                name,
-                class {
-                    static readonly stubName = name;
-                }
-            );
+        if (!stubs.has(name)) stubs.set(name, Object.assign(class {}, { stubName: name }));
         return stubs.get(name);
     };
     return new Proxy(real, {

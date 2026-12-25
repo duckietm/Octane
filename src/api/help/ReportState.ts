@@ -1,7 +1,7 @@
-export class ReportState {
-    public static readonly SELECT_USER = 0;
-    public static readonly SELECT_CHATS = 1;
-    public static readonly SELECT_TOPICS = 2;
-    public static readonly INPUT_REPORT_MESSAGE = 3;
-    public static readonly REPORT_SUMMARY = 4;
-}
+export const ReportState = {
+    SELECT_USER: 0,
+    SELECT_CHATS: 1,
+    SELECT_TOPICS: 2,
+    INPUT_REPORT_MESSAGE: 3,
+    REPORT_SUMMARY: 4
+} as const;
