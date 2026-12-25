@@ -678,6 +678,18 @@ export class EventDispatcher {
     }
 }
 export class AdvancedMap extends StubClass {}
+export class NowPlayingEvent {
+    static NPE_SONG_CHANGED = 'NPE_SONG_CHANGED';
+    static NPE_USER_PLAY_SONG = 'NPE_USER_PLAY_SONG';
+    static NPW_USER_STOP_SONG = 'NPW_USER_STOP_SONG';
+
+    constructor(
+        public type: string,
+        public priority: number,
+        public id: number,
+        public position: number
+    ) {}
+}
 export class AvatarFigureContainer extends StubClass {}
 export class Vector3d extends StubClass {
     constructor(

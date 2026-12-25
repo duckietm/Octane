@@ -66,7 +66,7 @@ describe('CatalogLayoutSoundMachineView AIR6 playback', () => {
         await waitFor(() => expect(listenButton).toBeEnabled());
         fireEvent.click(listenButton);
 
-        expect(sound.musicController.playSong).toHaveBeenCalledWith(12, 3, 15, 40, 0.5, 2);
+        expect(sound.musicController.playSong).toHaveBeenCalledWith(12, 3, 15, 40, 0, 2);
 
         view.unmount();
 

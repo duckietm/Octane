@@ -935,6 +935,11 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                             {LocalizeText('infostand.jukebox.text.not.playing')}
                         </Text>
                     )}
+                    {isJukeBox && songId !== -1 && (
+                        <Text small wrap variant="white">
+                            {LocalizeText('infostand.jukebox.text.now.playing')}
+                        </Text>
+                    )}
                     {!!songName.length && (
                         <div className="flex items-center gap-1">
                             <div className="icon disk-icon" />

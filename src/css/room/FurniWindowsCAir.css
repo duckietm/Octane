@@ -111,6 +111,13 @@
     font-weight: 400;
 }
 
+/* playlist_item song_author_text: the maker, in the same 12 px, lighter than the song. */
+.octane-playlist-editor-widget .octane-card-content-shell .octane-playlist__creator {
+    color: #5c5c5c;
+    font-size: 12px;
+    font-weight: 400;
+}
+
 /* ---- craftingwidget ---- */
 
 /* header_recipes / header_inventory: Ubuntu bold 14 px (on our light band the 0xcec7b6 tint is unreadable). */

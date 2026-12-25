@@ -1,5 +1,5 @@
 import type { ISongInfo } from '@octane/renderer';
-import { type FC, useState } from 'react';
+import { type FC, type MouseEvent, useState } from 'react';
 import { GetConfigurationValue, GetDiskColor, LocalizeText } from '../../../../../api';
 import { Button, Text } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
@@ -13,15 +13,46 @@ export interface SongPlaylistViewProps {
     currentPlayingIndex: number;
     removeFromPlaylist(slotNumber: number): void;
     togglePlayPause(furniId: number, position: number): void;
+    /** False once a disc of the user's own is selected: only one side of the window holds a selection. */
+    isActive: boolean;
+    onActivate(): void;
 }
 
 export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
-    const { furniId = -1, playlist = null, currentPlayingIndex = -1, removeFromPlaylist = null, togglePlayPause = null } = props;
-    const [selectedItem, setSelectedItem] = useState<number>(-1);
+    const {
+        furniId = -1,
+        playlist = null,
+        currentPlayingIndex = -1,
+        removeFromPlaylist = null,
+        togglePlayPause = null,
+        isActive = true,
+        onActivate = null
+    } = props;
+    const [storedSelection, setSelectedItem] = useState<number>(-1);
+    const selectedItem = isActive ? storedSelection : -1;
     const isHandheld = useIsHandheld();
 
-    const action = (index: number) => {
-        if (selectedItem === index) removeFromPlaylist(index);
+    const selectSong = (index: number) => {
+        setSelectedItem(selectedItem === index ? -1 : index);
+        onActivate?.();
+    };
+
+    const removeSong = (index: number) => {
+        setSelectedItem(-1);
+        removeFromPlaylist(index);
+    };
+
+    const clickDisk = (event: MouseEvent, index: number) => {
+        if (selectedItem !== index) return;
+
+        event.stopPropagation();
+        removeSong(index);
+    };
+
+    const diskClassName = (index: number) => {
+        if (selectedItem === index) return 'disk-2 selected-song';
+
+        return currentPlayingIndex === index ? 'disk-2 playing-song' : 'disk-2';
     };
 
     const playPause = (furniId: number, selectedItem: number) => {
@@ -35,8 +66,8 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                 selectedIndex={selectedItem}
                 songs={(playlist ?? []).map((songInfo) => ({ name: songInfo.name, creator: songInfo.creator, colour: GetDiskColor(songInfo.songData) }))}
                 onPlayPause={() => playPause(furniId, selectedItem)}
-                onRemove={(index) => removeFromPlaylist(index)}
-                onSelect={(index) => setSelectedItem((prev) => (prev === index ? -1 : index))}
+                onRemove={removeSong}
+                onSelect={selectSong}
             />
         );
 
@@ -54,17 +85,23 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                                 key={index}
                                 className={
                                     'octane-playlist__song flex gap-1 items-center text-black cursor-pointer ' +
-                                    (selectedItem === index ? 'border border-muted border-2 rounded' : 'border-2')
+                                    (selectedItem === index ? 'border-2 border-[#5f7f8f] bg-[#d9f0fa] rounded' : 'border-2 border-transparent')
                                 }
-                                onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}
+                                onClick={() => selectSong(index)}
+                                onDoubleClick={() => removeSong(index)}
                             >
                                 <BaseButton
                                     type="button"
-                                    className={`disk-2 ${selectedItem === index ? 'selected-song' : ''}`}
-                                    style={{ backgroundColor: selectedItem === index ? '' : GetDiskColor(songInfo.songData) }}
-                                    onClick={() => action(index)}
+                                    aria-label={songInfo.name}
+                                    className={diskClassName(index)}
+                                    style={{ backgroundColor: selectedItem === index || currentPlayingIndex === index ? '' : GetDiskColor(songInfo.songData) }}
+                                    onClick={(event) => clickDisk(event, index)}
+                                    onDoubleClick={(event) => event.stopPropagation()}
                                 />
-                                {songInfo.name}
+                                <div className="flex flex-col min-w-0">
+                                    <span className="truncate">{songInfo.name}</span>
+                                    <span className="octane-playlist__creator truncate">{songInfo.creator}</span>
+                                </div>
                             </div>
                         );
                     })}

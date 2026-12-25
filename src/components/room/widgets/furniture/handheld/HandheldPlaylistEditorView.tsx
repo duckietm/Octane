@@ -73,14 +73,28 @@ export interface HandheldDiskEntry {
 export interface HandheldDiskInventoryViewProps {
     disks: HandheldDiskEntry[];
     previewSongId: number;
+    /** The song being listened to, or null. */
+    preview: { name: string; creator: string } | null;
+    showGetMore: boolean;
     onPreview: (songId: number) => void;
+    onStopPreview: () => void;
     onAdd: (diskId: number) => void;
     onOpenCatalogue: () => void;
     onCompose: () => void;
 }
 
 /** My music on a phone: every song disk as a row with listen and add-to-playlist keys, the ways to get more under it. */
-export const HandheldDiskInventoryView: FC<HandheldDiskInventoryViewProps> = ({ disks, previewSongId, onPreview, onAdd, onOpenCatalogue, onCompose }) => {
+export const HandheldDiskInventoryView: FC<HandheldDiskInventoryViewProps> = ({
+    disks,
+    previewSongId,
+    preview,
+    showGetMore,
+    onPreview,
+    onStopPreview,
+    onAdd,
+    onOpenCatalogue,
+    onCompose
+}) => {
     const listen = localizeWithFallback('octane.handheld.furni_widgets.listen', 'Listen');
     const add = localizeWithFallback('octane.handheld.furni_widgets.add_to_playlist', 'Add to playlist');
 
@@ -110,15 +124,35 @@ export const HandheldDiskInventoryView: FC<HandheldDiskInventoryViewProps> = ({ 
                     </li>
                 ))}
             </ul>
-            <div className="octane-handheld-fw-playlist__more">
-                <h4 className="octane-handheld-fw-sheet__heading">{LocalizeText('playlist.editor.text.get.more.music')}</h4>
-                {!disks.length && <p className="octane-handheld-fw-sheet__text">{LocalizeText('playlist.editor.text.you.have.no.songdisks.available')}</p>}
-                <p className="octane-handheld-fw-sheet__hint">{LocalizeText('playlist.editor.text.you.can.buy.some.from.the.catalogue')}</p>
-                <div className="octane-handheld-fw-sheet__row">
-                    <HandheldFurniButton onClick={onOpenCatalogue}>{LocalizeText('playlist.editor.button.open.catalogue')}</HandheldFurniButton>
-                    <HandheldFurniButton onClick={onCompose}>{localizeWithFallback('trax.editor.open', 'Compose your own music')}</HandheldFurniButton>
+            {preview ? (
+                <div className="octane-handheld-fw-playlist__now">
+                    <div className="octane-handheld-fw-playlist__now-text">
+                        <span className="octane-handheld-fw-sheet__hint">{LocalizeText('playlist.editor.text.preview.playing.for.you')}</span>
+                        <span className="octane-handheld-fw-playlist__name">{preview.creator ? `${preview.name} - ${preview.creator}` : preview.name}</span>
+                    </div>
+                    <HandheldFurniButton tone="danger" onClick={onStopPreview}>
+                        {LocalizeText('playlist.editor.button.preview.stop')}
+                    </HandheldFurniButton>
                 </div>
-            </div>
+            ) : (
+                <div className="octane-handheld-fw-playlist__more">
+                    {showGetMore && (
+                        <>
+                            <h4 className="octane-handheld-fw-sheet__heading">{LocalizeText('playlist.editor.text.get.more.music')}</h4>
+                            {!disks.length && (
+                                <p className="octane-handheld-fw-sheet__text">{LocalizeText('playlist.editor.text.you.have.no.songdisks.available')}</p>
+                            )}
+                            <p className="octane-handheld-fw-sheet__hint">{LocalizeText('playlist.editor.text.you.can.buy.some.from.the.catalogue')}</p>
+                        </>
+                    )}
+                    <div className="octane-handheld-fw-sheet__row">
+                        {showGetMore && (
+                            <HandheldFurniButton onClick={onOpenCatalogue}>{LocalizeText('playlist.editor.button.open.catalogue')}</HandheldFurniButton>
+                        )}
+                        <HandheldFurniButton onClick={onCompose}>{localizeWithFallback('trax.editor.open', 'Compose your own music')}</HandheldFurniButton>
+                    </div>
+                </div>
+            )}
         </>
     );
 };
@@ -156,12 +190,16 @@ export const HandheldSongPlaylistView: FC<HandheldSongPlaylistViewProps> = ({ so
                     {songs.map((song, index) => (
                         <li key={index} className="octane-handheld-fw-playlist__song" data-playing={currentPlayingIndex === index || undefined}>
                             <ToggleButton
+                                aria-label={song.name}
                                 className="octane-handheld-fw-playlist__pick"
                                 pressed={selectedIndex === index}
                                 onPressedChange={() => onSelect(index)}
                             >
                                 <span aria-hidden="true" className="octane-handheld-fw-playlist__disk" style={{ backgroundColor: song.colour }} />
-                                <span className="octane-handheld-fw-playlist__name">{song.name}</span>
+                                <span className="octane-handheld-fw-playlist__label">
+                                    <span className="octane-handheld-fw-playlist__name">{song.name}</span>
+                                    {!!song.creator && <span className="octane-handheld-fw-playlist__creator">{song.creator}</span>}
+                                </span>
                             </ToggleButton>
                             <BaseButton
                                 aria-label={`${remove}: ${song.name}`}
