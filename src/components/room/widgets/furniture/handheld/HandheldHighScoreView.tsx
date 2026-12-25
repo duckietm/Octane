@@ -60,6 +60,7 @@ export const HandheldHighScoreView: FC<HandheldHighScoreViewProps> = ({ boards }
                                 ))}
                             </div>
                         )}
+                        {/* biome-ignore-start lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive */}
                         <div className="octane-handheld-fw-score__table" role="table">
                             <div className="octane-handheld-fw-score__row is-head" role="row">
                                 <span role="columnheader">#</span>
@@ -83,6 +84,7 @@ export const HandheldHighScoreView: FC<HandheldHighScoreViewProps> = ({ boards }
                                 ))}
                             </div>
                         </div>
+                        {/* biome-ignore-end lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive */}
                     </>
                 )}
             </section>

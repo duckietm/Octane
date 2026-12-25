@@ -24,6 +24,7 @@ export const WiredLinkTable = <T,>(props: WiredLinkTableProps<T>) => {
     const template = { gridTemplateColumns: columns.map((column) => `${column.fraction}fr`).join(' ') };
 
     return (
+        // biome-ignore-start lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive
         <div className="flex flex-col rounded border border-[#b8b2a4] bg-white text-[12px]" role="table">
             <div className="grid border-b border-[#d6d1c4] px-1 py-0.75 font-bold" role="row" style={template}>
                 {columns.map((column) => (
@@ -50,6 +51,7 @@ export const WiredLinkTable = <T,>(props: WiredLinkTableProps<T>) => {
                 ))}
             </div>
         </div>
+        // biome-ignore-end lint/a11y/useFocusableInteractive: a read-only table: its rows and headers take no focus; the rule counts the roles as interactive
     );
 };
 

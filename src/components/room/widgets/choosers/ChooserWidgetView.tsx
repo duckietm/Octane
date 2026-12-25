@@ -253,6 +253,7 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                                 rows={filteredItems}
                                 rowRender={(row) => (
                                     // biome-ignore lint/a11y/useKeyWithClickEvents: the row holds its own checkbox, so it cannot be a button; a click picks the user or furni, as a click on it in the room does
+                                    // biome-ignore lint/a11y/useFocusableInteractive: a row of the chooser, picked with the pointer; the checkbox in it is the part that takes focus
                                     <div
                                         aria-selected={isRowSelected(row)}
                                         className={classNames('octane-chooser-row octane-chooser-item', isRowSelected(row) && 'is-selected')}

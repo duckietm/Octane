@@ -328,6 +328,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                 style={{ width: songLength * HANDHELD_TRAX_CELL_WIDTH, '--trax-cell': `${HANDHELD_TRAX_CELL_WIDTH}px` } as CSSProperties}
             >
                 <div ref={playheadRef} className="octane-handheld-rx-trax__playhead" style={{ left: playheadUnit * HANDHELD_TRAX_CELL_WIDTH }} />
+                {/* biome-ignore lint/a11y/useFocusableInteractive: the scrub ruler of the phone layout, dragged with a finger; the role tells where the playhead stands */}
                 <div
                     aria-label={text('trax.editor.scrub.hint', 'Click or drag to set the play position')}
                     className="octane-handheld-rx-trax__ruler"
