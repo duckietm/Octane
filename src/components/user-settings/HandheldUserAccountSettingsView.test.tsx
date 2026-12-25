@@ -31,7 +31,7 @@ const open = (section = '') => {
 
     const tracker = [...vi.mocked(AddLinkEventTracker).mock.calls]
         .reverse()
-        .map((call) => call[0] as any)
+        .map((call) => call[0])
         .find((entry) => entry.eventUrlPrefix === 'user-account-settings/');
 
     act(() => tracker.linkReceived(`user-account-settings/show${section ? `/${section}` : ''}`));
@@ -42,7 +42,7 @@ const type = (key: string, value: string) => fireEvent.change(screen.getByTestId
 const phone = () => act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
 
 beforeEach(() => {
-    vi.mocked(GetSessionDataManager).mockReturnValue({ userName: 'Lotte', figure: 'hd-1' } as any);
+    vi.mocked(GetSessionDataManager).mockReturnValue({ userName: 'Lotte', figure: 'hd-1' } as never);
     vi.mocked(CreateLinkEvent).mockClear();
 });
 

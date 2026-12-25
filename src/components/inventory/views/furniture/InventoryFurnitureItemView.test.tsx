@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { GroupItem } from '../../../../api';
 
 const state = vi.hoisted(() => ({ placed: [] as unknown[] }));
 
@@ -20,7 +21,7 @@ const group = (items: { recyclable: boolean; locked: boolean }[]) =>
         stuffData: { uniqueNumber: 0, rarityLevel: -1 },
         items,
         getUnlockedCount: () => items.filter((item) => !item.locked).length
-    }) as any;
+    }) as unknown as GroupItem;
 
 describe('inventory furni tile and the Furni-Matic (AIR GroupItem / FurniModel)', () => {
     afterEach(cleanup);

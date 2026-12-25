@@ -123,6 +123,7 @@ export const FurnitureYoutubeDisplayView: FC = () => {
                                             component={BaseButton}
                                             type="button"
                                             disabled={!hasControl}
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: a playlist entry carries no id and the same video can be listed twice
                                             key={index}
                                             itemActive={entry.video === selectedVideo}
                                             onClick={() => selectVideo(entry.video)}

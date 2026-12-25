@@ -1,5 +1,5 @@
 import type { IWheelPrize } from '@octane/renderer';
-import { type FC, useEffect } from 'react';
+import { type CSSProperties, type FC, useEffect } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -58,6 +58,7 @@ export const WheelWinReveal: FC<WheelWinRevealProps> = ({ prize, onDismiss, hand
     if (tier === 'none') {
         return (
             <NativeTextTree>
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents: the reveal lifts on a click anywhere, and by itself after a few seconds */}
                 <div className={`wheel-win-reveal is-quiet absolute inset-0 z-40${phone}`} onClick={onDismiss}>
                     <div className="wheel-win-card is-quiet">
                         <div className="wheel-win-icon">{renderPrizeIcon(prize, true)}</div>
@@ -78,20 +79,24 @@ export const WheelWinReveal: FC<WheelWinRevealProps> = ({ prize, onDismiss, hand
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: the reveal lifts on a click anywhere, and by itself after a few seconds */}
             <div className={`wheel-win-reveal absolute inset-0 z-40 ${isRare ? 'is-rare' : ''}${phone}`} onClick={onDismiss}>
                 {isRare &&
                     CONFETTI.map((piece, i) => (
                         <span
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the pieces are a constant list built once in this file, alike but for their place in it
                             key={i}
                             className="wheel-confetti"
-                            style={{
-                                left: `${piece.left}%`,
-                                width: `${piece.size}px`,
-                                height: `${piece.size}px`,
-                                background: piece.color,
-                                ['--drift' as any]: `${piece.drift}px`,
-                                animation: `wheelConfettiFall ${piece.duration}s ${piece.delay}s linear forwards`
-                            }}
+                            style={
+                                {
+                                    left: `${piece.left}%`,
+                                    width: `${piece.size}px`,
+                                    height: `${piece.size}px`,
+                                    background: piece.color,
+                                    '--drift': `${piece.drift}px`,
+                                    animation: `wheelConfettiFall ${piece.duration}s ${piece.delay}s linear forwards`
+                                } as CSSProperties
+                            }
                         />
                     ))}
 

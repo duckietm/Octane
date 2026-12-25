@@ -2,6 +2,7 @@ import { ForwardToSomeRoomMessageComposer } from '@octane/renderer';
 import { type FC, type ReactNode, useEffect, useState } from 'react';
 import { GetConfigurationValue, getQuestImageUrl, getQuestName, localizeWithFallback, SendMessageComposer } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
+import { HtmlContent } from '../../../common/HtmlContent';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useQuests } from '../../../hooks';
 
@@ -100,17 +101,16 @@ export const HotelViewDailyQuestWidget: FC<{ fallback: ReactNode }> = ({ fallbac
                         <h2>{caption}</h2>
                         {info && <p>{info}</p>}
                         {quest?.accepted && (
-                            <p
-                                className="hotelview-daily-quest-current"
-                                // `<b>Current task:</b> %task%.` is markup of the external texts, the quest name is escaped.
-                                dangerouslySetInnerHTML={{
-                                    __html: localizeWithFallback(
-                                        'landing.view.quest.currenttask',
-                                        '<b>Current task:</b> %task%.',
-                                        ['task'],
-                                        [escapeHtml(getQuestName(quest))]
-                                    )
-                                }}
+                            // `<b>Current task:</b> %task%.` is markup of the external texts, the quest name is escaped.
+                            <HtmlContent
+                                html={localizeWithFallback(
+                                    'landing.view.quest.currenttask',
+                                    '<b>Current task:</b> %task%.',
+                                    ['task'],
+                                    [escapeHtml(getQuestName(quest))]
+                                )}
+                                policy="text"
+                                render={<p className="hotelview-daily-quest-current" />}
                             />
                         )}
                         {quest && !quest.accepted && (

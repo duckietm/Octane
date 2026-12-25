@@ -271,6 +271,7 @@ export const HandheldModIssueHandlerView: FC<HandheldModIssueHandlerViewProps> =
                         <HandheldModHeading text={sectionLabels.messages} />
                         <div className="octane-handheld-modtools__card octane-handheld-modtools__messages">
                             {messages.map((message, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the messages are plain texts in the order of the issues, and two can be the same
                                 <p key={index} className="octane-handheld-modtools__message">
                                     {message}
                                 </p>
@@ -290,6 +291,7 @@ export const HandheldModIssueHandlerView: FC<HandheldModIssueHandlerViewProps> =
                         >
                             <option value="-1">{topicCaption}</option>
                             {topics.map((topic, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: an option is its position in the list (its value is the index), and two can read the same
                                 <option key={index} value={String(index)}>
                                     {topic}
                                 </option>

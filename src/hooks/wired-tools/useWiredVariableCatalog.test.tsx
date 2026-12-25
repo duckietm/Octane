@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: unknown) => void>(),
     octaneHandlers: [] as ((event: unknown) => void)[],
-    sent: [] as unknown[]
+    sent: [] as { kind: string }[]
 }));
 
 vi.mock('@octane/renderer', () => ({
@@ -22,7 +22,7 @@ vi.mock('@octane/renderer', () => ({
     }
 }));
 
-vi.mock('../../api', () => ({ SendMessageComposer: (composer: unknown) => mocks.sent.push(composer) }));
+vi.mock('../../api', () => ({ SendMessageComposer: (composer: { kind: string }) => mocks.sent.push(composer) }));
 
 vi.mock('../events', () => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
@@ -43,7 +43,7 @@ const diff = (allVariablesHash: number, isLastChunk: boolean, added: string[], r
         addedOrUpdated: added.map((variableId) => ({ hash: 1, variable: { variableId, variableName: variableId } }))
     })
 });
-const kinds = () => mocks.sent.map((composer: any) => composer.kind);
+const kinds = () => mocks.sent.map((composer) => composer.kind);
 
 describe('useWiredVariableCatalogStore', () => {
     beforeEach(() => {

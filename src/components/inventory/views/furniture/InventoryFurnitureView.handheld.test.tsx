@@ -1,5 +1,7 @@
+import type { IRoomSession } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { GroupItem } from '../../../../api';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../../../state/handheldStore';
 
@@ -19,7 +21,7 @@ const chair = {
     getLastItem: () => null,
     getUnlockedCount: () => 1,
     getTotalCount: () => 1
-} as any;
+} as unknown as GroupItem;
 
 vi.mock('../../../../api', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -41,7 +43,7 @@ vi.mock('@layout/InfiniteGrid', () => ({ InfiniteGrid: () => <div className="gri
 
 import { InventoryFurnitureView } from './InventoryFurnitureView';
 
-const roomSession = { isPrivateRoom: true } as any;
+const roomSession = { isPrivateRoom: true } as unknown as IRoomSession;
 
 const renderView = () =>
     render(<InventoryFurnitureView filteredGroupItems={[chair]} roomPreviewer={null} roomSession={roomSession} sectionGroupItems={[chair]} />);

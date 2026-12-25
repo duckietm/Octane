@@ -151,8 +151,8 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         value={categoryId}
                         onChange={(event) => setCategoryId(parseInt(event.target.value, 10))}
                     >
-                        {categories?.map((cat, index) => (
-                            <option key={index} value={cat.id}>
+                        {categories?.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
                                 {localizeWithFallback(cat.name, cat.name)}
                             </option>
                         ))}
@@ -196,8 +196,8 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                                 : localizeWithFallback('roomad.no.available.room', 'No rooms available')}
                         </option>
                         {extendedRoom && <option value={roomId}>{extendedRoomName}</option>}
-                        {availableRooms?.map((room, index) => (
-                            <option key={index} value={room.roomId}>
+                        {availableRooms?.map((room) => (
+                            <option key={room.roomId} value={room.roomId}>
                                 {room.roomName}
                             </option>
                         ))}

@@ -10,13 +10,13 @@ import {
     LocalizeText,
     localizeWithFallback,
     profileAvatarPose,
-    SanitizeHtml,
     SendMessageComposer
 } from '../../api';
 import { badgeEmblemDefault } from '../../assets/images/leaderboard_badge';
 import { block as profileBlockIcon, level as profileLevelIcon, rooms as profileRoomsIcon } from '../../assets/images/user-profile';
 import { LayoutBadgeImageView, Text, UserIdentityView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
@@ -69,7 +69,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     const profileHidden = isProfileHiddenFromViewer(userProfile, viewerUserId);
     const canSendFriendRequest = !requestSent && !isOwnProfile && !isMyFriend;
     const selectedBadges = useMemo(() => [...userBadges].slice(0, 5), [userBadges]);
-    const totalBadges = (userProfile as any).totalBadges ?? userBadges.filter(Boolean).length;
+    const totalBadges = userProfile.totalBadges ?? userBadges.filter(Boolean).length;
 
     // Official badgeRank "(#N)" next to the badge count, read from the badge leaderboard.
     const [badgesRank, setBadgesRank] = useState(-1);
@@ -108,7 +108,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
         const blockLabel = isBlocked
             ? localizeWithFallback('extendedprofile.unblock_player.title', 'Unblock user')
             : localizeWithFallback('extendedprofile.block_player.title', 'Block user');
-        const metaLabel = (key: string) => <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText(key).replace(/%\w+%/g, '').trim()) }} />;
+        const metaLabel = (key: string) => <HtmlContent html={LocalizeText(key).replace(/%\w+%/g, '').trim()} policy="text" />;
 
         return (
             <NativeTextTree>
@@ -237,13 +237,10 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                         </div>
                     </div>
                     <section className="octane-handheld-profile__card is-friends">
-                        <p
-                            className="octane-handheld-profile__friends-count"
-                            dangerouslySetInnerHTML={{
-                                __html: SanitizeHtml(
-                                    LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)])
-                                )
-                            }}
+                        <HtmlContent
+                            html={LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)])}
+                            policy="text"
+                            render={<p className="octane-handheld-profile__friends-count" />}
                         />
                         {showRelationships && <p className="octane-handheld-profile__section-title">{LocalizeText('extendedprofile.relstatus')}</p>}
                         {profileHidden && (
@@ -317,17 +314,11 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                 />
                                 <p className="octane-extended-profile__motto">{userProfile.motto || '\u00A0'}</p>
                                 <p className="octane-extended-profile__meta">
-                                    <span
-                                        dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('extendedprofile.created').replace(/%\w+%/g, '').trim()) }}
-                                    />{' '}
+                                    <HtmlContent html={LocalizeText('extendedprofile.created').replace(/%\w+%/g, '').trim()} policy="text" />{' '}
                                     {userProfile.registration}
                                 </p>
                                 <p className="octane-extended-profile__meta">
-                                    <span
-                                        dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(LocalizeText('extendedprofile.last.login').replace(/%\w+%/g, '').trim())
-                                        }}
-                                    />{' '}
+                                    <HtmlContent html={LocalizeText('extendedprofile.last.login').replace(/%\w+%/g, '').trim()} policy="text" />{' '}
                                     {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) => FriendlyTime.format(seconds, '.ago', 2))}
                                 </p>
                                 {showScore && (
@@ -389,13 +380,10 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                     <div className="octane-extended-profile__separator" />
 
                     <div className="octane-extended-profile__right">
-                        <p
-                            className="text-sm leading-none"
-                            dangerouslySetInnerHTML={{
-                                __html: SanitizeHtml(
-                                    LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)])
-                                )
-                            }}
+                        <HtmlContent
+                            html={LocalizeText('extendedprofile.friends.count', ['count'], [formatProfileValue(userProfile.friendsCount, profileHidden)])}
+                            policy="text"
+                            render={<p className="text-sm leading-none" />}
                         />
                         {showRelationships && <p className="octane-extended-profile__relationships-label">{LocalizeText('extendedprofile.relstatus')}</p>}
                         {profileHidden && (

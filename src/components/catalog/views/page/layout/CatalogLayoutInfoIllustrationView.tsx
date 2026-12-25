@@ -1,5 +1,6 @@
 import type { CSSProperties, FC } from 'react';
-import { GetConfigurationValue, handleInternalLinkClick, SanitizeHtmlWithInternalLinks } from '../../../../../api';
+import { GetConfigurationValue } from '../../../../../api';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
@@ -40,11 +41,15 @@ const CatalogLayoutInfoIllustrationView: FC<CatalogLayoutProps & { layout: InfoI
     return (
         <NativeTextTree>
             <div className={`octane-catalog-layout-info-illustration is-${layout.name}`}>
-                <div
-                    className="octane-catalog-layout-info-illustration__description"
-                    style={{ left: description.x, top: description.y, width: description.width, maxHeight: description.height } as CSSProperties}
-                    onClick={handleInternalLinkClick}
-                    dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(page?.localization?.getText(0) ?? '') }}
+                <HtmlContent
+                    html={page?.localization?.getText(0) ?? ''}
+                    policy="links"
+                    render={
+                        <div
+                            className="octane-catalog-layout-info-illustration__description"
+                            style={{ left: description.x, top: description.y, width: description.width, maxHeight: description.height } as CSSProperties}
+                        />
+                    }
                 />
                 {!!imageLibraryUrl && (
                     <img

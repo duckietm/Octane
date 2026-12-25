@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 
 const state = vi.hoisted(() => ({
     sent: [] as unknown[],
@@ -49,7 +50,11 @@ import { BUILDERS_CLUB_FAILED_RESET_MS, CatalogLayoutBuildersClubBuyView } from 
 import { CLUB_PURCHASE_TIMEOUT_MS } from './CatalogLayoutVipBuyView';
 
 const page = (layoutCode: string) =>
-    ({ pageId: 70, layoutCode, localization: { getText: (index: number) => (index === 0 ? 'Build without limits!' : ''), getImage: () => '' } }) as any;
+    ({
+        pageId: 70,
+        layoutCode,
+        localization: { getText: (index: number) => (index === 0 ? 'Build without limits!' : ''), getImage: () => '' }
+    }) as unknown as ICatalogPage;
 
 const renderPage = (layoutCode: string) => render(<CatalogLayoutBuildersClubBuyView page={page(layoutCode)} hideNavigation={() => undefined} />);
 
@@ -92,7 +97,7 @@ describe('Builders Club pages (AIR layout_builders_club_*)', () => {
         fireEvent.click(screen.getAllByRole('button', { name: 'buy' })[0]);
         fireEvent.click(screen.getByRole('button', { name: 'catalog.marketplace.confirm_title' }));
 
-        const purchase = state.sent.find((composer) => composer instanceof PurchaseFromCatalogComposer) as any;
+        const purchase = state.sent.find((composer) => composer instanceof PurchaseFromCatalogComposer) as PurchaseFromCatalogComposer;
 
         expect(purchase.getMessageArray()).toEqual([70, 11, null, 1]);
     });

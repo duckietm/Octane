@@ -142,6 +142,7 @@ export const NameChangeInputView: FC<NameChangeLayoutViewProps> = (props) => {
                     <div className="flex flex-col gap-2">
                         {suggestions.map((suggestion, index) => (
                             <BaseButton
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the server draws the suggested names at random, so two can be the same.
                                 key={index}
                                 className="octane-card-row p-1 cursor-pointer col w-full text-left"
                                 onClick={() => handleUsernameChange(suggestion)}

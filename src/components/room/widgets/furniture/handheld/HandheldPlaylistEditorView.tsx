@@ -154,6 +154,7 @@ export const HandheldSongPlaylistView: FC<HandheldSongPlaylistViewProps> = ({ so
             ) : (
                 <ul className="octane-handheld-fw-playlist__list">
                     {songs.map((song, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a playlist slot is addressed by its position and the same song can be queued twice
                         <li key={index} className="octane-handheld-fw-playlist__song" data-playing={currentPlayingIndex === index || undefined}>
                             <ToggleButton
                                 className="octane-handheld-fw-playlist__pick"

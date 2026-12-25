@@ -1,16 +1,9 @@
 import { type ClubOfferData, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-    CatalogPurchaseState,
-    GetConfigurationValue,
-    handleInternalLinkClick,
-    LocalizeText,
-    localizeWithFallback,
-    SanitizeHtmlWithInternalLinks,
-    SendMessageComposer
-} from '../../../../../api';
+import { CatalogPurchaseState, GetConfigurationValue, LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../../api';
 import { LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     type CatalogEvent,
@@ -233,13 +226,7 @@ export const CatalogLayoutBuildersClubBuyView: FC<CatalogLayoutProps> = (props) 
     return (
         <NativeTextTree>
             <div className={`octane-catalog-air-bc is-${layout.replace('builders_club_', '')}`}>
-                {!!description && (
-                    <div
-                        className="octane-catalog-air-bc__description"
-                        onClick={handleInternalLinkClick}
-                        dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(description) }}
-                    />
-                )}
+                {!!description && <HtmlContent html={description} policy="links" render={<div className="octane-catalog-air-bc__description" />} />}
                 <div className="octane-catalog-air-bc__list">
                     {!offers && <LayoutLoadingSpinnerView />}
                     {offers?.map((offer) => {

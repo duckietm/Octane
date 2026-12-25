@@ -378,6 +378,7 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
                             />
                             {applied.slice(-2).map((entry, index) => (
                                 <Native0Text
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the two lines are the tail of a log whose entries carry only a time and a label, and both can repeat
                                     key={index}
                                     color={0xffffff}
                                     text={`${formatSanctionTime(entry.at)}  ${entry.label}`}

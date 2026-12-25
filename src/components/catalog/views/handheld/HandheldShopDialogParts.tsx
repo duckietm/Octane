@@ -31,6 +31,7 @@ export const HandheldShopPrice: FC<{ parts: HandheldShopPricePart[]; label?: str
         {label && <span className="octane-handheld-shop-dialog__price-label">{label}</span>}
         <span className="octane-handheld-shop-dialog__price-parts">
             {parts.map((part, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: a price is its parts in a set order, and nothing keeps two of them from sharing a currency.
                 <span key={`${part.type}-${index}`} className="octane-handheld-shop-dialog__price-part" data-currency-type={part.type}>
                     <strong>{index > 0 ? `+ ${part.amount}` : String(part.amount)}</strong>
                     <LayoutCurrencyIcon type={part.type} />
@@ -75,6 +76,7 @@ export const HandheldShopCard: FC<HandheldShopCardProps> = (props) => {
     return (
         <NativeTextTree>
             <DraggableWindow handheldSheet uniqueKey={uniqueKey}>
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents: the scrim: a tap outside the dialog closes it, as the dialog's own buttons do */}
                 <div
                     className="octane-handheld-shop-dialog"
                     data-testid={testId ? `${testId}-scrim` : undefined}

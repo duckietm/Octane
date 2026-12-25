@@ -1,15 +1,8 @@
 import { AddLinkEventTracker, type ILinkEventTracker, OctaneLogger, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useRef, useState } from 'react';
-import {
-    GetConfigurationValue,
-    GetOptionalConfigurationValue,
-    getActiveTextLocale,
-    habboPageCandidates,
-    OpenUrl,
-    resolveHabboPageUrl,
-    SanitizePageHtml
-} from '../../api';
+import { GetConfigurationValue, GetOptionalConfigurationValue, getActiveTextLocale, habboPageCandidates, OpenUrl, resolveHabboPageUrl } from '../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
+import { HtmlContent } from '../../common/HtmlContent';
 import '../../css/octanepedia/OctanepediaAirText.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -57,7 +50,7 @@ export const OctanepediaView: FC = () => {
                     return null;
                 });
 
-                setContent(SanitizePageHtml(splitData.join('')));
+                setContent(splitData.join(''));
             } catch {
                 if (signal.aborted) return;
 
@@ -145,7 +138,7 @@ export const OctanepediaView: FC = () => {
             >
                 <OctaneCardHeaderView headerText={header} onCloseClick={() => setContent(null)} />
                 <OctaneCardContentView>
-                    <div ref={elementRef} className="octanepedia__page text-black size-full" dangerouslySetInnerHTML={{ __html: content }} />
+                    <HtmlContent html={content} policy="page" render={<div ref={elementRef} className="octanepedia__page text-black size-full" />} />
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

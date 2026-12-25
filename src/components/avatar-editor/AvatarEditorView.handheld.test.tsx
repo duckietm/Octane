@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     createLinkEvent: vi.fn(),
     clubLevel: 1,
-    editor: null as Record<string, any> | null,
+    editor: null as ReturnType<typeof editor> | null,
     effects: { activeEffectType: 0, activateEffect: vi.fn(), effects: [] as Record<string, unknown>[] }
 }));
 
@@ -103,6 +103,7 @@ vi.mock('../../layout', async (importOriginal) => {
     const Grid = ({ items, itemRender, columnCount }: { items: unknown[]; itemRender: (item: unknown, index: number) => unknown; columnCount: number }) => (
         <div data-columns={columnCount} data-testid="part-grid">
             {items.map((item, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: the stub grid takes items of any shape, so the cell position is the only identity it has
                 <span key={index}>{itemRender(item, index) as never}</span>
             ))}
         </div>

@@ -92,7 +92,7 @@ export const DiskInventoryView: FC<DiskInventoryViewProps> = (props) => {
                         return (
                             <LayoutGridItem
                                 component="div"
-                                key={index}
+                                key={diskId}
                                 classNames={['text-black']}
                                 itemActive={selectedItem === index}
                                 onClick={() => setSelectedItem((prev) => (prev === index ? -1 : index))}

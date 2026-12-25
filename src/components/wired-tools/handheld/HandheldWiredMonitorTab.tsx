@@ -112,6 +112,7 @@ export const HandheldWiredMonitorTab: FC<HandheldWiredMonitorTabProps> = (props)
                     {infoSections.map((section) => (
                         <HandheldWiredCard key={section.title} title={section.title}>
                             {section.lines.map((line, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the paragraphs of one section's text, in reading order
                                 <p key={`${section.title}-${index}`} className="octane-handheld-wired__text">
                                     {line}
                                 </p>
@@ -281,6 +282,7 @@ export const HandheldWiredMonitorTab: FC<HandheldWiredMonitorTabProps> = (props)
                         </HandheldWiredCard>
                     )}
                     {errorInfo.description.map((paragraph, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the paragraphs of one error description, in reading order
                         <p key={index} className="octane-handheld-wired__text">
                             {paragraph}
                         </p>

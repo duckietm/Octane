@@ -1,16 +1,17 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
+import type { IGuardianChatReviewState } from '../../hooks';
 import { useHandheldStore } from '../../state/handheldStore';
 
 const hooks = vi.hoisted(() => ({
     messageHandlers: new Map<unknown, (event: unknown) => void>(),
     uiHandlers: new Map<string, (event: unknown) => void>(),
-    review: null as any,
-    simpleAlert: null as any,
-    sent: [] as any[]
+    review: null as { review: Partial<IGuardianChatReviewState>; accept: Mock; skip: Mock; vote: Mock; close: Mock } | null,
+    simpleAlert: null as Mock | null,
+    sent: [] as { packet: string; args: unknown[] }[]
 }));
 
 vi.mock('../../api', async () => {
@@ -22,7 +23,7 @@ vi.mock('../../api', async () => {
         LocalizeText: (key: string) => key,
         localizeWithFallback: (_key: string, fallback: string) => fallback,
         guardianText: (key: string) => key,
-        SendMessageComposer: (composer: unknown) => hooks.sent.push(composer),
+        SendMessageComposer: (composer: { packet: string; args: unknown[] }) => hooks.sent.push(composer),
         TryVisitRoom: vi.fn()
     };
 });
@@ -98,7 +99,7 @@ import { GuideToolEvent } from '../../events';
 import { GuideToolView } from './GuideToolView';
 
 const fire = (name: string, parser: unknown) => {
-    const handler = hooks.messageHandlers.get((Renderer as any)[name]);
+    const handler = hooks.messageHandlers.get((Renderer as Record<string, unknown>)[name]);
 
     if (!handler) throw new Error(`no listener for ${name}`);
 
@@ -123,7 +124,7 @@ beforeEach(() => {
     hooks.uiHandlers.clear();
     hooks.simpleAlert = vi.fn();
     hooks.review = { review: { state: null }, accept: vi.fn(), skip: vi.fn(), vote: vi.fn(), close: vi.fn() };
-    vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, userName: 'Lotte', figure: 'hd-1' } as any);
+    vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, userName: 'Lotte', figure: 'hd-1' } as unknown as ReturnType<typeof GetSessionDataManager>);
 });
 
 afterEach(() => {

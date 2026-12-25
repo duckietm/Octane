@@ -161,6 +161,7 @@ export const Select: FC<SelectProps> = (props) => {
                         <BaseSelect.List className="octane-select-list">
                             {entries.map((entry, index) =>
                                 isGroup(entry) ? (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: an optgroup has no value of its own, only its place among the entries.
                                     <BaseSelect.Group key={`group-${index}`}>
                                         <BaseSelect.GroupLabel className="octane-select-group-label">{nativeTextChildren(entry.label)}</BaseSelect.GroupLabel>
                                         {entry.options.map(renderOption)}

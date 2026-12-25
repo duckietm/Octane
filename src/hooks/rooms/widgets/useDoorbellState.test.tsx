@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { RoomSessionDoorbellEvent } from '@octane/renderer';
+import { type IRoomSession, RoomSessionDoorbellEvent } from '@octane/renderer';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../../octane-renderer.mock';
@@ -15,7 +15,7 @@ vi.mock('../../../api', () => ({ GetRoomSession: () => ({ sendDoorbellApprovalMe
 // reference too; pass null since the SUT only reads `.userName`.
 const dispatchDoorbell = (type: string, userName: string) => {
     act(() => {
-        mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(type, null as any, userName));
+        mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(type, null as IRoomSession, userName));
     });
 };
 
@@ -106,10 +106,10 @@ describe('useDoorbellState', () => {
         const { result } = renderHook(() => useDoorbellState());
 
         act(() => {
-            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as any, 'a'));
-            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as any, 'b'));
-            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as any, 'c'));
-            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.RSDE_REJECTED, null as any, 'a'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as IRoomSession, 'a'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as IRoomSession, 'b'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.DOORBELL, null as IRoomSession, 'c'));
+            mockEventDispatcher.dispatchEvent(new RoomSessionDoorbellEvent(RoomSessionDoorbellEvent.RSDE_REJECTED, null as IRoomSession, 'a'));
         });
 
         expect(result.current).toEqual(['b', 'c']);

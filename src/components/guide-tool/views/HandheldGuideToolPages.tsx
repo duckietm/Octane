@@ -1,8 +1,9 @@
 import type { FC, KeyboardEvent, ReactNode, RefObject } from 'react';
-import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../api';
+import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback } from '../../../api';
 import { LayoutAvatarImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
+import { HtmlContent } from '../../../common/HtmlContent';
 import { HandheldActionBar, HandheldBackButton, HandheldPageButton } from '../../../common/handheld/HandheldPageParts';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { guideRequestTitle, guideRequestTypeText } from './guideRequestTexts';
@@ -81,7 +82,8 @@ export const HandheldGuideMenuPage: FC<HandheldGuideMenuPageProps> = ({ isOnDuty
         <div className="octane-handheld-page__card octane-handheld-guide__counts">
             {counts.map((count, index) => (
                 // The counts carry the hotel's own markup (bold numbers).
-                <span key={index} dangerouslySetInnerHTML={{ __html: SanitizeHtml(count) }} />
+                // biome-ignore lint/suspicious/noArrayIndexKey: the counts are lines of text in the caller's fixed order and carry no id.
+                <HtmlContent key={index} html={count} policy="text" />
             ))}
         </div>
         <div className="octane-handheld-guide__links">

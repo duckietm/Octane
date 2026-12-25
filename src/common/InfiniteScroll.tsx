@@ -1,15 +1,15 @@
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { type FC, type ReactElement, useRef } from 'react';
+import { type ReactElement, useRef } from 'react';
 import { Base } from './Base';
 
-interface InfiniteScrollProps<T = any> {
+interface InfiniteScrollProps<T> {
     rows: T[];
     overscan?: number;
     scrollToBottom?: boolean;
     rowRender: (row: T) => ReactElement;
 }
 
-export const InfiniteScroll: FC<InfiniteScrollProps> = (props) => {
+export const InfiniteScroll = <T,>(props: InfiniteScrollProps<T>) => {
     const { rows = [], overscan = 5, rowRender = null } = props;
     const parentRef = useRef<HTMLDivElement>(null);
 

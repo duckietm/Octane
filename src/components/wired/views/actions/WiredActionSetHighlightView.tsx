@@ -245,7 +245,7 @@ export const WiredActionSetHighlightView: FC = () => {
                         onChange={(event) => update({ easing: Number(event.target.value) })}
                     >
                         {EASING_FALLBACKS.map((fallback, value) => (
-                            <option key={value} value={value}>
+                            <option key={fallback} value={value}>
                                 {localizeWithFallback(`wiredfurni.params.set_furni_highlight.easing.${value}`, fallback)}
                             </option>
                         ))}

@@ -211,6 +211,7 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
 
                                     return (
                                         <LayoutGridItem
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: a stack has no id, its furni and data are not guaranteed unique among the stacks, and the tile keeps no state
                                             key={index}
                                             className={!count ? 'opacity-50 ' : ''}
                                             component="div"
@@ -280,9 +281,11 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
                                 {Array.from(Array(MAX_ITEMS_TO_TRADE), (_, i) => {
                                     const item = ownUser.userItems.getWithIndex(i) || null;
 
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the nine slots are positions of the trade grid, empty ones included
                                     if (!item) return <LayoutGridItem key={i} />;
 
                                     return (
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: the nine slots are positions of the trade grid, empty ones included
                                         <TradeItemPopupView key={i} group={item}>
                                             <LayoutGridItem
                                                 component="div"
@@ -328,15 +331,18 @@ export const InventoryTradeView: FC<InventoryTradeViewProps> = (props) => {
 
                                     if (!item && showsCoins && i === otherUser.userItems.length) {
                                         return (
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: the nine slots are positions of the trade grid, empty ones included
                                             <TradeCoinsPopupView key={i}>
                                                 <LayoutGridItem itemCount={otherUser.creditsCount} itemCountMinimum={0} itemImage={coinsIcon} />
                                             </TradeCoinsPopupView>
                                         );
                                     }
 
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the nine slots are positions of the trade grid, empty ones included
                                     if (!item) return <LayoutGridItem key={i} />;
 
                                     return (
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: the nine slots are positions of the trade grid, empty ones included
                                         <TradeItemPopupView key={i} group={item}>
                                             <LayoutGridItem
                                                 aria-pressed={otherGroupItem === item}

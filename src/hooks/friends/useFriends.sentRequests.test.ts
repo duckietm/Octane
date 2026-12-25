@@ -3,8 +3,8 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { handlers, on } = vi.hoisted(() => {
-    const handlers = new Map<unknown, (event: any) => void>();
-    const on = (type: unknown, handler: (event: any) => void) => {
+    const handlers = new Map<unknown, (event: unknown) => void>();
+    const on = (type: unknown, handler: (event: unknown) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) handlers.set(key, handler);
     };
     return { handlers, on };
@@ -38,7 +38,7 @@ vi.mock('@/state/useSharedHook', () => ({
 vi.mock('../events', () => ({ useMessageEvent: on, useOctaneEvent: on }));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: () => {}, showConfirm: () => {} }) }));
 vi.mock('../../api', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../api')>()),
     GetSessionDataManager: () => ({ userId: 1 }),
     SendMessageComposer: () => {}
 }));

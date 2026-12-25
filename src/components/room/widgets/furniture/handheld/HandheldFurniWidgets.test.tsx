@@ -48,7 +48,7 @@ vi.mock('../../../../../api', async (importOriginal) => ({
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
-    const original = await importOriginal<Record<string, any>>();
+    const original = await importOriginal<typeof import('@octane/renderer')>();
     const avatar = Object.assign(original.GetAvatarRenderManager(), { createFigureContainer: () => ({ getFigureString: () => 'hd-1' }) });
 
     return {

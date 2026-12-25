@@ -4,6 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCatalogData, useCatalogUiState } from '../../../../../hooks';
 import { CatalogViewProductWidgetView } from './CatalogViewProductWidgetView';
 
+type CatalogData = ReturnType<typeof useCatalogData>;
+type CatalogUiState = ReturnType<typeof useCatalogUiState>;
+
 vi.mock('../../../../../api', () => ({
     CatalogType: { NORMAL: 'NORMAL', BUILDER: 'BUILDERS_CLUB' },
     FurniCategory: {
@@ -79,7 +82,7 @@ afterEach(cleanup);
 
 beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useCatalogUiState).mockReturnValue({ purchaseOptions: { previewStuffData: null } } as any);
+    vi.mocked(useCatalogUiState).mockReturnValue({ purchaseOptions: { previewStuffData: null } } as unknown as CatalogUiState);
 });
 
 describe('catalog product preview', () => {
@@ -90,13 +93,13 @@ describe('catalog product preview', () => {
             isValidFigureSetForGender: vi.fn((setId: number) => setId === 101 || setId === 202)
         };
 
-        vi.mocked(GetAvatarRenderManager).mockReturnValue(avatarRenderManager as any);
+        vi.mocked(GetAvatarRenderManager).mockReturnValue(avatarRenderManager as unknown as ReturnType<typeof GetAvatarRenderManager>);
         vi.mocked(GetSessionDataManager).mockReturnValue({
             figure: 'base-figure',
             gender: 'M',
             getFloorItemData: () => ({ customParams: '101, invalid, 202' })
-        } as any);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createFloorOffer(23), roomPreviewer } as any);
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createFloorOffer(23), roomPreviewer } as unknown as CatalogData);
 
         render(<CatalogViewProductWidgetView />);
 
@@ -121,13 +124,13 @@ describe('catalog product preview', () => {
             structureData: { getFigurePartSet: vi.fn(() => ({ id: 101 })) }
         };
 
-        vi.mocked(GetAvatarRenderManager).mockReturnValue(avatarRenderManager as any);
+        vi.mocked(GetAvatarRenderManager).mockReturnValue(avatarRenderManager as unknown as ReturnType<typeof GetAvatarRenderManager>);
         vi.mocked(GetSessionDataManager).mockReturnValue({
             figure: 'base-figure',
             gender: 'M',
             getFloorItemData: () => ({ customParams: '101' })
-        } as any);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createFloorOffer(1), roomPreviewer } as any);
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createFloorOffer(1), roomPreviewer } as unknown as CatalogData);
 
         render(<CatalogViewProductWidgetView />);
 
@@ -155,14 +158,14 @@ describe('catalog product preview', () => {
         };
         const offer = createFloorOffer(23);
 
-        offer.product.furnitureData = { ...offer.product.furnitureData, customParams: '101broken, 0x65, 1e2, 0, -2' } as any;
-        vi.mocked(GetAvatarRenderManager).mockReturnValue(avatarRenderManager as any);
+        offer.product.furnitureData = { ...offer.product.furnitureData, customParams: '101broken, 0x65, 1e2, 0, -2' } as typeof offer.product.furnitureData;
+        vi.mocked(GetAvatarRenderManager).mockReturnValue(avatarRenderManager as unknown as ReturnType<typeof GetAvatarRenderManager>);
         vi.mocked(GetSessionDataManager).mockReturnValue({
             figure: 'base-figure',
             gender: 'F',
             getFloorItemData: () => null
-        } as any);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer } as any);
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer } as unknown as CatalogData);
 
         render(<CatalogViewProductWidgetView />);
 
@@ -184,13 +187,13 @@ describe('catalog product preview', () => {
         vi.mocked(GetAvatarRenderManager).mockReturnValue({
             getFigureStringWithFigureIds: vi.fn(() => 'composed-figure'),
             isValidFigureSetForGender: vi.fn(() => true)
-        } as any);
+        } as unknown as ReturnType<typeof GetAvatarRenderManager>);
         vi.mocked(GetSessionDataManager).mockReturnValue({
             figure: 'base-figure',
             gender: 'M',
             getFloorItemData: () => ({ customParams: '101' })
-        } as any);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createFloorOffer(23), roomPreviewer } as any);
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createFloorOffer(23), roomPreviewer } as unknown as CatalogData);
 
         const view = render(<CatalogViewProductWidgetView />);
 
@@ -213,7 +216,7 @@ describe('catalog product preview', () => {
             }
         };
 
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer } as any);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer } as unknown as CatalogData);
 
         render(<CatalogViewProductWidgetView />);
 
@@ -229,14 +232,14 @@ describe('catalog product preview', () => {
         vi.mocked(GetRoomEngine).mockReturnValue({
             activeRoomId: 4,
             getRoomInstanceVariable: (_roomId: number, variable: string) => surfaces[variable]
-        } as any);
+        } as unknown as ReturnType<typeof GetRoomEngine>);
 
         const roomPreviewer = createRoomPreviewer();
 
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getWallItemDataByName: () => ({ id: 600 })
-        } as any);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createLandscapeOffer(), roomPreviewer } as any);
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createLandscapeOffer(), roomPreviewer } as unknown as CatalogData);
 
         render(<CatalogViewProductWidgetView />);
 
@@ -248,9 +251,9 @@ describe('catalog product preview', () => {
     it('takes the picture out of the shop into the room, but not in the Builders Club', () => {
         const offer = createFloorOffer(1);
         const drag = (currentType: string) => {
-            vi.mocked(GetSessionDataManager).mockReturnValue({ getFloorItemData: () => null } as any);
-            vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer: createRoomPreviewer() } as any);
-            vi.mocked(useCatalogUiState).mockReturnValue({ currentType, purchaseOptions: {} } as any);
+            vi.mocked(GetSessionDataManager).mockReturnValue({ getFloorItemData: () => null } as unknown as ReturnType<typeof GetSessionDataManager>);
+            vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, roomPreviewer: createRoomPreviewer() } as unknown as CatalogData);
+            vi.mocked(useCatalogUiState).mockReturnValue({ currentType, purchaseOptions: {} } as unknown as CatalogUiState);
             render(<CatalogViewProductWidgetView />);
             fireEvent.click(screen.getByTestId('product-preview'));
             cleanup();
@@ -269,8 +272,8 @@ describe('catalog product preview', () => {
 
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getWallItemDataByName: () => ({ id: 600 })
-        } as any);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createLandscapeOffer(), roomPreviewer } as any);
+        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: createLandscapeOffer(), roomPreviewer } as unknown as CatalogData);
 
         render(<CatalogViewProductWidgetView />);
 

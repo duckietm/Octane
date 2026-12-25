@@ -794,6 +794,7 @@ export const CustomizeNickIconView: FC = () => {
                 </OctaneCardContentView>
                 {showEmojiPicker && (
                     <>
+                        {/* biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop of the emoji picker: a click outside it closes it */}
                         <div className="fixed inset-0 z-999" onClick={() => setShowEmojiPicker(false)} />
                         <div className="fixed left-1/2 top-1/2 z-1000 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl shadow-2xl">
                             <LazyEmojiPicker

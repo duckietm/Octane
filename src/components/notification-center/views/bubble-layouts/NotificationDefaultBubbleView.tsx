@@ -1,6 +1,7 @@
 import type { FC } from 'react';
-import { type NotificationBubbleItem, OpenUrl, SanitizeHtml } from '../../../../api';
+import { type NotificationBubbleItem, OpenUrl } from '../../../../api';
 import type { LayoutNotificationBubbleViewProps } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { getBubbleIcon, getBubbleLink } from './bubbleDefaults';
 import { NotificationItemLayoutView } from './NotificationItemLayoutView';
@@ -22,7 +23,7 @@ export const NotificationDefaultBubbleView: FC<NotificationDefaultBubbleViewProp
                 onClose={onClose}
                 {...rest}
             >
-                <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(htmlText) }} />
+                <HtmlContent html={htmlText} policy="text" />
             </NotificationItemLayoutView>
         </NativeTextTree>
     );

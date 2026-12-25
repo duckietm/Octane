@@ -167,6 +167,7 @@ export const GuardianChatReviewVoteView: FC<GuardianChatReviewVoteViewProps> = (
                                 : guardianText('guide.bully.request.guide.vote.anonymous', ['id'], [String(line.userIndex)]);
 
                             return (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the entries are the lines of one chat log in order, and a user or a text can repeat.
                                 <div key={index} className={`octane-guardian-vote__line${isSuspect ? ' is-suspect' : ''}`}>
                                     <img alt="" draggable={false} src={isSuspect ? avatarPerpetrator : avatarAnonymous} />
                                     <div className="octane-guardian-vote__message">

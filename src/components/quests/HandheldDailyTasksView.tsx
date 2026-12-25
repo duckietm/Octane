@@ -51,6 +51,7 @@ const DailyTaskCard: FC<{ task: DailyTaskData; onClaim: (task: DailyTaskData) =>
                         const icon = getDailyTaskRewardIcon(reward);
 
                         return (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a task's rewards carry no id and the same reward can be listed twice
                             <span key={index} className="octane-handheld-daily__reward">
                                 {icon?.kind === 'currency' && <LayoutCurrencyIcon type={icon.type} />}
                                 {icon?.kind === 'badge' && <LayoutBadgeImageView badgeCode={icon.code} />}

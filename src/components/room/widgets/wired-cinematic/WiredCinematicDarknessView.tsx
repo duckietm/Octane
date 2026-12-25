@@ -144,5 +144,6 @@ export const WiredCinematicDarknessView: FC<{ roomId: number; darkness: ICinemat
 
     useEffect(() => () => endObjectLight(litRoomRef), [roomId]);
 
+    // biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas takes no focus without a tabindex; the rule counts the tag as focusable
     return <canvas ref={canvasRef} aria-hidden="true" className="octane-wired-cinematic__darkness" data-testid="wired-cinematic-darkness" />;
 };

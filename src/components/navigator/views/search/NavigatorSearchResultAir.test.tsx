@@ -1,3 +1,4 @@
+import type { NavigatorSearchResultList } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useNavigatorUiStore } from '../../../../hooks';
@@ -42,7 +43,7 @@ const result = {
     closed: false,
     mode: 0,
     rooms: []
-} as any;
+} as unknown as NavigatorSearchResultList;
 
 afterEach(() => {
     cleanup();
@@ -77,9 +78,9 @@ describe('AIR navigator result blocks', () => {
     });
 
     it('keeps a server-closed AIR category closed until the user explicitly expands it', () => {
-        useNavigatorUiStore.setState({ collapsedResultCodes: [], expandedResultCodes: [] } as any);
+        useNavigatorUiStore.setState({ collapsedResultCodes: [], expandedResultCodes: [] });
 
-        render(<NavigatorSearchResultView searchResult={{ ...result, closed: true }} />);
+        render(<NavigatorSearchResultView searchResult={{ ...result, closed: true } as NavigatorSearchResultList} />);
 
         const categoryButton = screen.getByRole('button', { name: 'Popular rooms' });
         expect(categoryButton).toHaveAttribute('aria-expanded', 'false');
@@ -87,13 +88,13 @@ describe('AIR navigator result blocks', () => {
         fireEvent.click(categoryButton);
 
         expect(categoryButton).toHaveAttribute('aria-expanded', 'true');
-        expect((useNavigatorUiStore.getState() as any).expandedResultCodes).toEqual(['popular']);
+        expect(useNavigatorUiStore.getState().expandedResultCodes).toEqual(['popular']);
     });
 
     it('puts the server block text before the search code title', () => {
         useNavigatorUiStore.setState({ collapsedResultCodes: [], resultViewModes: {} });
 
-        render(<NavigatorSearchResultView searchResult={{ ...result, data: '' }} />);
+        render(<NavigatorSearchResultView searchResult={{ ...result, data: '' } as NavigatorSearchResultList} />);
         expect(screen.getByRole('button', { name: 'popular' })).toBeInTheDocument();
 
         cleanup();
@@ -105,20 +106,20 @@ describe('AIR navigator result blocks', () => {
         perks.thumbnail = false;
         useNavigatorUiStore.setState({ collapsedResultCodes: [], resultViewModes: { popular: 1 } });
 
-        render(<NavigatorSearchResultView searchResult={{ ...result, mode: 1 }} />);
+        render(<NavigatorSearchResultView searchResult={{ ...result, mode: 1 } as NavigatorSearchResultList} />);
         expect(screen.queryByRole('button', { name: 'Show rooms as a list' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Show rooms as tiles' })).toBeNull();
         expect(document.querySelector('.octane-navigator-air__rows')).not.toBeNull();
 
         cleanup();
         perks.topLevel = 'official_view';
-        render(<NavigatorSearchResultView searchResult={{ ...result, mode: 1 }} />);
+        render(<NavigatorSearchResultView searchResult={{ ...result, mode: 1 } as NavigatorSearchResultList} />);
         expect(screen.queryByRole('button', { name: 'Show rooms as a list' })).toBeNull();
         expect(document.querySelector('.octane-navigator-air__tiles')).not.toBeNull();
     });
 
     it('opens the only result list of every search, also after it was folded in an earlier one', () => {
-        useNavigatorUiStore.setState({ collapsedResultCodes: ['popular'], expandedResultCodes: [] } as any);
+        useNavigatorUiStore.setState({ collapsedResultCodes: ['popular'], expandedResultCodes: [] });
 
         const view = render(<NavigatorSearchResultView forceOpen parentFilter="a" searchResult={result} />);
         const button = () => screen.getByRole('button', { name: 'Popular rooms' });

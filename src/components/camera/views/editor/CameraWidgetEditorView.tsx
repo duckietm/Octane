@@ -338,6 +338,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                         />
                     </div>
 
+                    {/* biome-ignore lint/a11y/useKeyWithClickEvents: a click on the picture lets go of the selected effect, as that effect's own button does */}
                     <div className="octane-camera-editor__preview" onClick={() => setSelectedEffectName(null)}>
                         {currentPictureUrl && <img alt="" src={currentPictureUrl} />}
                     </div>
