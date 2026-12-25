@@ -139,6 +139,7 @@ const Checkbox: FC<{ checked: boolean; disabled?: boolean; label: string; onChan
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: the control is the shared Checkbox, imported here under another name */}
             <label className={`flex items-center gap-1 ${disabled ? 'opacity-50' : 'cursor-pointer'}`}>
                 <BaseCheckbox checked={checked} disabled={disabled} onCheckedChange={onChange} />
                 <Text small>{label}</Text>

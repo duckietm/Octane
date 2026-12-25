@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { FaLanguage, FaSave, FaSpinner, FaTrash, FaUndo } from 'react-icons/fa';
 import { CatalogType, LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -122,6 +122,7 @@ export const validateCatalogAdminPageForm = (data: IPageEditData): string | null
 };
 
 export const CatalogAdminPageEditView: FC = () => {
+    const uid = useId();
     const { currentPage = null, rootNode = null } = useCatalogData();
     const { activeNodes = [], currentType = CatalogType.NORMAL } = useCatalogUiState();
     const catalogAdmin = useCatalogAdmin();
@@ -427,10 +428,11 @@ export const CatalogAdminPageEditView: FC = () => {
                                 </div>
                                 <div className="octane-catalog-admin-form-grid is-2col">
                                     <div className="octane-catalog-admin-form-field is-span-2">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-caption`}>
                                             {localizeWithFallback('catalog.admin.page.caption', 'Caption')}
                                         </label>
                                         <input
+                                            id={`${uid}-caption`}
                                             ref={captionInputRef}
                                             aria-invalid={!!smartSave.fieldErrors.caption}
                                             className={inputClass}
@@ -442,16 +444,22 @@ export const CatalogAdminPageEditView: FC = () => {
                                         )}
                                     </div>
                                     <div className="octane-catalog-admin-form-field is-span-2">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-captionSave`}>
                                             {localizeWithFallback('catalog.admin.page.caption.save', 'Localisation key')}
                                         </label>
-                                        <input className={inputClass} value={captionSave} onChange={(e) => setCaptionSave(e.target.value)} />
+                                        <input
+                                            id={`${uid}-captionSave`}
+                                            className={inputClass}
+                                            value={captionSave}
+                                            onChange={(e) => setCaptionSave(e.target.value)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-minRank`}>
                                             {localizeWithFallback('catalog.admin.page.min.rank', 'Min rank')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-minRank`}
                                             className={inputClass}
                                             min={1}
                                             value={minRank}
@@ -459,10 +467,11 @@ export const CatalogAdminPageEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-iconImage`}>
                                             {localizeWithFallback('catalog.admin.page.icon.image', 'Icon image')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-iconImage`}
                                             className={inputClass}
                                             min={0}
                                             value={iconImage}
@@ -470,10 +479,11 @@ export const CatalogAdminPageEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-iconColor`}>
                                             {localizeWithFallback('catalog.admin.page.icon.color', 'Icon color')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-iconColor`}
                                             className={inputClass}
                                             min={0}
                                             value={iconColor}
@@ -489,8 +499,10 @@ export const CatalogAdminPageEditView: FC = () => {
                                 </div>
                                 <div className="octane-catalog-admin-form-grid is-3col">
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{localizeWithFallback('catalog.admin.page.mode', 'Mode')}</label>
-                                        <Select className={inputClass} value={catalogMode} onChange={(e) => setCatalogMode(e.target.value)}>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-mode`}>
+                                            {localizeWithFallback('catalog.admin.page.mode', 'Mode')}
+                                        </label>
+                                        <Select id={`${uid}-mode`} className={inputClass} value={catalogMode} onChange={(e) => setCatalogMode(e.target.value)}>
                                             {MODE_OPTIONS.map((option) => (
                                                 <option key={option.value} value={option.value}>
                                                     {option.label}
@@ -499,10 +511,10 @@ export const CatalogAdminPageEditView: FC = () => {
                                         </Select>
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-layout`}>
                                             {localizeWithFallback('catalog.admin.page.layout', 'Layout')}
                                         </label>
-                                        <Select className={inputClass} value={pageLayout} onChange={(e) => setPageLayout(e.target.value)}>
+                                        <Select id={`${uid}-layout`} className={inputClass} value={pageLayout} onChange={(e) => setPageLayout(e.target.value)}>
                                             {CATALOG_STUDIO_LAYOUT_CODES.map((l) => (
                                                 <option key={l} value={l}>
                                                     {l}
@@ -511,14 +523,22 @@ export const CatalogAdminPageEditView: FC = () => {
                                         </Select>
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.order')}</label>
-                                        <NumberInput className={inputClass} value={orderNum} onChange={(e) => setOrderNum(parseInt(e.target.value, 10) || 0)} />
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-order`}>
+                                            {LocalizeText('catalog.admin.order')}
+                                        </label>
+                                        <NumberInput
+                                            id={`${uid}-order`}
+                                            className={inputClass}
+                                            value={orderNum}
+                                            onChange={(e) => setOrderNum(parseInt(e.target.value, 10) || 0)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-parentId`}>
                                             {localizeWithFallback('catalog.admin.page.parent.id', 'Parent ID')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-parentId`}
                                             className={inputClass}
                                             disabled={isRoot}
                                             value={parentId}
@@ -526,6 +546,7 @@ export const CatalogAdminPageEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field is-span-2">
+                                        {/* biome-ignore lint/a11y/noLabelWithoutControl: the caption of the group of switches below, each of which has a label of its own */}
                                         <label className="octane-catalog-admin-label is-field">
                                             {localizeWithFallback('catalog.admin.page.visibility', 'Visibility')}
                                         </label>
@@ -549,10 +570,11 @@ export const CatalogAdminPageEditView: FC = () => {
                                         </div>
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-roomId`}>
                                             {localizeWithFallback('catalog.admin.page.room.id', 'Room ID')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-roomId`}
                                             className={inputClass}
                                             min={0}
                                             value={roomId}
@@ -560,10 +582,16 @@ export const CatalogAdminPageEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-includes`}>
                                             {localizeWithFallback('catalog.admin.page.includes', 'Included page IDs')}
                                         </label>
-                                        <input className={inputClass} placeholder="1;2;3" value={includes} onChange={(e) => setIncludes(e.target.value)} />
+                                        <input
+                                            id={`${uid}-includes`}
+                                            className={inputClass}
+                                            placeholder="1;2;3"
+                                            value={includes}
+                                            onChange={(e) => setIncludes(e.target.value)}
+                                        />
                                     </div>
                                 </div>
                             </section>
@@ -574,27 +602,37 @@ export const CatalogAdminPageEditView: FC = () => {
                                 </div>
                                 <div className="octane-catalog-admin-form-grid is-2col">
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-headline`}>
                                             {localizeWithFallback('catalog.admin.page.headline', 'Headline image')}
                                         </label>
-                                        <input className={inputClass} value={pageHeadline} onChange={(e) => setPageHeadline(e.target.value)} />
+                                        <input
+                                            id={`${uid}-headline`}
+                                            className={inputClass}
+                                            value={pageHeadline}
+                                            onChange={(e) => setPageHeadline(e.target.value)}
+                                        />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-teaser`}>
                                             {localizeWithFallback('catalog.admin.page.teaser', 'Teaser image')}
                                         </label>
-                                        <input className={inputClass} value={pageTeaser} onChange={(e) => setPageTeaser(e.target.value)} />
+                                        <input id={`${uid}-teaser`} className={inputClass} value={pageTeaser} onChange={(e) => setPageTeaser(e.target.value)} />
                                     </div>
                                     <div className="octane-catalog-admin-form-field is-span-2">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-special`}>
                                             {localizeWithFallback('catalog.admin.page.special', 'Special image')}
                                         </label>
-                                        <input className={inputClass} value={pageSpecial} onChange={(e) => setPageSpecial(e.target.value)} />
+                                        <input
+                                            id={`${uid}-special`}
+                                            className={inputClass}
+                                            value={pageSpecial}
+                                            onChange={(e) => setPageSpecial(e.target.value)}
+                                        />
                                     </div>
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
                                     <div className="flex items-center justify-between gap-2">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-text1`}>
                                             {localizeWithFallback('catalog.admin.page.text.1', 'Page text')}
                                         </label>
                                         <Hint content={localizeWithFallback('catalog.admin.translate.title', 'Translate via Google Translate')}>
@@ -654,33 +692,41 @@ export const CatalogAdminPageEditView: FC = () => {
                                         </div>
                                     )}
                                     {translateError && <span className="octane-catalog-admin-translate-error">{translateError}</span>}
-                                    <textarea className={`${inputClass} min-h-20 resize-y`} value={pageText1} onChange={(e) => setPageText1(e.target.value)} />
+                                    <textarea
+                                        id={`${uid}-text1`}
+                                        className={`${inputClass} min-h-20 resize-y`}
+                                        value={pageText1}
+                                        onChange={(e) => setPageText1(e.target.value)}
+                                    />
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
-                                    <label className="octane-catalog-admin-label is-field">
+                                    <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-text2`}>
                                         {localizeWithFallback('catalog.admin.page.text.2', 'Secondary text')}
                                     </label>
                                     <textarea
+                                        id={`${uid}-text2`}
                                         className={`${inputClass} min-h-17.5 resize-y`}
                                         value={pageText2}
                                         onChange={(e) => setPageText2(e.target.value)}
                                     />
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
-                                    <label className="octane-catalog-admin-label is-field">
+                                    <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-textDetails`}>
                                         {localizeWithFallback('catalog.admin.page.text.details', 'Details text')}
                                     </label>
                                     <textarea
+                                        id={`${uid}-textDetails`}
                                         className={`${inputClass} min-h-17.5 resize-y`}
                                         value={pageTextDetails}
                                         onChange={(e) => setPageTextDetails(e.target.value)}
                                     />
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
-                                    <label className="octane-catalog-admin-label is-field">
+                                    <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-textTeaser`}>
                                         {localizeWithFallback('catalog.admin.page.text.teaser', 'Teaser text')}
                                     </label>
                                     <textarea
+                                        id={`${uid}-textTeaser`}
                                         className={`${inputClass} min-h-17.5 resize-y`}
                                         value={pageTextTeaser}
                                         onChange={(e) => setPageTextTeaser(e.target.value)}

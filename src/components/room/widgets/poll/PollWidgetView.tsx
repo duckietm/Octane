@@ -267,6 +267,7 @@ export const PollWidgetView: FC = () => {
                             {isChoice &&
                                 (question.questionChoices ?? []).map((choice, index) => (
                                     // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its position in the question, which is what the selection holds
+                                    // biome-ignore lint/a11y/noLabelWithoutControl: the control is the check box or the radio the label picks between
                                     <label key={index} className="octane-poll-answer">
                                         {question.questionType === POLL_QUESTION_CHECKBOX ? (
                                             <Checkbox checked={selected.includes(index)} onCheckedChange={() => toggleChoice(index)} />

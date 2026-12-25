@@ -134,6 +134,7 @@ export const HousekeepingPermissionsTab: FC = () => {
                                         const label = `${row.key} · ${rank.name || `#${rank.id}`}`;
 
                                         return (
+                                            // biome-ignore lint/a11y/noLabelWithoutControl: the control is the check box or the select the label picks between
                                             <label key={rank.id} className="octane-handheld-hk__rank" data-own={rank.own} data-locked={!rank.editable}>
                                                 <span className="octane-handheld-hk__rank-name">
                                                     {!rank.editable && <FaLock size={10} />}

@@ -37,7 +37,7 @@
                 "noAriaHiddenOnFocusable": "error",
                 "noAutofocus": "off",
                 "noLabelWithoutControl": {
-                    "level": "warn",
+                    "level": "error",
                     "options": {
                         "inputComponents": ["Checkbox", "Radio", "Select", "NumberInput", "Slider", "SuggestInput"]
                     }
@@ -160,6 +160,7 @@
             "linter": {
                 "rules": {
                     "a11y": {
+                        "noLabelWithoutControl": "off",
                         "useKeyWithClickEvents": "off"
                     },
                     "correctness": {
