@@ -116,6 +116,7 @@ export const UbuntuDropmenuView = <T extends string | number>({
                 // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: a listbox built from ul/li keeps the list semantics the CSS and the markup rely on.
                 <ul id={`${id}-list`} role="listbox" aria-label={label} className="ubuntu-dropmenu__list">
                     {options.map((option, index) => (
+                        // biome-ignore lint/a11y/useKeyWithClickEvents: the trigger button drives the list with the arrow keys and Enter; the option only adds the pointer
                         <li
                             key={String(option.value)}
                             // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: an ARIA listbox owns option children; li is the right element for them.

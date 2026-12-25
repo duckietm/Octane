@@ -279,7 +279,7 @@ describe('the bigger shop windows on a phone', () => {
         const props = {
             title: 'Deal',
             imageUrl: '/deal.png',
-            descriptionHtml: { __html: 'Three rare furni' },
+            descriptionHtml: 'Three rare furni',
             timeLeft: '2 days',
             priceLabel: 'Price',
             price: [{ amount: 30, type: -1 }],

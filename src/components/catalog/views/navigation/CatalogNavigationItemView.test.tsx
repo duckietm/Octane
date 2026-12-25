@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import type { ICatalogNode } from '../../../../api';
 import { CatalogNavigationItemView } from './CatalogNavigationItemView';
 
 const activateNode = vi.fn();
@@ -21,7 +22,7 @@ const makeNode = (overrides: Record<string, unknown> = {}) =>
         isBranch: true,
         isOpen: false,
         ...overrides
-    }) as any;
+    }) as unknown as ICatalogNode;
 
 describe('catalog navigation item accessibility', () => {
     it('exposes branch state and supports keyboard activation', () => {

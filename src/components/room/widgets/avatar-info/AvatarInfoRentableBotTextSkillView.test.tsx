@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { RoomWidgetUpdateRentableBotTextSkillEvent } from '../../../../api';
 import { AvatarInfoRentableBotTextSkillView } from './AvatarInfoRentableBotTextSkillView';
 
 const mocks = vi.hoisted(() => ({ sendMessageComposer: vi.fn() }));
@@ -38,7 +39,8 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-const createEvent = (skillType: number, text: string) => ({ objectId: 3, category: 100, botId: 77, skillType, text }) as any;
+const createEvent = (skillType: number, text: string) =>
+    ({ objectId: 3, category: 100, botId: 77, skillType, text }) as unknown as RoomWidgetUpdateRentableBotTextSkillEvent;
 
 describe('AvatarInfoRentableBotTextSkillView', () => {
     it('opens name_configuration with the current name and saves the edited one', () => {

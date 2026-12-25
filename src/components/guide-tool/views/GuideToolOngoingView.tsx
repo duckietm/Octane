@@ -153,6 +153,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     <Column overflow="auto">
                         {messageGroups.map((group, index) => {
                             return (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the blocks of one conversation carry no id and the list only grows at the end.
                                 <Flex key={index} fullWidth gap={2} justifyContent={isOwnChat(group.userId) ? 'end' : 'start'}>
                                     <div className="shrink-0 message-avatar">
                                         {!isOwnChat(group.userId) && <LayoutAvatarImageView direction={2} figure={userFigure} />}
@@ -168,7 +169,9 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                                             {!isOwnChat(group.userId) && userName}
                                         </Text>
                                         {group.messages.map((chat, index) => (
+                                            // biome-ignore lint/a11y/useKeyWithClickEvents: a chat line that carries a room is the pointer's shortcut to it, drawn as underlined text in the conversation
                                             <div
+                                                // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one chat block are only added at the end, and the same text can repeat.
                                                 key={index}
                                                 className={classNames(
                                                     chat.roomId ? 'text-break text-underline' : 'text-break',

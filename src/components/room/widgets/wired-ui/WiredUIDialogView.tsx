@@ -3,6 +3,7 @@ import { RoomChatFormatter } from '../../../../api';
 import { wiredUIButtonText, wiredUIDialogLook, wiredUIShownTitle } from '../../../../api/wired/WiredUI';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { sendWiredUIInput } from '../../../../hooks/wired/useWiredUIEvents';
@@ -76,10 +77,10 @@ export const WiredUIDialogView: FC<WiredUIDialogViewProps> = ({ window }) => {
                 <OctaneCardContentView classNames={['octane-wired-ui-dialog__content']} gap={2}>
                     <div className="octane-wired-ui-dialog__message">
                         <WiredUIDialogIcon type={window.data.type} />
-                        <div
-                            className="octane-wired-ui-dialog__body"
-                            data-testid="wired-ui-dialog-body"
-                            dangerouslySetInnerHTML={{ __html: content.bodyHtml }}
+                        <HtmlContent
+                            html={content.bodyHtml}
+                            policy="formatted"
+                            render={<div className="octane-wired-ui-dialog__body" data-testid="wired-ui-dialog-body" />}
                         />
                     </div>
                     <div className={`octane-wired-ui-dialog__buttons ${content.secondary === null ? 'is-single' : 'is-double'}`}>

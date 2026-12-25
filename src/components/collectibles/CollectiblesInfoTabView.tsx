@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import { localizeWithFallback, SanitizeHtml } from '../../api';
+import { localizeWithFallback } from '../../api';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldCollectiblesInfoView } from './HandheldCollectiblesInfoView';
@@ -17,16 +18,13 @@ export const CollectiblesInfoTabView: FC = () => {
         <NativeTextTree>
             <div className="octane-collectibles-info" data-testid="collectibles-info">
                 <div className="octane-collectibles-info-title">{localizeWithFallback('collectibles.info.title', 'Info')}</div>
-                <div
-                    className="octane-collectibles-info-text"
-                    dangerouslySetInnerHTML={{
-                        __html: SanitizeHtml(
-                            localizeWithFallback(
-                                'collectibles.info.description',
-                                'The Collectors Guild is a hub where collectors can view and manage their Collector XP, collectibles and Relics.'
-                            )
-                        )
-                    }}
+                <HtmlContent
+                    html={localizeWithFallback(
+                        'collectibles.info.description',
+                        'The Collectors Guild is a hub where collectors can view and manage their Collector XP, collectibles and Relics.'
+                    )}
+                    policy="text"
+                    render={<div className="octane-collectibles-info-text" />}
                 />
             </div>
         </NativeTextTree>

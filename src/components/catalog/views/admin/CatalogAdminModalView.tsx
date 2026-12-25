@@ -19,9 +19,11 @@ export const CatalogAdminModalView: FC<CatalogAdminModalViewProps> = (props) => 
     };
 
     return createPortal(
+        // biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop: a click outside the window closes it, as its close button does
         <div className="fixed inset-0 z-1000 flex items-center justify-center p-2" onClick={onClose}>
             <div className="absolute inset-0 bg-black/30 backdrop-blur-[1px]" />
 
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps a click inside the window from reaching the backdrop */}
             <div
                 className={`octane-card-shell octane-catalog-admin-modal relative flex max-h-[calc(100vh-16px)] ${widthClassName} max-w-[calc(100vw-16px)] flex-col overflow-hidden shadow-lg`}
                 onClick={(event) => event.stopPropagation()}

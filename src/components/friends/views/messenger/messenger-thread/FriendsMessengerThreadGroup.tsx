@@ -44,9 +44,9 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: M
     if (!group.userId)
         return (
             <NativeTextTree>
-                {group.chats.map((chat, index) =>
+                {group.chats.map((chat) =>
                     chat.type === MessengerThreadChat.ROOM_INVITE ? (
-                        <div key={index} className="messenger-notification">
+                        <div key={chat.id} className="messenger-notification">
                             <img src={MessengerNotificationIcon} alt="" />
                             <span>
                                 {LocalizeText('messenger.invitation')} {chat.message}
@@ -54,12 +54,12 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: M
                         </div>
                     ) : chat.type === MessengerThreadChat.SECURITY_NOTIFICATION ? (
                         // AIR msg_notification: warnings (moderation, refused messages, stored messages) with the caution icon.
-                        <div key={index} className="messenger-notification is-warning">
+                        <div key={chat.id} className="messenger-notification is-warning">
                             <img src={MessengerCautionIcon} alt="" />
                             <span>{chat.message}</span>
                         </div>
                     ) : chat.type === MessengerThreadChat.STATUS_NOTIFICATION ? (
-                        <div key={index} className="messenger-status-notification">
+                        <div key={chat.id} className="messenger-status-notification">
                             {chat.message}
                         </div>
                     ) : null
@@ -92,19 +92,19 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread; group: M
                 <div className="messenger-message-body">
                     <div className="messenger-message-name">{name}:</div>
                     <div className="messenger-message-bubble">
-                        {group.chats.map((chat, index) =>
+                        {group.chats.map((chat) =>
                             chat.failed ? (
                                 // Refused by the server: never reached the friend.
-                                <div key={index} className="messenger-message-failed" title={chat.failureText}>
+                                <div key={chat.id} className="messenger-message-failed" title={chat.failureText}>
                                     <span className="messenger-message-failed-mark" aria-hidden="true">
                                         !
                                     </span>
                                     {renderMessage(chat)}
                                 </div>
                             ) : !chat.showTranslation ? (
-                                <div key={index}>{renderMessage(chat)}</div>
+                                <div key={chat.id}>{renderMessage(chat)}</div>
                             ) : (
-                                <div key={index} className="messenger-translation-block">
+                                <div key={chat.id} className="messenger-translation-block">
                                     <div>
                                         <b>{localizeWithFallback('octane.friends.original', 'original:')}</b> {chat.originalMessage || chat.message}
                                     </div>

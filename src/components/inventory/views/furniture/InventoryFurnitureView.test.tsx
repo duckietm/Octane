@@ -1,9 +1,15 @@
-import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
+import { CreateLinkEvent, GetSessionDataManager, type IRoomSession, type MarketplaceConfigurationMessageParser } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { GroupItem } from '../../../../api';
 
 const setSelectedItem = vi.fn();
-const h = vi.hoisted(() => ({ selected: null as any, marketplace: null as any, placed: vi.fn(), locked: false }));
+const h = vi.hoisted(() => ({
+    selected: null as GroupItem | null,
+    marketplace: null as Pick<MarketplaceConfigurationMessageParser, 'enabled'> | null,
+    placed: vi.fn(),
+    locked: false
+}));
 
 vi.mock('../../../../api', async (importOriginal) => ({
     ...(await importOriginal<object>()),
@@ -44,7 +50,7 @@ const item = (id: number, overrides: object = {}) => ({
     ...overrides
 });
 
-const group = (items: any[], overrides: object = {}) =>
+const group = (items: ReturnType<typeof item>[], overrides: object = {}) =>
     ({
         name: 'Bed',
         description: '',
@@ -57,9 +63,9 @@ const group = (items: any[], overrides: object = {}) =>
         getLastItem: () => items[items.length - 1] ?? null,
         getUnlockedCount: () => items.length,
         ...overrides
-    }) as any;
+    }) as unknown as GroupItem;
 
-const show = (roomSession: any = { isPrivateRoom: true }) =>
+const show = (roomSession: IRoomSession | null = { isPrivateRoom: true } as unknown as IRoomSession) =>
     render(<InventoryFurnitureView filteredGroupItems={[h.selected]} roomPreviewer={null} roomSession={roomSession} sectionGroupItems={[h.selected]} />);
 
 const button = (name: string) => screen.queryByRole('button', { name }) as HTMLButtonElement;
@@ -72,7 +78,7 @@ beforeEach(() => {
     vi.mocked(GetSessionDataManager).mockReturnValue({
         getWallItemData: () => ({ isExternalImage: true, className: 'external_image_wallitem_poster_small' }),
         getFloorItemData: () => ({ className: 'rent_sofa', rentCouldBeUsedForBuyout: true, purchaseCouldBeUsedForBuyout: true })
-    } as any);
+    } as unknown as ReturnType<typeof GetSessionDataManager>);
 });
 afterEach(cleanup);
 

@@ -81,8 +81,9 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                 <div className="flex flex-col gap-2">
                     {playlist?.map((songInfo, index) => {
                         return (
+                            // biome-ignore lint/a11y/useKeyWithClickEvents: the row holds the disk button, so it cannot be one; that button's click reaches the row and selects it without the pointer
                             <div
-                                key={index}
+                                key={songInfo.diskId}
                                 className={
                                     'octane-playlist__song flex gap-1 items-center text-black cursor-pointer ' +
                                     (selectedItem === index ? 'border-2 border-[#5f7f8f] bg-[#d9f0fa] rounded' : 'border-2 border-transparent')

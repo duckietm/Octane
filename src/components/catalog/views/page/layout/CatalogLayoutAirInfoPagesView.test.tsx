@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 
 const mocks = vi.hoisted(() => ({ opened: [] as string[], alerts: [] as unknown[][], links: [] as string[] }));
 
@@ -23,7 +24,7 @@ vi.mock('../../../../../hooks', async (importOriginal) => ({
 import { CatalogLayoutInfoRentablesView, CatalogLayoutMonkeyView, CatalogLayoutRecyclerInfoView } from './CatalogLayoutAirInfoPagesView';
 
 const page = (texts: string[], images: string[] = []) =>
-    ({ localization: { getText: (index: number) => texts[index] ?? '', getImage: (index: number) => images[index] || null } }) as any;
+    ({ localization: { getText: (index: number) => texts[index] ?? '', getImage: (index: number) => images[index] || null } }) as unknown as ICatalogPage;
 
 describe('AIR info pages', () => {
     beforeEach(() => {

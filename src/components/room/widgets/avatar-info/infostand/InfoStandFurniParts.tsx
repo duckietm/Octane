@@ -87,15 +87,22 @@ export function formatPlantDuration(totalSeconds: number): string {
     return `${secs}s`;
 }
 
-export function getValidRoomObjectDirection(roomObject: any, isPositive: boolean) {
+/** What the rotation helper reads of a room object. */
+interface DirectedRoomObject {
+    type: string;
+    model: { getValue: (key: string) => unknown } | null;
+    getDirection: () => { x: number };
+}
+
+export function getValidRoomObjectDirection(roomObject: DirectedRoomObject | null, isPositive: boolean) {
     if (!roomObject?.model) return 0;
 
     let allowedDirections: number[] = [];
 
     if (roomObject.type === 'monster_plant') {
-        allowedDirections = roomObject.model.getValue('pet_allowed_directions');
+        allowedDirections = roomObject.model.getValue('pet_allowed_directions') as number[];
     } else {
-        allowedDirections = roomObject.model.getValue('furniture_allowed_directions');
+        allowedDirections = roomObject.model.getValue('furniture_allowed_directions') as number[];
     }
 
     let direction = roomObject.getDirection().x;

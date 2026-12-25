@@ -199,6 +199,7 @@ export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props)
                 {category === null && (
                     <div className="octane-handheld-help__card is-list">
                         {categories.map((label, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the rows are plain labels, and a category is picked by its position.
                             <BaseButton key={index} className="octane-handheld-help__row is-category" onClick={() => onCategory(index)}>
                                 <span className="octane-handheld-help__row-text">
                                     <span className="octane-handheld-help__row-title">{label}</span>
@@ -221,6 +222,7 @@ export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props)
                         </div>
                         <div className="octane-handheld-help__card is-list">
                             {topics.map((label, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the rows are plain labels, and a topic is picked by its position.
                                 <label key={index} className="octane-handheld-help__check is-row" data-checked={selectedTopic === index}>
                                     <Radio
                                         aria-label={label}

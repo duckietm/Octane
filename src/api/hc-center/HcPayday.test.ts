@@ -1,8 +1,9 @@
+import type { ScrKickbackData } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { getHcPaydayFigures } from './HcPayday';
 
 const data = (values: Record<string, number>) =>
-    ({ creditRewardForMonthlySpent: 0, creditRewardForStreakBonus: 0, kickbackPercentage: 0.1, totalCreditsSpent: 0, ...values }) as any;
+    ({ creditRewardForMonthlySpent: 0, creditRewardForStreakBonus: 0, kickbackPercentage: 0.1, totalCreditsSpent: 0, ...values }) as unknown as ScrKickbackData;
 
 describe('HC payday figures', () => {
     it('has none before the server answered', () => {

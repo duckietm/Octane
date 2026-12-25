@@ -102,6 +102,7 @@ export const GuardianChatReviewResultsView: FC<GuardianChatReviewResultsViewProp
                         <span className="octane-guardian-results__balloon">{guardianText('guide.bully.request.guide.results.your_vote')}</span>
                     </div>
                     {statuses.map((status, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: one vote per guardian in the order the hotel sends them, and votes repeat.
                         <div key={index} className="octane-guardian-results__row">
                             <span>{guardianStatusText(status)}</span>
                             <StatusIcon status={status} />

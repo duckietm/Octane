@@ -10,7 +10,6 @@ import {
     type ITalentTask,
     type ITalentTrack,
     localizeWithFallback,
-    SanitizeHtml,
     TALENT_STATE_ACHIEVED,
     TALENT_STATE_IN_PROGRESS,
     TALENT_STATE_LOCKED,
@@ -24,6 +23,7 @@ import vipReward from '../../assets/images/talent/talent_vip_reward.png';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
+import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../hooks';
@@ -128,6 +128,7 @@ const Rewards: FC<{ trackName: string; level: ITalentLevel }> = ({ trackName, le
                 <div className="octane-handheld-talent__reward-list">
                     {level.products.map((product, index) =>
                         product.vipDays > 0 ? (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a reward has no id, and a level can list the same VIP days twice
                             <div key={`vip-${index}`} className="octane-handheld-talent__reward is-vip">
                                 <img alt="" draggable={false} src={vipReward} />
                                 <span>
@@ -140,6 +141,7 @@ const Rewards: FC<{ trackName: string; level: ITalentLevel }> = ({ trackName, le
                                 </span>
                             </div>
                         ) : (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a reward has no id, and a level can list the same product code twice
                             <div key={`product-${index}`} className="octane-handheld-talent__reward is-product">
                                 <TalentImageView productCode={product.productCode} src={getTalentProductImageUrl(library, product.productCode)} />
                             </div>
@@ -176,7 +178,7 @@ const Begin: FC<{ trackName: string; citizenshipEnabled: boolean; figure: string
         <>
             <div className="octane-handheld-talent__title">{title}</div>
             {/* AIR formatted_text: the begin texts carry small HTML such as <br>. */}
-            <div className="octane-handheld-talent__description" dangerouslySetInnerHTML={{ __html: SanitizeHtml(text) }} />
+            <HtmlContent html={text} policy="text" render={<div className="octane-handheld-talent__description" />} />
             {viaCitizenship ? (
                 <div className="octane-handheld-talent__begin">
                     <img alt="" draggable={false} src={citizenshipAccomplished} />

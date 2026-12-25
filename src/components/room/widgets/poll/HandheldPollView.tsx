@@ -130,6 +130,7 @@ export const HandheldPollQuestionView: FC<HandheldPollQuestionViewProps> = (prop
             {isChoice ? (
                 <div className="octane-handheld-poll__choices" role="group" aria-label={questionText}>
                     {choices.map((choice, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: an answer is its position in the question, which is what the selection holds
                         <label key={index} className="octane-handheld-poll__choice" data-selected={selected.includes(index) || undefined}>
                             {multi ? (
                                 <Checkbox checked={selected.includes(index)} onCheckedChange={() => onToggle(index)} />

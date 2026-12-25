@@ -26,8 +26,8 @@ export const interpolate = (value: string | null | undefined): string => {
     }
 
     return output.replace(/\$\{([^}]+)\}/g, (_, key: string) => {
-        if (key === 'api.url' && typeof (window as any).OctaneSecureApiUrl === 'string') {
-            const secureApiUrl = (window as any).OctaneSecureApiUrl.replace(/\/$/, '');
+        if (key === 'api.url' && typeof window.OctaneSecureApiUrl === 'string') {
+            const secureApiUrl = window.OctaneSecureApiUrl.replace(/\/$/, '');
 
             if (secureApiUrl) return secureApiUrl;
         }

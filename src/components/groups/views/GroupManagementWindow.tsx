@@ -79,6 +79,7 @@ export const GroupManagementWindow: FC<GroupManagementWindowProps> = ({
                                 const isActive = step === index + 1;
 
                                 return (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: STEPS is a constant list and a step is its position (step number, label key).
                                     <div key={index} className={`octane-group-native__step-tab${isActive ? ' is-active' : ''}`} style={{ left: x, width }}>
                                         <img alt="" draggable={false} src={isActive ? active : inactive} />
                                         <GroupText

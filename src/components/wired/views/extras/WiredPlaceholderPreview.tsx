@@ -1,7 +1,7 @@
 import { type FC, useEffect, useState } from 'react';
-import { SanitizeHtml } from '../../../../api';
 import { Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 
 interface WiredPlaceholderPreviewProps {
@@ -64,7 +64,7 @@ export const WiredPlaceholderPreview: FC<WiredPlaceholderPreviewProps> = (props)
     return (
         <NativeTextTree>
             <BaseButton type="button" className={`octane-wired__placeholder-preview ${copied ? 'is-copied' : ''}`} onClick={handleCopy}>
-                <Text dangerouslySetInnerHTML={{ __html: SanitizeHtml(previewHtml) }} />
+                <HtmlContent html={previewHtml} policy="text" render={<Text />} />
             </BaseButton>
         </NativeTextTree>
     );

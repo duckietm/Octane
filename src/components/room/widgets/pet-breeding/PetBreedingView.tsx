@@ -247,6 +247,7 @@ export const PetBreedingView: FC = () => {
                                 {localizeWithFallback('breedpets.confirmation.widget.breeding.info', 'BREEDING INFO')}
                             </Text>
                             {request.rarities.map((rarity, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the position is the rarity category, the one the text key is built from
                                 <div key={index}>
                                     <Text small>
                                         {localizeWithFallback(

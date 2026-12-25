@@ -71,6 +71,7 @@ export const HandheldNuxView: FC<HandheldNuxViewProps> = (props) => {
                     </div>
                     <ul className="octane-handheld-nux__gifts">
                         {giftStep.options.map((option, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a gift option is chosen by its position in the step, and it has no id
                             <li key={index} className="octane-handheld-nux__gift">
                                 <span className="octane-handheld-nux__gift-thumb">{!!option.thumbnail && <LibraryImageView src={option.thumbnail} />}</span>
                                 <span className="octane-handheld-nux__gift-name">{option.name}</span>

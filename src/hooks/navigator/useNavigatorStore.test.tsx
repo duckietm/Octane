@@ -83,7 +83,7 @@ describe('navigator filter shapes (smoke)', () => {
         window.localStorage.setItem('nitro.navigator.air.collapsedResults', '["popular"]');
         window.localStorage.setItem('nitro.navigator.air.expandedResults', '["newest"]');
         window.localStorage.setItem('nitro.navigator.air.resultViewModes', '{"popular":1}');
-        const store = useNavigatorUiStore.getState() as any;
+        const store = useNavigatorUiStore.getState();
 
         expect(typeof store.hydrateAirPreferences).toBe('function');
 
@@ -98,8 +98,8 @@ describe('navigator filter shapes (smoke)', () => {
     });
 
     it('persists AIR category collapse independently for each result block', () => {
-        useNavigatorUiStore.setState({ collapsedResultCodes: [] } as any);
-        const store = useNavigatorUiStore.getState() as any;
+        useNavigatorUiStore.setState({ collapsedResultCodes: [] });
+        const store = useNavigatorUiStore.getState();
 
         expect(typeof store.toggleResultCollapsed).toBe('function');
 
@@ -110,8 +110,8 @@ describe('navigator filter shapes (smoke)', () => {
     });
 
     it('persists a list or tile mode for each AIR result block', () => {
-        useNavigatorUiStore.setState({ resultViewModes: {} } as any);
-        const store = useNavigatorUiStore.getState() as any;
+        useNavigatorUiStore.setState({ resultViewModes: {} });
+        const store = useNavigatorUiStore.getState();
 
         expect(typeof store.setResultViewMode).toBe('function');
 

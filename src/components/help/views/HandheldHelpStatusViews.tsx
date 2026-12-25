@@ -1,4 +1,5 @@
 import type { FC, ReactNode } from 'react';
+import { HtmlContent } from '../../../common/HtmlContent';
 import { HandheldCenterCard } from '../../../common/handheld/HandheldCenterCard';
 import { LayoutAvatarImageView } from '../../../common/layout/LayoutAvatarImageView';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -104,6 +105,7 @@ export const HandheldSanctionStatusView: FC<HandheldSanctionStatusViewProps> = (
         >
             <div className="octane-handheld-help__lines">
                 {lines.map((line, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one status text, in reading order; two can read the same.
                     <p key={index} className="octane-handheld-help__line" data-look={line.look ?? 'plain'}>
                         {line.text}
                     </p>
@@ -116,7 +118,7 @@ export const HandheldSanctionStatusView: FC<HandheldSanctionStatusViewProps> = (
 interface HandheldGuardianNoticeViewProps {
     title: string;
     caption: string;
-    /** The body, as text or (the reporter feedback) as markup the desktop already sanitized. */
+    /** The body, as text or (the reporter feedback) as markup, which is sanitized where it is rendered. */
     body?: string;
     bodyHtml?: string;
     illustration: string;
@@ -155,7 +157,7 @@ export const HandheldGuardianNoticeView: FC<HandheldGuardianNoticeViewProps> = (
                 <div className="octane-handheld-help__notice-text">
                     <p className="octane-handheld-help__notice-caption">{caption}</p>
                     {bodyHtml !== undefined ? (
-                        <div className="octane-handheld-help__notice-body" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+                        <HtmlContent html={bodyHtml} policy="text" render={<div className="octane-handheld-help__notice-body" />} />
                     ) : (
                         <p className="octane-handheld-help__notice-body">{body}</p>
                     )}

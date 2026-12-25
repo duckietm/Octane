@@ -171,6 +171,7 @@ export const HousekeepingDashboardTab: FC = () => {
                 {!dashboard && isDashboardLoading && (
                     <div className="grid grid-cols-2 gap-1.5">
                         {Array.from({ length: 4 }).map((_, i) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: four identical placeholders shown while the dashboard loads.
                             <div key={i} className="rounded-lg border bg-zinc-50 animate-pulse h-16" />
                         ))}
                     </div>
@@ -313,8 +314,8 @@ export const HousekeepingDashboardTab: FC = () => {
                     <div className="flex flex-col gap-1">
                         <h4 className="m-0 text-xs font-bold text-black pt-1">{LocalizeText('housekeeping.dashboard.recent_lookups')}</h4>
                         <div className="flex flex-wrap gap-1">
-                            {recentLookups.map((entry, index) => (
-                                <Hint key={`${entry.kind}-${entry.id}-${index}`} content={`${entry.kind} #${entry.id}`}>
+                            {recentLookups.map((entry) => (
+                                <Hint key={`${entry.kind}-${entry.id}`} content={`${entry.kind} #${entry.id}`}>
                                     <BaseButton
                                         type="button"
                                         onClick={() => onRecentClick(entry)}

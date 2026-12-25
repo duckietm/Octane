@@ -27,7 +27,7 @@ const install = async (bootstrap: () => Promise<Response>) => {
         return new Response(`plain:${url}`, { status: 200 });
     }) as typeof window.fetch;
 
-    (window as any).__octaneClientMode = {
+    window.__octaneClientMode = {
         secureAssetsEnabled: true,
         secureApiEnabled: true,
         apiBaseUrl: API,
@@ -53,7 +53,7 @@ describe('secure assets', () => {
     afterEach(() => {
         vi.useRealTimers();
         window.fetch = nativeFetch;
-        delete (window as any).__octaneClientMode;
+        delete window.__octaneClientMode;
     });
 
     it('keeps the session for the ttl the server sends, within 60 to 3600 seconds', async () => {

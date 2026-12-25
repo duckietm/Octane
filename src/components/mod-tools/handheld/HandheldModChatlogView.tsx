@@ -47,6 +47,7 @@ export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ eviden
                     const heading = headerOf(record, { onEnterRoom, onOpenRoomTool });
 
                     return (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a record has no id, and one chatlog can list the same room more than once
                         <section key={`${evidence.serial}:${recordIndex}`} className="octane-handheld-modtools__record">
                             <div className="octane-handheld-modtools__record-head">
                                 <span className="octane-handheld-modtools__record-title">{heading.label}</span>
@@ -58,6 +59,7 @@ export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ eviden
                                 const mark = evidence.highlights.get(line.userId);
 
                                 return (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: a chat line has no id, and the same line can be said twice
                                     <div key={index} className="octane-handheld-modtools__line" data-mark={mark}>
                                         <div className="octane-handheld-modtools__line-head">
                                             {line.userId > 0 ? (

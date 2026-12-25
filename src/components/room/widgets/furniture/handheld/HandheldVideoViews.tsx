@@ -81,6 +81,7 @@ export const HandheldYoutubeDisplayView: FC<HandheldYoutubeDisplayViewProps> = (
                     <h3 className="octane-handheld-fw-sheet__heading">{LocalizeText('widget.furni.video_viewer.playlists')}</h3>
                     {playlists.map((entry, index) => (
                         <ToggleButton
+                            // biome-ignore lint/suspicious/noArrayIndexKey: one playlist can be listed twice for a screen, at two orders
                             key={`${entry.video}:${index}`}
                             className="octane-handheld-fw-video__row"
                             disabled={!hasControl}

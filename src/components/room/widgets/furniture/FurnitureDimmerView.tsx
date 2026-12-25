@@ -193,7 +193,7 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
                                 <div className="octane-dimmer__colors">
                                     {FurnitureDimmerUtilities.AVAILABLE_COLORS.map((value, index) => (
                                         <BaseButton
-                                            key={index}
+                                            key={value}
                                             aria-label={FurnitureDimmerUtilities.HTML_COLORS[index]}
                                             aria-pressed={value === selectedColor}
                                             className="octane-dimmer__color"

@@ -34,8 +34,8 @@
         "rules": {
             "preset": "recommended",
             "a11y": {
-                "noAriaHiddenOnFocusable": "warn",
-                "noAutofocus": "warn",
+                "noAriaHiddenOnFocusable": "error",
+                "noAutofocus": "off",
                 "noLabelWithoutControl": {
                     "level": "warn",
                     "options": {
@@ -43,11 +43,11 @@
                     }
                 },
                 "noStaticElementInteractions": "warn",
-                "noSvgWithoutTitle": "warn",
+                "noSvgWithoutTitle": "error",
                 "useAriaPropsSupportedByRole": "warn",
                 "useButtonType": "error",
                 "useFocusableInteractive": "warn",
-                "useKeyWithClickEvents": "warn",
+                "useKeyWithClickEvents": "error",
                 "useSemanticElements": "warn"
             },
             "complexity": {
@@ -68,6 +68,7 @@
             },
             "style": {
                 "noDescendingSpecificity": "off",
+                "noNonNullAssertion": "error",
                 "useArrayLiterals": "error",
                 "useAsConstAssertion": "error",
                 "useConst": "error",
@@ -111,15 +112,17 @@
                 "noAccumulatingSpread": "error"
             },
             "security": {
-                "noDangerouslySetInnerHtml": "warn"
+                "noDangerouslySetInnerHtml": "error"
             },
             "suspicious": {
                 "noApproximativeNumericConstant": "error",
-                "noArrayIndexKey": "warn",
+                "noArrayIndexKey": "error",
                 "noAssignInExpressions": "warn",
                 "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
+                "noExplicitAny": "error",
+                "noFocusedTests": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
@@ -156,6 +159,9 @@
             "includes": ["src/**/*.test.tsx"],
             "linter": {
                 "rules": {
+                    "a11y": {
+                        "useKeyWithClickEvents": "off"
+                    },
                     "correctness": {
                         "noComponentHookFactories": "off"
                     }

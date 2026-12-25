@@ -113,18 +113,18 @@ describe('FloorplanEditorView container', () => {
         await openEditor();
         const handler = messageHandlers.get(RoomEntryTileMessageEvent);
         expect(handler).toBeTruthy();
-        act(() => handler!({ getParser: () => ({ x: 3, y: 4, direction: 6 }) }));
+        act(() => handler({ getParser: () => ({ x: 3, y: 4, direction: 6 }) }));
         // Seed tilemap + thickness so Save is callable
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
-        act(() => fhmHandler!({ getParser: () => ({ model: '00\rxq', wallHeight: 5 }) }));
+        act(() => fhmHandler({ getParser: () => ({ model: '00\rxq', wallHeight: 5 }) }));
         const rvsHandler = messageHandlers.get(RoomVisualizationSettingsEvent);
-        act(() => rvsHandler!({ getParser: () => ({ thicknessWall: 1, thicknessFloor: 1 }) }));
+        act(() => rvsHandler({ getParser: () => ({ thicknessWall: 1, thicknessFloor: 1 }) }));
         // With LocalizeText mocked to identity, the button text is literally the i18n key.
         // findByExactText matches by exact label, whatever element renders it.
         const saveBtn = findByExactText('floor.plan.editor.save');
         expect(saveBtn).toBeTruthy();
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         expect(sendMessageComposer).toHaveBeenCalledTimes(1);
         const composer = sendMessageComposer.mock.calls[0][0];
         expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
@@ -137,11 +137,11 @@ describe('FloorplanEditorView container', () => {
         await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
         // parser.wallHeight = 4 → state.wallHeight = 4 + 1 = 5 → Save sends 5 - 1 = 4
-        act(() => fhmHandler!({ getParser: () => ({ model: '0', wallHeight: 4 }) }));
+        act(() => fhmHandler({ getParser: () => ({ model: '0', wallHeight: 4 }) }));
         const saveBtn = findByExactText('floor.plan.editor.save');
         expect(saveBtn).toBeTruthy();
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         const composer = sendMessageComposer.mock.calls[0][0];
         expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
         expect(composer.wallHeight).toBe(4);
@@ -150,15 +150,15 @@ describe('FloorplanEditorView container', () => {
     it('Save composer thickness goes through convertNumbersForSaving', async () => {
         await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
-        act(() => fhmHandler!({ getParser: () => ({ model: '0', wallHeight: 0 }) }));
+        act(() => fhmHandler({ getParser: () => ({ model: '0', wallHeight: 0 }) }));
         const rvsHandler = messageHandlers.get(RoomVisualizationSettingsEvent);
         // server sends 2 for both; convertSettingToNumber(2) = 3; reducer stores thickness=3
         // Save applies convertNumbersForSaving(3) = 1
-        act(() => rvsHandler!({ getParser: () => ({ thicknessWall: 2, thicknessFloor: 2 }) }));
+        act(() => rvsHandler({ getParser: () => ({ thicknessWall: 2, thicknessFloor: 2 }) }));
         const saveBtn = findByExactText('floor.plan.editor.save');
         expect(saveBtn).toBeTruthy();
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         const composer = sendMessageComposer.mock.calls[0][0];
         expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
         expect(composer.thicknessWall).toBe(1);
@@ -168,15 +168,15 @@ describe('FloorplanEditorView container', () => {
     it('loads the floor plan and thickness the server sent on room entry, before the editor was opened', async () => {
         render(<FloorplanEditorView />);
         // The room was entered long before the editor's module loads: the packets reach only the shell.
-        act(() => messageHandlers.get(FloorHeightMapEvent)!({ getParser: () => ({ model: '00\r0x', wallHeight: 3 }) }));
-        act(() => messageHandlers.get(RoomVisualizationSettingsEvent)!({ getParser: () => ({ thicknessWall: 2, thicknessFloor: 0.5 }) }));
+        act(() => messageHandlers.get(FloorHeightMapEvent)({ getParser: () => ({ model: '00\r0x', wallHeight: 3 }) }));
+        act(() => messageHandlers.get(RoomVisualizationSettingsEvent)({ getParser: () => ({ thicknessWall: 2, thicknessFloor: 0.5 }) }));
         const tracker = (AddLinkEventTracker as ReturnType<typeof vi.fn>).mock.calls[0][0];
         act(() => tracker.linkReceived('floor-editor/show'));
         await waitForPanel();
         const saveBtn = findByExactText('floor.plan.editor.save');
         expect(saveBtn).toBeTruthy();
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         const composer = sendMessageComposer.mock.calls[0][0];
         expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
         expect(composer.tilemap).toBe('00\r0x');
@@ -189,7 +189,7 @@ describe('FloorplanEditorView container', () => {
         await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
         // 2x2 grid: '00\r00' → rows 0 and 1, each with 2 walkable tiles
-        act(() => fhmHandler!({ getParser: () => ({ model: '00\r00', wallHeight: 0 }) }));
+        act(() => fhmHandler({ getParser: () => ({ model: '00\r00', wallHeight: 0 }) }));
         const occHandler = messageHandlers.get(RoomOccupiedTilesMessageEvent);
         expect(occHandler).toBeTruthy();
         // Mark col 1 of row 0 as occupied; blockedTilesMap[row][col]
@@ -197,11 +197,11 @@ describe('FloorplanEditorView container', () => {
             [false, true],
             [false, false]
         ];
-        act(() => occHandler!({ getParser: () => ({ blockedTilesMap }) }));
+        act(() => occHandler({ getParser: () => ({ blockedTilesMap }) }));
         const saveBtn = findByExactText('floor.plan.editor.save');
         expect(saveBtn).toBeTruthy();
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         const composer = sendMessageComposer.mock.calls[0][0];
         expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
         // Occupied is purely informational: the tile stays walkable and the
@@ -212,20 +212,20 @@ describe('FloorplanEditorView container', () => {
     it('the pick-up switch reaches the save', async () => {
         await openEditor();
         const fhmHandler = messageHandlers.get(FloorHeightMapEvent);
-        act(() => fhmHandler!({ getParser: () => ({ model: '00', wallHeight: 0 }) }));
+        act(() => fhmHandler({ getParser: () => ({ model: '00', wallHeight: 0 }) }));
         const saveBtn = findByExactText('floor.plan.editor.save');
 
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         expect(sendMessageComposer.mock.calls[0][0].autoPickup).toBe(false);
 
         const toggle = document.querySelector('[data-testid="floorplan-auto-pickup"]');
         expect(toggle?.getAttribute('data-active')).toBe('false');
-        fireEvent.click(toggle!);
+        fireEvent.click(toggle);
         expect(toggle?.getAttribute('data-active')).toBe('true');
 
         sendMessageComposer.mockClear();
-        fireEvent.click(saveBtn!);
+        fireEvent.click(saveBtn);
         expect(sendMessageComposer.mock.calls[0][0].autoPickup).toBe(true);
     });
 
@@ -238,7 +238,7 @@ describe('FloorplanEditorView container', () => {
         expect(document.body.textContent).toContain('floor.plan.editor.title');
         const disposeHandler = octaneHandlers.get(RoomEngineEvent.DISPOSED);
         expect(disposeHandler).toBeTruthy();
-        act(() => disposeHandler!({}));
+        act(() => disposeHandler({}));
         expect(document.body.textContent).not.toContain('floor.plan.editor.title');
     });
 
@@ -248,7 +248,7 @@ describe('FloorplanEditorView container', () => {
         act(() => tracker.linkReceived('floor-editor/show'));
         await waitForPanel();
         const disposeHandler = octaneHandlers.get(RoomEngineEvent.DISPOSED);
-        act(() => disposeHandler!({ roomId: 0x7fff0001 }));
+        act(() => disposeHandler({ roomId: 0x7fff0001 }));
         expect(document.body.textContent).toContain('floor.plan.editor.title');
     });
 
