@@ -37,9 +37,7 @@ vi.mock('../../api', () => ({
 }));
 
 vi.mock('../../events', () => ({
-    GuideToolEvent: class {
-        static TOGGLE_GUIDE_TOOL = 'toggle';
-    }
+    GuideToolEvent: { TOGGLE_GUIDE_TOOL: 'toggle' }
 }));
 
 vi.mock('../../hooks', () => ({

@@ -43,81 +43,96 @@ export const avatarEditorThumbDest = (assetX: number, assetY: number, union: Ava
     y: assetY - union.y
 });
 
-export class AvatarEditorThumbnailsHelper {
-    private static THUMBNAIL_CACHE: ThumbnailUrlCache = new ThumbnailUrlCache(MAX_CACHE_BYTES);
-    private static PENDING_THUMBNAILS: Map<string, Promise<string>> = new Map();
-    private static THUMB_DIRECTIONS: number[] = [2, 6, 0, 4, 3, 1];
-    private static THUMB_BOX: number = 50;
-    private static ALPHA_FILTER: OctaneAlphaFilter = new OctaneAlphaFilter({ alpha: 0.2 });
-    private static DRAW_ORDER: string[] = [
-        'mcu',
-        AvatarFigurePartType.LEFT_HAND_ITEM,
-        AvatarFigurePartType.LEFT_HAND,
-        AvatarFigurePartType.LEFT_SLEEVE,
-        AvatarFigurePartType.LEFT_COAT_SLEEVE,
-        'mcl',
-        'ptl',
-        AvatarFigurePartType.BODY,
-        AvatarFigurePartType.SHOES,
-        AvatarFigurePartType.LEGS,
-        AvatarFigurePartType.CHEST,
-        AvatarFigurePartType.CHEST_ACCESSORY,
-        AvatarFigurePartType.COAT_CHEST,
-        AvatarFigurePartType.CHEST_PRINT,
-        AvatarFigurePartType.MISC,
-        AvatarFigurePartType.PET,
-        AvatarFigurePartType.WAIST_ACCESSORY,
-        AvatarFigurePartType.RIGHT_HAND,
-        AvatarFigurePartType.RIGHT_SLEEVE,
-        AvatarFigurePartType.RIGHT_COAT_SLEEVE,
-        'mcr',
-        'ptr',
-        AvatarFigurePartType.HEAD,
-        AvatarFigurePartType.FACE,
-        AvatarFigurePartType.EYES,
-        AvatarFigurePartType.HAIR,
-        AvatarFigurePartType.HAIR_BIG,
-        AvatarFigurePartType.FACE_ACCESSORY,
-        AvatarFigurePartType.EYE_ACCESSORY,
-        AvatarFigurePartType.HEAD_ACCESSORY,
-        AvatarFigurePartType.HEAD_ACCESSORY_EXTRA,
-        AvatarFigurePartType.RIGHT_HAND_ITEM,
-        'mco'
-    ];
+const THUMBNAIL_CACHE: ThumbnailUrlCache = new ThumbnailUrlCache(MAX_CACHE_BYTES);
+const PENDING_THUMBNAILS: Map<string, Promise<string>> = new Map();
+const THUMB_DIRECTIONS: number[] = [2, 6, 0, 4, 3, 1];
+const THUMB_BOX: number = 50;
+const ALPHA_FILTER: OctaneAlphaFilter = new OctaneAlphaFilter({ alpha: 0.2 });
+const DRAW_ORDER: string[] = [
+    'mcu',
+    AvatarFigurePartType.LEFT_HAND_ITEM,
+    AvatarFigurePartType.LEFT_HAND,
+    AvatarFigurePartType.LEFT_SLEEVE,
+    AvatarFigurePartType.LEFT_COAT_SLEEVE,
+    'mcl',
+    'ptl',
+    AvatarFigurePartType.BODY,
+    AvatarFigurePartType.SHOES,
+    AvatarFigurePartType.LEGS,
+    AvatarFigurePartType.CHEST,
+    AvatarFigurePartType.CHEST_ACCESSORY,
+    AvatarFigurePartType.COAT_CHEST,
+    AvatarFigurePartType.CHEST_PRINT,
+    AvatarFigurePartType.MISC,
+    AvatarFigurePartType.PET,
+    AvatarFigurePartType.WAIST_ACCESSORY,
+    AvatarFigurePartType.RIGHT_HAND,
+    AvatarFigurePartType.RIGHT_SLEEVE,
+    AvatarFigurePartType.RIGHT_COAT_SLEEVE,
+    'mcr',
+    'ptr',
+    AvatarFigurePartType.HEAD,
+    AvatarFigurePartType.FACE,
+    AvatarFigurePartType.EYES,
+    AvatarFigurePartType.HAIR,
+    AvatarFigurePartType.HAIR_BIG,
+    AvatarFigurePartType.FACE_ACCESSORY,
+    AvatarFigurePartType.EYE_ACCESSORY,
+    AvatarFigurePartType.HEAD_ACCESSORY,
+    AvatarFigurePartType.HEAD_ACCESSORY_EXTRA,
+    AvatarFigurePartType.RIGHT_HAND_ITEM,
+    'mco'
+];
 
-    private static async cacheCanvas(key: string, canvas: HTMLCanvasElement): Promise<string> {
-        const entry = await canvasToThumbnailUrl(canvas);
+const cacheCanvas = async (key: string, canvas: HTMLCanvasElement): Promise<string> => {
+    const entry = await canvasToThumbnailUrl(canvas);
 
-        if (!entry) return null;
+    if (!entry) return null;
 
-        AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.set(key, entry);
+    THUMBNAIL_CACHE.set(key, entry);
 
-        return entry.url;
+    return entry.url;
+};
+
+const getThumbnailKey = (
+    setType: string,
+    part: IAvatarEditorCategoryPartItem,
+    partColors?: IPartColor[],
+    isDisabled?: boolean,
+    framing: 'box' | 'drawing' = 'box'
+): string => {
+    let key = `${setType}-${part.partSet.id}${framing === 'drawing' ? '-t' : ''}`;
+
+    if (partColors?.length) {
+        key += `-${partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',')}`;
     }
 
-    private static getThumbnailKey(
-        setType: string,
-        part: IAvatarEditorCategoryPartItem,
-        partColors?: IPartColor[],
-        isDisabled?: boolean,
-        framing: 'box' | 'drawing' = 'box'
-    ): string {
-        let key = `${setType}-${part.partSet.id}${framing === 'drawing' ? '-t' : ''}`;
+    if (isDisabled) key += '-d';
 
-        if (partColors?.length) {
-            key += `-${partColors.map((c) => c?.rgb?.toString(16) ?? '0').join(',')}`;
-        }
+    return key;
+};
 
-        if (isDisabled) key += '-d';
+const sortByDrawOrder = (a: IFigurePart, b: IFigurePart): number => {
+    const indexA = DRAW_ORDER.indexOf(a.type);
+    const indexB = DRAW_ORDER.indexOf(b.type);
 
-        return key;
-    }
+    if (indexA < indexB) return -1;
 
-    public static clearCache(): void {
-        AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.clear();
-    }
+    if (indexA > indexB) return 1;
 
-    public static async build(
+    if (a.index < b.index) return -1;
+
+    if (a.index > b.index) return 1;
+
+    return 0;
+};
+
+export const AvatarEditorThumbnailsHelper = {
+    clearCache(): void {
+        THUMBNAIL_CACHE.clear();
+    },
+
+    async build(
         setType: string,
         part: IAvatarEditorCategoryPartItem,
         useColors: boolean,
@@ -128,27 +143,27 @@ export class AvatarEditorThumbnailsHelper {
     ): Promise<string> {
         if (!setType?.length || !part?.partSet?.parts?.length) return null;
 
-        const thumbnailKey = AvatarEditorThumbnailsHelper.getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
-        const cached = AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.get(thumbnailKey);
+        const thumbnailKey = getThumbnailKey(setType, part, useColors ? partColors : null, isDisabled, framing);
+        const cached = THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
 
-        const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
+        const pending = PENDING_THUMBNAILS.get(thumbnailKey);
 
         if (pending !== undefined) return pending;
 
         const buildContainer = (part: IAvatarEditorCategoryPartItem, useColors: boolean, partColors: IPartColor[], isDisabled: boolean = false) => {
             const container = new OctaneContainer();
             const sourceParts = part.partSet.parts;
-            const parts = sourceParts.concat().sort(AvatarEditorThumbnailsHelper.sortByDrawOrder);
+            const parts = sourceParts.concat().sort(sortByDrawOrder);
             let renderedCount = 0;
             let directionIndex = -1;
 
             for (const sourcePart of sourceParts) {
                 if (!sourcePart) continue;
 
-                for (let index = 0; index < AvatarEditorThumbnailsHelper.THUMB_DIRECTIONS.length; index++) {
-                    const assetName = `${AvatarFigurePartType.SCALE}_${AvatarFigurePartType.STD}_${sourcePart.type}_${sourcePart.id}_${AvatarEditorThumbnailsHelper.THUMB_DIRECTIONS[index]}_${AvatarFigurePartType.DEFAULT_FRAME}`;
+                for (let index = 0; index < THUMB_DIRECTIONS.length; index++) {
+                    const assetName = `${AvatarFigurePartType.SCALE}_${AvatarFigurePartType.STD}_${sourcePart.type}_${sourcePart.id}_${THUMB_DIRECTIONS[index]}_${AvatarFigurePartType.DEFAULT_FRAME}`;
 
                     if (GetAvatarRenderManager().getAssetByName(assetName)?.texture) {
                         directionIndex = index;
@@ -168,7 +183,7 @@ export class AvatarEditorThumbnailsHelper {
             for (const figurePart of parts) {
                 if (!figurePart) continue;
 
-                const assetName = `${AvatarFigurePartType.SCALE}_${AvatarFigurePartType.STD}_${figurePart.type}_${figurePart.id}_${AvatarEditorThumbnailsHelper.THUMB_DIRECTIONS[directionIndex]}_${AvatarFigurePartType.DEFAULT_FRAME}`;
+                const assetName = `${AvatarFigurePartType.SCALE}_${AvatarFigurePartType.STD}_${figurePart.type}_${figurePart.id}_${THUMB_DIRECTIONS[directionIndex]}_${AvatarFigurePartType.DEFAULT_FRAME}`;
                 const asset: IGraphicAsset = GetAvatarRenderManager().getAssetByName(assetName);
 
                 if (!asset?.texture) continue;
@@ -198,7 +213,7 @@ export class AvatarEditorThumbnailsHelper {
                 renderedCount++;
             }
 
-            if (isDisabled) container.filters = [AvatarEditorThumbnailsHelper.ALPHA_FILTER];
+            if (isDisabled) container.filters = [ALPHA_FILTER];
 
             return { container, renderedCount };
         };
@@ -227,11 +242,11 @@ export class AvatarEditorThumbnailsHelper {
 
                     const rendered = TextureUtils.generateCanvas({ target: container, resolution: 1 }) as HTMLCanvasElement;
                     const imageUrl = rendered
-                        ? await AvatarEditorThumbnailsHelper.cacheCanvas(
+                        ? await cacheCanvas(
                               thumbnailKey,
                               framing === 'drawing'
                                   ? trimCanvasToOpaqueBounds(rendered, PART_THUMBNAIL_MIN_ALPHA)
-                                  : fitPartThumbnailIntoBox(rendered, AvatarEditorThumbnailsHelper.THUMB_BOX)
+                                  : fitPartThumbnailIntoBox(rendered, THUMB_BOX)
                           )
                         : null;
 
@@ -263,24 +278,23 @@ export class AvatarEditorThumbnailsHelper {
             }
         });
 
-        AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);
+        PENDING_THUMBNAILS.set(thumbnailKey, promise);
         void promise.finally(() => {
-            if (AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey) === promise)
-                AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.delete(thumbnailKey);
+            if (PENDING_THUMBNAILS.get(thumbnailKey) === promise) PENDING_THUMBNAILS.delete(thumbnailKey);
         });
 
         return promise;
-    }
+    },
 
-    public static async buildForFace(figureString: string, isDisabled: boolean = false): Promise<string> {
+    async buildForFace(figureString: string, isDisabled: boolean = false): Promise<string> {
         if (!figureString?.length) return null;
 
         const thumbnailKey = `face:${figureString}${isDisabled ? '-d' : ''}`;
-        const cached = AvatarEditorThumbnailsHelper.THUMBNAIL_CACHE.get(thumbnailKey);
+        const cached = THUMBNAIL_CACHE.get(thumbnailKey);
 
         if (cached) return cached;
 
-        const pending = AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey);
+        const pending = PENDING_THUMBNAILS.get(thumbnailKey);
 
         if (pending !== undefined) return pending;
 
@@ -316,7 +330,7 @@ export class AvatarEditorThumbnailsHelper {
                     }
 
                     const decoded = await imageUrlToCanvas(croppedImageUrl);
-                    const imageUrl = decoded ? await AvatarEditorThumbnailsHelper.cacheCanvas(thumbnailKey, trimCanvasToOpaqueBounds(decoded)) : null;
+                    const imageUrl = decoded ? await cacheCanvas(thumbnailKey, trimCanvasToOpaqueBounds(decoded)) : null;
 
                     if (completed) return;
 
@@ -336,27 +350,11 @@ export class AvatarEditorThumbnailsHelper {
             void resetFigure(figureString);
         });
 
-        AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.set(thumbnailKey, promise);
+        PENDING_THUMBNAILS.set(thumbnailKey, promise);
         void promise.finally(() => {
-            if (AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.get(thumbnailKey) === promise)
-                AvatarEditorThumbnailsHelper.PENDING_THUMBNAILS.delete(thumbnailKey);
+            if (PENDING_THUMBNAILS.get(thumbnailKey) === promise) PENDING_THUMBNAILS.delete(thumbnailKey);
         });
 
         return promise;
     }
-
-    private static sortByDrawOrder(a: IFigurePart, b: IFigurePart): number {
-        const indexA = AvatarEditorThumbnailsHelper.DRAW_ORDER.indexOf(a.type);
-        const indexB = AvatarEditorThumbnailsHelper.DRAW_ORDER.indexOf(b.type);
-
-        if (indexA < indexB) return -1;
-
-        if (indexA > indexB) return 1;
-
-        if (a.index < b.index) return -1;
-
-        if (a.index > b.index) return 1;
-
-        return 0;
-    }
-}
+};

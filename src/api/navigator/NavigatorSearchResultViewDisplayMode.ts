@@ -1,5 +1,5 @@
-export class NavigatorSearchResultViewDisplayMode {
-    public static readonly LIST: number = 0;
-    public static readonly THUMBNAILS: number = 1;
-    public static readonly FORCED_THUMBNAILS: number = 2;
-}
+export const NavigatorSearchResultViewDisplayMode = {
+    LIST: 0,
+    THUMBNAILS: 1,
+    FORCED_THUMBNAILS: 2
+};

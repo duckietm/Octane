@@ -1,18 +1,18 @@
-export class BotSkillsEnum {
-    public static GENERIC_SKILL: number = 0;
-    public static DRESS_UP: number = 1;
-    public static SETUP_CHAT: number = 2;
-    public static RANDOM_WALK: number = 3;
-    public static DANCE: number = 4;
-    public static CHANGE_BOT_NAME: number = 5;
-    public static SERVE_BEVERAGE: number = 6;
-    public static INCLIENT_LINK: number = 7;
-    public static NUX_PROCEED: number = 8;
-    public static CHANGE_BOT_MOTTO: number = 9;
-    public static NUX_TAKE_TOUR: number = 10;
-    public static ROTATE: number = 11;
-    public static NO_PICK_UP: number = 12;
-    public static NAVIGATOR_SEARCH: number = 14;
-    public static DONATE_TO_USER: number = 24;
-    public static DONATE_TO_ALL: number = 25;
-}
+export const BotSkillsEnum = {
+    GENERIC_SKILL: 0,
+    DRESS_UP: 1,
+    SETUP_CHAT: 2,
+    RANDOM_WALK: 3,
+    DANCE: 4,
+    CHANGE_BOT_NAME: 5,
+    SERVE_BEVERAGE: 6,
+    INCLIENT_LINK: 7,
+    NUX_PROCEED: 8,
+    CHANGE_BOT_MOTTO: 9,
+    NUX_TAKE_TOUR: 10,
+    ROTATE: 11,
+    NO_PICK_UP: 12,
+    NAVIGATOR_SEARCH: 14,
+    DONATE_TO_USER: 24,
+    DONATE_TO_ALL: 25
+};

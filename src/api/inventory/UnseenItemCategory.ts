@@ -1,12 +1,12 @@
-export class UnseenItemCategory {
-    public static FURNI: number = 1;
-    public static RENTABLE: number = 2;
-    public static PET: number = 3;
-    public static BADGE: number = 4;
-    public static BOT: number = 5;
-    public static GAMES: number = 6;
-    public static PREFIX: number = 7;
-}
+export const UnseenItemCategory = {
+    FURNI: 1,
+    RENTABLE: 2,
+    PET: 3,
+    BADGE: 4,
+    BOT: 5,
+    GAMES: 6,
+    PREFIX: 7
+};
 
 /**
  * The categories the inventory icon counts (Volt's INVENTORY_ICON_UNSEEN_CATEGORIES, plus this client's

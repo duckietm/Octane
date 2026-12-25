@@ -8,10 +8,7 @@ const state = vi.hoisted(() => ({ links: [] as string[], items: [] as FrontPageI
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@octane/renderer')>()),
     CreateLinkEvent: (link: string) => state.links.push(link),
-    FrontPageItem: class {
-        static ITEM_CATALOGUE_PAGE = 0;
-        static ITEM_PRODUCT_OFFER = 1;
-    }
+    FrontPageItem: { ITEM_CATALOGUE_PAGE: 0, ITEM_PRODUCT_OFFER: 1 }
 }));
 
 vi.mock('../../../../../../hooks', async (importOriginal) => ({

@@ -1,4 +1,4 @@
-export class MessengerGroupType {
-    public static readonly GROUP_CHAT = 0;
-    public static readonly PRIVATE_CHAT = 1;
-}
+export const MessengerGroupType = {
+    GROUP_CHAT: 0,
+    PRIVATE_CHAT: 1
+} as const;

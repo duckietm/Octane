@@ -8,15 +8,9 @@ const dimmer = vi.hoisted(() => ({ savePreset: vi.fn(), previewDimmer: vi.fn() }
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    RoomEngineTriggerWidgetEvent: class {
-        static REQUEST_DIMMER = 'REQUEST_DIMMER';
-    },
-    RoomSessionDimmerPresetsEvent: class {
-        static ROOM_DIMMER_PRESETS = 'ROOM_DIMMER_PRESETS';
-    },
-    RoomEngineDimmerStateEvent: class {
-        static ROOM_COLOR = 'ROOM_COLOR';
-    },
+    RoomEngineTriggerWidgetEvent: { REQUEST_DIMMER: 'REQUEST_DIMMER' },
+    RoomSessionDimmerPresetsEvent: { ROOM_DIMMER_PRESETS: 'ROOM_DIMMER_PRESETS' },
+    RoomEngineDimmerStateEvent: { ROOM_COLOR: 'ROOM_COLOR' },
     RoomId: { isRoomPreviewerId: () => false }
 }));
 vi.mock('../../../../api', async (importOriginal) => ({

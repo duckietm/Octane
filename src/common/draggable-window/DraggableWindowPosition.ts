@@ -1,6 +1,6 @@
-export class DraggableWindowPosition {
-    public static CENTER: string = 'DWP_CENTER';
-    public static TOP_CENTER: string = 'DWP_TOP_CENTER';
-    public static TOP_LEFT: string = 'DWP_TOP_LEFT';
-    public static NOTHING: string = 'DWP_NOTHING';
-}
+export const DraggableWindowPosition = {
+    CENTER: 'DWP_CENTER',
+    TOP_CENTER: 'DWP_TOP_CENTER',
+    TOP_LEFT: 'DWP_TOP_LEFT',
+    NOTHING: 'DWP_NOTHING'
+};

@@ -23,10 +23,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
                 this.args = args;
             }
         };
-    const event = (name: string) =>
-        class {
-            public static readonly eventName = name;
-        };
+    const event = (name: string) => ({ eventName: name });
 
     return {
         ...actual,

@@ -9,40 +9,41 @@ import {
     Vector3d
 } from '@octane/renderer';
 
-export class ChatBubbleUtilities {
-    private static MAX_CACHE_SIZE: number = 1024;
+const MAX_CACHE_SIZE = 1024;
 
-    public static AVATAR_COLOR_CACHE: Map<string, number> = new Map();
-    public static AVATAR_IMAGE_CACHE: Map<string, string> = new Map();
-    public static PET_IMAGE_CACHE: Map<string, string> = new Map();
-    private static AVATAR_IMAGE_PENDING_CACHE: Map<string, Promise<string>> = new Map();
-    private static PET_IMAGE_PENDING_CACHE: Map<string, Promise<string>> = new Map();
+const AVATAR_IMAGE_PENDING_CACHE: Map<string, Promise<string>> = new Map();
+const PET_IMAGE_PENDING_CACHE: Map<string, Promise<string>> = new Map();
 
-    private static placeHolderImageUrl: string = '';
+let placeHolderImageUrl = '';
 
-    private static pruneCache<T>(cache: Map<string, T>, maxSize: number = ChatBubbleUtilities.MAX_CACHE_SIZE): void {
-        if (cache.size <= maxSize) return;
+const pruneCache = <T>(cache: Map<string, T>, maxSize: number = MAX_CACHE_SIZE): void => {
+    if (cache.size <= maxSize) return;
 
-        const deleteCount = cache.size - maxSize;
-        const iterator = cache.keys();
+    const deleteCount = cache.size - maxSize;
+    const iterator = cache.keys();
 
-        for (let i = 0; i < deleteCount; i++) {
-            cache.delete(iterator.next().value as string);
-        }
+    for (let i = 0; i < deleteCount; i++) {
+        cache.delete(iterator.next().value as string);
     }
+};
 
-    private static touch<T>(cache: Map<string, T>, key: string): T {
-        const value = cache.get(key);
+const touch = <T>(cache: Map<string, T>, key: string): T => {
+    const value = cache.get(key);
 
-        if (value === undefined) return undefined;
+    if (value === undefined) return undefined;
 
-        cache.delete(key);
-        cache.set(key, value);
+    cache.delete(key);
+    cache.set(key, value);
 
-        return value;
-    }
+    return value;
+};
 
-    public static async setFigureImage(figure: string): Promise<string> {
+export const ChatBubbleUtilities = {
+    AVATAR_COLOR_CACHE: new Map<string, number>(),
+    AVATAR_IMAGE_CACHE: new Map<string, string>(),
+    PET_IMAGE_CACHE: new Map<string, string>(),
+
+    async setFigureImage(figure: string): Promise<string> {
         const avatarImage = GetAvatarRenderManager().createAvatarImage(figure, AvatarScaleType.LARGE, null, {
             resetFigure: (figure) => ChatBubbleUtilities.setFigureImage(figure),
             dispose: () => {
@@ -56,14 +57,14 @@ export class ChatBubbleUtilities {
         try {
             const isPlaceholder = avatarImage.isPlaceholder();
 
-            if (isPlaceholder && ChatBubbleUtilities.placeHolderImageUrl?.length) return ChatBubbleUtilities.placeHolderImageUrl;
+            if (isPlaceholder && placeHolderImageUrl?.length) return placeHolderImageUrl;
 
             const imageUrl = avatarImage.processAsImageUrl(AvatarSetType.HEAD);
 
             // A placeholder head is never cached for the figure: the download
             // listener calls back here once the real parts are in.
             if (isPlaceholder) {
-                ChatBubbleUtilities.placeHolderImageUrl = imageUrl;
+                placeHolderImageUrl = imageUrl;
 
                 return imageUrl;
             }
@@ -75,47 +76,47 @@ export class ChatBubbleUtilities {
             ChatBubbleUtilities.AVATAR_COLOR_CACHE.set(figure, color?.rgb || 16777215);
             ChatBubbleUtilities.AVATAR_IMAGE_CACHE.set(figure, imageUrl);
 
-            ChatBubbleUtilities.pruneCache(ChatBubbleUtilities.AVATAR_COLOR_CACHE);
-            ChatBubbleUtilities.pruneCache(ChatBubbleUtilities.AVATAR_IMAGE_CACHE);
+            pruneCache(ChatBubbleUtilities.AVATAR_COLOR_CACHE);
+            pruneCache(ChatBubbleUtilities.AVATAR_IMAGE_CACHE);
 
             return imageUrl;
         } finally {
             avatarImage.dispose();
         }
-    }
+    },
 
-    public static async getUserImage(figure: string): Promise<string> {
-        const existing = ChatBubbleUtilities.touch(ChatBubbleUtilities.AVATAR_IMAGE_CACHE, figure);
+    async getUserImage(figure: string): Promise<string> {
+        const existing = touch(ChatBubbleUtilities.AVATAR_IMAGE_CACHE, figure);
 
         if (existing) {
             // A busy speaker keeps both head and colour at the young end.
-            ChatBubbleUtilities.touch(ChatBubbleUtilities.AVATAR_COLOR_CACHE, figure);
+            touch(ChatBubbleUtilities.AVATAR_COLOR_CACHE, figure);
 
             return existing;
         }
 
-        const pending = ChatBubbleUtilities.AVATAR_IMAGE_PENDING_CACHE.get(figure);
+        const pending = AVATAR_IMAGE_PENDING_CACHE.get(figure);
 
         if (pending !== undefined) return pending;
 
         const request = ChatBubbleUtilities.setFigureImage(figure);
 
-        ChatBubbleUtilities.AVATAR_IMAGE_PENDING_CACHE.set(figure, request);
+        AVATAR_IMAGE_PENDING_CACHE.set(figure, request);
 
         try {
             return await request;
         } finally {
-            if (ChatBubbleUtilities.AVATAR_IMAGE_PENDING_CACHE.get(figure) === request) ChatBubbleUtilities.AVATAR_IMAGE_PENDING_CACHE.delete(figure);
+            if (AVATAR_IMAGE_PENDING_CACHE.get(figure) === request) AVATAR_IMAGE_PENDING_CACHE.delete(figure);
         }
-    }
+    },
 
-    public static async getPetImage(figure: string, direction: number, _arg_3: boolean, scale: number = 64, posture: string = null) {
+    async getPetImage(figure: string, direction: number, _arg_3: boolean, scale: number = 64, posture: string = null) {
         const cacheKey = `${figure}-${posture || 'std'}-${direction}-${scale}`;
-        let existing = ChatBubbleUtilities.touch(ChatBubbleUtilities.PET_IMAGE_CACHE, cacheKey);
+        let existing = touch(ChatBubbleUtilities.PET_IMAGE_CACHE, cacheKey);
 
         if (existing) return existing;
 
-        const pending = ChatBubbleUtilities.PET_IMAGE_PENDING_CACHE.get(cacheKey);
+        const pending = PET_IMAGE_PENDING_CACHE.get(cacheKey);
 
         if (pending !== undefined) return pending;
 
@@ -166,20 +167,20 @@ export class ChatBubbleUtilities {
 
             if (resolvedImage) {
                 ChatBubbleUtilities.PET_IMAGE_CACHE.set(cacheKey, resolvedImage);
-                ChatBubbleUtilities.pruneCache(ChatBubbleUtilities.PET_IMAGE_CACHE);
+                pruneCache(ChatBubbleUtilities.PET_IMAGE_CACHE);
             }
 
             return resolvedImage;
         })();
 
-        ChatBubbleUtilities.PET_IMAGE_PENDING_CACHE.set(cacheKey, resultPromise);
+        PET_IMAGE_PENDING_CACHE.set(cacheKey, resultPromise);
 
         try {
             existing = await resultPromise;
         } finally {
-            ChatBubbleUtilities.PET_IMAGE_PENDING_CACHE.delete(cacheKey);
+            PET_IMAGE_PENDING_CACHE.delete(cacheKey);
         }
 
         return existing;
     }
-}
+};

@@ -23,9 +23,7 @@ const rendererMocks = vi.hoisted(() => {
 });
 
 vi.mock('@octane/renderer', () => ({
-    BadgeImageReadyEvent: class {
-        public static IMAGE_READY = 'badge_image_ready';
-    },
+    BadgeImageReadyEvent: { IMAGE_READY: 'badge_image_ready' },
     GetEventDispatcher: () => ({
         addEventListener: (_type: string, listener: (event: unknown) => void) => rendererMocks.listeners.push(listener),
         removeEventListener: (_type: string, listener: (event: unknown) => void) => {

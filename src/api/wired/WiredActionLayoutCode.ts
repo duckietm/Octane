@@ -2,127 +2,127 @@
  * Official action codes (AIR ActionTypeCodes, build WIN63-202610131318). Codes from 1000 up are our
  * own actions: 1000 plus the code they had before the official table, so they stay traceable.
  */
-export class WiredActionLayoutCode {
-    public static TOGGLE_FURNI_STATE: number = 0;
-    public static RESET: number = 1;
-    public static SET_FURNI_STATE: number = 3;
-    public static MOVE_FURNI: number = 4;
-    public static GIVE_SCORE: number = 6;
-    public static CHAT: number = 7;
-    public static TELEPORT: number = 8;
-    public static JOIN_TEAM: number = 9;
-    public static LEAVE_TEAM: number = 10;
-    public static CHASE: number = 11;
-    public static FLEE: number = 12;
-    public static MOVE_AND_ROTATE_FURNI: number = 13;
-    public static GIVE_SCORE_TO_PREDEFINED_TEAM: number = 14;
-    public static TOGGLE_TO_RANDOM_STATE: number = 15;
-    public static MOVE_FURNI_TO: number = 16;
-    public static GIVE_REWARD: number = 17;
-    public static CALL_ANOTHER_STACK: number = 18;
-    public static KICK_FROM_ROOM: number = 19;
-    public static MUTE_USER: number = 20;
-    public static BOT_TELEPORT: number = 21;
-    public static BOT_MOVE: number = 22;
-    public static BOT_TALK: number = 23;
-    public static BOT_GIVE_HAND_ITEM: number = 24;
-    public static BOT_FOLLOW_AVATAR: number = 25;
-    public static BOT_CHANGE_FIGURE: number = 26;
-    public static BOT_TALK_DIRECT_TO_AVTR: number = 27;
-    public static CONTROL_CLOCK: number = 28;
-    public static SET_ALTITUDE: number = 29;
-    public static SEND_SIGNAL: number = 30;
-    public static FREEZE: number = 31;
-    public static UNFREEZE: number = 32;
-    public static RELATIVE_MOVE: number = 33;
-    public static FURNI_TO_FURNI: number = 34;
-    public static FURNI_TO_USER: number = 35;
-    public static NEG_CALL_ANOTHER_STACK: number = 36;
-    public static NEG_SEND_SIGNAL: number = 37;
-    public static ADJUST_CLOCK: number = 38;
-    public static GIVE_VARIABLE: number = 39;
-    public static REMOVE_VARIABLE: number = 40;
-    public static CHANGE_VARIABLE_VALUE: number = 41;
-    public static MOVE_ROTATE_USER: number = 42;
-    public static USER_TO_FURNI: number = 43;
-    public static TELEPORT_TO_ROOM: number = 44;
-    public static GIVE_CURRENCY_FROM_CHEST: number = 45;
-    public static GIVE_FURNI_FROM_CHEST: number = 46;
-    public static INIT_TRANSACTION: number = 47;
-    public static CANCEL_TRANSACTION: number = 48;
-    public static WRITE_TO_LOGS: number = 49;
+export const WiredActionLayoutCode = {
+    TOGGLE_FURNI_STATE: 0,
+    RESET: 1,
+    SET_FURNI_STATE: 3,
+    MOVE_FURNI: 4,
+    GIVE_SCORE: 6,
+    CHAT: 7,
+    TELEPORT: 8,
+    JOIN_TEAM: 9,
+    LEAVE_TEAM: 10,
+    CHASE: 11,
+    FLEE: 12,
+    MOVE_AND_ROTATE_FURNI: 13,
+    GIVE_SCORE_TO_PREDEFINED_TEAM: 14,
+    TOGGLE_TO_RANDOM_STATE: 15,
+    MOVE_FURNI_TO: 16,
+    GIVE_REWARD: 17,
+    CALL_ANOTHER_STACK: 18,
+    KICK_FROM_ROOM: 19,
+    MUTE_USER: 20,
+    BOT_TELEPORT: 21,
+    BOT_MOVE: 22,
+    BOT_TALK: 23,
+    BOT_GIVE_HAND_ITEM: 24,
+    BOT_FOLLOW_AVATAR: 25,
+    BOT_CHANGE_FIGURE: 26,
+    BOT_TALK_DIRECT_TO_AVTR: 27,
+    CONTROL_CLOCK: 28,
+    SET_ALTITUDE: 29,
+    SEND_SIGNAL: 30,
+    FREEZE: 31,
+    UNFREEZE: 32,
+    RELATIVE_MOVE: 33,
+    FURNI_TO_FURNI: 34,
+    FURNI_TO_USER: 35,
+    NEG_CALL_ANOTHER_STACK: 36,
+    NEG_SEND_SIGNAL: 37,
+    ADJUST_CLOCK: 38,
+    GIVE_VARIABLE: 39,
+    REMOVE_VARIABLE: 40,
+    CHANGE_VARIABLE_VALUE: 41,
+    MOVE_ROTATE_USER: 42,
+    USER_TO_FURNI: 43,
+    TELEPORT_TO_ROOM: 44,
+    GIVE_CURRENCY_FROM_CHEST: 45,
+    GIVE_FURNI_FROM_CHEST: 46,
+    INIT_TRANSACTION: 47,
+    CANCEL_TRANSACTION: 48,
+    WRITE_TO_LOGS: 49,
     /** AIR's negative code of Write to Logs; AIR ActionTypes.getByCode opens the same editor for it. */
-    public static WRITE_TO_LOGS_NEGATIVE: number = 50;
-    public static PROGRESS_ACHIEVEMENT: number = 51;
+    WRITE_TO_LOGS_NEGATIVE: 50,
+    PROGRESS_ACHIEVEMENT: 51,
     /** Official give effect (wf_act_give_effect). */
-    public static EFFECT_ID: number = 52;
-    public static OVERRIDE_HEIGHT: number = 53;
-    public static CLICK_SETTINGS: number = 54;
-    public static PLACE_FURNI: number = 55;
-    public static REMOVE_FURNI: number = 56;
-    public static MOVE_FURNI_AS_GROUP: number = 57;
-    public static PROGRESS_REWARD_TRACK: number = 58;
-    public static RESET_REWARD_TRACK: number = 59;
-    public static CHANGE_OPACITY: number = 61;
-    public static SET_FURNI_HIGHLIGHT: number = 62;
+    EFFECT_ID: 52,
+    OVERRIDE_HEIGHT: 53,
+    CLICK_SETTINGS: 54,
+    PLACE_FURNI: 55,
+    REMOVE_FURNI: 56,
+    MOVE_FURNI_AS_GROUP: 57,
+    PROGRESS_REWARD_TRACK: 58,
+    RESET_REWARD_TRACK: 59,
+    CHANGE_OPACITY: 61,
+    SET_FURNI_HIGHLIGHT: 62,
     /** Official WIRED Link actions. */
-    public static SEND_LINK_MESSAGE: number = 63;
-    public static SEND_LINK_DATAFRAME: number = 64;
+    SEND_LINK_MESSAGE: 63,
+    SEND_LINK_DATAFRAME: 64,
     /** Official Wired UI actions (wf_act_open_ui, wf_act_close_ui). */
-    public static OPEN_UI: number = 67;
-    public static CLOSE_UI: number = 68;
+    OPEN_UI: 67,
+    CLOSE_UI: 68,
     /** Official group boxes (wf_act_invite_group, wf_act_remove_group). */
-    public static INVITE_TO_GROUP: number = 65;
-    public static REMOVE_FROM_GROUP: number = 66;
+    INVITE_TO_GROUP: 65,
+    REMOVE_FROM_GROUP: 66,
     /** Official wf_act_pet_move: the named / selected pets walk to the picked furni. */
-    public static PET_MOVE: number = 77;
+    PET_MOVE: 77,
     /** Official wf_act_user_walk_to_furni (only while WIRED controls the user's camera); ours is WALK_TO_FURNI (1115). */
-    public static USER_WALK_TO_FURNI: number = 78;
+    USER_WALK_TO_FURNI: 78,
     /** Official wf_act_move_furni_towards. */
-    public static MOVE_FURNI_TOWARDS: number = 81;
+    MOVE_FURNI_TOWARDS: 81,
     /** Official wf_act_set_speech_visibility. */
-    public static SET_SPEECH_VISIBILITY: number = 82;
+    SET_SPEECH_VISIBILITY: 82,
     /** Official wf_act_give_user_effect / wf_act_give_user_effect_sandbox. */
-    public static GIVE_USER_EFFECT: number = 83;
-    public static GIVE_USER_EFFECT_SANDBOX: number = 84;
+    GIVE_USER_EFFECT: 83,
+    GIVE_USER_EFFECT_SANDBOX: 84,
     /** Official wf_act_play_trax_sound. */
-    public static PLAY_TRAX_SOUND: number = 85;
+    PLAY_TRAX_SOUND: 85,
     /** Official cinematic camera actions (wf_act_cine_*); the code is also the camera operation's code. */
-    public static STOP_CAMERA_CONTROL: number = 70;
-    public static CAMERA_SHAKE: number = 71;
-    public static MOVE_CAMERA: number = 72;
-    public static CAMERA_FOLLOWS_OBJECT: number = 73;
-    public static ZOOM_CAMERA: number = 74;
-    public static CAMERA_FX: number = 75;
-    public static CONTROL_USER_CAMERA: number = 76;
-    public static DARKNESS: number = 79;
-    public static CINEMATIC_SPEECH: number = 80;
-    public static CLOSE_CINEMATIC_SPEECH: number = 86;
+    STOP_CAMERA_CONTROL: 70,
+    CAMERA_SHAKE: 71,
+    MOVE_CAMERA: 72,
+    CAMERA_FOLLOWS_OBJECT: 73,
+    ZOOM_CAMERA: 74,
+    CAMERA_FX: 75,
+    CONTROL_USER_CAMERA: 76,
+    DARKNESS: 79,
+    CINEMATIC_SPEECH: 80,
+    CLOSE_CINEMATIC_SPEECH: 86,
 
     // Ours.
-    public static SET_ROLLER_SPEED: number = 1088;
-    public static BOT_DANCE: number = 1089;
-    public static GIVE_POINTS_TYPE: number = 1090;
-    public static GIVE_OR_TAKE_FURNI: number = 1091;
-    public static PLAY_YOUTUBE: number = 1092;
-    public static QUICK_BOPPER: number = 1093;
-    public static SET_ROOM_AD: number = 1094;
-    public static WALK_TO_FURNI: number = 1115;
-    public static USER_TARGET: number = 1116;
-    public static MOVE_USER_TILES: number = 1117;
-    public static EFFECT_AMOUNT: number = 1118;
-    public static EFFECT_BADGE: number = 1119;
-    public static EFFECT_TAG: number = 1120;
-    public static EFFECT_MESSAGE: number = 1122;
-    public static EFFECT_TEXT: number = 1123;
-    public static ALL_USERS_LEAVE_TEAM: number = 1124;
-    public static MODIFY_ARRAY: number = 1126;
+    SET_ROLLER_SPEED: 1088,
+    BOT_DANCE: 1089,
+    GIVE_POINTS_TYPE: 1090,
+    GIVE_OR_TAKE_FURNI: 1091,
+    PLAY_YOUTUBE: 1092,
+    QUICK_BOPPER: 1093,
+    SET_ROOM_AD: 1094,
+    WALK_TO_FURNI: 1115,
+    USER_TARGET: 1116,
+    MOVE_USER_TILES: 1117,
+    EFFECT_AMOUNT: 1118,
+    EFFECT_BADGE: 1119,
+    EFFECT_TAG: 1120,
+    EFFECT_MESSAGE: 1122,
+    EFFECT_TEXT: 1123,
+    ALL_USERS_LEAVE_TEAM: 1124,
+    MODIFY_ARRAY: 1126,
     /** Ours (wf_act_move_group_step): the selected furni step one tile in a compass direction. */
-    public static MOVE_FURNI_GROUP_STEP: number = 1154;
+    MOVE_FURNI_GROUP_STEP: 1154,
     /** Ours (wf_act_spawn_furni): mint a new furni by base item id. */
-    public static SPAWN_FURNI: number = 1155;
+    SPAWN_FURNI: 1155,
     /** Ours (wf_act_pickup_furni): pick the furni up into its owner's inventory. */
-    public static PICKUP_FURNI: number = 1156;
+    PICKUP_FURNI: 1156,
     /** Ours (wf_act_give_handitem): it shared the official give effect's code (52). */
-    public static GIVE_HAND_ITEM: number = 1157;
-}
+    GIVE_HAND_ITEM: 1157
+};
