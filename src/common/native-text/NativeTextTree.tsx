@@ -1,4 +1,4 @@
-import { cloneElement, type FC, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, createElement, type FC, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { NativeLabel } from './NativeLabel';
 import { isNativeTextEnabled } from './nativeTextEnabled';
 
@@ -154,9 +154,12 @@ const convertElement = (node: ReactElement<ElementProps>): ReactNode => {
     return sameChildren(children, next) ? node : withChildren(node, next);
 };
 
+const ROOT = createElement<ElementProps>(Fragment);
+
 /**
  * Draws the labels of a JSX tree with AIR's text renderer: every element in it whose children are only text (a span, label, link,
  * button, heading...) gets a NativeLabel, the children of components included. Text inside components' own markup is theirs to
- * convert. Off where native text is off (jsdom, `ui.native.text.enabled`), when the tree is returned as it is.
+ * convert. Several children go back as separate arguments, as in `withChildren`, so React asks for no keys. Off where native text is
+ * off (jsdom, `ui.native.text.enabled`), when the tree is returned as it is.
  */
-export const NativeTextTree: FC<{ children: ReactNode }> = ({ children }) => <>{isNativeTextEnabled() ? convert(children) : children}</>;
+export const NativeTextTree: FC<{ children: ReactNode }> = ({ children }) => (isNativeTextEnabled() ? withChildren(ROOT, convert(children)) : children);

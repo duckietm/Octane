@@ -1,9 +1,9 @@
 import { type FC, type ReactNode, useState } from 'react';
-import { CreateLinkEvent, GetClubMemberLevel, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
+import { CreateLinkEvent, getCategoryPaletteCount, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
 import { LayoutCurrencyIcon } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
-import { useAvatarEditor } from '../../hooks';
+import { useAvatarEditor, useClubMemberLevel } from '../../hooks';
 import { AvatarEditorFigureSetView } from './figure-set';
 import { AvatarEditorAdvancedColorView, AvatarEditorPaletteSetView } from './palette-set';
 
@@ -24,10 +24,10 @@ export interface HandheldLooksPartsViewProps {
 export const HandheldLooksPartsView: FC<HandheldLooksPartsViewProps> = (props) => {
     const { category, chips = null, chipsLabel, showColours = true } = props;
     const [advancedColorMode, setAdvancedColorMode] = useState(false);
-    const { maxPaletteCount = 1 } = useAvatarEditor('maxPaletteCount');
-    const hasHC = GetClubMemberLevel() > 0;
-    const paletteCount = Math.min(Math.max(maxPaletteCount, 1), category.colorItems?.length ?? 0);
-    const hasColours = showColours && paletteCount > 0 && !!category.colorItems[0]?.length;
+    const { selectedParts = null, selectedColorParts = null } = useAvatarEditor('selectedParts', 'selectedColorParts');
+    const hasHC = useClubMemberLevel() > 0;
+    const paletteCount = getCategoryPaletteCount(category, selectedParts?.[category.setType], selectedColorParts?.[category.setType]?.length ?? 0);
+    const hasColours = showColours && !!category.colorItems[0]?.length;
 
     return (
         <NativeTextTree>

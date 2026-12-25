@@ -149,6 +149,7 @@ export const NativeSkinView: FC<NativeSkinViewProps> = ({ skin, layout, state = 
     }, [skin, layout, state, atlas, width, height, color, fill]);
 
     return (
+        // biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas takes no focus without a tabindex; the rule counts the tag as focusable
         <canvas
             ref={canvasRef}
             aria-hidden="true"

@@ -7,6 +7,7 @@ import {
     GuideSessionDetachedMessageEvent,
     GuideSessionEndedMessageEvent,
     GuideSessionErrorMessageEvent,
+    GuideSessionGetRequesterRoomMessageComposer,
     GuideSessionInvitedToGuideRoomMessageEvent,
     GuideSessionMessageMessageEvent,
     GuideSessionOnDutyUpdateMessageComposer,
@@ -17,7 +18,7 @@ import {
     PerkEnum,
     RemoveLinkEventTracker
 } from '@octane/renderer';
-import { type FC, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
     appendGuideToolMessage,
     GetConfigurationValue,
@@ -53,6 +54,13 @@ import { GuideToolUserPendingView } from './views/GuideToolUserPendingView';
 import { GuideToolUserSomethingWrogView } from './views/GuideToolUserSomethingWrogView';
 import { GuideToolUserThanksView } from './views/GuideToolUserThanksView';
 
+type GuideSessionRole = 'guide' | 'user' | null;
+
+/** The kind of request: 0 and 2 are tours through the hotel, 1 asks for instructions. */
+const GUIDE_REQUEST_INSTRUCTIONS = 1;
+/** The end reason of a session whose other side lost the connection. */
+const GUIDE_SESSION_DISCONNECTED = 0;
+
 export const GuideToolView: FC = () => {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [headerText, setHeaderText] = useState<string>(LocalizeText('guide.help.guide.tool.title'));
@@ -80,13 +88,17 @@ export const GuideToolView: FC = () => {
     const [ongoingFigure, setOngoingFigure] = useState<string>(null);
     const [ongoingIsTyping, setOngoingIsTyping] = useState<boolean>(false);
     const [ongoingMessageGroups, setOngoingMessageGroups] = useState<GuideToolMessageGroup[]>([]);
+    const [helpRequestType, setHelpRequestType] = useState<number>(GUIDE_REQUEST_INSTRUCTIONS);
+    const [requestCount, setRequestCount] = useState(0);
+    /** The side this user has in the session, whether or not they are on duty: a guide can ask for help too. */
+    const [sessionRole, setSessionRole] = useState<GuideSessionRole>(null);
     const [isReporting, setIsReporting] = useState<boolean>(false);
     const [canJudgeChatReviews, setCanJudgeChatReviews] = useState<boolean>(true);
     // Phone layout: the sheet put aside to see the room (a visit during a session), brought back from the bar at the top.
     const [isAside, setIsAside] = useState<boolean>(false);
     const isHandheld = useIsHandheld();
 
-    const { simpleAlert = null } = useNotificationActions();
+    const { simpleAlert = null, showConfirm = null } = useNotificationActions();
     const { review, accept: acceptReview, skip: skipReview, vote: voteReview, close: closeReview } = useGuardianChatReview();
 
     // A review offered to the guardian opens the guide tool on it, as AIR opens the chat review window.
@@ -102,6 +114,34 @@ export const GuideToolView: FC = () => {
     useEffect(() => {
         if (!isVisible) setIsAside(false);
     }, [isVisible]);
+
+    const isMenuOpen = isVisible && sessionState === GuideSessionState.GUIDE_TOOL_MENU && !sessionRole;
+    const askOnDutyCounts = useEffectEvent(() =>
+        SendMessageComposer(
+            new GuideSessionOnDutyUpdateMessageComposer(
+                isOnDuty,
+                isOnDuty && isHandlingGuideRequests,
+                isOnDuty && isHandlingHelpRequests,
+                isOnDuty && isHandlingBullyReports
+            )
+        )
+    );
+
+    useEffect(() => {
+        if (isMenuOpen) askOnDutyCounts();
+    }, [isMenuOpen]);
+
+    const clearSession = () => {
+        setSessionRole(null);
+        setOngoingUserId(0);
+        setOngoingUsername(null);
+        setOngoingFigure(null);
+        setOngoingIsTyping(false);
+        setOngoingMessageGroups([]);
+    };
+
+    /** The helper lost the connection: the same request goes out again. */
+    const resubmitRequest = () => SendMessageComposer(new GuideSessionCreateMessageComposer(helpRequestType, helpRequestDescription ?? ''));
 
     const updateSessionState = useCallback((newState: string, replacement?: string) => {
         // A new session page (a request to accept, a chat that started or ended) shows itself on a phone.
@@ -144,6 +184,7 @@ export const GuideToolView: FC = () => {
                 setHeaderText(LocalizeText('guide.help.request.no_tour_guides.heading'));
                 setNoCloseButton(false);
                 break;
+            case GuideSessionState.USER_GUIDE_DISCONNECTED:
             case GuideSessionState.USER_SOMETHING_WRONG:
                 setHeaderText(LocalizeText('guide.help.request.user.guide.disconnected.error.heading'));
                 setNoCloseButton(false);
@@ -167,11 +208,17 @@ export const GuideToolView: FC = () => {
                     setIsVisible((value) => !value);
                     return;
                 case GuideToolEvent.CREATE_HELP_REQUEST:
+                    if (sessionRole) {
+                        setIsAside(false);
+                        setIsVisible(true);
+                        return;
+                    }
+
                     updateSessionState(GuideSessionState.USER_CREATE);
                     return;
             }
         },
-        [updateSessionState]
+        [updateSessionState, sessionRole]
     );
 
     useUiEvent(GuideToolEvent.SHOW_GUIDE_TOOL, onGuideToolEvent);
@@ -204,20 +251,41 @@ export const GuideToolView: FC = () => {
 
         setHelpRequestDescription(parser.helpRequestDescription);
         setHelpRequestAverageTime(parser.roleSpecificWaitTime);
+        setHelpRequestType(parser.helpRequestType ?? GUIDE_REQUEST_INSTRUCTIONS);
+        setRequestCount((count) => count + 1);
 
-        if (parser.asGuide && isOnDuty) updateSessionState(GuideSessionState.GUIDE_ACCEPT);
+        if (parser.asGuide && isOnDuty) {
+            setSessionRole('guide');
+            updateSessionState(GuideSessionState.GUIDE_ACCEPT);
+        }
 
-        if (!parser.asGuide) updateSessionState(GuideSessionState.USER_PENDING);
+        if (!parser.asGuide) {
+            setSessionRole('user');
+            updateSessionState(GuideSessionState.USER_PENDING);
+        }
     });
 
     useMessageEvent<GuideSessionStartedMessageEvent>(GuideSessionStartedMessageEvent, (event) => {
         const parser = event.getParser();
+        const asGuide = sessionRole ? sessionRole === 'guide' : isOnDuty;
 
-        if (isOnDuty) {
+        setSessionRole(asGuide ? 'guide' : 'user');
+
+        if (asGuide) {
             setOngoingUserId(parser.requesterUserId);
             setOngoingUsername(parser.requesterName);
             setOngoingFigure(parser.requesterFigure);
             updateSessionState(GuideSessionState.GUIDE_ONGOING, parser.requesterName);
+
+            if (helpRequestType !== GUIDE_REQUEST_INSTRUCTIONS)
+                showConfirm?.(
+                    LocalizeText('guide.help.request.join.room.summary', ['name'], [parser.requesterName]),
+                    () => SendMessageComposer(new GuideSessionGetRequesterRoomMessageComposer()),
+                    null,
+                    null,
+                    null,
+                    LocalizeText('guide.help.request.join.room.title')
+                );
         } else {
             setOngoingUserId(parser.guideUserId);
             setOngoingUsername(parser.guideName);
@@ -247,7 +315,7 @@ export const GuideToolView: FC = () => {
         const parser = event.getParser();
 
         if (parser.roomId !== 0) {
-            const guideId = isOnDuty ? GetSessionDataManager().userId : ongoingUserId;
+            const guideId = sessionRole === 'guide' ? GetSessionDataManager().userId : ongoingUserId;
 
             const invite = new GuideToolMessage(parser.roomName, parser.roomId);
 
@@ -255,14 +323,18 @@ export const GuideToolView: FC = () => {
         }
     });
 
-    useMessageEvent<GuideSessionEndedMessageEvent>(GuideSessionEndedMessageEvent, () => {
-        if (isOnDuty) {
-            setOngoingUserId(0);
-            setOngoingUsername(null);
-            setOngoingFigure(null);
-            setOngoingIsTyping(false);
-            setOngoingMessageGroups([]);
+    useMessageEvent<GuideSessionEndedMessageEvent>(GuideSessionEndedMessageEvent, (event) => {
+        if (!sessionRole) return;
+
+        if (sessionRole === 'guide') {
+            clearSession();
             updateSessionState(GuideSessionState.GUIDE_TOOL_MENU);
+        } else if (sessionState === GuideSessionState.USER_PENDING) {
+            clearSession();
+            processAction('close');
+        } else if (event.getParser()?.endReason === GUIDE_SESSION_DISCONNECTED) {
+            clearSession();
+            updateSessionState(GuideSessionState.USER_GUIDE_DISCONNECTED);
         } else {
             updateSessionState(GuideSessionState.USER_FEEDBACK);
         }
@@ -270,6 +342,8 @@ export const GuideToolView: FC = () => {
 
     useMessageEvent<GuideSessionErrorMessageEvent>(GuideSessionErrorMessageEvent, (event) => {
         const parser = event.getParser();
+
+        if (parser.errorCode <= 1 && sessionRole !== 'guide') clearSession();
 
         // SOMETHING_WRONG_REQUEST = 0, NO_HELPERS_AVAILABLE = 1, NO_GUARDIANS_AVAILABLE = 2 / 3
 
@@ -295,17 +369,14 @@ export const GuideToolView: FC = () => {
     });
 
     useMessageEvent<GuideSessionDetachedMessageEvent>(GuideSessionDetachedMessageEvent, () => {
-        setOngoingUserId(0);
-        setOngoingUsername(null);
-        setOngoingFigure(null);
-        setOngoingIsTyping(false);
-        setOngoingMessageGroups([]);
+        if (!sessionRole) return;
 
-        if (isOnDuty) {
-            updateSessionState(GuideSessionState.GUIDE_TOOL_MENU);
-        } else {
-            updateSessionState(GuideSessionState.USER_THANKS);
-        }
+        clearSession();
+        setIsReporting(false);
+
+        if (sessionRole === 'guide') updateSessionState(GuideSessionState.GUIDE_TOOL_MENU);
+        else if (sessionState === GuideSessionState.USER_FEEDBACK) updateSessionState(GuideSessionState.USER_THANKS);
+        else processAction('close');
     });
 
     useEffect(() => {
@@ -318,7 +389,7 @@ export const GuideToolView: FC = () => {
                 switch (parts[1]) {
                     case 'tour':
                         // Official HabboHelp.requestGuide: a tour request (type 0) with the tour text.
-                        if (!GetConfigurationValue<boolean>('guides.enabled')) return;
+                        if (!GetConfigurationValue<boolean>('guides.enabled') || sessionRole) return;
 
                         SendMessageComposer(new GuideSessionCreateMessageComposer(0, LocalizeText('guide.help.request.tour.description')));
                         return;
@@ -330,7 +401,7 @@ export const GuideToolView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, []);
+    }, [sessionRole]);
 
     const processAction = useCallback(
         (action: string) => {
@@ -512,11 +583,16 @@ export const GuideToolView: FC = () => {
                 />
             )}
             {sessionState === GuideSessionState.GUIDE_ACCEPT && (
-                <GuideToolAcceptView helpRequestAverageTime={helpRequestAverageTime} helpRequestDescription={helpRequestDescription} />
+                <GuideToolAcceptView
+                    requestId={requestCount}
+                    requestType={helpRequestType}
+                    helpRequestAverageTime={helpRequestAverageTime}
+                    helpRequestDescription={helpRequestDescription}
+                />
             )}
             {[GuideSessionState.GUIDE_ONGOING, GuideSessionState.USER_ONGOING].includes(sessionState) && (
                 <GuideToolOngoingView
-                    isGuide={isOnDuty}
+                    isGuide={sessionRole === 'guide'}
                     isTyping={ongoingIsTyping}
                     messageGroups={ongoingMessageGroups}
                     userFigure={ongoingFigure}
@@ -527,9 +603,14 @@ export const GuideToolView: FC = () => {
             )}
             {sessionState === GuideSessionState.USER_CREATE && <GuideToolUserCreateRequestView setUserRequest={setUserRequest} userRequest={userRequest} />}
             {sessionState === GuideSessionState.USER_PENDING && (
-                <GuideToolUserPendingView helpRequestAverageTime={helpRequestAverageTime} helpRequestDescription={helpRequestDescription} />
+                <GuideToolUserPendingView
+                    requestType={helpRequestType}
+                    helpRequestAverageTime={helpRequestAverageTime}
+                    helpRequestDescription={helpRequestDescription}
+                />
             )}
             {sessionState === GuideSessionState.USER_FEEDBACK && <GuideToolUserFeedbackView userName={ongoingUsername} onReport={() => setIsReporting(true)} />}
+            {sessionState === GuideSessionState.USER_GUIDE_DISCONNECTED && <GuideToolUserSomethingWrogView onResubmit={resubmitRequest} />}
             {sessionState === GuideSessionState.USER_THANKS && <GuideToolUserThanksView />}
             {sessionState === GuideSessionState.USER_NO_HELPERS && <GuideToolUserNoHelpersView />}
             {sessionState === GuideSessionState.USER_SOMETHING_WRONG && <GuideToolUserSomethingWrogView />}

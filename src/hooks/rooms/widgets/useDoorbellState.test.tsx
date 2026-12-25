@@ -2,9 +2,13 @@
 
 import { type IRoomSession, RoomSessionDoorbellEvent } from '@octane/renderer';
 import { act, cleanup, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearMockEventDispatcher, mockEventDispatcher } from '../../../octane-renderer.mock';
 import { useDoorbellState } from './useDoorbellState';
+
+const answer = vi.hoisted(() => vi.fn());
+
+vi.mock('../../../api', () => ({ GetRoomSession: () => ({ sendDoorbellApprovalMessage: answer }) }));
 
 // Server push helper — mirrors the renderer wire by emitting the same
 // constants the SUT listens to. The real constructor takes a session
@@ -55,6 +59,16 @@ describe('useDoorbellState', () => {
         dispatchDoorbell(RoomSessionDoorbellEvent.RSDE_ACCEPTED, 'Alice');
 
         expect(result.current).toEqual(['Bob']);
+    });
+
+    it('refuses everyone after the fiftieth who waits', () => {
+        const { result } = renderHook(() => useDoorbellState());
+
+        for (let index = 0; index < 51; index++) dispatchDoorbell(RoomSessionDoorbellEvent.DOORBELL, `User${index}`);
+
+        expect(result.current).toHaveLength(50);
+        expect(answer).toHaveBeenCalledTimes(1);
+        expect(answer).toHaveBeenCalledWith('User50', false);
     });
 
     it('removes a user on RSDE_REJECTED', () => {

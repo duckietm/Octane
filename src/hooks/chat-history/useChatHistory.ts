@@ -9,7 +9,9 @@ import {
     type IChatEntry,
     type IRoomHistoryEntry,
     MessengerHistoryCurrentDate,
-    ROOM_HISTORY_KEY
+    ROOM_HISTORY_KEY,
+    slimChatEntriesForStorage,
+    trimChatHistory
 } from '../../api';
 import { useMessageEvent, useOctaneEvent } from '../events';
 import { discardAccountLocalStorage, useAccountLocalStorage } from '../useLocalStorage';
@@ -33,21 +35,6 @@ export const ClearStoredChatHistory = () => {
     discardAccountLocalStorage(CHAT_HISTORY_STORAGE_KEYS);
 };
 
-/**
- * Project a list of chat entries to the slim shape we want to persist in
- * localStorage. `imageUrl` is a base64 data URL of the avatar / pet head
- * (10-50 KB each) - keeping it in storage blows past the browser quota
- * inside minutes in a pet-heavy room. The avatar can always be re-rendered
- * from `look` via ChatBubbleUtilities.getUserImage(), and pet images are
- * regenerated from the bubble flow when needed; we just don't restore
- * head thumbnails for entries loaded from a previous session.
- *
- * `style` / `chatType` / `color` are kept because they're tiny but
- * meaningful for re-rendering the bubble. Translation fields are kept
- * because they're already text.
- */
-const slimChatEntriesForStorage = (entries: IChatEntry[]): IChatEntry[] => entries.map((entry) => (entry.imageUrl ? { ...entry, imageUrl: undefined } : entry));
-
 const useChatHistoryState = () => {
     const [chatHistory, setChatHistory] = useAccountLocalStorage<IChatEntry[]>('chatHistory', [], { toStorage: slimChatEntriesForStorage });
     const [roomHistory, setRoomHistory] = useAccountLocalStorage<IRoomHistoryEntry[]>('roomHistory', []);
@@ -65,16 +52,7 @@ const useChatHistoryState = () => {
         CHAT_HISTORY_COUNTER = Math.max(CHAT_HISTORY_COUNTER, nextChatId);
         entry.id = CHAT_HISTORY_COUNTER++;
 
-        setChatHistory((prevValue) => {
-            const newValue = [...prevValue];
-
-            newValue.push(entry);
-
-            // Several messages over a lowered limit all go, not one per new message.
-            while (newValue.length > GetConfigurationValue<number>('chat.history.max.items', 1000)) newValue.shift();
-
-            return newValue;
-        });
+        setChatHistory((prevValue) => trimChatHistory([...prevValue, entry], GetConfigurationValue<number>('chat.history.max.items', 1000)));
 
         return entry.id;
     };

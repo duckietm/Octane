@@ -5,8 +5,9 @@ export const MENTION_ROOM_ALIASES: ReadonlyArray<string> = ['all', 'everyone', '
 
 const NON_NICK_CHARS = /[^A-Za-z0-9_]/g;
 
+/** The name behind the @, or '' for no mention: `@red@`, with an @ on both sides, is a colour tag as typed. */
 const normalizeToken = (token: string): string => {
-    if (!token || token.length < 2 || token.charAt(0) !== '@') return '';
+    if (!token || token.length < 2 || token.charAt(0) !== '@' || token.endsWith('@')) return '';
 
     return token.substring(1).replace(NON_NICK_CHARS, '').toLowerCase();
 };

@@ -14,7 +14,7 @@ import {
 import { type FC, useEffect, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../../../api';
 import { Button, LayoutFurniImageView, LayoutPetImageView, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../../common';
-import { useOctaneEvent, useRoom, useUserDataSnapshot } from '../../../../hooks';
+import { useOctaneEvent, usePlantSeedActions, useRoom, useUserDataSnapshot } from '../../../../hooks';
 import { ContextMenuHeaderView } from '../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../context-menu/ContextMenuListItemView';
 import { ContextMenuView } from '../context-menu/ContextMenuView';
@@ -148,6 +148,8 @@ export const MonsterPlantBreedingView: FC = () => {
         });
     });
 
+    const seedAction = usePlantSeedActions(!!result, () => setResult(null));
+
     const confirmFirst = confirm ? userData(confirm.requestIndex) : null;
     const confirmSecond = confirm ? userData(confirm.targetIndex) : null;
 
@@ -200,7 +202,8 @@ export const MonsterPlantBreedingView: FC = () => {
                       ),
                       level: LocalizeText(`breedpetsresult.widget.seed${index + 1}.raritylevel`, ['level'], [String(seed.rarityLevel)]),
                       owner: LocalizeText(`breedpetsresult.widget.seed${index + 1}.description`, ['name'], [seed.userName]),
-                      note: seed.hasMutation ? LocalizeText('breedpetsresult.widget.info.mutation') : undefined
+                      note: seed.hasMutation ? LocalizeText('breedpetsresult.widget.info.mutation') : undefined,
+                      action: seedAction(seed, index + 1)
                   }))
             : [];
 
@@ -404,6 +407,7 @@ export const MonsterPlantBreedingView: FC = () => {
                                 if (!seed || seed.stuffId <= 0) return null;
 
                                 const furni = GetSessionDataManager().getFloorItemData(seed.classId);
+                                const action = seedAction(seed, index + 1);
 
                                 return (
                                     <div key={seed.stuffId} className="octane-monsterplant-breeding__plant">
@@ -423,6 +427,11 @@ export const MonsterPlantBreedingView: FC = () => {
                                             <Text small className="octane-monsterplant-breeding__info">
                                                 {LocalizeText('breedpetsresult.widget.info.mutation')}
                                             </Text>
+                                        )}
+                                        {action && (
+                                            <Button disabled={action.isDisabled} variant="success" onClick={action.run}>
+                                                {action.label}
+                                            </Button>
                                         )}
                                     </div>
                                 );

@@ -24,7 +24,7 @@ vi.mock('../../../hooks', () => ({ isGuardiansEnabled: () => guardiansEnabled, u
 
 const { HelpIndexView } = await import('./HelpIndexView');
 
-const run = (call: number) => (setActiveReport.mock.calls[call][0] as (value: object) => Record<string, unknown>)({});
+const run = (call: number) => setActiveReport.mock.calls[call][0] as Record<string, unknown>;
 
 afterEach(() => {
     cleanup();
@@ -42,7 +42,7 @@ describe('HelpIndexView', () => {
 
         fireEvent.click(screen.getByRole('checkbox'));
         fireEvent.click(screen.getByText('Get help now!'));
-        expect(run(1)).toMatchObject({ reportType: 1, currentStep: 1, leaveRoom: true });
+        expect(run(1)).toMatchObject({ reportType: 1, currentStep: 1, leaveRoom: true, roomId: -1, reportedUserId: -1 });
     });
 
     it('with the Guardians on, asks whether a bully may be reported instead of opening the report', () => {

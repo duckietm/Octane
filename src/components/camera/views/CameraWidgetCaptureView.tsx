@@ -195,7 +195,9 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
         let texture: OctaneTexture = null;
 
         try {
-            texture = GetRoomEngine().createTextureFromRoom(GetRoomSession().roomId, 1, frame);
+            const roomId = GetRoomSession().roomId;
+
+            texture = GetRoomEngine().createTextureFromRoom(roomId, 1, frame);
 
             if (!texture) return;
 
@@ -237,7 +239,7 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
 
             const nextRoll = Array.from({ length: CAMERA_ROLL_LIMIT }, (_, index) => cameraRoll[index] ?? null);
 
-            nextRoll[targetSlot] = new CameraPicture(texture, imageUrl, renderRoomMessage);
+            nextRoll[targetSlot] = new CameraPicture(texture, imageUrl, renderRoomMessage, roomId);
             pendingCapturedSlotRef.current = targetSlot;
             pendingShouldShowFullAlertRef.current = !hasShownFullRollAlert && willFillLastCameraSlot(cameraRoll, targetSlot);
             texture = null;
@@ -313,6 +315,7 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                             {!selectedPicture && (
                                 <>
                                     <canvas ref={elementRef} className="octane-camera-viewfinder__fallback" width={320} height={320} />
+                                    {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a video without controls takes no focus; the rule counts the tag as focusable */}
                                     <video ref={videoRef} className="octane-camera-viewfinder__stream" aria-hidden="true" muted playsInline />
                                 </>
                             )}

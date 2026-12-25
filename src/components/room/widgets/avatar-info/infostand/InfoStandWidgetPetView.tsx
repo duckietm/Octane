@@ -2,7 +2,15 @@ import { CreateLinkEvent, GetRoomEngine, PetRespectComposer, PetType, RoomObject
 import { type FC, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FaArrowsAlt, FaBoxOpen, FaCookieBite, FaGraduationCap, FaPaw, FaRecycle, FaShoppingBasket, FaSyncAlt } from 'react-icons/fa';
-import { ConvertSeconds, confirmCompostPlant, GetConfigurationRecord, IsAnyRoomController, LocalizeText, SendMessageComposer } from '../../../../../api';
+import {
+    ConvertSeconds,
+    confirmCompostPlant,
+    GetConfigurationRecord,
+    GetConfigurationValue,
+    IsAnyRoomController,
+    LocalizeText,
+    SendMessageComposer
+} from '../../../../../api';
 import { Button, Column, Flex, LayoutCounterTimeView, LayoutPetImageView, LayoutRarityLevelView, Text, UserProfileIconView } from '../../../../../common';
 import { HandheldDrawerAction, useHandheldDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -314,7 +322,12 @@ export const InfoStandWidgetPetView: FC<InfoStandWidgetPetViewProps> = ({ avatar
         {
             action: 'compost',
             label: LocalizeText('infostand.button.compost'),
-            condition: roomSession?.isRoomOwner && avatarInfo.petType === PetType.MONSTERPLANT
+            condition:
+                avatarInfo.dead &&
+                roomSession?.isRoomOwner &&
+                avatarInfo.petType === PetType.MONSTERPLANT &&
+                avatarInfo.isOwner &&
+                GetConfigurationValue<boolean>('monsterplants.composting.enabled', true)
         },
         {
             action: 'pick_up',

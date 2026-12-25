@@ -4,6 +4,7 @@ import {
     ensureBadgeLeaderboardLoaded,
     FriendlyTime,
     formatProfileValue,
+    GetConfigurationValue,
     getBadgesRank,
     isProfileHiddenFromViewer,
     LocalizeText,
@@ -19,11 +20,14 @@ import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
-import { useUserDataSnapshot } from '../../hooks';
+import { useFriends, useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { ProfileAvatarFrameView } from './ProfileAvatarFrameView';
 import { ProfileChangeNameLink } from './ProfileChangeNameLink';
 import { RelationshipsContainerView } from './RelationshipsContainerView';
+
+/** UserProfileParser.onlineStatus: 0 offline, 1 online, 2 online but hidden from others. */
+const ONLINE_STATUS_HIDDEN = 2;
 
 interface UserContainerViewProps {
     userProfile: UserProfileParser;
@@ -56,12 +60,14 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     const borderId = userProfile.borderId ?? 0;
     const avatarPose = profileAvatarPose(userProfile);
 
-    const [requestSent, setRequestSent] = useState(userProfile.requestSent);
+    const { sentRequests = [], requestFriend = null, getFriend = null } = useFriends('sentRequests', 'requestFriend', 'getFriend');
+    const isMyFriend = userProfile.isMyFriend || !!getFriend?.(userProfile.id);
+    const requestSent = !isMyFriend && (userProfile.requestSent || sentRequests.includes(userProfile.id));
     const { userId: viewerUserId } = useUserDataSnapshot();
     const isOwnProfile = userProfile.id === viewerUserId;
     // "Hide my profile": the server left the counts, last login and relationships out.
     const profileHidden = isProfileHiddenFromViewer(userProfile, viewerUserId);
-    const canSendFriendRequest = !requestSent && !isOwnProfile && !userProfile.isMyFriend && !userProfile.requestSent;
+    const canSendFriendRequest = !requestSent && !isOwnProfile && !isMyFriend;
     const selectedBadges = useMemo(() => [...userBadges].slice(0, 5), [userBadges]);
     const totalBadges = userProfile.totalBadges ?? userBadges.filter(Boolean).length;
 
@@ -87,13 +93,13 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     }, [userProfile.id]);
 
     const addFriend = () => {
-        setRequestSent(true);
-        SendMessageComposer(new RequestFriendComposer(userProfile.username));
+        if (!requestFriend?.(userProfile.id, userProfile.username)) SendMessageComposer(new RequestFriendComposer(userProfile.username));
     };
 
-    useEffect(() => {
-        setRequestSent(userProfile.requestSent);
-    }, [userProfile]);
+    const showScore = GetConfigurationValue<boolean>('activity.point.display.enabled', true) !== false;
+    const showRelationships = GetConfigurationValue<boolean>('relationship.status.enabled', true) !== false;
+    const isStatusHidden = userProfile.onlineStatus === ONLINE_STATUS_HIDDEN;
+    const statusIcon = <i className={`octane-icon ${isStatusHidden ? 'icon-pf-hidden' : userProfile.isOnline ? 'icon-pf-online' : 'icon-pf-offline'}`} />;
 
     // Phone layout: the same profile as cards in the phone's own look (HandheldProfile.css).
     const isHandheld = useIsHandheld();
@@ -145,18 +151,20 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                             FriendlyTime.format(seconds, '.ago', 2)
                                         )}
                                     </p>
-                                    <p className="octane-handheld-profile__meta">
-                                        <b>{LocalizeText('extendedprofile.achievementscore')}</b> {userProfile.achievementPoints}
-                                    </p>
+                                    {showScore && (
+                                        <p className="octane-handheld-profile__meta">
+                                            <b>{LocalizeText('extendedprofile.achievementscore')}</b> {userProfile.achievementPoints}
+                                        </p>
+                                    )}
                                     <div className="octane-handheld-profile__status">
-                                        <i className={`octane-icon ${userProfile.isOnline ? 'icon-pf-online' : 'icon-pf-offline'}`} />
+                                        {statusIcon}
                                         {!canSendFriendRequest && (
                                             <>
                                                 <i className="octane-icon icon-pf-tick" />
                                                 <span className="octane-handheld-profile__status-text">
                                                     {isOwnProfile && LocalizeText('extendedprofile.me')}
-                                                    {userProfile.isMyFriend && LocalizeText('extendedprofile.friend')}
-                                                    {(requestSent || userProfile.requestSent) && LocalizeText('extendedprofile.friendrequestsent')}
+                                                    {isMyFriend && LocalizeText('extendedprofile.friend')}
+                                                    {requestSent && LocalizeText('extendedprofile.friendrequestsent')}
                                                 </span>
                                             </>
                                         )}
@@ -234,14 +242,18 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                             policy="text"
                             render={<p className="octane-handheld-profile__friends-count" />}
                         />
-                        <p className="octane-handheld-profile__section-title">{LocalizeText('extendedprofile.relstatus')}</p>
+                        {showRelationships && <p className="octane-handheld-profile__section-title">{LocalizeText('extendedprofile.relstatus')}</p>}
                         {profileHidden && (
                             <p className="octane-handheld-profile__note">
                                 {localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}
                             </p>
                         )}
-                        {!profileHidden && userRelationships && <RelationshipsContainerView relationships={userRelationships} onClose={onClose} />}
-                        {!profileHidden && !userRelationships && <p className="octane-handheld-profile__note">{LocalizeText('generic.loading')}</p>}
+                        {showRelationships && !profileHidden && userRelationships && (
+                            <RelationshipsContainerView relationships={userRelationships} onClose={onClose} />
+                        )}
+                        {showRelationships && !profileHidden && !userRelationships && (
+                            <p className="octane-handheld-profile__note">{LocalizeText('generic.loading')}</p>
+                        )}
                     </section>
                 </div>
             </NativeTextTree>
@@ -309,13 +321,13 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                     <HtmlContent html={LocalizeText('extendedprofile.last.login').replace(/%\w+%/g, '').trim()} policy="text" />{' '}
                                     {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) => FriendlyTime.format(seconds, '.ago', 2))}
                                 </p>
-                                <p className="octane-extended-profile__meta octane-extended-profile__meta--strong">
-                                    <b>{LocalizeText('extendedprofile.achievementscore')}</b> {userProfile.achievementPoints}
-                                </p>
+                                {showScore && (
+                                    <p className="octane-extended-profile__meta octane-extended-profile__meta--strong">
+                                        <b>{LocalizeText('extendedprofile.achievementscore')}</b> {userProfile.achievementPoints}
+                                    </p>
+                                )}
                                 <div className="octane-extended-profile__status">
-                                    <div className="octane-extended-profile__presence">
-                                        <i className={`octane-icon ${userProfile.isOnline ? 'icon-pf-online' : 'icon-pf-offline'}`} />
-                                    </div>
+                                    <div className="octane-extended-profile__presence">{statusIcon}</div>
                                     <div className="octane-extended-profile__status-copy">
                                         {canSendFriendRequest && (
                                             <BaseButton className="octane-extended-profile__friend-button" type="button" onClick={addFriend}>
@@ -327,8 +339,8 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                                 <i className="octane-icon icon-pf-tick" />
                                                 <span className="octane-extended-profile__status-text">
                                                     {isOwnProfile && LocalizeText('extendedprofile.me')}
-                                                    {userProfile.isMyFriend && LocalizeText('extendedprofile.friend')}
-                                                    {(requestSent || userProfile.requestSent) && LocalizeText('extendedprofile.friendrequestsent')}
+                                                    {isMyFriend && LocalizeText('extendedprofile.friend')}
+                                                    {requestSent && LocalizeText('extendedprofile.friendrequestsent')}
                                                 </span>
                                             </>
                                         )}
@@ -373,14 +385,16 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                             policy="text"
                             render={<p className="text-sm leading-none" />}
                         />
-                        <p className="octane-extended-profile__relationships-label">{LocalizeText('extendedprofile.relstatus')}</p>
+                        {showRelationships && <p className="octane-extended-profile__relationships-label">{LocalizeText('extendedprofile.relstatus')}</p>}
                         {profileHidden && (
                             <Text small variant="muted">
                                 {localizeWithFallback('profile.full_profile_hidden', 'The full profile of this user is hidden')}
                             </Text>
                         )}
-                        {!profileHidden && userRelationships && <RelationshipsContainerView relationships={userRelationships} onClose={onClose} />}
-                        {!profileHidden && !userRelationships && (
+                        {showRelationships && !profileHidden && userRelationships && (
+                            <RelationshipsContainerView relationships={userRelationships} onClose={onClose} />
+                        )}
+                        {showRelationships && !profileHidden && !userRelationships && (
                             <Text small variant="muted">
                                 {LocalizeText('generic.loading')}
                             </Text>

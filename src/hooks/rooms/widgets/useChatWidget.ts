@@ -3,7 +3,6 @@ import {
     GetRoomEngine,
     RoomChatSettings,
     RoomChatSettingsEvent,
-    RoomDragEvent,
     RoomObjectCategory,
     RoomObjectType,
     RoomObjectVariable,
@@ -25,6 +24,7 @@ import {
     GetConfigurationValue,
     GetRoomObjectScreenLocation,
     type IRoomChatSettings,
+    isLightTextChatStyle,
     isNotificationChatStyle,
     LocalizeText,
     loadEmojiShortcodes,
@@ -40,6 +40,7 @@ import { useUserDataSnapshot } from '../../session/useSessionSnapshots';
 import { useTranslation } from '../../translation';
 import { useRoom } from '../useRoom';
 import { type ChatBubblePacer, createChatBubblePacer } from './chatBubblePacer';
+import { getChatRoomStage } from './useChatBubbleTracking';
 
 const CHAT_MESSAGES_MAX = 250;
 
@@ -87,8 +88,9 @@ const useChatWidgetState = () => {
             const resolvedOriginalText = originalText || chatMessage.text || '';
             const resolvedTranslatedText = translatedText || resolvedOriginalText;
             const wiredMarkup = isNotificationChatStyle(chatMessage.styleId);
-            const originalFormattedText = RoomChatFormatter(resolvedOriginalText, wiredMarkup);
-            const translatedFormattedText = RoomChatFormatter(resolvedTranslatedText, wiredMarkup);
+            const lightText = isLightTextChatStyle(chatMessage.styleId);
+            const originalFormattedText = RoomChatFormatter(resolvedOriginalText, wiredMarkup, lightText);
+            const translatedFormattedText = RoomChatFormatter(resolvedTranslatedText, wiredMarkup, lightText);
 
             chatMessage.text = resolvedOriginalText;
             chatMessage.formattedText = originalFormattedText;
@@ -103,22 +105,34 @@ const useChatWidgetState = () => {
         []
     );
 
-    const buildTranslatedEntryPatch = useCallback((originalText: string, translatedText: string, detectedLanguage: string, targetLanguage: string) => {
-        const resolvedOriginalText = originalText || '';
-        const resolvedTranslatedText = translatedText || resolvedOriginalText;
+    const buildTranslatedEntryPatch = useCallback(
+        (originalText: string, translatedText: string, detectedLanguage: string, targetLanguage: string, lightText: boolean) => {
+            const resolvedOriginalText = originalText || '';
+            const resolvedTranslatedText = translatedText || resolvedOriginalText;
+            const message = RoomChatFormatter(resolvedOriginalText, false, lightText);
 
-        return {
-            showTranslation: true,
-            message: RoomChatFormatter(resolvedOriginalText),
-            originalMessage: RoomChatFormatter(resolvedOriginalText),
-            translatedMessage: RoomChatFormatter(resolvedTranslatedText),
-            detectedLanguage: detectedLanguage || '',
-            targetLanguage: targetLanguage || ''
-        };
-    }, []);
+            return {
+                showTranslation: true,
+                message,
+                originalMessage: message,
+                translatedMessage: RoomChatFormatter(resolvedTranslatedText, false, lightText),
+                detectedLanguage: detectedLanguage || '',
+                targetLanguage: targetLanguage || ''
+            };
+        },
+        []
+    );
 
     const applyAsyncTranslation = useCallback(
-        (bubbleId: number, chatEntryId: number, originalText: string, translatedText: string, detectedLanguage: string, targetLanguage: string) => {
+        (
+            bubbleId: number,
+            chatEntryId: number,
+            originalText: string,
+            translatedText: string,
+            detectedLanguage: string,
+            targetLanguage: string,
+            lightText: boolean
+        ) => {
             // Not shown yet: the line itself takes the translation.
             const waiting = pacerRef.current.find((chat) => chat.id === bubbleId);
 
@@ -139,7 +153,7 @@ const useChatWidgetState = () => {
                 return newValue;
             });
 
-            updateChatEntry(chatEntryId, buildTranslatedEntryPatch(originalText, translatedText, detectedLanguage, targetLanguage));
+            updateChatEntry(chatEntryId, buildTranslatedEntryPatch(originalText, translatedText, detectedLanguage, targetLanguage, lightText));
         },
         [applyTranslationToBubble, buildTranslatedEntryPatch, updateChatEntry]
     );
@@ -200,7 +214,8 @@ const useChatWidgetState = () => {
                     break;
                 case RoomObjectType.RENTABLE_BOT:
                 case RoomObjectType.BOT:
-                    styleId = SystemChatStyleEnum.BOT;
+                    /* A bot speaks in the bubble the server gave it; the bot bubble is only the default. */
+                    styleId = event.style || SystemChatStyleEnum.BOT;
                     break;
             }
 
@@ -266,7 +281,7 @@ const useChatWidgetState = () => {
         const outgoingTranslation = isTranslatableChatType && userData.webID === ownUserId ? consumeOutgoingTranslation(text) : null;
         const originalText = outgoingTranslation?.originalText || text;
         const isBotLine = userType === RoomObjectType.BOT || userType === RoomObjectType.RENTABLE_BOT;
-        const formattedText = RoomChatFormatter(originalText, isBotLine || isNotificationChatStyle(styleId));
+        const formattedText = RoomChatFormatter(originalText, isBotLine || isNotificationChatStyle(styleId), isLightTextChatStyle(styleId));
         const color = avatarColor && (`#${avatarColor.toString(16).padStart(6, '0')}` || null);
 
         const chatMessage = new ChatBubbleMessage(
@@ -285,6 +300,7 @@ const useChatWidgetState = () => {
         // The renderer adds bubbleWidthOverride to the chat event in Octane-Renderer#212; until that
         // lands the published event has no such field, so it is read as optional.
         chatMessage.textSize = getStoredChatTextSize();
+        chatMessage.stage = getChatRoomStage(roomSession.roomId);
         chatMessage.bubbleWidthOverride = (event as RoomSessionChatEvent & { bubbleWidthOverride?: number }).bubbleWidthOverride ?? -1;
         chatMessage.hideUsername = event.hideUsername === true;
         chatMessage.speechIndicatorColor = event.speechIndicatorColor ?? -1;
@@ -309,41 +325,39 @@ const useChatWidgetState = () => {
 
         pacerRef.current.push(chatMessage);
 
-        // Pet, Bot and Rentable Bot chat is fire-and-forget ("UDP-style"):
-        // the live bubble already rendered above, but we deliberately skip
-        // addChatEntry so the entry never lands in localStorage. A pet-heavy
-        // room used to push 30+ KB per message (base64 head data URL) into
-        // the chat history, exhausting the localStorage quota in minutes.
-        // Real users still go through the full persisted path.
-        const chatEntryId =
-            userType === RoomObjectType.USER
-                ? addChatEntry({
-                      id: -1,
-                      webId: userData.webID,
-                      entityId: userData.roomIndex,
-                      name: username,
-                      look: userData.figure,
-                      imageUrl,
-                      textSize: chatMessage.textSize,
-                      style: styleId,
-                      chatType: chatType,
-                      entityType: userData.type,
-                      message: formattedText,
-                      text: originalText,
-                      timestamp: ChatHistoryCurrentDate(),
-                      type: ChatEntryType.TYPE_CHAT,
-                      roomId: roomSession.roomId,
-                      color,
-                      ...(outgoingTranslation
-                          ? buildTranslatedEntryPatch(
-                                outgoingTranslation.originalText,
-                                outgoingTranslation.translatedText,
-                                outgoingTranslation.detectedLanguage,
-                                outgoingTranslation.targetLanguage
-                            )
-                          : {})
-                  })
-                : -1;
+        /* Pets and bots are in the history for this session only: useChatHistory keeps their lines out of the storage, and
+           their pictures (30 KB and more each) are not put on the entry at all. A line without a speaker in the room is not kept. */
+        const isPlayer = userType === RoomObjectType.USER;
+        const hasSpeaker = isPlayer || isBotLine || userType === RoomObjectType.PET;
+        const chatEntryId = !hasSpeaker
+            ? -1
+            : addChatEntry({
+                  id: -1,
+                  webId: userData.webID,
+                  entityId: userData.roomIndex,
+                  name: username,
+                  look: isPlayer ? userData.figure : undefined,
+                  imageUrl,
+                  textSize: chatMessage.textSize,
+                  style: styleId,
+                  chatType: chatType,
+                  entityType: userData.type,
+                  message: formattedText,
+                  text: originalText,
+                  timestamp: ChatHistoryCurrentDate(),
+                  type: ChatEntryType.TYPE_CHAT,
+                  roomId: roomSession.roomId,
+                  color,
+                  ...(outgoingTranslation
+                      ? buildTranslatedEntryPatch(
+                            outgoingTranslation.originalText,
+                            outgoingTranslation.translatedText,
+                            outgoingTranslation.detectedLanguage,
+                            outgoingTranslation.targetLanguage,
+                            isLightTextChatStyle(styleId)
+                        )
+                      : {})
+              });
 
         if (imageRequest !== null) {
             const bubbleId = chatMessage.id;
@@ -371,7 +385,7 @@ const useChatWidgetState = () => {
                         return newValue;
                     });
 
-                    updateChatEntry(chatEntryId, { imageUrl: url });
+                    if (isPlayer) updateChatEntry(chatEntryId, { imageUrl: url });
                 })
                 .catch(() => undefined);
         }
@@ -387,7 +401,8 @@ const useChatWidgetState = () => {
                 translation.originalText,
                 translation.translatedText,
                 translation.detectedLanguage,
-                translation.targetLanguage
+                translation.targetLanguage,
+                isLightTextChatStyle(styleId)
             );
         });
     });
@@ -423,6 +438,7 @@ const useChatWidgetState = () => {
         );
 
         chatMessage.textSize = getStoredChatTextSize();
+        chatMessage.stage = getChatRoomStage(roomSession.roomId);
         chatMessage.hideUsername = true;
         chatMessage.soundboard = true;
         pacerRef.current.push(chatMessage);
@@ -438,20 +454,6 @@ const useChatWidgetState = () => {
             timestamp: ChatHistoryCurrentDate(),
             type: ChatEntryType.TYPE_ROOM_INFO,
             roomId: roomSession.roomId
-        });
-    });
-
-    useOctaneEvent<RoomDragEvent>(RoomDragEvent.ROOM_DRAG, (event) => {
-        if (!chatMessages.length || event.roomId !== roomSession.roomId) return;
-
-        const offsetX = event.offsetX;
-
-        chatMessages.forEach((chat) => {
-            if (!chat.elementRef) return;
-
-            chat.left += offsetX;
-
-            if (chat.location) chat.location = { ...chat.location, x: chat.location.x + offsetX };
         });
     });
 

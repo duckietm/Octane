@@ -26,6 +26,7 @@ vi.mock('@octane/renderer', () => ({
 }));
 
 vi.mock('../../api', () => ({
+    GetRenamedSwitch: () => true,
     DispatchUiEvent: vi.fn(),
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
     GetRoomSession: () => ({ roomId: 7, ownRoomIndex: 3 }),

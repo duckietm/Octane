@@ -19,6 +19,7 @@ export const FurnitureYoutubeDisplayView: FC = () => {
         currentVideoState = null,
         selectedVideo = null,
         playlists = [],
+        hasControl = false,
         onClose = null,
         previous = null,
         next = null,
@@ -66,9 +67,13 @@ export const FurnitureYoutubeDisplayView: FC = () => {
             />
         ) : null;
 
+    const hasPlaylist = !!selectedVideo?.length;
+
     if (isHandheld)
         return (
             <HandheldYoutubeDisplayView
+                hasControl={hasControl}
+                hasPlaylist={hasPlaylist}
                 player={player}
                 playlists={playlists ?? []}
                 selectedVideo={selectedVideo}
@@ -94,10 +99,22 @@ export const FurnitureYoutubeDisplayView: FC = () => {
                             )}
                         </div>
                         <div className="playlist-container col-span-3 flex flex-col">
-                            <span className="playlist-controls justify-center flex">
-                                <BaseButton type="button" className="icon icon-youtube-prev cursor-pointer" onClick={previous} />
-                                <BaseButton type="button" className="icon icon-youtube-next cursor-pointer" onClick={next} />
-                            </span>
+                            {hasControl && (
+                                <span className="playlist-controls justify-center flex">
+                                    <BaseButton
+                                        type="button"
+                                        className={`icon icon-youtube-prev ${hasPlaylist ? 'cursor-pointer' : 'opacity-50'}`}
+                                        disabled={!hasPlaylist}
+                                        onClick={previous}
+                                    />
+                                    <BaseButton
+                                        type="button"
+                                        className={`icon icon-youtube-next ${hasPlaylist ? 'cursor-pointer' : 'opacity-50'}`}
+                                        disabled={!hasPlaylist}
+                                        onClick={next}
+                                    />
+                                </span>
+                            )}
                             <div className="mb-1">{LocalizeText('widget.furni.video_viewer.playlists')}</div>
                             <AutoGrid className="mb-1" columnCount={1} columnMinHeight={100} columnMinWidth={80} overflow="auto">
                                 {playlists?.map((entry, index) => {
@@ -105,6 +122,7 @@ export const FurnitureYoutubeDisplayView: FC = () => {
                                         <LayoutGridItem
                                             component={BaseButton}
                                             type="button"
+                                            disabled={!hasControl}
                                             // biome-ignore lint/suspicious/noArrayIndexKey: a playlist entry carries no id and the same video can be listed twice
                                             key={index}
                                             itemActive={entry.video === selectedVideo}

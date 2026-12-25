@@ -1,9 +1,14 @@
 /* @vitest-environment jsdom */
 
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ phase: 'failed', disconnectReason: null as number | null }));
+const state = vi.hoisted(() => ({
+    phase: 'failed',
+    disconnectReason: null as number | null,
+    key: 'unknown_reason',
+    onBan: null as null | ((event: unknown) => void)
+}));
 const texts = vi.hoisted(
     () =>
         ({
@@ -18,6 +23,9 @@ vi.mock('../../api', async (importOriginal) => ({
     localizeWithFallback: (key: string, fallback: string) => texts[key] ?? fallback
 }));
 vi.mock('../../hooks', () => ({
+    useMessageEvent: (_type: unknown, handler: (event: unknown) => void) => {
+        state.onBan = handler;
+    },
     useConnectionState: () => ({ ...state, reconnectAttempt: 7, maxReconnectAttempts: 7 }),
     getReconnectPresentation: (snapshot: { phase: string }) => ({
         isReconnecting: false,
@@ -26,7 +34,7 @@ vi.mock('../../hooks', () => ({
         maxAttempts: 7
     }),
     // A reason the client has no text of its own for.
-    getDisconnectReasonKey: () => 'unknown_reason'
+    getDisconnectReasonKey: () => state.key
 }));
 
 const { ReconnectView } = await import('./ReconnectView');
@@ -36,6 +44,22 @@ describe('reconnect screen texts', () => {
         cleanup();
         state.phase = 'failed';
         state.disconnectReason = null;
+        state.key = 'unknown_reason';
+    });
+
+    it('says until when and why a player is banned', () => {
+        state.phase = 'disconnected';
+        state.disconnectReason = 1;
+        state.key = 'just_banned';
+
+        render(<ReconnectView />);
+        act(() => state.onBan({ getParser: () => ({ banExpirySeconds: 3600, reason: 'Test 1', localizedReason: '' }) }));
+
+        expect(screen.getByText(/^for the following reason: Test 1$/)).toBeInTheDocument();
+        expect(screen.getByText(/^You are banned until .*\d/)).toBeInTheDocument();
+
+        act(() => state.onBan({ getParser: () => ({ banExpirySeconds: -1, reason: 'Test 1', localizedReason: '' }) }));
+        expect(screen.queryByText(/banned until/)).toBeNull();
     });
 
     it('translates the way back on the session expired screen', () => {

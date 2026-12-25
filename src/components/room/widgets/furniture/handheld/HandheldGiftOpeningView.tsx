@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { LocalizeText } from '../../../../../api/utils/LocalizeText';
 import { localizeWithFallback } from '../../../../../api/utils/localizeWithFallback';
+import { BaseButton } from '../../../../../common/BaseButton';
 import { LayoutAvatarImageView } from '../../../../../common/layout/LayoutAvatarImageView';
 import { LayoutImage } from '../../../../../common/layout/LayoutImage';
 import { HandheldFurniButton, HandheldFurniCard, HandheldFurniHero } from './HandheldFurniDialogParts';
@@ -10,7 +11,9 @@ export interface HandheldGiftOpeningViewProps {
     trustedSender: boolean;
     senderName: string | null;
     senderFigure: string | null;
-    /** The gift's message before it is opened, the item's name after. */
+    /** What the opened gift says, with the item's name in it. */
+    openedMessage?: string;
+    /** The gift's message before it is opened; after, the item's name when the message does not hold it. */
     text: string | null;
     isOwnerOfFurniture: boolean;
     /** The gift has been opened: the item is shown big. */
@@ -18,14 +21,16 @@ export interface HandheldGiftOpeningViewProps {
     imageUrl: string | null;
     /** Drawn instead of the item's picture: the icon of a present that held currency. */
     icon?: ReactNode;
-    /** Club days or currency: it went to the account, so there is nothing to place or keep. */
-    accountReward?: boolean;
+    /** Club days or currency (it went to the account) or a floor or wallpaper: there is no furni to place or keep. */
+    nothingToPlace?: boolean;
     placedInRoom: boolean;
     onGiveBack: () => void;
     onOpen: () => void;
     onPlace: () => void;
     /** The desktop's "put in inventory" button (it has no handler there either). */
     onKeepInInventory: (() => void) | null;
+    /** Opens the sender's profile; none for a gift without a name. */
+    onSender?: (() => void) | null;
     onClose: () => void;
 }
 
@@ -45,7 +50,9 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
         opened,
         imageUrl,
         icon = null,
-        accountReward = false,
+        nothingToPlace = false,
+        openedMessage = '',
+        onSender = null,
         placedInRoom,
         onGiveBack,
         onOpen,
@@ -55,11 +62,18 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
     } = props;
     const giveBack = senderName ? LocalizeText('widget.furni.present.give_gift', ['name'], [senderName]) : null;
 
+    const senderLabel = localizeWithFallback('widget.furni.present.sender.profile_tooltip', 'View profile');
+    const face = senderFigure ? (
+        <LayoutAvatarImageView direction={2} figure={senderFigure} headOnly={true} />
+    ) : (
+        <span className="octane-handheld-fd-gift__anonymous" />
+    );
+
     if (opened) {
         return (
             <HandheldFurniCard
                 actions={
-                    accountReward ? null : (
+                    nothingToPlace ? null : (
                         <>
                             {placedInRoom && (
                                 <HandheldFurniButton onClick={onKeepInInventory ?? undefined}>
@@ -80,8 +94,8 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
                 <HandheldFurniHero reveal>
                     {icon ?? (imageUrl && <LayoutImage className="octane-handheld-fd__hero-image" imageUrl={imageUrl} />)}
                 </HandheldFurniHero>
-                <p className="octane-handheld-fd__text is-centred">{LocalizeText('widget.furni.present.message_opened')}</p>
-                <p className="octane-handheld-fd__headline is-centred">{text}</p>
+                <p className="octane-handheld-fd__text is-centred">{openedMessage}</p>
+                {text && <p className="octane-handheld-fd__headline is-centred">{text}</p>}
                 {giveBack && (
                     <HandheldFurniButton className="is-wide" onClick={onGiveBack}>
                         {giveBack}
@@ -117,16 +131,21 @@ export const HandheldGiftOpeningView: FC<HandheldGiftOpeningViewProps> = (props)
                       )}
             </div>
             <div className="octane-handheld-fd-gift__tag">
-                <div className="octane-handheld-fd-gift__face">
-                    {senderFigure ? (
-                        <LayoutAvatarImageView direction={2} figure={senderFigure} headOnly={true} />
-                    ) : (
-                        <span className="octane-handheld-fd-gift__anonymous" />
-                    )}
-                </div>
+                {onSender ? (
+                    <BaseButton aria-label={senderLabel} className="octane-handheld-fd-gift__face" onClick={onSender}>
+                        {face}
+                    </BaseButton>
+                ) : (
+                    <div className="octane-handheld-fd-gift__face">{face}</div>
+                )}
                 <div className="octane-handheld-fd-gift__note">
                     <p className="octane-handheld-fd-gift__message">{text}</p>
-                    {senderName && <span className="octane-handheld-fd-gift__from">{senderName}</span>}
+                    {senderName && !onSender && <span className="octane-handheld-fd-gift__from">{senderName}</span>}
+                    {senderName && onSender && (
+                        <BaseButton className="octane-handheld-fd-gift__from" onClick={onSender}>
+                            {senderName}
+                        </BaseButton>
+                    )}
                 </div>
             </div>
         </HandheldFurniCard>

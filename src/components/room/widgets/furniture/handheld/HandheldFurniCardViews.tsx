@@ -156,6 +156,8 @@ export interface HandheldMannequinViewProps {
     onBack: () => void;
     onSave: () => void;
     onWear: () => void;
+    /** Opens the HC centre for an outfit that needs a membership. */
+    onClub: () => void;
     onClose: () => void;
 }
 
@@ -175,6 +177,7 @@ export const HandheldMannequinView: FC<HandheldMannequinViewProps> = ({
     onBack,
     onSave,
     onWear,
+    onClub,
     onClose
 }) => {
     let body: ReactNode = null;
@@ -192,6 +195,8 @@ export const HandheldMannequinView: FC<HandheldMannequinViewProps> = ({
                         value={name ?? ''}
                         onBlur={onSaveName}
                         onChange={(event) => onName(event.target.value)}
+                        onKeyDown={(event) => event.key === 'Enter' && onSaveName()}
+                        placeholder={LocalizeText('mannequin.widget.set_name_hint')}
                     />
                 </label>
             );
@@ -235,6 +240,11 @@ export const HandheldMannequinView: FC<HandheldMannequinViewProps> = ({
             break;
         case 'no-club':
             body = <p className="octane-handheld-fw-card__text">{LocalizeText('mannequin.widget.clubnotification')}</p>;
+            actions = (
+                <HandheldFurniButton tone="primary" onClick={onClub}>
+                    {LocalizeText('mannequin.widget.getclub')}
+                </HandheldFurniButton>
+            );
             break;
         case 'wrong-gender':
             body = <p className="octane-handheld-fw-card__text">{LocalizeText('mannequin.widget.wronggender')}</p>;

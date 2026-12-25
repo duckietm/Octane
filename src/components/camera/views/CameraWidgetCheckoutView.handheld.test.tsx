@@ -3,12 +3,14 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../api/handheld/handheldLayout';
+import type { CameraPrice } from '../../../hooks/camera/useCamera';
 import { useHandheldStore } from '../../../state/handheldStore';
 
 const mocks = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: unknown) => void>(),
     config: {} as Record<string, unknown>,
     currency: 100,
+    balances: {} as Record<number, number>,
     sendMessageComposer: vi.fn(),
     simpleAlert: vi.fn(),
     createLinkEvent: vi.fn(),
@@ -22,6 +24,7 @@ vi.mock('@octane/renderer', async () => {
     return {
         ...actual,
         CameraPublishStatusMessageEvent: named('CameraPublishStatusMessageEvent'),
+        CameraPurchaseFailedMessageEvent: named('CameraPurchaseFailedMessageEvent'),
         CameraPurchaseOKMessageEvent: named('CameraPurchaseOKMessageEvent'),
         CameraStorageUrlMessageEvent: named('CameraStorageUrlMessageEvent'),
         CompetitionStatusMessageEvent: named('CompetitionStatusMessageEvent'),
@@ -53,7 +56,7 @@ vi.mock('../../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) 
 vi.mock('../../../hooks', () => ({
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
     useNotificationActions: () => ({ showConfirm: null, simpleAlert: mocks.simpleAlert }),
-    usePurse: () => ({ getCurrencyAmount: () => mocks.currency })
+    usePurse: () => ({ getCurrencyAmount: (type: number) => mocks.balances[type] ?? mocks.currency })
 }));
 
 vi.mock('../../../common', () => ({
@@ -92,7 +95,7 @@ const { CameraWidgetCheckoutView } = await import('./CameraWidgetCheckoutView');
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
 const fire = (type: unknown, parser: unknown) => act(() => mocks.handlers.get(type)?.({ getParser: () => parser }));
-const renderCheckout = (price = { credits: 2, duckets: 1, publishDucketPrice: 10 }) => {
+const renderCheckout = (price: CameraPrice = { credits: 2, duckets: 1, publishDucketPrice: 10 }) => {
     const handlers = { onCancelClick: vi.fn(), onCloseClick: vi.fn() };
 
     return { ...handlers, ...render(<CameraWidgetCheckoutView base64Url="data:image/png;base64,AAAA" price={price} {...handlers} />) };
@@ -107,6 +110,7 @@ const button = (name: string) => screen.getByRole('button', { name });
 beforeEach(() => {
     mocks.config = {};
     mocks.currency = 100;
+    mocks.balances = {};
 });
 
 afterEach(() => {
@@ -139,7 +143,7 @@ describe('the camera checkout on a phone', () => {
         expect(button('catalog.purchase_confirmation.buy').hasAttribute('disabled')).toBe(false);
     });
 
-    it('buys once, then offers the way to the inventory', () => {
+    it('buys, then offers the way to the inventory', () => {
         phone();
         const { container } = renderCheckout();
 
@@ -158,10 +162,72 @@ describe('the camera checkout on a phone', () => {
 
         fireEvent.click(button('camera.open.inventory'));
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('inventory/show/furni');
-        // The server buys a photo once and ignores a second purchase without an answer.
-        expect(button('catalog.purchase_confirmation.buy').hasAttribute('disabled')).toBe(true);
+        fireEvent.click(button('camera.buy.another.button.text'));
+        expect(mocks.sendMessageComposer).toHaveBeenCalledTimes(2);
+        fire(renderer.CameraPurchaseOKMessageEvent, {});
+        expect(screen.getByText('camera.purchase.count.info 2')).toBeTruthy();
+    });
+
+    it('unlocks at once when the server refuses the purchase', () => {
+        phone();
+        const { container } = renderCheckout();
+
+        loadPicture(container);
         fireEvent.click(button('catalog.purchase_confirmation.buy'));
-        expect(mocks.sendMessageComposer).toHaveBeenCalledTimes(1);
+        fire(renderer.CameraPurchaseFailedMessageEvent, {});
+
+        expect(screen.getByText('generic.failed')).toBeTruthy();
+        expect(button('catalog.purchase_confirmation.buy').hasAttribute('disabled')).toBe(false);
+    });
+
+    it('checks each price against its own currency', () => {
+        mocks.balances = { 5: 0, 105: 50 };
+        phone();
+        const { container } = renderCheckout({ credits: 2, duckets: 1, publishDucketPrice: 10, currency: 5, publishCurrency: 105 });
+
+        loadPicture(container);
+        fireEvent.click(button('catalog.purchase_confirmation.buy'));
+        expect(mocks.sendMessageComposer).not.toHaveBeenCalled();
+        expect(mocks.simpleAlert).toHaveBeenCalledTimes(1);
+        fireEvent.click(button('camera.publish.button.text'));
+        expect(mocks.sendMessageComposer).toHaveBeenCalledWith(expect.any(renderer.PublishPhotoMessageComposer));
+    });
+
+    it('says so when publishing failed, and keeps the wait for a real wait', () => {
+        phone();
+        const { container } = renderCheckout();
+
+        loadPicture(container);
+        fireEvent.click(button('camera.publish.button.text'));
+        fire(renderer.CameraPublishStatusMessageEvent, { ok: false, secondsToWait: 0, extraDataId: '' });
+
+        expect(screen.getByText('generic.failed')).toBeTruthy();
+        expect(screen.queryByText('camera.publish.successful')).toBeNull();
+        expect(mocks.simpleAlert).not.toHaveBeenCalled();
+    });
+
+    it('fails when the server refuses the picture, and ignores an older address after that', () => {
+        phone();
+        const { container } = renderCheckout();
+
+        fire(renderer.CameraStorageUrlMessageEvent, { url: '' });
+        fire(renderer.CameraStorageUrlMessageEvent, { url: 'photos/old.png' });
+
+        expect(screen.getByText('generic.failed')).toBeTruthy();
+        expect(container.querySelector('.octane-handheld-camera-checkout__picture img')).toBeNull();
+        expect(mocks.simpleAlert).not.toHaveBeenCalled();
+    });
+
+    it('stops waiting for a picture that never comes', () => {
+        vi.useFakeTimers();
+        phone();
+        renderCheckout();
+
+        act(() => vi.advanceTimersByTime(44_000));
+        expect(screen.queryByText('generic.failed')).toBeNull();
+        act(() => vi.advanceTimersByTime(1_000));
+        expect(screen.getByText('generic.failed')).toBeTruthy();
+        vi.useRealTimers();
     });
 
     it('does not buy without the credits', () => {

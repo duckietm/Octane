@@ -806,6 +806,18 @@
     min-height: 88px;
 }
 
+:root[data-handheld] .octane-handheld-fd-breed__babies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+}
+
+:root[data-handheld] .octane-handheld-fd-breed__babies > * {
+    flex: none;
+    background-repeat: no-repeat;
+}
+
 :root[data-handheld] .octane-handheld-fd-breed__baby {
     color: var(--hh-air-blue-header);
     font-family: var(--hh-font-bold);

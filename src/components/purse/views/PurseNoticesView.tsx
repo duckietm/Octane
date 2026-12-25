@@ -27,6 +27,7 @@ const SAFETY_LOCK_UNLOCKED = 1;
 export const PurseNoticesView: FC = () => {
     const [clubGiftVisible, setClubGiftVisible] = useState(false);
     const [clubGiftCancelled, setClubGiftCancelled] = useState(false);
+    const [clubGiftOpened, setClubGiftOpened] = useState(false);
     // The login data may have come before this view: start from the session's copy.
     const [safetyLocked, setSafetyLocked] = useState(() => !!GetSessionDataManager()?.isSafetyLocked);
 
@@ -35,6 +36,7 @@ export const PurseNoticesView: FC = () => {
 
         if (!parser || parser.numGifts < 1 || clubGiftCancelled) return;
 
+        setClubGiftOpened(false);
         setClubGiftVisible(true);
     });
 
@@ -47,7 +49,7 @@ export const PurseNoticesView: FC = () => {
         const giftsAvailable = event.getParser()?.giftsAvailable ?? 0;
 
         if (giftsAvailable < 1) setClubGiftVisible(false);
-        else if (!clubGiftCancelled) setClubGiftVisible(true);
+        else if (!clubGiftCancelled && !clubGiftOpened) setClubGiftVisible(true);
     });
 
     useMessageEvent<UserInfoEvent>(UserInfoEvent, (event) => {
@@ -61,6 +63,7 @@ export const PurseNoticesView: FC = () => {
     const openClubGifts = () => {
         const page = GetConfigurationRecord('catalog.links')['hc.hc_gifts'] || 'club_gifts';
 
+        setClubGiftOpened(true);
         CreateLinkEvent(`catalog/open/${page}`);
         setClubGiftVisible(false);
     };
