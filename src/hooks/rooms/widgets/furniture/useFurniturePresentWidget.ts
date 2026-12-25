@@ -13,6 +13,10 @@ import {
 import { useRef, useState } from 'react';
 import { IsOwnerOfFurniture, LocalizeText, ProductTypeEnum } from '../../../../api';
 import { getPresentCurrencyName } from '../../../../api/inventory/PresentCurrency';
+import packageCardFloor from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-floor.png';
+import packageCardClub from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-hc.png';
+import packageCardLandscape from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-landscape.png';
+import packageCardWallpaper from '../../../../assets/images/room-widgets/present-widget/packagecard-icon-wallpaper.png';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
@@ -21,6 +25,8 @@ const FLOOR: string = 'floor';
 const WALLPAPER: string = 'wallpaper';
 const LANDSCAPE: string = 'landscape';
 const POSTER: string = 'poster';
+/** AIR `PresentFurniWidget.showCustomIcon`: a floor, wallpaper or landscape has no furni picture of its own. */
+const SPACES_ICONS: Record<string, string> = { [FLOOR]: packageCardFloor, [WALLPAPER]: packageCardWallpaper, [LANDSCAPE]: packageCardLandscape };
 
 const useFurniturePresentWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
@@ -36,6 +42,7 @@ const useFurniturePresentWidgetState = () => {
     const [placedItemType, setPlacedItemType] = useState<string>(null);
     const [placedInRoom, setPlacedInRoom] = useState(false);
     const [imageUrl, setImageUrl] = useState<string>(null);
+    const [isSpaces, setIsSpaces] = useState(false);
     const { roomSession = null } = useRoom('roomSession');
     // Official `PresentFurniWidget` only shows the contents of the present it is opening itself, so the
     // `PresentOpened` answer to an Ecotron box (the same packet) stays with the Ecotron card.
@@ -58,6 +65,7 @@ const useFurniturePresentWidgetState = () => {
         setPlacedItemType(null);
         setPlacedInRoom(false);
         setImageUrl(null);
+        setIsSpaces(false);
     };
 
     const openPresent = () => {
@@ -132,6 +140,7 @@ const useFurniturePresentWidgetState = () => {
                             }
 
                             setText(message);
+                            setImageUrl(SPACES_ICONS[furniData.className]);
                             break;
                         }
                         case POSTER: {
@@ -169,7 +178,7 @@ const useFurniturePresentWidgetState = () => {
                 break;
             case ProductTypeEnum.HABBO_CLUB:
                 setText(LocalizeText('widget.furni.present.hc'));
-                //setImageUrl(getGiftImageUrl('packagecard_icon_hc'));
+                setImageUrl(packageCardClub);
                 break;
             default: {
                 if (event.placedItemType === ProductTypeEnum.PET) {
@@ -214,6 +223,7 @@ const useFurniturePresentWidgetState = () => {
         }
 
         setObjectId(0);
+        setIsSpaces(event.itemType === ProductTypeEnum.WALL && !!furniData?.className && furniData.className in SPACES_ICONS);
         setClassId(event.classId);
         setItemType(event.itemType);
         setIsOwnerOfFurniture(isOwnerOfFurni);
@@ -265,6 +275,7 @@ const useFurniturePresentWidgetState = () => {
         placedItemType,
         placedInRoom,
         imageUrl,
+        isSpaces,
         openPresent,
         onClose
     };

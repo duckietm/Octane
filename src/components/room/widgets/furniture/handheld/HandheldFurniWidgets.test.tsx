@@ -386,6 +386,7 @@ describe('the content windows on a phone (sheets and cards)', () => {
             videoId: null,
             currentVideoState: 1,
             selectedVideo: 'b',
+            hasControl: true,
             playlists: [
                 { video: 'a', title: 'Party' },
                 { video: 'b', title: 'Chill' }
@@ -413,6 +414,23 @@ describe('the content windows on a phone (sheets and cards)', () => {
         expect(state.next).toHaveBeenCalledTimes(1);
         expect(state.previous).toHaveBeenCalledTimes(1);
         expect(state.play).not.toHaveBeenCalled();
+        cleanup();
+
+        use('useFurnitureYoutubeWidget', { ...state, selectedVideo: null });
+        render(<FurnitureYoutubeDisplayView />);
+
+        fireEvent.click(button('Next'));
+        fireEvent.click(button('Previous'));
+        expect(state.next).toHaveBeenCalledTimes(1);
+        expect(state.previous).toHaveBeenCalledTimes(1);
+        cleanup();
+
+        use('useFurnitureYoutubeWidget', { ...state, hasControl: false });
+        render(<FurnitureYoutubeDisplayView />);
+
+        expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+        fireEvent.click(button('Party'));
+        expect(state.selectVideo).toHaveBeenCalledTimes(1);
     });
 
     it('saves a Vimeo id on Enter for whoever may edit, and keeps the same sandboxed frame', () => {
@@ -468,7 +486,7 @@ describe('the content windows on a phone (sheets and cards)', () => {
         const state = {
             objectId: 3,
             currentPhotoIndex: 0,
-            setCurrentPhotoIndex: vi.fn(),
+            browse: vi.fn(),
             currentPhotos: [
                 { w: 'a.png', t: 0, u: 5 },
                 { w: 'b.png', t: 0 }
@@ -486,7 +504,7 @@ describe('the content windows on a phone (sheets and cards)', () => {
         fireEvent.click(button('Next'));
         fireEvent.click(button(/help.report.photo.button/));
 
-        expect(state.setCurrentPhotoIndex).toHaveBeenCalledWith(1);
+        expect(state.browse).toHaveBeenCalledWith(1);
         expect(help.report).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ extraData: '5', reportedUserId: 7, roomObjectId: 3 }));
         expect(screen.queryByRole('button', { name: /inventory.remove.external_image_wallitem_delete/ })).toBeNull();
     });

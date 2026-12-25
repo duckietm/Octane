@@ -172,6 +172,7 @@ export class PerkEnum {
     static readonly USE_GUIDE_TOOL = 'USE_GUIDE_TOOL';
     static readonly JUDGE_CHAT_REVIEWS = 'JUDGE_CHAT_REVIEWS';
     static readonly NAVIGATOR_ROOM_THUMBNAIL_CAMERA = 'NAVIGATOR_ROOM_THUMBNAIL_CAMERA';
+    static readonly CAMERA = 'CAMERA';
 }
 
 export class PerkAllowancesMessageEvent {}
@@ -530,6 +531,9 @@ export class RenamePetComposer {
         public readonly name: string
     ) {}
 }
+export class SetPetCommandNamesComposer {
+    constructor(public readonly names: string) {}
+}
 export class TeleportRelinkResultEvent extends StubClass {}
 export class WornCollectiblesEvent extends StubClass {}
 export class GetWornCollectiblesComposer {
@@ -674,6 +678,18 @@ export class EventDispatcher {
     }
 }
 export class AdvancedMap extends StubClass {}
+export class NowPlayingEvent {
+    static NPE_SONG_CHANGED = 'NPE_SONG_CHANGED';
+    static NPE_USER_PLAY_SONG = 'NPE_USER_PLAY_SONG';
+    static NPW_USER_STOP_SONG = 'NPW_USER_STOP_SONG';
+
+    constructor(
+        public type: string,
+        public priority: number,
+        public id: number,
+        public position: number
+    ) {}
+}
 export class AvatarFigureContainer extends StubClass {}
 export class Vector3d extends StubClass {
     constructor(

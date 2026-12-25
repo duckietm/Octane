@@ -11,11 +11,13 @@ export interface HandheldStickieViewProps {
     themeName?: string | null;
     text: string;
     canModify: boolean;
+    /** Whether the text may be changed, which rights in the room are enough for. */
+    canWrite?: boolean;
     /** The colours the server knows (hex without #); none for a themed note. */
     colors: string[];
     onColor: (color: string) => void;
     onClose: () => void;
-    /** Removes the note from the wall (red); none on a note that is still being written. */
+    /** Removes the note from the wall, or throws a new one away (red). */
     onTrash?: () => void;
     /**
      * `commit`: the text is saved when the field is left (a note on the wall, tapped to write); `live`: every key goes
@@ -32,9 +34,9 @@ export interface HandheldStickieViewProps {
  * and a red delete. The stickie and spam-wall views keep their hook and hand the same handlers here.
  */
 export const HandheldStickieView: FC<HandheldStickieViewProps> = (props) => {
-    const { color, themeName = null, text, canModify, colors, onColor, onClose, onTrash, mode, onText, doneLabel } = props;
+    const { color, themeName = null, text, canModify, canWrite = canModify, colors, onColor, onClose, onTrash, mode, onText, doneLabel } = props;
     const [isEditing, setIsEditing] = useState(false);
-    const editable = mode === 'live' || (canModify && isEditing);
+    const editable = mode === 'live' || (canWrite && isEditing);
     const paperStyle = { '--octane-fd-stickie-color': color } as CSSProperties;
 
     return (
@@ -71,7 +73,7 @@ export const HandheldStickieView: FC<HandheldStickieViewProps> = (props) => {
                             ? { value: text, onChange: (event) => onText(event.target.value) }
                             : { defaultValue: text, onBlur: (event) => onText(event.target.value) })}
                     />
-                ) : canModify ? (
+                ) : canWrite ? (
                     <BaseButton className="octane-handheld-fd-stickie__text is-editable" onClick={() => setIsEditing(true)}>
                         {text || localizeWithFallback('octane.handheld.furni_dialogs.stickie.write', 'Tap to write')}
                     </BaseButton>

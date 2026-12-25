@@ -109,3 +109,43 @@ describe('useFurnitureStackHeightWidget walk tile (official CustomStackHeightWid
         expect(result.current.isWalkHeightHelper).toBe(false);
     });
 });
+
+describe('useFurnitureStackHeightWidget while the tile moves (AIR reads its height all the time)', () => {
+    beforeEach(() => {
+        clearMockEventDispatcher();
+        vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+        cleanup();
+        vi.useRealTimers();
+        vi.mocked(GetRoomEngine).mockReset();
+    });
+
+    it('follows the tile, but not over an edit that was just made', () => {
+        const location = { z: 1.5 };
+
+        setUp(false, false);
+        vi.mocked(GetRoomEngine).mockReturnValue({
+            activeRoomHasFreeFurniMovementsMode: false,
+            getRoomObject: () => ({ type: 'tile_stackmagic', getLocation: () => location, model: { getValue: () => 0 } })
+        } as never);
+
+        const { result } = renderHook(() => useFurnitureStackHeightWidget());
+
+        requestStackHeight();
+        location.z = 3;
+        act(() => vi.advanceTimersByTime(200));
+        expect(result.current.height).toBe(3);
+
+        act(() => result.current.updateHeight(8));
+        location.z = 4;
+        act(() => vi.advanceTimersByTime(200));
+        expect(result.current.height).toBe(8);
+
+        act(() => vi.advanceTimersByTime(1000));
+        expect(result.current.height).toBe(4);
+        expect(result.current.sliderMax).toBe(10);
+        expect(result.current.maxHeight).toBe(80);
+    });
+});

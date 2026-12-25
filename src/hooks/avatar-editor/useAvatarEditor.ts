@@ -33,6 +33,8 @@ import {
     type IAvatarEditorCategory,
     type IAvatarEditorCategoryPartItem,
     isListedInAvatarEditor,
+    isWithinClubLevel,
+    onSessionReset,
     type PendingClothingWear,
     Randomizer,
     resolvePendingClothingWear,
@@ -41,6 +43,7 @@ import {
 } from '../../api';
 import { getWardrobeSlotCount } from '../../api/avatar/wardrobeSlots';
 import { useMessageEvent } from '../events';
+import { useClubMemberLevel } from '../session/useClubMemberLevel';
 import { useFigureData } from './useFigureData';
 
 const MAX_PALETTES: number = 2;
@@ -65,6 +68,9 @@ const readFootballGateLook = (objectId: number, gender: string): string => {
     );
 };
 
+/** What the editor is open for when it is not a football gate. */
+const OWN_LOOK = {};
+
 export interface IClothingChangeData {
     objectId: number;
     gender: string;
@@ -75,14 +81,19 @@ const useAvatarEditorState = () => {
     const [clothingChangeData, setClothingChangeData] = useState<IClothingChangeData>(null);
     const [avatarModels, setAvatarModels] = useState<{ [index: string]: IAvatarEditorCategory[] }>({});
     const [activeModelKey, setActiveModelKey] = useState<string>('');
-    const [maxPaletteCount, setMaxPaletteCount] = useState<number>(1);
+    /** The tab the editor goes to when it opens next, instead of the first one. */
+    const openingTabRef = useRef<string | null>(null);
     const [figureSetIds, setFigureSetIds] = useState<number[]>([]);
     const [boundFurnitureNames, setBoundFurnitureNames] = useState<string[]>([]);
     // A clothing furni being used: its look is saved once the server lists the furni as bound.
     const pendingClothingWear = useRef<PendingClothingWear | null>(null);
+    const openedForRef = useRef<object | null>(null);
     const [figureSetNames, setFigureSetNames] = useState<Record<number, string>>({});
     const [savedFigures, setSavedFigures] = useState<[IAvatarFigureContainer, string][]>(null);
-    const { selectedColors, gender, loadAvatarData, selectPart, selectColor, getFigureString, getFigureStringWithFace, selectedParts } = useFigureData();
+    const { selectedColors, gender, loadAvatarData, selectPart, selectColor, fitColors, getFigureString, getFigureStringWithFace, selectedParts } =
+        useFigureData();
+
+    const clubLevel = useClubMemberLevel();
 
     const activeModel = useMemo(() => avatarModels[activeModelKey] ?? null, [activeModelKey, avatarModels]);
 
@@ -109,65 +120,6 @@ const useAvatarEditorState = () => {
         return colorSets;
     }, [activeModel, selectedColors]);
 
-    const selectEditorPart = useCallback(
-        (setType: string, partId: number) => {
-            if (!setType?.length) return;
-
-            const category = activeModel?.find((category) => category.setType === setType);
-
-            if (!category?.partItems?.length) return;
-
-            const partItem = category.partItems.find((partItem) => partItem.id === partId);
-
-            if (!partItem) return;
-
-            if (partItem.isClear) {
-                selectPart(setType, -1);
-
-                return;
-            }
-
-            if (GetClubMemberLevel() < partItem.partSet.clubLevel) {
-                CreateLinkEvent('habboUI/open/hccenter');
-
-                return;
-            }
-
-            if (partItem.isSellableNotOwned) return;
-
-            setMaxPaletteCount(partItem.maxPaletteCount || 1);
-
-            selectPart(setType, partId);
-
-            if (setType === AvatarFigurePartType.PET) selectPart(AvatarFigurePartType.MISC, -1);
-            else if (setType === AvatarFigurePartType.MISC) selectPart(AvatarFigurePartType.PET, -1);
-        },
-        [activeModel, selectPart]
-    );
-
-    const selectEditorColor = useCallback(
-        (setType: string, paletteId: number, colorId: number) => {
-            if (!setType?.length) return;
-
-            const category = activeModel?.find((category) => category.setType === setType);
-
-            if (!category?.colorItems?.length) return;
-
-            const palette = category.colorItems[paletteId];
-
-            if (!palette?.length) return;
-
-            const partColor = palette.find((partColor) => partColor.id === colorId);
-
-            if (!partColor) return;
-
-            if (GetClubMemberLevel() < partColor.clubLevel) return;
-
-            selectColor(setType, paletteId, colorId);
-        },
-        [activeModel, selectColor]
-    );
-
     const getFirstSelectableColor = useCallback((setType: string) => {
         const set = GetAvatarRenderManager().structureData.getSetType(setType);
 
@@ -186,6 +138,68 @@ const useAvatarEditorState = () => {
 
         return -1;
     }, []);
+
+    const selectEditorPart = useCallback(
+        (setType: string, partId: number) => {
+            if (!setType?.length) return;
+
+            const category = activeModel?.find((category) => category.setType === setType);
+
+            if (!category?.partItems?.length) return;
+
+            const partItem = category.partItems.find((partItem) => partItem.id === partId);
+
+            if (!partItem) return;
+
+            if (partItem.isClear) {
+                selectPart(setType, -1);
+
+                return;
+            }
+
+            if (clubLevel < partItem.partSet.clubLevel) {
+                CreateLinkEvent('habboUI/open/hccenter');
+
+                return;
+            }
+
+            if (partItem.isSellableNotOwned) return;
+
+            selectPart(setType, partId);
+            fitColors(setType, partItem.maxPaletteCount ?? 0, getFirstSelectableColor(setType));
+
+            if (setType === AvatarFigurePartType.PET) selectPart(AvatarFigurePartType.MISC, -1);
+            else if (setType === AvatarFigurePartType.MISC) selectPart(AvatarFigurePartType.PET, -1);
+        },
+        [activeModel, clubLevel, fitColors, getFirstSelectableColor, selectPart]
+    );
+
+    const selectEditorColor = useCallback(
+        (setType: string, paletteId: number, colorId: number) => {
+            if (!setType?.length) return;
+
+            const category = activeModel?.find((category) => category.setType === setType);
+
+            if (!category?.colorItems?.length) return;
+
+            const palette = category.colorItems[paletteId];
+
+            if (!palette?.length) return;
+
+            const partColor = palette.find((partColor) => partColor.id === colorId);
+
+            if (!partColor) return;
+
+            if (clubLevel < partColor.clubLevel) {
+                CreateLinkEvent('habboUI/open/hccenter');
+
+                return;
+            }
+
+            selectColor(setType, paletteId, colorId);
+        },
+        [activeModel, clubLevel, selectColor]
+    );
 
     const randomizeCurrentFigure = useCallback(
         (ignoredSets: string[] = []) => {
@@ -286,8 +300,6 @@ const useAvatarEditorState = () => {
     // Habbo strips what the user can't wear (club level, unowned sellables, other gender) from any look it loads.
     const sanitizeFigure = useCallback(
         (figure: string, forGender: string) => {
-            const clubLevel = GetClubMemberLevel();
-
             return sanitizeAvatarFigure(figure, GetAvatarRenderManager().structureData, {
                 gender: forGender,
                 clubLevel,
@@ -295,7 +307,7 @@ const useAvatarEditorState = () => {
                 mandatorySetTypes: GetAvatarRenderManager().getMandatoryAvatarPartSetIds(forGender, clubLevel)
             });
         },
-        [figureSetIds, nftFigureSetIds]
+        [clubLevel, figureSetIds, nftFigureSetIds]
     );
 
     const loadValidAvatarData = useCallback(
@@ -330,6 +342,7 @@ const useAvatarEditorState = () => {
 
         setFigureSetIds(parser.figureSetIds);
         setBoundFurnitureNames(parser.boundsFurnitureNames);
+        setFigureSetNames(parser.figureSetNameMap);
 
         const pending = pendingClothingWear.current;
         const action = resolvePendingClothingWear(pending, parser.boundsFurnitureNames, Date.now());
@@ -339,7 +352,6 @@ const useAvatarEditorState = () => {
         pendingClothingWear.current = null;
 
         if (action === 'wear' && pending) SendMessageComposer(new UserFigureComposer(pending.gender, pending.figure));
-        setFigureSetNames(parser.figureSetNameMap);
     });
 
     useMessageEvent<UserWardrobePageEvent>(UserWardrobePageEvent, (event) => {
@@ -364,8 +376,20 @@ const useAvatarEditorState = () => {
     });
 
     useEffect(() => {
-        if (!isVisible) return;
+        if (!isVisible) {
+            openedForRef.current = null;
+            openingTabRef.current = null;
 
+            return;
+        }
+
+        const openedFor = clothingChangeData ?? OWN_LOOK;
+        const isOpening = openedForRef.current !== openedFor;
+
+        openedForRef.current = openedFor;
+
+        const showClubFirst = GetConfigurationValue<boolean>('avatareditor.show.clubitems.first', false);
+        const showClubDimmed = GetConfigurationValue<boolean>('avatareditor.show.clubitems.dimmed', true);
         const newAvatarModels: { [index: string]: IAvatarEditorCategory[] } = {};
         // The football gate only offers football clothes (shirts, numbers, shorts, boots), unless the hotel turns it off.
         const gatePartSets = clothingChangeData
@@ -389,12 +413,12 @@ const useAvatarEditorState = () => {
             if (!palette) return null;
 
             for (const partColor of palette.colors.getValues()) {
-                if (!partColor?.isSelectable) continue;
+                if (!partColor?.isSelectable || !isWithinClubLevel(partColor, clubLevel, showClubDimmed)) continue;
 
                 for (let i = 0; i < MAX_PALETTES; i++) colorItems[i].push(partColor);
             }
 
-            const mandatorySetIds: string[] = GetAvatarRenderManager().getMandatoryAvatarPartSetIds(gender, GetClubMemberLevel());
+            const mandatorySetIds: string[] = GetAvatarRenderManager().getMandatoryAvatarPartSetIds(gender, clubLevel);
 
             const isntMandatorySet = mandatorySetIds.indexOf(setType) === -1;
 
@@ -407,6 +431,8 @@ const useAvatarEditorState = () => {
                 const partSet = partSets.getWithIndex(i);
 
                 if (!partSet?.isSelectable || (partSet.gender !== gender && partSet.gender !== AvatarFigurePartType.UNISEX)) continue;
+
+                if (!isWithinClubLevel(partSet, clubLevel, showClubDimmed)) continue;
 
                 if (gatePartSets && !gatePartSets[setType]?.has(partSet.id)) continue;
 
@@ -422,7 +448,7 @@ const useAvatarEditorState = () => {
                 partItems.push({ id: partSet.id, partSet, usesColor, maxPaletteCount, isSellableNotOwned });
             }
 
-            partItems.sort(AvatarEditorPartSorter(false));
+            partItems.sort(AvatarEditorPartSorter(showClubFirst));
 
             for (let i = 0; i < MAX_PALETTES; i++) colorItems[i].sort(AvatarEditorColorSorter);
 
@@ -434,7 +460,8 @@ const useAvatarEditorState = () => {
             newAvatarModels[AvatarEditorFigureCategory.LEGS] = getFootballGateSetTypes(LEGS_SET_TYPES, gatePartSets).map(buildCategory).filter(Boolean);
 
             setAvatarModels(newAvatarModels);
-            setActiveModelKey(AvatarEditorFigureCategory.TORSO);
+
+            if (isOpening) setActiveModelKey(AvatarEditorFigureCategory.TORSO);
 
             return;
         }
@@ -459,8 +486,11 @@ const useAvatarEditorState = () => {
         newAvatarModels[AvatarEditorFigureCategory.WARDROBE] = [];
 
         setAvatarModels(newAvatarModels);
-        setActiveModelKey(AvatarEditorFigureCategory.GENERIC);
-    }, [isVisible, gender, figureSetIds, clothingChangeData]);
+
+        if (isOpening) setActiveModelKey(openingTabRef.current ?? AvatarEditorFigureCategory.GENERIC);
+
+        openingTabRef.current = null;
+    }, [isVisible, gender, figureSetIds, clothingChangeData, clubLevel]);
 
     useEffect(() => {
         if (!isVisible) return;
@@ -476,19 +506,25 @@ const useAvatarEditorState = () => {
     }, [isVisible, loadAvatarData, clothingChangeData]);
 
     useEffect(() => {
-        if (!isVisible || savedFigures) return;
+        if (isVisible) SendMessageComposer(new GetWardrobeMessageComposer());
+    }, [isVisible]);
 
-        setSavedFigures(new Array(getWardrobeSlotCount()));
-        SendMessageComposer(new GetWardrobeMessageComposer());
-    }, [isVisible, savedFigures]);
+    useEffect(() => onSessionReset(() => setSavedFigures(null)), []);
 
     const wearClothingOnceBound = useCallback((furniName: string, figure: string, gender: string) => {
         pendingClothingWear.current = { furniName, figure, gender, requestedAt: Date.now() };
     }, []);
 
+    /** Opens the tab in an open editor, or makes it the one the editor opens on. */
+    const openOnTab = useCallback((modelKey: string) => {
+        openingTabRef.current = modelKey;
+        setActiveModelKey(modelKey);
+    }, []);
+
     return {
         isVisible,
         setIsVisible,
+        openOnTab,
         boundFurnitureNames,
         wearClothingOnceBound,
         clothingChangeData,
@@ -496,7 +532,6 @@ const useAvatarEditorState = () => {
         avatarModels,
         activeModelKey,
         setActiveModelKey,
-        maxPaletteCount,
         selectedColorParts,
         selectEditorColor,
         selectEditorPart,

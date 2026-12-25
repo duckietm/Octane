@@ -1,10 +1,24 @@
-import { GetGuestRoomMessageComposer, GetRoomEngine, type OctaneRectangle, type OctaneRenderTexture, ThumbnailStatusMessageEvent } from '@octane/renderer';
+import {
+    GetGuestRoomMessageComposer,
+    GetRoomEngine,
+    type OctaneRectangle,
+    type OctaneRenderTexture,
+    RoomEngineEvent,
+    ThumbnailStatusMessageEvent
+} from '@octane/renderer';
 import { type FC, useCallback, useEffect, useRef, useState } from 'react';
-import { CaptureCameraRenderMessage, GetCameraRenderMode, LocalizeText, RefreshRoomThumbnail, SendMessageComposer } from '../../../../api';
+import {
+    CaptureCameraRenderMessage,
+    GetCameraRenderMode,
+    isRoomViewFitForCamera,
+    LocalizeText,
+    RefreshRoomThumbnail,
+    SendMessageComposer
+} from '../../../../api';
 import { LayoutMiniCameraView } from '../../../../common';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { RoomWidgetThumbnailEvent } from '../../../../events';
-import { useMessageEvent, useNotificationActions, useRoom, useUiEvent } from '../../../../hooks';
+import { useMessageEvent, useNotificationActions, useOctaneEvent, useRoom, useUiEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { useNavigatorUiStore } from '../../../../hooks/navigator/navigatorUiStore';
 
@@ -24,6 +38,11 @@ export const RoomThumbnailWidgetView: FC = () => {
     const roomInfoAsideRef = useRef(false);
 
     const open = () => {
+        if (roomSession && !isRoomViewFitForCamera(roomSession.roomId)) {
+            simpleAlert(LocalizeText('camera.zoom.missing.body'), null, null, null, LocalizeText('camera.zoom.missing.header'));
+            return;
+        }
+
         const navigator = useNavigatorUiStore.getState();
 
         if (isHandheld && navigator.isRoomInfoOpen) {
@@ -51,6 +70,12 @@ export const RoomThumbnailWidgetView: FC = () => {
     }, []);
 
     useEffect(() => clearUploadTimeout, [clearUploadTimeout]);
+
+    useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.ROOM_ZOOMED, (event) => {
+        if (!isVisible || isSaving || event.roomId !== roomSession?.roomId || isRoomViewFitForCamera(event.roomId)) return;
+
+        close();
+    });
 
     useUiEvent([RoomWidgetThumbnailEvent.SHOW_THUMBNAIL, RoomWidgetThumbnailEvent.HIDE_THUMBNAIL, RoomWidgetThumbnailEvent.TOGGLE_THUMBNAIL], (event) => {
         switch (event.type) {
@@ -104,6 +129,7 @@ export const RoomThumbnailWidgetView: FC = () => {
         }
     };
 
+    /** AIR: only a reached limit has its own text here; the server says in an alert why it refused anything else. */
     useMessageEvent<ThumbnailStatusMessageEvent>(ThumbnailStatusMessageEvent, (event) => {
         if (!isSaving) return;
 
@@ -112,7 +138,7 @@ export const RoomThumbnailWidgetView: FC = () => {
 
         if (!parser.ok) {
             setIsSaving(false);
-            simpleAlert(LocalizeText(parser.isRenderLimitHit ? 'camera.render.count.info' : 'camera.error.creation'));
+            if (parser.isRenderLimitHit) simpleAlert(LocalizeText('camera.render.count.info'));
             return;
         }
 

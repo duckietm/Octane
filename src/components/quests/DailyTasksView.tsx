@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import {
+    GetConfigurationValue,
     getDailyTaskImageUrl,
     getDailyTaskProgressPercent,
     getDailyTaskRewardIcon,
@@ -122,6 +123,8 @@ export const DailyTasksView: FC = () => {
                 const parts = url.split('/');
 
                 if (parts.length < 2) return;
+
+                if (GetConfigurationValue<boolean>('dailytasks.enabled', true) === false) return;
 
                 switch (parts[1]) {
                     case 'open':
