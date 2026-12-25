@@ -192,7 +192,7 @@ const HandheldRewardTrackPremiumView: FC<{
     onCancel: () => void;
 }> = ({ track, pending, onConfirm, onCancel }) => (
     <NativeTextTree>
-        {/* biome-ignore lint/a11y/useKeyWithClickEvents: the scrim: a tap outside the confirm cancels it, as its own cancel button does */}
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the scrim: a tap outside the confirm cancels it, as its own cancel button does */}
         <div
             className="octane-handheld-rt__scrim"
             data-testid="handheld-rt-premium"

@@ -58,6 +58,7 @@ const HousekeepingBarChart: FC<{
                 </div>
                 <div aria-hidden="true" className="flex h-20 items-end gap-0.5 border-b border-zinc-300" onMouseLeave={() => setHovered(null)}>
                     {points.map((point, index) => (
+                        // biome-ignore lint/a11y/noStaticElementInteractions: a bar of a chart that is hidden from assistive technology: the pointer over it shows its value, and the table below holds them all
                         <div key={point.bucket} className="flex h-full min-w-0 flex-1 cursor-default items-end" onMouseEnter={() => setHovered(index)}>
                             <div
                                 className={`w-full rounded-t-sm ${hovered === index ? 'bg-sky-800' : 'bg-sky-600'}`}

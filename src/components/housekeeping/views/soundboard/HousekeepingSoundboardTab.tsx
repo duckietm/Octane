@@ -279,6 +279,7 @@ export const HousekeepingSoundboardTab: FC = () => {
                         const orderIndex = orderedIds.indexOf(sound.id);
 
                         return (
+                            // biome-ignore lint/a11y/noStaticElementInteractions: a row the pointer drags to another place in the list; the buttons in it are the controls
                             <div
                                 key={sound.id}
                                 data-testid={`soundboard-catalog-row-${sound.id}`}

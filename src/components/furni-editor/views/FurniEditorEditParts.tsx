@@ -312,6 +312,7 @@ export const Tip: FC<{ field: string }> = ({ field }) => {
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a help mark beside a field's label: its bubble shows while the pointer is over it */}
             <span
                 ref={ref}
                 onMouseEnter={show}

@@ -102,17 +102,17 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = ({ className = '', 
         const canAsk = other && askedIds.indexOf(result.avatarId) === -1 && canRequestFriend?.(result.avatarId);
 
         return (
-            // biome-ignore lint/a11y/useKeyWithClickEvents: the row holds its own buttons, so it cannot be one; a click on it opens the profile, as the profile icon in it does
+            // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the row holds its own buttons, so it cannot be one; a click on it opens the profile, as the profile icon in it does
             <div key={result.avatarId} className={`hfl-search-result${row % 2 === 1 ? ' hfl-row-odd' : ''}`} onClick={() => GetUserProfile(result.avatarId)}>
                 <div className="hfl-search-avatar">
                     <LayoutAvatarImageView figure={avatar.value} gender={avatar.gender} headOnly direction={2} />
                 </div>
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the click on the profile icon from reaching the row */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the click on the profile icon from reaching the row */}
                 <span className="hfl-search-profile" onClick={(event) => event.stopPropagation()}>
                     <UserProfileIconView userId={result.avatarId} />
                 </span>
                 <span className="hfl-search-name">{result.avatarName}</span>
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the clicks on the action buttons from reaching the row */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the clicks on the action buttons from reaching the row */}
                 <div className="hfl-search-actions" onClick={(event) => event.stopPropagation()}>
                     {canChat && (
                         <Hint content={LocalizeText('friendlist.tip.im')}>

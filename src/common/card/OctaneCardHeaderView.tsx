@@ -64,7 +64,7 @@ export const OctaneCardHeaderView: FC<OctaneCardHeaderViewProps> = (props) => {
                     <Base className="absolute right-8 octane-card-header-info-habbopages cursor-pointer" position="absolute" onClick={onClickInfoHabboPages} />
                 )}
                 {children}
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: the close control of every window, a pointer target each window skin draws on this element */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the close control of every window, a pointer target each window skin draws on this element */}
                 <div
                     className="absolute flex items-center justify-center cursor-pointer right-2 octane-card-close-button"
                     onClick={onCloseClick}

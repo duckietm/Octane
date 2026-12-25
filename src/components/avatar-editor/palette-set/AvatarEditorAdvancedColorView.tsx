@@ -75,7 +75,7 @@ export const AvatarEditorAdvancedColorView: FC<{
     return (
         <NativeTextTree>
             <div className="flex h-full p-1.5">
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: the swatch only passes the click to the colour input inside it, which takes the keyboard itself */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the swatch only passes the click to the colour input inside it, which takes the keyboard itself */}
                 <div
                     className="flex-1 rounded-lg cursor-pointer relative border-2 border-white/20 overflow-hidden"
                     style={{ backgroundColor: hexColor }}

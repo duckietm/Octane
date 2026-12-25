@@ -680,6 +680,7 @@ export const UserAccountSettingsView: FC = () => {
                     )}
 
                     {section === 'password' && (
+                        // biome-ignore lint/a11y/noStaticElementInteractions: the fields inside take the keys; the frame only hears their enter key, to send the form
                         <div
                             className="flex flex-col gap-2"
                             onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
@@ -829,6 +830,7 @@ export const UserAccountSettingsView: FC = () => {
                     )}
 
                     {section === 'email' && (
+                        // biome-ignore lint/a11y/noStaticElementInteractions: the fields inside take the keys; the frame only hears their enter key, to send the form
                         <div
                             className="flex flex-col gap-2"
                             onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
@@ -945,6 +947,7 @@ export const UserAccountSettingsView: FC = () => {
                     )}
 
                     {section === 'username' && (
+                        // biome-ignore lint/a11y/noStaticElementInteractions: the fields inside take the keys; the frame only hears their enter key, to send the form
                         <div
                             className="flex flex-col gap-2"
                             onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {

@@ -169,7 +169,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                                             {!isOwnChat(group.userId) && userName}
                                         </Text>
                                         {group.messages.map((chat, index) => (
-                                            // biome-ignore lint/a11y/useKeyWithClickEvents: a chat line that carries a room is the pointer's shortcut to it, drawn as underlined text in the conversation
+                                            // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a chat line that carries a room is the pointer's shortcut to it, drawn as underlined text in the conversation
                                             <div
                                                 // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one chat block are only added at the end, and the same text can repeat.
                                                 key={index}

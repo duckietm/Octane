@@ -30,7 +30,7 @@ const BadgeMiniPicker: FC<{
 
     return (
         <NativeTextTree>
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the clicks inside the picker from reaching what is under it */}
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the clicks inside the picker from reaching what is under it */}
             <div onClick={(e) => e.stopPropagation()}>
                 <input
                     autoFocus
@@ -165,7 +165,7 @@ export const InfoStandBadgeSlotView: FC<InfoStandBadgeSlotProps> = ({ slotIndex,
 
     return (
         <div className="relative">
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: a drag source and a drop target for badges; the badge inventory wears and removes them without the pointer */}
+            {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a drag source and a drop target for badges; the badge inventory wears and removes them without the pointer */}
             <div
                 ref={slotRef}
                 className={`octane-infostand__badge-slot flex items-center justify-center relative h-10.5 w-10.5 bg-no-repeat bg-center

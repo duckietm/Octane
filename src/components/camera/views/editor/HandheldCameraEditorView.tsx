@@ -81,7 +81,7 @@ export const HandheldCameraEditorView: FC<HandheldCameraEditorViewProps> = (prop
                 >
                     <div className="octane-handheld-camera-editor__layout">
                         {/* A tap on the picture lets go of the selected effect, as on the desktop. */}
-                        {/* biome-ignore lint/a11y/useKeyWithClickEvents: the effect's own button lets go of it too; the picture is the finger's shortcut */}
+                        {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the effect's own button lets go of it too; the picture is the finger's shortcut */}
                         <div aria-busy={isRendering} className="octane-handheld-camera-editor__picture" onClick={onDeselect}>
                             {pictureUrl && <img alt="" draggable={false} src={pictureUrl} />}
                         </div>

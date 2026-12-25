@@ -120,7 +120,7 @@ export const GroupsContainerView: FC<GroupsContainerViewProps> = (props) => {
                                     onClick={() => setSelectedGroupId(group.groupId)}
                                 >
                                     {itsMe && (
-                                        // biome-ignore lint/a11y/useKeyWithClickEvents: sits inside the group's tile, which is a button, so it cannot be one itself
+                                        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: sits inside the group's tile, which is a button, so it cannot be one itself
                                         <i
                                             className={`absolute inset-e-0 top-0 z-20 octane-icon icon-group-${group.favourite ? 'favorite' : 'not-favorite'}`}
                                             onClick={(event) => {

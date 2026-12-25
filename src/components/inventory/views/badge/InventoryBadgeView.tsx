@@ -39,6 +39,7 @@ const ActiveBadgeSlot: FC<{
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a slot for a worn badge: a place to drop one and to drag one from, and a press selects the badge in it */}
             <div
                 className={`octane-inventory-badge-slot ${badgeCode ? 'has-badge octane-inventory-thumb octane-inventory-badge-cell' : 'is-empty'} ${isSelected ? 'is-selected' : ''} ${isDragOver ? 'is-dragover' : ''}`}
                 draggable={!!badgeCode}
@@ -335,6 +336,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         <NativeTextTree>
             <div className="octane-inventory-badges">
                 <div className="octane-inventory-badges-main">
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the place where a worn badge is dropped to take it off; it is no control by itself */}
                     <div
                         className={`octane-inventory-badges-owned ${isDragOverInventory && isDraggingFromActive ? 'is-drop-remove' : ''}`}
                         onDragLeave={() => {

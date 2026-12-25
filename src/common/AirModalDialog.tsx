@@ -61,7 +61,7 @@ export const AirModalDialog: FC<PropsWithChildren<AirModalDialogProps>> = (props
     };
 
     return createPortal(
-        // biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop: a click outside the window is the pointer's way out, the window's own buttons are the keyboard's
+        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the backdrop: a click outside the window is the pointer's way out, the window's own buttons are the keyboard's
         <div className="octane-air-modal" data-handheld-pan={handheldPan ? '' : undefined} onClick={onBackdrop}>
             <div
                 ref={windowRef}

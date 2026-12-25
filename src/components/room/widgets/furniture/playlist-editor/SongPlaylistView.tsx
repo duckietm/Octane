@@ -81,7 +81,7 @@ export const SongPlaylistView: FC<SongPlaylistViewProps> = (props) => {
                 <div className="flex flex-col gap-2">
                     {playlist?.map((songInfo, index) => {
                         return (
-                            // biome-ignore lint/a11y/useKeyWithClickEvents: the row holds the disk button, so it cannot be one; that button's click reaches the row and selects it without the pointer
+                            // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the row holds the disk button, so it cannot be one; that button's click reaches the row and selects it without the pointer
                             <div
                                 key={songInfo.diskId}
                                 className={
