@@ -495,7 +495,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
     const widths = panelRect ? tabWidths(panelRect.width) : [];
 
     const input = (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: a click in the region opens the list; the field inside does the same on focus
+        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a click in the region opens the list; the field inside does the same on focus
         <div className="octane-wired__vpicker-input-region" onClick={() => expand()}>
             <input
                 ref={inputRef}

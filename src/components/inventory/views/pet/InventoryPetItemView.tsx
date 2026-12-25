@@ -36,6 +36,7 @@ export const InventoryPetItemView: FC<PropsWithChildren<{ petItem: IPetItem }>> 
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a pet cell the pointer picks up: a press selects it, a double click or a drag out of the cell places the pet in the room */}
             <div
                 className={`octane-inventory-thumb${petItem === selectedPet ? ' is-selected' : ''}${unseen ? ' is-unseen' : ''}`}
                 onDoubleClick={onMouseEvent}

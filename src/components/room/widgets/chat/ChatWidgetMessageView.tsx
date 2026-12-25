@@ -197,7 +197,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     const messageClassName = `message wrap-break-word${chat.type === 2 ? ' font-bold' : ''}`;
 
     return (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: a click on a bubble selects its speaker in the room, the pointer's shortcut for a click on the avatar
+        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a click on a bubble selects its speaker in the room, the pointer's shortcut for a click on the avatar
         <div
             ref={elementRef}
             className={`bubble-container chat-text-size ${inHistory ? 'octane-chat-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
@@ -258,7 +258,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                                 html={formattedText}
                                 policy="formatted"
                                 render={
-                                    // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
+                                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
                                     <span className={`${messageClassName} align-middle`} onClick={onClickChat} />
                                 }
                             />
@@ -282,7 +282,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                         />
                     )}
                     {chat.showTranslation && (
-                        // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
+                        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
                         <div className="mt-0.5 flex flex-col gap-0.5" onClick={onClickChat}>
                             <div className="flex items-start gap-1 leading-[1.1]">
                                 <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>

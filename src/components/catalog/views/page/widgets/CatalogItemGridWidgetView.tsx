@@ -220,6 +220,7 @@ export const CatalogItemGridWidgetView: FC<CatalogItemGridWidgetViewProps> = (pr
         const isDropTarget = dropIndex === index && dragIndex !== index;
 
         return (
+            // biome-ignore lint/a11y/noStaticElementInteractions: the frame of an offer, which is the control; in admin mode the pointer drags the frame to reorder the page
             <div
                 key={isSearchPage ? `result-${index}` : offer.offerId}
                 className={`${isDragging ? 'opacity-40' : ''} ${isDropTarget ? 'ring-2 ring-primary ring-offset-1 rounded' : ''}`}

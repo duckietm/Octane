@@ -246,6 +246,7 @@ const Panel: FC<{ title: ReactNode; summary?: ReactNode; actions?: ReactNode; ch
                 open={!collapsed}
                 onOpenChange={(open) => setCollapsed(!open)}
             >
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: the chevron inside is the trigger; the head only widens the pointer's target for it */}
                 <header
                     className={`octane-reward-track-admin-panel-head${collapseKey ? ' is-toggle' : ''}`}
                     // The whole head folds the panel; the chevron is the Collapsible trigger, so its own click is not counted twice.
@@ -263,7 +264,7 @@ const Panel: FC<{ title: ReactNode; summary?: ReactNode; actions?: ReactNode; ch
                     <span className="octane-reward-track-admin-panel-title">{title}</span>
                     {collapsed && summary && <span className="octane-reward-track-admin-panel-summary">{summary}</span>}
                     {actions && (
-                        // biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the clicks on the panel's action buttons from folding the panel
+                        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the clicks on the panel's action buttons from folding the panel
                         <span className="octane-reward-track-admin-panel-actions" onClick={(event) => event.stopPropagation()}>
                             {actions}
                         </span>

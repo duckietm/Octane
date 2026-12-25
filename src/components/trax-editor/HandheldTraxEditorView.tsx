@@ -347,7 +347,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                     ))}
                 </div>
                 {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, channel) => (
-                    // biome-ignore lint/a11y/useKeyWithClickEvents: a track of the timeline: a tap places the sample at the cell under the finger, which has no key to stand for it
+                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a track of the timeline: a tap places the sample at the cell under the finger, which has no key to stand for it
                     <div
                         // biome-ignore lint/suspicious/noArrayIndexKey: the index is the channel's number, one of the mixer's fixed channels.
                         key={channel}
@@ -367,7 +367,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                             const sampleNumber = placement.sampleId - (cd - 1) * 9;
 
                             return (
-                                // biome-ignore lint/a11y/useKeyWithClickEvents: a block on the timeline: it keeps its tap from the track under it, and goes away with it in erase mode
+                                // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a block on the timeline: it keeps its tap from the track under it, and goes away with it in erase mode
                                 <div
                                     key={`${placement.position}-${placement.sampleId}`}
                                     className="octane-handheld-rx-trax__block"

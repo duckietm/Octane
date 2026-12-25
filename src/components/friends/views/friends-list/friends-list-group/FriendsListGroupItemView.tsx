@@ -72,12 +72,12 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
                         />
                     )}
                 </div>
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the click on the profile icon from reaching the row */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the click on the profile icon from reaching the row */}
                 <span className="hfl-friend-profile" onClick={stop}>
                     {!isStaffChat && <UserProfileIconView userId={friend.id} />}
                 </span>
                 <span className="hfl-friend-name">{displayName}</span>
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the clicks on the action buttons from reaching the row */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the clicks on the action buttons from reaching the row */}
                 <div className="hfl-friend-actions" onClick={stop}>
                     {showRelationship && (
                         <Popover open={isRelationshipOpen} onOpenChange={setIsRelationshipOpen}>
@@ -93,7 +93,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend; selected: b
                                 side="bottom"
                                 sideOffset={2}
                             >
-                                {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps the clicks on the relationship buttons from reaching the row */}
+                                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: only keeps the clicks on the relationship buttons from reaching the row */}
                                 <div onClick={stop}>
                                     <BaseButton type="button" className="none" onClick={(event) => setRelationship(event, MessengerFriend.RELATIONSHIP_NONE)} />
                                     <BaseButton

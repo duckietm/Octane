@@ -199,7 +199,7 @@ export const LayoutRoomPreviewerView: FC<{
     }, [roomPreviewer, height, fitParent]);
 
     return (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: the preview is a picture the pointer plays with (a click changes its state, a drag takes it out); the controls beside it are the buttons
+        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the preview is a picture the pointer plays with (a click changes its state, a drag takes it out); the controls beside it are the buttons
         <div
             ref={elementRef}
             className="relative w-full overflow-hidden rounded-md shadow-room-previewer"

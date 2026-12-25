@@ -76,7 +76,7 @@ export const HandheldShopCard: FC<HandheldShopCardProps> = (props) => {
     return (
         <NativeTextTree>
             <DraggableWindow handheldSheet uniqueKey={uniqueKey}>
-                {/* biome-ignore lint/a11y/useKeyWithClickEvents: the scrim: a tap outside the dialog closes it, as the dialog's own buttons do */}
+                {/* biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the scrim: a tap outside the dialog closes it, as the dialog's own buttons do */}
                 <div
                     className="octane-handheld-shop-dialog"
                     data-testid={testId ? `${testId}-scrim` : undefined}

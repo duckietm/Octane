@@ -773,6 +773,7 @@ export const CatalogAdminManagerView: FC = () => {
                     </Hint>
                 </div>
                 <div className="octane-catalog-admin-tree" role="tree" aria-label={localizeWithFallback('octane.catalog.catalog_pages', 'Catalog pages')}>
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the place where a page dragged out of the tree is dropped; it is no control by itself */}
                     <div
                         className={`octane-catalog-admin-root-drop ${rootDropActive ? 'is-active' : ''}`}
                         onDragLeave={() => setRootDropActive(false)}

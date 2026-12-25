@@ -174,6 +174,7 @@ export const HousekeepingUsersTab: FC = () => {
                                       const isChecked = selectedUserIds.includes(entry.id);
 
                                       return (
+                                          // biome-ignore lint/a11y/noStaticElementInteractions: the row holds the controls, a checkbox and a button; it only keeps a press from taking the focus out of the search field
                                           <div
                                               key={entry.id}
                                               className="flex w-full items-center gap-2 border-b border-zinc-100 px-2 py-1 text-xs last:border-b-0 hover:bg-sky-50"

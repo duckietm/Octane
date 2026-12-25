@@ -137,7 +137,7 @@ export const HandheldToolbarView: FC<HandheldToolbarViewProps> = (props) => {
         <NativeTextTree>
             <div className="octane-handheld-dock" data-me-open={isMeOpen ? 'true' : undefined}>
                 {isMeOpen && (
-                    // biome-ignore lint/a11y/useKeyWithClickEvents: the entries inside are the buttons; the container only closes the popup after a tap on one of them
+                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the entries inside are the buttons; the container only closes the popup after a tap on one of them
                     <div
                         className="octane-handheld-dock__me"
                         onClick={(event) => {

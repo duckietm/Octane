@@ -117,7 +117,7 @@ export const ChatWidgetWindowView: FC = () => {
                             />
                         )}
                         {hideBalloons && (
-                            // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
+                            // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
                             <div onClick={onClickChat}>
                                 {!isNotice && <b>{`${chat.name}: `}</b>}
                                 {!chat.showTranslation && <HtmlContent html={chat.message} policy="text" render={<span className={messageClassName} />} />}
@@ -176,13 +176,13 @@ export const ChatWidgetWindowView: FC = () => {
                                                 html={`${chat.message}`}
                                                 policy="text"
                                                 render={
-                                                    // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
+                                                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
                                                     <span className={messageClassName} onClick={onClickChat} />
                                                 }
                                             />
                                         )}
                                         {chat.showTranslation && (
-                                            // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
+                                            // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
                                             <div className="mt-0.5 flex flex-col gap-0.5" onClick={onClickChat}>
                                                 <div className="flex items-start gap-1 leading-[1.1]">
                                                     <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>

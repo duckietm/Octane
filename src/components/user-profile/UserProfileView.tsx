@@ -276,7 +276,7 @@ export const UserProfileView: FC = () => {
                     .join('')}
                 policy="text"
                 render={
-                    // biome-ignore lint/a11y/useKeyWithClickEvents: the link in the text is the control; the element hands its click to the unblock action, which the profile's block button has too
+                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the link in the text is the control; the element hands its click to the unblock action, which the profile's block button has too
                     <div
                         className="octane-extended-profile__blocked-text"
                         onClick={(event) => {

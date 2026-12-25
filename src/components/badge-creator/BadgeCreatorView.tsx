@@ -568,6 +568,7 @@ export const BadgeCreatorView: FC = () => {
         <>
             <Flex gap={2} className="badge-creator-main">
                 <Column gap={2}>
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the drawing surface: the pointer paints the badge on it pixel by pixel, and the tools beside it are the controls */}
                     <div
                         className="badge-creator-canvas"
                         style={{
