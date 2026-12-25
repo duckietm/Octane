@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import babel from '@rolldown/plugin-babel';
+import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 import sirv from 'sirv';
@@ -184,6 +185,7 @@ export default defineConfig({
         react(),
         // plugin-react 6 no longer reads a `babel` option: the compiler runs through the Babel plugin.
         babel({ presets: [reactCompiler] }),
+        tailwindcss(),
         octaneAssetsServer(),
         octaneAnalyze &&
             visualizer({
