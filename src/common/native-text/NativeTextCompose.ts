@@ -28,7 +28,10 @@ export function rasterizeNormalImp1(glyph: Imp1Glyph, { sampleMasks, width, heig
                 bit = 1;
             for (const sampleY of normalSampleOffsets) {
                 const y = row + sampleY;
-                for (const sampleX of normalSampleOffsets) hasNonZeroWinding(lines, column + sampleX, y) && (mask |= bit), (bit <<= 1);
+                for (const sampleX of normalSampleOffsets) {
+                    if (hasNonZeroWinding(lines, column + sampleX, y)) mask |= bit;
+                    bit <<= 1;
+                }
             }
             sampleMasks[row * width + column] |= mask;
         }
@@ -51,19 +54,17 @@ export function rasterizeAirLowNormalImp1(glyph: Imp1Glyph, { coverage, width, h
     const { firstX, lastX, firstY, lastY } = rasterBounds(lines, width, height);
     for (let row = firstY; row < lastY; row++) {
         const y = row + 0.5;
-        for (let column = firstX; column < lastX; column++) hasNonZeroWinding(lines, column + 0.5, y) && (coverage[row * width + column] = 255);
+        for (let column = firstX; column < lastX; column++) if (hasNonZeroWinding(lines, column + 0.5, y)) coverage[row * width + column] = 255;
     }
     return coverage;
 }
 export function normalSampleMaskCount(mask: number) {
     if (!isSafeInteger(mask) || mask < 0 || mask > 65535) throw new RangeError('NORMAL sample mask must be an unsigned 16-bit integer');
     let count = mask;
-    return (
-        (count = count - ((count >>> 1) & 21845)),
-        (count = (count & 13107) + ((count >>> 2) & 13107)),
-        (count = (count + (count >>> 4)) & 3855),
-        (count + (count >>> 8)) & 31
-    );
+    count = count - ((count >>> 1) & 21845);
+    count = (count & 13107) + ((count >>> 2) & 13107);
+    count = (count + (count >>> 4)) & 3855;
+    return (count + (count >>> 8)) & 31;
 }
 export function transformLineCommands(glyph: Imp1Glyph, originX: number, baselineY: number, scale: number) {
     let lines = [],

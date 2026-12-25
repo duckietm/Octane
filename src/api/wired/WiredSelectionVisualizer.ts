@@ -65,7 +65,10 @@ export class WiredSelectionVisualizer {
         const key = `${category}:${objectId}`;
         let filters = WiredSelectionVisualizer._intended.get(key);
 
-        if (!filters) WiredSelectionVisualizer._intended.set(key, (filters = new Set()));
+        if (!filters) {
+            filters = new Set();
+            WiredSelectionVisualizer._intended.set(key, filters);
+        }
 
         filters.add(filter);
     }

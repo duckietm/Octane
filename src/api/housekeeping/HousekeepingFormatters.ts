@@ -106,9 +106,8 @@ export const parseAuditDetail = (detail: string): { key: string; value: string }
     const fields: { key: string; value: string }[] = [];
     const pattern = /(?:^|\s)([A-Za-z_][A-Za-z0-9_]*)=/g;
     const marks: { key: string; start: number; valueStart: number }[] = [];
-    let match: RegExpExecArray | null;
 
-    while ((match = pattern.exec(text)) !== null) {
+    for (const match of text.matchAll(pattern)) {
         marks.push({ key: match[1], start: match.index, valueStart: match.index + match[0].length });
     }
 

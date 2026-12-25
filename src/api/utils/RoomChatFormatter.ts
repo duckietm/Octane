@@ -148,9 +148,8 @@ export const parseFontSegments = (input: string): FontSegment[] => {
     const segments: FontSegment[] = [];
 
     let lastIndex = 0;
-    let match: RegExpExecArray | null;
 
-    while ((match = pattern.exec(input)) !== null) {
+    for (const match of input.matchAll(pattern)) {
         if (match.index > lastIndex) {
             segments.push({ color: null, text: input.slice(lastIndex, match.index) });
         }
@@ -160,7 +159,7 @@ export const parseFontSegments = (input: string): FontSegment[] => {
         const color = sanitizeFontColor(rawColor);
 
         segments.push({ color, text: match[2] });
-        lastIndex = pattern.lastIndex;
+        lastIndex = match.index + match[0].length;
     }
 
     if (lastIndex < input.length) {
