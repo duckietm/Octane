@@ -1,10 +1,11 @@
 import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, type IChatEntry, LocalizeText, localizeWithFallback } from '../../api';
+import { buildChatEntryKeys, ChatEntryType, type IChatEntry, isMemoryOnlyChatEntry, LocalizeText, localizeWithFallback } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
 import { useChatHistory, useIgnoredUsersSnapshot, useNotificationActions, useUserDataSnapshot } from '../../hooks';
+import { useChatHistoryScroll } from '../../hooks/chat-history/useChatHistoryScroll';
 import { useHandheldKeyboardInset, useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import { selectCinematicControlled, useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { ChatHistoryBubbleView } from './ChatHistoryBubbleView';
@@ -12,10 +13,18 @@ import { HandheldChatHistoryView } from './HandheldChatHistoryView';
 
 /**
  * AIR ChatHistoryScrollView.setIgnoreTarget: the ignore cross is offered on a line of another player who is not
- * ignored yet. Lines restored without a player id (webId below 1) and the user's own lines get none.
+ * ignored yet. Lines restored without a player id (webId below 1), the user's own lines and those of pets and bots get none.
  */
-export const canIgnoreFromHistory = (entry: Pick<IChatEntry, 'type' | 'webId'>, ownUserId: number, ignoredUserIds: ReadonlyArray<number>): boolean =>
-    entry.type === ChatEntryType.TYPE_CHAT && entry.webId > 0 && entry.webId !== ownUserId && !ignoredUserIds.includes(entry.webId);
+export const canIgnoreFromHistory = (
+    entry: Pick<IChatEntry, 'type' | 'webId' | 'entityType'>,
+    ownUserId: number,
+    ignoredUserIds: ReadonlyArray<number>
+): boolean =>
+    entry.type === ChatEntryType.TYPE_CHAT &&
+    !isMemoryOnlyChatEntry(entry) &&
+    entry.webId > 0 &&
+    entry.webId !== ownUserId &&
+    !ignoredUserIds.includes(entry.webId);
 
 export const ChatHistoryView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -24,7 +33,6 @@ export const ChatHistoryView: FC = () => {
     const { userId: ownUserId } = useUserDataSnapshot();
     const { showConfirm = null } = useNotificationActions();
     const elementRef = useRef<HTMLDivElement>(null);
-    const prevChatLength = useRef<number>(0);
     const handheldLayout = useHandheldLayout();
     const isHandheld = handheldLayout.active;
     const keyboardInset = useHandheldKeyboardInset();
@@ -36,33 +44,9 @@ export const ChatHistoryView: FC = () => {
     }, [cinematicControlled]);
 
     const filteredChatHistory = useMemo(() => [...chatHistory], [chatHistory]);
+    const rowKeys = useMemo(() => buildChatEntryKeys(filteredChatHistory), [filteredChatHistory]);
 
-    useEffect(() => {
-        if (!elementRef.current || !isVisible) return;
-
-        const element = elementRef.current;
-
-        if (filteredChatHistory.length !== prevChatLength.current) {
-            element.scrollTo({ top: element.scrollHeight });
-            prevChatLength.current = filteredChatHistory.length;
-        }
-    }, [filteredChatHistory, isVisible]);
-
-    // Phone layout: the history ends above the chat line, which rises with the on-screen keyboard; the latest
-    // lines stay in view when the keyboard opens or closes.
-    useEffect(() => {
-        if (!isHandheld || !isVisible || !elementRef.current) return;
-
-        const element = elementRef.current;
-
-        element.scrollTo({ top: element.scrollHeight });
-
-        // The phone list lays out lines off screen lazily (content-visibility), so the height can still grow once the last
-        // lines are drawn: one more step to the end on the next frame.
-        const frame = requestAnimationFrame(() => element.scrollTo({ top: element.scrollHeight }));
-
-        return () => cancelAnimationFrame(frame);
-    }, [isHandheld, isVisible, keyboardInset]);
+    useChatHistoryScroll(elementRef, isVisible && !cinematicControlled, filteredChatHistory, isHandheld, keyboardInset);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -127,8 +111,7 @@ export const ChatHistoryView: FC = () => {
                 <div className="octane-chat-history-content">
                     <div ref={elementRef} className="octane-chat-history-scroll">
                         {filteredChatHistory.map((row, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a history kept from an earlier session can repeat an id, so the position completes the key
-                            <div key={`${row.id}-${index}`} className="octane-chat-history-row">
+                            <div key={rowKeys[index]} className="octane-chat-history-row">
                                 <div className="octane-chat-history-time">{row.timestamp}</div>
                                 {row.type === ChatEntryType.TYPE_CHAT && (
                                     <div className="octane-chat-history-message">

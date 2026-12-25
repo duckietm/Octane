@@ -2,6 +2,7 @@ import { GetSessionDataManager, RoomUnitChatStyleComposer, type UserInfoDataPars
 import { useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { SendMessageComposer } from '../../api';
+import { CHAT_TEXT_SIZES, type ChatTextSize, getStoredChatTextSize, setStoredChatTextSize } from '../../components/room/widgets/chat-input/chatTextSize';
 import { useMessageEvent } from '../events';
 import { useUserDataSnapshot } from './useSessionSnapshots';
 
@@ -16,6 +17,13 @@ const useSessionInfoState = () => {
         SendMessageComposer(new RoomUnitChatStyleComposer(styleId));
     };
 
+    /** Saves the chat text size on the account; this browser keeps it too, for a server that does not store it. */
+    const updateChatTextSize = (size: ChatTextSize) => {
+        setStoredChatTextSize(size);
+
+        SendMessageComposer(new RoomUnitChatStyleComposer(chatStyleId, CHAT_TEXT_SIZES.indexOf(size)));
+    };
+
     const respectUser = (userId: number) => GetSessionDataManager().giveRespect(userId);
     const respectPet = (petId: number) => GetSessionDataManager().givePetRespect(petId);
     const replenishRespect = () => GetSessionDataManager().replenishRespect();
@@ -25,10 +33,15 @@ const useSessionInfoState = () => {
     });
 
     useMessageEvent<UserSettingsEvent>(UserSettingsEvent, (event) => {
-        setChatStyleId(event.getParser().chatType);
+        const parser = event.getParser();
+        const storedSize = CHAT_TEXT_SIZES[parser.chatFontSize ?? -1];
+
+        setChatStyleId(parser.chatType);
+
+        if (storedSize && storedSize !== getStoredChatTextSize()) setStoredChatTextSize(storedSize);
     });
 
-    return { userInfo, chatStyleId, respectUser, respectPet, replenishRespect, updateChatStyleId };
+    return { userInfo, chatStyleId, respectUser, respectPet, replenishRespect, updateChatStyleId, updateChatTextSize };
 };
 
 // Public surface. SessionDataManager already invalidates the

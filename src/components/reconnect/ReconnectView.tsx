@@ -1,8 +1,9 @@
-import type { FC } from 'react';
+import { BanInfoEvent } from '@octane/renderer';
+import { type FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../api';
 import { Base, Column, Text } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { getDisconnectReasonKey, getReconnectPresentation, useConnectionState } from '../../hooks';
+import { getDisconnectReasonKey, getReconnectPresentation, useConnectionState, useMessageEvent } from '../../hooks';
 
 /** English when the hotel texts lack the key. */
 const DISCONNECT_FALLBACKS: Record<string, { title: string; info: string }> = {
@@ -97,11 +98,56 @@ const localizeOr = (key: string, fallback: string): string => {
     return !value || value === key ? fallback : value;
 };
 
+interface BanDetails {
+    until: string;
+    reason: string;
+    /** The whole text, when the server sent it ready made. */
+    text: string;
+}
+
+const BAN_KEYS = ['just_banned', 'still_banned'];
+
+const BanDetailsView: FC<{ ban: BanDetails }> = ({ ban }) => {
+    if (ban.text)
+        return (
+            <Text fontSizeCustom={14} variant="white" className="text-center whitespace-pre-wrap">
+                {ban.text}
+            </Text>
+        );
+
+    return (
+        <>
+            {ban.until && (
+                <Text fontSizeCustom={14} variant="white" className="text-center">
+                    {`${localizeWithFallback('login.banned.until', 'You are banned until')} ${ban.until}`}
+                </Text>
+            )}
+            {ban.reason && (
+                <Text fontSizeCustom={14} variant="white" className="text-center">
+                    {`${localizeWithFallback('login.banned.reason', 'for the following reason:')} ${ban.reason}`}
+                </Text>
+            )}
+        </>
+    );
+};
+
 export const ReconnectView: FC = () => {
     const connectionState = useConnectionState();
     const { isReconnecting, hasFailed, attempt, maxAttempts } = getReconnectPresentation(connectionState);
     const disconnectReason = connectionState.disconnectReason;
     const wasKicked = connectionState.phase === 'disconnected' && disconnectReason !== undefined && disconnectReason !== null;
+
+    const [ban, setBan] = useState<BanDetails>(null);
+
+    useMessageEvent<BanInfoEvent>(BanInfoEvent, (event) => {
+        const parser = event.getParser();
+
+        if (!parser) return;
+
+        const until = parser.banExpirySeconds > -1 ? new Date(Date.now() + parser.banExpirySeconds * 1000).toLocaleString() : '';
+
+        setBan({ until, reason: parser.reason, text: parser.localizedReason.replace('{expiryDate}', until) });
+    });
 
     if (wasKicked) {
         const key = getDisconnectReasonKey(disconnectReason);
@@ -120,6 +166,7 @@ export const ReconnectView: FC = () => {
                         <Text fontSizeCustom={14} variant="white" className="text-center opacity-70">
                             {localizeOr(`disconnected.info.${key}`, fallback.info)}
                         </Text>
+                        {ban && BAN_KEYS.includes(key) && <BanDetailsView ban={ban} />}
                         <Base className="mt-2 flex gap-3">
                             <a
                                 href={`${window.location.origin}/`}

@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { AddLinkEventTracker, GetSessionDataManager } from '@octane/renderer';
+import { AddLinkEventTracker, GetRoomEngine, GetRoomSessionManager, GetSessionDataManager, RoomObjectType } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChatEntryType, type IChatEntry } from '../../api';
@@ -127,6 +127,7 @@ describe('ChatHistoryView ignore cross', () => {
         expect(canIgnoreFromHistory({ type: ChatEntryType.TYPE_CHAT, webId: 1 }, 1, [])).toBe(false);
         expect(canIgnoreFromHistory({ type: ChatEntryType.TYPE_CHAT, webId: 7 }, 1, [7])).toBe(false);
         expect(canIgnoreFromHistory({ type: ChatEntryType.TYPE_CHAT, webId: -1 }, 1, [])).toBe(false);
+        expect(canIgnoreFromHistory({ type: ChatEntryType.TYPE_CHAT, webId: 7, entityType: RoomObjectType.PET }, 1, [])).toBe(false);
         expect(canIgnoreFromHistory({ type: ChatEntryType.TYPE_ROOM_INFO, webId: 7 }, 1, [])).toBe(false);
     });
 
@@ -186,6 +187,26 @@ describe('ChatHistoryView in the phone layout', () => {
     afterEach(() => {
         cleanup();
         act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT, keyboardInset: 0 }));
+    });
+
+    it('selects the speaker of a clicked line who is still in the room, and puts the sheet away', () => {
+        const selectRoomObject = vi.fn();
+        const present = new Map([[7, { webID: 7 }]]);
+
+        vi.mocked(GetRoomEngine).mockReturnValue({ selectRoomObject } as never);
+        vi.mocked(GetRoomSessionManager).mockReturnValue({
+            getSession: () => ({ roomId: 42, userDataManager: { getUserDataByIndex: (index: number) => present.get(index) } })
+        } as never);
+        asPhone('portrait');
+        renderVisibleHistory(history());
+
+        fireEvent.click(screen.getByText('splash').closest('.bubble-container'));
+        expect(selectRoomObject).not.toHaveBeenCalled();
+        expect(document.querySelector('.octane-handheld-chat-history')).not.toBeNull();
+
+        fireEvent.click(screen.getByText('hallo daar').closest('.bubble-container'));
+        expect(selectRoomObject).toHaveBeenCalledWith(42, 7, expect.anything());
+        expect(document.querySelector('.octane-handheld-chat-history')).toBeNull();
     });
 
     it('draws a sheet with one section per room visit, the room event inside it and the live bubbles', () => {

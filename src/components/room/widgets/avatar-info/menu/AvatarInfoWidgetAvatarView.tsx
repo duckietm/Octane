@@ -99,7 +99,8 @@ const DUCKETS = 0;
 export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (props) => {
     const { avatarInfo = null, onClose = null } = props;
     const [mode, setMode] = useState(MODE_NORMAL);
-    const { canRequestFriend = null } = useFriends('canRequestFriend');
+    const { canRequestFriend = null, getFriend = null } = useFriends('canRequestFriend', 'getFriend');
+    const canSetRelationship = !!getFriend(avatarInfo.webID) && GetConfigurationValue<boolean>('relationship.status.enabled', true) !== false;
     const { report = null } = useHelp('report');
     const { roomSession = null } = useRoom('roomSession');
     const isInvitingOwnerOnly = useGroupInvitationsStore((state) => state.ownerOnlyGroupIds.includes(roomSession?.groupId ?? 0));
@@ -419,7 +420,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                                     {LocalizeText('infostand.button.replenish_respect')}
                                 </ContextMenuListItemView>
                             )}
-                            {!canRequestFriend(avatarInfo.webID) && (
+                            {canSetRelationship && (
                                 <ContextMenuListItemView icon={<FaHeart />} onClick={() => processAction('relationship')}>
                                     {LocalizeText('infostand.link.relationship')}
                                     <FaChevronRight className="right fa-icon" />
@@ -469,18 +470,18 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_MODERATE && (
                         <>
-                            {(avatarInfo.canBeKicked || !canInviteToGroup) && (
+                            {avatarInfo.canBeKicked && (
                                 <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={() => processAction('kick')}>
                                     {LocalizeText('infostand.button.kick')}
                                 </ContextMenuListItemView>
                             )}
-                            {(avatarInfo.canBeMuted || !canInviteToGroup) && (
+                            {avatarInfo.canBeMuted && (
                                 <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('mute')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.button.mute')}
                                 </ContextMenuListItemView>
                             )}
-                            {(avatarInfo.canBeBanned || !canInviteToGroup) && (
+                            {avatarInfo.canBeBanned && (
                                 <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={() => processAction('ban')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.button.ban')}

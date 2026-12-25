@@ -70,6 +70,17 @@ export const findNodeByName = (name: string, node: ICatalogNode | null, rootNode
     return null;
 };
 
+/** `costumes|temp_effects`: the first of these page names the catalogue has, for a page hotels name differently. */
+export const findFirstNodeByName = (names: string, rootNode: ICatalogNode | null): ICatalogNode | null => {
+    for (const name of (names ?? '').split('|')) {
+        const found = findNodeByName(name.trim(), rootNode, rootNode);
+
+        if (found) return found;
+    }
+
+    return null;
+};
+
 /** CatalogNavigator.loadFrontPage: the first page the player sees. */
 export const openFrontPage = (rootNode: ICatalogNode, activateNode: (node: ICatalogNode) => void): void => {
     const front = rootNode.isBranch ? rootNode.children.find((child) => child?.isVisible) : null;

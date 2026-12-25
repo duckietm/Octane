@@ -79,8 +79,9 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     const [borderId, setBorderId] = useState<number>(null);
     const [badgesRank, setBadgesRank] = useState<{ userId: number; rank: number }>(null);
     const { roomSession = null } = useRoom('roomSession');
-    const { tags: sessionTags } = useUserDataSnapshot();
+    const { tags: sessionTags, userId: ownUserId } = useUserDataSnapshot();
     const webID = avatarInfo?.webID ?? 0;
+    const isOwnAvatar = webID > 0 && webID === ownUserId;
     const packetBadgesRank = avatarInfo?.badgesRank ?? -1;
 
     // Official badges rank line: the room user list carries it; older servers fall back to the leaderboard.
@@ -254,7 +255,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     const isOwnUser = avatarInfo.type === AvatarInfoUser.OWN_USER;
     const mottoMaxLength = resolveServerLength(GetHotelSettings(), 'mottoMaxLength', GetConfigurationValue<number>('motto.max.length', 38));
     const showAchievementScore = GetConfigurationValue<boolean>('activity.point.display.enabled', true);
-    const hasRelationships = !!relationships?.relationshipStatusMap.length;
+    const hasRelationships = !!relationships?.relationshipStatusMap.length && GetConfigurationValue<boolean>('relationship.status.enabled', true) !== false;
 
     return (
         <NativeTextTree>
@@ -448,8 +449,8 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                     )}
                     <InfoStandWornCollectiblesView roomIndex={avatarInfo.roomIndex} />
                     <div className={`octane-infostand__rule ${hasRelationships ? '' : 'octane-infostand__rule--footer'}`} />
-                    <InfoStandWidgetUserRelationshipsView relationships={relationships} />
-                    {GetConfigurationValue('user.tags.enabled') && (
+                    {hasRelationships && <InfoStandWidgetUserRelationshipsView relationships={relationships} />}
+                    {isOwnAvatar && GetConfigurationValue('user.tags.enabled') && (
                         <Column className="mt-1" gap={1}>
                             <InfoStandWidgetUserTagsView tags={sessionTags as string[]} />
                         </Column>

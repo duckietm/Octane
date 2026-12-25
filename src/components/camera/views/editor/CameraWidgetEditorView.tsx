@@ -51,6 +51,8 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
     const [isRendering, setIsRendering] = useState(false);
     const [currentPictureUrl, setCurrentPictureUrl] = useState<string>(picture?.imageUrl ?? '');
     const requestIdRef = useRef<number>(0);
+    /** AIR CameraEffect: taking an effect off keeps its strength until the editor closes. */
+    const strengthsRef = useRef(new Map<string, number>());
     const stableTexture = picture?.texture ?? null;
     const isHandheld = useIsHandheld();
 
@@ -74,6 +76,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
         (alpha: number) => {
             if (currentEffectIndex < 0) return;
 
+            strengthsRef.current.set(selectedEffectName, alpha);
             setIsRendering(true);
             setSelectedEffects((previous) => {
                 const next = [...previous];
@@ -84,7 +87,7 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
                 return next;
             });
         },
-        [currentEffectIndex]
+        [currentEffectIndex, selectedEffectName]
     );
 
     const processAction = useCallback(
@@ -112,15 +115,14 @@ export const CameraWidgetEditorView: FC<CameraWidgetEditorViewProps> = (props) =
 
                     if (getSelectedEffectIndex(effectName) >= 0) return;
 
+                    const strength = effect.type === 'frame' ? 1 : (strengthsRef.current.get(effect.name) ?? DEFAULT_EFFECT_STRENGTH);
+
                     setIsRendering(true);
                     setSelectedEffects((previous) => {
                         const effectsWithoutAnotherFrame =
                             effect.type === 'frame' ? previous.filter((selectedEffect) => selectedEffect.effect.type !== 'frame') : previous;
 
-                        return [
-                            ...effectsWithoutAnotherFrame,
-                            new RoomCameraWidgetSelectedEffect(effect, effect.type === 'frame' ? 1 : DEFAULT_EFFECT_STRENGTH)
-                        ];
+                        return [...effectsWithoutAnotherFrame, new RoomCameraWidgetSelectedEffect(effect, strength)];
                     });
                     return;
                 }

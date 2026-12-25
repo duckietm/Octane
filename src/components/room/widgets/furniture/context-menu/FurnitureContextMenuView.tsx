@@ -6,7 +6,8 @@ import {
     WiredContextMenuClickComposer
 } from '@octane/renderer';
 import { type FC, useState } from 'react';
-import { AvatarInfoUtilities, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../../api';
+import { AvatarInfoUtilities, GetConfigurationRecord, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../../api';
+import { AVATAR_EDITOR_EFFECTS_TAB } from '../../../../../api/avatar/AvatarEditorEffects';
 import { buildWiredContextMenuRows } from '../../../../../api/wired/WiredContextMenu';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
@@ -21,6 +22,7 @@ import {
     useNotificationActions,
     useUserDataSnapshot
 } from '../../../../../hooks';
+import { useAvatarEffects } from '../../../../../hooks/avatar-effects/useAvatarEffects';
 import { useWiredContextMenuStore } from '../../../../../hooks/rooms/widgets/wiredContextMenuStore';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
@@ -33,6 +35,9 @@ import { MonsterPlantSeedConfirmView } from './MonsterPlantSeedConfirmView';
 import { PurchasableClothingConfirmView } from './PurchasableClothingConfirmView';
 import { type RespectFailedKind, RespectFailedView } from './RespectFailedView';
 import { type VipRequiredKind, VipRequiredView } from './VipRequiredView';
+
+/** AIR `AvatarEffect.subType` of an effect that is a costume, which the costume hopper takes. */
+const COSTUME_SUB_TYPE = 1;
 
 export const FurnitureContextMenuView: FC = () => {
     const {
@@ -48,6 +53,7 @@ export const FurnitureContextMenuView: FC = () => {
         objectOwnerId = -1
     } = useFurnitureContextMenuWidget();
     const { simpleAlert = null } = useNotificationActions();
+    const { effects = [] } = useAvatarEffects();
     const { userId: sessionUserId } = useUserDataSnapshot();
     const [vipRequired, setVipRequired] = useState<VipRequiredKind>(null);
     const [respectFailed, setRespectFailed] = useState<RespectFailedKind>(null);
@@ -63,16 +69,20 @@ export const FurnitureContextMenuView: FC = () => {
         // HOPPER_NO_COSTUME = 1; HOPPER_NO_HC = 2; GATE_NO_HC = 3; STARS_NOT_CANDIDATE = 4; STARS_NOT_ENOUGH_USERS = 5.
 
         switch (parser.count) {
-            case 1:
+            case 1: {
+                const ownsCostume = effects.some((effect) => effect.subType === COSTUME_SUB_TYPE);
+                const costumesPage = GetConfigurationRecord('catalog.links')['avatar.costumes'] || 'costumes|temp_effects|temporary_effects';
+
                 simpleAlert(
                     LocalizeText('costumehopper.costumerequired.bodytext'),
                     null,
-                    'catalog/open/temporary_effects',
+                    ownsCostume ? `avatar-editor/show/${AVATAR_EDITOR_EFFECTS_TAB}` : `catalog/open/${costumesPage}`,
                     LocalizeText('costumehopper.costumerequired.buy'),
                     LocalizeText('costumehopper.costumerequired.header'),
                     null
                 );
                 break;
+            }
             // AIR opens its viprequired_xml window for both (FurnitureWidget open TYPE_VIPHOPPER / gate).
             case 2:
                 setVipRequired('viphopper');

@@ -8,6 +8,7 @@ import type { ICatalogNode } from '../../api/catalog/ICatalogNode';
 import type { IPurchasableOffer } from '../../api/catalog/IPurchasableOffer';
 import {
     buildCatalogNodeTree,
+    findFirstNodeByName,
     findNodeById,
     findNodeByName,
     getNodesByOfferIdFromMap,
@@ -102,6 +103,17 @@ describe('findNodeById', () => {
         const root = makeNode({ pageId: 0, pageName: 'root', children: [child] });
 
         expect(findNodeById(99, root, root)).toBeNull();
+    });
+});
+
+describe('findFirstNodeByName', () => {
+    it('takes the first of the names the catalogue has', () => {
+        const effects = makeNode({ pageName: 'temp_effects' });
+        const root = makeNode({ pageName: 'root', children: [effects] });
+
+        expect(findFirstNodeByName('costumes|temp_effects|temporary_effects', root)).toBe(effects);
+        expect(findFirstNodeByName('temp_effects', root)).toBe(effects);
+        expect(findFirstNodeByName('costumes', root)).toBeNull();
     });
 });
 

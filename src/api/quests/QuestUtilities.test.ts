@@ -1,5 +1,6 @@
 /* @vitest-environment jsdom */
-import { describe, expect, it } from 'vitest';
+import { GetLocalizationManager } from '@octane/renderer';
+import { describe, expect, it, vi } from 'vitest';
 import {
     filterRewardTrackTasks,
     formatFriendlySeconds,
@@ -12,6 +13,7 @@ import {
     getPremiumBoostPercent,
     getQuestDelayedMessageKey,
     getQuestImageName,
+    getQuestNavigatorLink,
     getQuestProgressPercent,
     getQuestWaitSecondsLeft,
     getRewardTrackClaimableCount,
@@ -24,6 +26,25 @@ import {
     resolveRewardTrackTheme,
     sortDailyTasks
 } from './QuestUtilities';
+
+describe('quest navigator link', () => {
+    const quest = (values: object) => ({ campaignCode: 'Chat', localizationCode: 'one', catalogPageName: '', waitPeriodSeconds: 0, ...values }) as never;
+
+    it('searches the tag of the quest, then of its campaign, and only for an open quest without a catalogue page', () => {
+        const values = new Map([['quests.Chat.searchtag', 'chat']]);
+        vi.mocked(GetLocalizationManager).mockReturnValue({
+            getValue: (key: string) => values.get(key) ?? key,
+            getValueWithParameters: (key: string) => values.get(key) ?? key
+        } as never);
+
+        expect(getQuestNavigatorLink(quest({}))).toBe('navigator/search/hotel_view/tag:chat');
+        values.set('quests.Chat.one.searchtag', 'museum');
+        expect(getQuestNavigatorLink(quest({}))).toBe('navigator/search/hotel_view/tag:museum');
+        expect(getQuestNavigatorLink(quest({ catalogPageName: 'pets' }))).toBeNull();
+        expect(getQuestNavigatorLink(quest({ waitPeriodSeconds: 5 }))).toBeNull();
+        expect(getQuestNavigatorLink(quest({ campaignCode: 'Other' }))).toBeNull();
+    });
+});
 
 describe('quest image names', () => {
     it('lower-cases campaign, code and version', () => {
