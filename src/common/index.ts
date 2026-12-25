@@ -15,7 +15,6 @@ export * from './FloatingPopover';
 export * from './Grid';
 export * from './GridContext';
 export * from './HierarchicalDropdown';
-export * from './HtmlContent';
 export * from './InfiniteScroll';
 export * from './InlineDialog';
 export * from './ListSelect';

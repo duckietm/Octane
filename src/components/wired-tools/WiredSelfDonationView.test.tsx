@@ -1,6 +1,5 @@
 /* @vitest-environment jsdom */
 
-import type { IFurnitureData } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,8 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     simpleAlert: vi.fn(),
-    handlers: [] as Array<(event: unknown) => void>,
-    furniture: [] as IFurnitureData[]
+    handlers: [] as Array<(event: any) => void>,
+    furniture: [] as any[]
 }));
 
 vi.mock('@octane/renderer', () => ({
@@ -49,7 +48,7 @@ vi.mock('../../common', () => ({
 }));
 
 vi.mock('../../hooks', () => ({
-    useMessageEvent: (_eventType: unknown, handler: (event: unknown) => void) => {
+    useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
         mocks.handlers.push(handler);
     },
     useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert })
@@ -57,7 +56,7 @@ vi.mock('../../hooks', () => ({
 
 import { searchFurnitureTypes, WiredSelfDonationView } from './WiredSelfDonationView';
 
-const furni = (id: number, className: string, name: string, type: 'floor' | 'wall' = 'floor') => ({ id, className, name, type }) as unknown as IFurnitureData;
+const furni = (id: number, className: string, name: string, type: 'floor' | 'wall' = 'floor') => ({ id, className, name, type });
 
 describe('WiredSelfDonationView', () => {
     beforeEach(() => {
@@ -70,9 +69,9 @@ describe('WiredSelfDonationView', () => {
     afterEach(cleanup);
 
     it('searches by name or classname across floor and wall furni', () => {
-        expect(searchFurnitureTypes(mocks.furniture, 'sofa').map((row) => row.className)).toEqual(['club_sofa']);
-        expect(searchFurnitureTypes(mocks.furniture, 'post').map((row) => row.isWallItem)).toEqual([true]);
-        expect(searchFurnitureTypes(mocks.furniture, '', 2)).toHaveLength(2);
+        expect(searchFurnitureTypes(mocks.furniture as any, 'sofa').map((row) => row.className)).toEqual(['club_sofa']);
+        expect(searchFurnitureTypes(mocks.furniture as any, 'post').map((row) => row.isWallItem)).toEqual([true]);
+        expect(searchFurnitureTypes(mocks.furniture as any, '', 2)).toHaveLength(2);
     });
 
     it('donates the picked furni with the clamped amount', () => {

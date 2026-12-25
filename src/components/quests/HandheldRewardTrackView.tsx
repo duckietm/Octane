@@ -192,7 +192,6 @@ const HandheldRewardTrackPremiumView: FC<{
     onCancel: () => void;
 }> = ({ track, pending, onConfirm, onCancel }) => (
     <NativeTextTree>
-        {/* biome-ignore lint/a11y/useKeyWithClickEvents: the scrim: a tap outside the confirm cancels it, as its own cancel button does */}
         <div
             className="octane-handheld-rt__scrim"
             data-testid="handheld-rt-premium"
@@ -643,7 +642,6 @@ export const HandheldRewardTrackView: FC<HandheldRewardTrackViewProps> = (props)
 
                                 return (
                                     <li
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: a level has no id, its position in the task is its level number
                                         key={index}
                                         className="octane-handheld-rt__level"
                                         data-active={index === selectedTask.activeLevelIndex}

@@ -22,21 +22,21 @@ const CLIENT_MODE_DEFAULTS: OctaneClientMode = {
 
 const getDeployBaseUrl = (): string => {
     try {
-        const loaderBase = window.__octaneLoaderBase;
+        const loaderBase = (window as any).__octaneLoaderBase;
         if (typeof loaderBase === 'string' && loaderBase.length) return new URL('..', loaderBase).toString();
     } catch {
         // No usable loader base: the next source is tried.
     }
 
     try {
-        const moduleUrl = import.meta.url;
+        const moduleUrl = (import.meta as any).url;
         if (typeof moduleUrl === 'string' && moduleUrl.length) return new URL('..', new URL('.', moduleUrl)).toString();
     } catch {
         // No usable module URL: the next source is tried.
     }
 
     try {
-        const base = import.meta.env?.BASE_URL;
+        const base = (import.meta as any).env?.BASE_URL;
         if (typeof base === 'string' && base.length) {
             const trimmed = base.replace(/^\/+/, '').replace(/\/+$/, '');
             return trimmed ? `${window.location.origin}/${trimmed}/` : `${window.location.origin}/`;
@@ -60,18 +60,18 @@ const isDebugEnabled = (): boolean => {
 
 const setDebugState = (message: string): void => {
     try {
-        window.__octaneSecureDebug = message;
-        const log = Array.isArray(window.__octaneSecureDebugLog) ? window.__octaneSecureDebugLog : [];
+        (window as any).__octaneSecureDebug = message;
+        const log = Array.isArray((window as any).__octaneSecureDebugLog) ? (window as any).__octaneSecureDebugLog : [];
 
         log.push(message);
-        window.__octaneSecureDebugLog = log.slice(-50);
+        (window as any).__octaneSecureDebugLog = log.slice(-50);
 
         if (!isDebugEnabled()) return;
 
         const existing = document.getElementById('octane-secure-debug');
 
         if (existing) {
-            existing.textContent = window.__octaneSecureDebugLog.slice(-8).join('\n');
+            existing.textContent = (window as any).__octaneSecureDebugLog.slice(-8).join('\n');
             return;
         }
 
@@ -88,7 +88,7 @@ const setDebugState = (message: string): void => {
         node.style.font = '12px monospace';
         node.style.whiteSpace = 'pre-wrap';
         node.style.pointerEvents = 'none';
-        node.textContent = window.__octaneSecureDebugLog.slice(-8).join('\n');
+        node.textContent = (window as any).__octaneSecureDebugLog.slice(-8).join('\n');
         document.body.appendChild(node);
     } catch {
         // Debug output only: never worth failing a request.
@@ -135,7 +135,7 @@ export const getClientMode = (): OctaneClientMode => {
     if (clientModeCache) return clientModeCache;
 
     try {
-        const configured = window.__octaneClientMode;
+        const configured = (window as any).__octaneClientMode;
 
         if (configured && typeof configured === 'object') {
             clientModeCache = {
@@ -226,7 +226,7 @@ const getApiBase = (): string => {
     const mode = getClientMode();
     if (typeof mode.apiBaseUrl === 'string' && mode.apiBaseUrl.length) return mode.apiBaseUrl.replace(/\/$/, '');
 
-    const configured = window.OctaneSecureApiUrl;
+    const configured = (window as any).OctaneSecureApiUrl;
 
     if (typeof configured === 'string' && configured.length) return configured.replace(/\/$/, '');
 

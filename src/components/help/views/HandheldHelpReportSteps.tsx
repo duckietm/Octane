@@ -167,6 +167,7 @@ interface HandheldSelectTopicViewProps {
     selectedCategory: number;
     topics: string[];
     selectedTopic: number;
+    backDisabled: boolean;
     onCategory: (index: number) => void;
     onChangeCategory: () => void;
     onTopic: (index: number) => void;
@@ -176,14 +177,20 @@ interface HandheldSelectTopicViewProps {
 
 /** What is the problem: the categories as rows; a category opens its topics as radio rows, with the category above to change it. */
 export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props) => {
-    const { categories, selectedCategory, topics, selectedTopic, onCategory, onChangeCategory, onTopic, onBack, onSubmit } = props;
+    const { categories, selectedCategory, topics, selectedTopic, backDisabled, onCategory, onChangeCategory, onTopic, onBack, onSubmit } = props;
     const category = selectedCategory >= 0 ? categories[selectedCategory] : null;
 
     return (
         <NativeTextTree>
             <HandheldHelpPage
                 actions={
-                    <StepBar nextDisabled={selectedTopic < 0} nextLabel={LocalizeText('help.emergency.main.submit.button')} onBack={onBack} onNext={onSubmit} />
+                    <StepBar
+                        backDisabled={backDisabled}
+                        nextDisabled={selectedTopic < 0}
+                        nextLabel={LocalizeText('help.emergency.main.submit.button')}
+                        onBack={onBack}
+                        onNext={onSubmit}
+                    />
                 }
                 lead={LocalizeText('help.cfh.pick.topic')}
                 testId="help-report-topic"
@@ -192,7 +199,6 @@ export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props)
                 {category === null && (
                     <div className="octane-handheld-help__card is-list">
                         {categories.map((label, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: the rows are plain labels, and a category is picked by its position.
                             <BaseButton key={index} className="octane-handheld-help__row is-category" onClick={() => onCategory(index)}>
                                 <span className="octane-handheld-help__row-text">
                                     <span className="octane-handheld-help__row-title">{label}</span>
@@ -215,7 +221,6 @@ export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props)
                         </div>
                         <div className="octane-handheld-help__card is-list">
                             {topics.map((label, index) => (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: the rows are plain labels, and a topic is picked by its position.
                                 <label key={index} className="octane-handheld-help__check is-row" data-checked={selectedTopic === index}>
                                     <Radio
                                         aria-label={label}
@@ -237,14 +242,13 @@ export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props)
 interface HandheldDescribeReportViewProps {
     message: string;
     minimum: number;
-    backDisabled: boolean;
     onMessage: (message: string) => void;
     onBack: () => void;
     onSubmit: () => void;
 }
 
 /** In your own words: a 16 px text box and how many letters are still needed. */
-export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = ({ message, minimum, backDisabled, onMessage, onBack, onSubmit }) => {
+export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = ({ message, minimum, onMessage, onBack, onSubmit }) => {
     // Counted without the blanks around it, as the emulator counts it.
     const length = message.trim().length;
     const enough = length >= minimum && isSendableReportMessage(message);
@@ -252,15 +256,7 @@ export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = (
     return (
         <NativeTextTree>
             <HandheldHelpPage
-                actions={
-                    <StepBar
-                        backDisabled={backDisabled}
-                        nextDisabled={!enough}
-                        nextLabel={LocalizeText('help.emergency.main.submit.button')}
-                        onBack={onBack}
-                        onNext={onSubmit}
-                    />
-                }
+                actions={<StepBar nextDisabled={!enough} nextLabel={LocalizeText('help.emergency.main.submit.button')} onBack={onBack} onNext={onSubmit} />}
                 lead={LocalizeText('help.cfh.input.text')}
                 testId="help-report-describe"
                 title={LocalizeText('help.emergency.chat_report.subtitle')}

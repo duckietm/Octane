@@ -126,7 +126,6 @@ export const CatalogStudioProblemsHistoryPanel: FC<CatalogStudioProblemsHistoryP
                             <Collapsible.Panel className="octane-catalog-admin-validation-group-body">
                                 {group.issues.slice(0, MAX_ROWS_PER_RULE).map((issue, index) => (
                                     <BaseButton
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: one rule can report the same entity and field more than once.
                                         key={`${issue.entityType}-${issue.entityId}-${issue.field}-${index}`}
                                         className="octane-catalog-admin-validation-row"
                                         type="button"

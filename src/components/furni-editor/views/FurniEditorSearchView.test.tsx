@@ -1,13 +1,12 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FurniItem } from '../../../hooks/furni-editor';
 import { FurniEditorSearchView } from './FurniEditorSearchView';
 
 vi.mock('../../../common', () => ({
-    Column: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-    Flex: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-    Text: ({ children }: { children?: ReactNode }) => <span>{children}</span>,
+    Column: ({ children }: any) => <div>{children}</div>,
+    Flex: ({ children }: any) => <div>{children}</div>,
+    Text: ({ children }: any) => <span>{children}</span>,
     LayoutFurniIconImageView: () => null
 }));
 

@@ -184,7 +184,6 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                     <div className="relative flex-1">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                             <svg
-                                aria-hidden="true"
                                 className="w-4 h-4"
                                 viewBox="0 0 20 20"
                                 fill="none"
@@ -323,7 +322,6 @@ export const FurniEditorSearchView: FC<FurniEditorSearchViewProps> = (props) => 
                             {items.length === 0 &&
                                 loading &&
                                 Array.from({ length: 8 }).map((_, i) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the placeholder rows are eight identical positions of the loading table.
                                     <tr key={`sk-${i}`} className="border-b border-slate-100">
                                         <td className="px-2 py-1.5">
                                             <div className="w-9 h-9 rounded-lg bg-slate-100 animate-pulse" />

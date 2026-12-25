@@ -31,13 +31,11 @@ export const TalentLevelUpView: FC<TalentLevelUpViewProps> = ({ levelUp, onClose
         )),
         ...products.map((product, index) =>
             product.vipDays > 0 ? (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a level's products come in the server's order with no id, and a product code can repeat.
                 <div key={`vip-${index}`} className="octane-talent-levelup__reward">
                     <img alt="" src={vipReward} />
                     <span>{localizeWithFallback('catalog.vip.item.header.days', `${product.vipDays} days`, ['num_days'], [product.vipDays.toString()])}</span>
                 </div>
             ) : (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a level's products come in the server's order with no id, and a product code can repeat.
                 <div key={`product-${index}`} className="octane-talent-levelup__reward">
                     <TalentImageView productCode={product.productCode} src={getTalentProductImageUrl(library, product.productCode)} />
                 </div>
@@ -73,7 +71,6 @@ export const TalentLevelUpView: FC<TalentLevelUpViewProps> = ({ levelUp, onClose
                                 </div>
                                 <div className="octane-talent-levelup__reward-list">
                                     {rewards.map((reward, index) => (
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: the rewards are the level's perks then its products in a fixed order, each joined to the one before by a plus.
                                         <Fragment key={index}>
                                             {index > 0 && <span className="octane-talent-levelup__plus">+</span>}
                                             {reward}

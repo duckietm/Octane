@@ -1,8 +1,7 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
-import { flashFontTagsToSpans, GetConfigurationValue, localizeWithFallback } from '../../../../api';
+import { flashFontTagsToSpans, GetConfigurationValue, localizeWithFallback, SanitizeHotelHtml } from '../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
-import { HtmlContent } from '../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { HandheldVipBenefitsView } from '../handheld/HandheldShopSheetViews';
@@ -19,7 +18,7 @@ const FALLBACKS: Record<string, string> = {
 
 const text = (key: string): string => localizeWithFallback(key, FALLBACKS[key] ?? key);
 
-const html = (key: string): string => flashFontTagsToSpans(text(key));
+const html = (key: string): { __html: string } => ({ __html: SanitizeHotelHtml(flashFontTagsToSpans(text(key))) });
 
 /**
  * AIR vip_benefits (habbo-catalog-com, catalog/club/VipBenefitsWindow): the 457x450 "HC benefits" window
@@ -84,12 +83,12 @@ export const VipBenefitsView: FC = () => {
                     <span className="octane-vip-benefits-title" data-testid="vip-benefits-title">
                         {text('vip.benefits.title')}
                     </span>
-                    <HtmlContent
-                        html={html('vip.benefits.description')}
-                        policy="hotel"
-                        render={<div className="octane-vip-benefits-description" data-testid="vip-benefits-description" />}
+                    <div
+                        className="octane-vip-benefits-description"
+                        dangerouslySetInnerHTML={html('vip.benefits.description')}
+                        data-testid="vip-benefits-description"
                     />
-                    <HtmlContent html={html('vip.benefits.details')} policy="hotel" render={<div className="octane-vip-benefits-details" />} />
+                    <div className="octane-vip-benefits-details" dangerouslySetInnerHTML={html('vip.benefits.details')} />
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

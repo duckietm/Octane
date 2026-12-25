@@ -1,6 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { IPurchasableOffer } from '../../../../../api';
 import { useCatalogProductMetadata, useCatalogUiState } from '../../../../../hooks';
 import { CatalogProductDetailsView } from './CatalogProductDetailsView';
 
@@ -21,7 +20,7 @@ vi.mock('../../../../../hooks', () => ({
 
 beforeEach(() => {
     vi.mocked(useCatalogProductMetadata).mockReturnValue(null);
-    vi.mocked(useCatalogUiState).mockReturnValue({ currentType: 'NORMAL' } as unknown as ReturnType<typeof useCatalogUiState>);
+    vi.mocked(useCatalogUiState).mockReturnValue({ currentType: 'NORMAL' } as any);
 });
 
 afterEach(cleanup);
@@ -42,7 +41,7 @@ describe('catalog product details', () => {
                 uniqueLimitedItemsLeft: 7,
                 uniqueLimitedItemSeriesSize: 100
             }
-        } as unknown as IPurchasableOffer;
+        } as any;
 
         render(<CatalogProductDetailsView offer={offer} />);
 
@@ -60,7 +59,7 @@ describe('catalog product details', () => {
             offerId: 71,
             page: { pageId: 17 },
             product: { furnitureData: { id: 4 }, productClassId: 9, productData: { name: 'Sedia' }, productType: 's' }
-        } as unknown as IPurchasableOffer;
+        } as any;
 
         render(<CatalogProductDetailsView offer={offer} />);
 
@@ -81,7 +80,7 @@ describe('catalog product details', () => {
                 offerId: 72,
                 page: { pageId: 17 },
                 product: { extraParam, productType: 'e' }
-            }) as unknown as IPurchasableOffer;
+            }) as any;
 
         const { rerender } = render(<CatalogProductDetailsView offer={offer('0')} />);
 

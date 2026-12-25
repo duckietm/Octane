@@ -12,7 +12,7 @@ describe('catalog grid personalization', () => {
     });
 
     it('falls back to the standard density for invalid stored values', () => {
-        expect(getCatalogGridMetrics('invalid' as never)).toEqual({ columnCount: 6, columnMinHeight: 74, columnMinWidth: 53 });
+        expect(getCatalogGridMetrics('invalid' as any)).toEqual({ columnCount: 6, columnMinHeight: 74, columnMinWidth: 53 });
     });
 
     it('keeps each density tile width while allowing responsive column counts', () => {

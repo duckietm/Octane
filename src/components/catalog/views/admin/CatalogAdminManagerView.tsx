@@ -631,7 +631,6 @@ export const CatalogAdminManagerView: FC = () => {
 
                                                         return (
                                                             <Hint
-                                                                // biome-ignore lint/suspicious/noArrayIndexKey: a bundle can list the same furni more than once.
                                                                 key={`${product.productType}-${product.productClassId}-${productIndex}`}
                                                                 content={localizeWithFallback(
                                                                     'octane.catalog.edit_furni_product_label',

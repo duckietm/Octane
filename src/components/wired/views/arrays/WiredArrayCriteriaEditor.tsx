@@ -39,7 +39,6 @@ export const WiredArrayCriteriaEditor: FC<WiredArrayCriteriaEditorProps> = (prop
                 )}
 
                 {criteria.map((criterion, index) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: a criterion has no identity (two can be equal) and every field is controlled by its value
                     <div key={index} className="flex flex-col gap-1 octane-wired__divider-top">
                         <div className="flex gap-2 items-end">
                             <div className="flex flex-col gap-1">

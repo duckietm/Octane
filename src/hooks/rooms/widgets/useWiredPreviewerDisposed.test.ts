@@ -2,11 +2,11 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const handlers = vi.hoisted(() => new Map<unknown, (event: unknown) => void>());
+const handlers = vi.hoisted(() => new Map<unknown, (event: any) => void>());
 
 vi.mock('../../events', () => ({
     useMessageEvent: () => undefined,
-    useOctaneEvent: (type: unknown, handler: (event: unknown) => void) => {
+    useOctaneEvent: (type: unknown, handler: (event: any) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) handlers.set(key, handler);
     }
 }));

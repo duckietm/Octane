@@ -156,7 +156,6 @@ export const HandheldWiredVariablesTab: FC<WiredVariablesTabViewProps> = (props)
                                         <HandheldWiredEmpty>{localizeWithFallback('wiredmenu.table.empty', 'Nothing to display')}</HandheldWiredEmpty>
                                     )}
                                     {selectedVariableTextValues.map((entry, index) => (
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: read-only rows of the text connector as the server sent it; nothing guarantees a value appears once
                                         <HandheldWiredPair key={`${entry.value}-${index}`} label={entry.value} value={entry.text} />
                                     ))}
                                 </HandheldWiredCard>

@@ -1,7 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ComponentProps, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GetClubMemberLevel, type IPurchasableOffer, SendMessageComposer } from '../../../../../api';
+import { GetClubMemberLevel, SendMessageComposer } from '../../../../../api';
 import {
     useCatalogActions,
     useCatalogBundleDiscountRuleset,
@@ -11,7 +10,6 @@ import {
     useNotificationActions,
     usePurse
 } from '../../../../../hooks';
-import type { CatalogPurchaseConfirmView } from '../../CatalogPurchaseConfirmView';
 import { CatalogPurchaseWidgetView } from './CatalogPurchaseWidgetView';
 
 const session = vi.hoisted(() => ({ isSafetyLocked: false }));
@@ -57,7 +55,7 @@ vi.mock('../../../../../api/utils/localizeWithFallback', () => ({ localizeWithFa
 
 vi.mock('../../../../../common', () => ({
     LayoutLoadingSpinnerView: () => null,
-    Text: ({ children }: { children?: ReactNode }) => <span>{children}</span>
+    Text: ({ children }: any) => <span>{children}</span>
 }));
 
 vi.mock('../../../../../events', () => ({
@@ -71,7 +69,7 @@ vi.mock('../../../../../events', () => ({
 
 const messageHandlers = vi.hoisted(() => new Map<string, (event: unknown) => void>());
 const uiHandlers = vi.hoisted(() => new Map<string, (event: unknown) => void>());
-const confirmProps = vi.hoisted(() => ({ current: null as ComponentProps<typeof CatalogPurchaseConfirmView> | null }));
+const confirmProps = vi.hoisted(() => ({ current: null as any }));
 
 vi.mock('../../../../../hooks', () => ({
     useMessageEvent: (eventType: { name: string }, handler: (event: unknown) => void) => {
@@ -90,12 +88,12 @@ vi.mock('../../../../../hooks', () => ({
 }));
 
 vi.mock('../../../../../hooks/catalog/useCatalog', () => ({
-    useLimitedItemsLeft: (offer: IPurchasableOffer | null) => offer?.product?.uniqueLimitedItemsLeft ?? 0
+    useLimitedItemsLeft: (offer: any) => offer?.product?.uniqueLimitedItemsLeft ?? 0
 }));
 vi.mock('../../../../../hooks/catalog/catalogStore', () => ({ useCatalogStore: { getState: () => ({ rememberPageBeforeClub: vi.fn() }) } }));
 
 vi.mock('../../CatalogPurchaseConfirmView', () => ({
-    CatalogPurchaseConfirmView: (props: ComponentProps<typeof CatalogPurchaseConfirmView>) => {
+    CatalogPurchaseConfirmView: (props: any) => {
         confirmProps.current = props;
 
         return null;
@@ -120,7 +118,7 @@ const makeOffer = (overrides: Record<string, unknown> = {}) => ({
 });
 
 const setOffer = (offer: Record<string, unknown>) => {
-    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, currentPage: { pageId: 5 } } as unknown as ReturnType<typeof useCatalogData>);
+    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: offer, currentPage: { pageId: 5 } } as any);
 };
 
 afterEach(cleanup);
@@ -137,22 +135,18 @@ beforeEach(() => {
         getNodesByOfferId: () => [],
         requestOfferToMover: vi.fn(),
         resetPlacedOfferData: vi.fn()
-    } as unknown as ReturnType<typeof useCatalogActions>);
-    vi.mocked(useCatalogBundleDiscountRuleset).mockReturnValue({ data: null } as unknown as ReturnType<typeof useCatalogBundleDiscountRuleset>);
-    vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([false] as unknown as ReturnType<typeof useCatalogSkipPurchaseConfirmation>);
+    } as any);
+    vi.mocked(useCatalogBundleDiscountRuleset).mockReturnValue({ data: null } as any);
+    vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([false] as any);
     vi.mocked(useCatalogUiState).mockReturnValue({
         currentType: 'NORMAL',
         giftReceiver: null,
         purchaseOptions: { extraData: null, extraParamRequired: false, previewStuffData: null, quantity: 1 },
         setCatalogPlaceMultipleObjects: vi.fn(),
         setPurchaseOptions: vi.fn()
-    } as unknown as ReturnType<typeof useCatalogUiState>);
-    vi.mocked(useNotificationActions).mockReturnValue({
-        showConfirm: vi.fn(),
-        showSingleBubble: vi.fn(),
-        simpleAlert: vi.fn()
-    } as unknown as ReturnType<typeof useNotificationActions>);
-    vi.mocked(usePurse).mockReturnValue({ getCurrencyAmount: () => 100 } as unknown as ReturnType<typeof usePurse>);
+    } as any);
+    vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), showSingleBubble: vi.fn(), simpleAlert: vi.fn() } as any);
+    vi.mocked(usePurse).mockReturnValue({ getCurrencyAmount: () => 100 } as any);
     setOffer(makeOffer());
 });
 
@@ -387,14 +381,14 @@ describe('catalog purchase widget', () => {
                 getNodesByOfferId: () => [],
                 requestOfferToMover,
                 resetPlacedOfferData: vi.fn()
-            } as unknown as ReturnType<typeof useCatalogActions>);
+            } as any);
             vi.mocked(useCatalogUiState).mockReturnValue({
                 currentType: 'BUILDERS_CLUB',
                 giftReceiver: null,
                 purchaseOptions: { extraData: null, extraParamRequired: false, previewStuffData: null, quantity: 1 },
                 setCatalogPlaceMultipleObjects: vi.fn(),
                 setPurchaseOptions: vi.fn()
-            } as unknown as ReturnType<typeof useCatalogUiState>);
+            } as any);
             setOffer(makeOffer({ product: { productType: 's' } }));
 
             return requestOfferToMover;

@@ -1,12 +1,11 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import type { ICatalogPage } from '../../../../../api';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../../api/handheld/handheldLayout';
 import { HandheldCatalogPageContext } from '../../../../../hooks/catalog/handheldCatalogPageContext';
 import { useHandheldStore } from '../../../../../state/handheldStore';
 
-const state = vi.hoisted(() => ({ data: {} as Record<string, unknown>, quantity: 1, select: null as Mock<(chosen: unknown) => void> | null }));
+const state = vi.hoisted(() => ({ data: {} as any, quantity: 1, select: null as any }));
 
 vi.mock('../../../../../api', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -52,12 +51,7 @@ const offers = [
     offer(1, { priceInActivityPoints: 20, activityPointType: 5 }),
     offer(2, { product: { productType: 's', productClassId: 2, productCount: 1, uniqueLimitedItemSeriesSize: 50, uniqueLimitedItemsLeft: 0 } })
 ];
-const page = {
-    pageId: 7,
-    layoutCode: 'default_3x3',
-    offers,
-    localization: { getText: () => 'Teaser of the page', getImage: () => '' }
-} as unknown as ICatalogPage;
+const page = { pageId: 7, layoutCode: 'default_3x3', offers, localization: { getText: () => 'Teaser of the page', getImage: () => '' } } as any;
 const onBack = vi.fn();
 
 const renderLayout = () =>

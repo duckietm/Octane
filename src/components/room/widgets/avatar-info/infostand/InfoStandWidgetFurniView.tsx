@@ -869,9 +869,17 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = (prop
                         />
                     )}
                     {avatarInfo.isBuildersClub && !avatarInfo.isTemporary && <i className="octane-icon icon-buildersclub shrink-0 scale-75" />}
-                    <Text small wrap variant="white">
-                        {infostandFurniOwnerText(avatarInfo)}
-                    </Text>
+                    {avatarInfo.isBuildersClub && !avatarInfo.isTemporary && isBuildersClubEnabled() ? (
+                        <BaseButton className="cursor-pointer" onClick={() => CreateLinkEvent('catalog/show/buildersclub')}>
+                            <Text small underline wrap variant="white">
+                                {infostandFurniOwnerText(avatarInfo)}
+                            </Text>
+                        </BaseButton>
+                    ) : (
+                        <Text small wrap variant="white">
+                            {infostandFurniOwnerText(avatarInfo)}
+                        </Text>
+                    )}
                 </div>
                 {avatarInfo.isOwner && avatarInfo.expiration >= 0 && (
                     <Text small wrap variant="white">

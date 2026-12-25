@@ -1,17 +1,16 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
-import type { IGuardianChatReviewState } from '../../hooks';
 import { useHandheldStore } from '../../state/handheldStore';
 
 const hooks = vi.hoisted(() => ({
     messageHandlers: new Map<unknown, (event: unknown) => void>(),
     uiHandlers: new Map<string, (event: unknown) => void>(),
-    review: null as { review: Partial<IGuardianChatReviewState>; accept: Mock; skip: Mock; vote: Mock; close: Mock } | null,
-    simpleAlert: null as Mock | null,
-    sent: [] as { packet: string; args: unknown[] }[]
+    review: null as any,
+    simpleAlert: null as any,
+    sent: [] as any[]
 }));
 
 vi.mock('../../api', async () => {
@@ -23,7 +22,7 @@ vi.mock('../../api', async () => {
         LocalizeText: (key: string) => key,
         localizeWithFallback: (_key: string, fallback: string) => fallback,
         guardianText: (key: string) => key,
-        SendMessageComposer: (composer: { packet: string; args: unknown[] }) => hooks.sent.push(composer),
+        SendMessageComposer: (composer: unknown) => hooks.sent.push(composer),
         TryVisitRoom: vi.fn()
     };
 });
@@ -99,7 +98,7 @@ import { GuideToolEvent } from '../../events';
 import { GuideToolView } from './GuideToolView';
 
 const fire = (name: string, parser: unknown) => {
-    const handler = hooks.messageHandlers.get((Renderer as Record<string, unknown>)[name]);
+    const handler = hooks.messageHandlers.get((Renderer as any)[name]);
 
     if (!handler) throw new Error(`no listener for ${name}`);
 
@@ -113,6 +112,7 @@ const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => 
 const open = () => {
     render(<GuideToolView />);
     act(() => hooks.uiHandlers.get(GuideToolEvent.SHOW_GUIDE_TOOL)?.({ type: GuideToolEvent.SHOW_GUIDE_TOOL }));
+    hooks.sent.length = 0;
 };
 
 beforeEach(() => {
@@ -123,7 +123,7 @@ beforeEach(() => {
     hooks.uiHandlers.clear();
     hooks.simpleAlert = vi.fn();
     hooks.review = { review: { state: null }, accept: vi.fn(), skip: vi.fn(), vote: vi.fn(), close: vi.fn() };
-    vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, userName: 'Lotte', figure: 'hd-1' } as unknown as ReturnType<typeof GetSessionDataManager>);
+    vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1, userName: 'Lotte', figure: 'hd-1' } as any);
 });
 
 afterEach(() => {
@@ -258,10 +258,49 @@ describe('the guide tool on a phone', () => {
         expect(packets('GuideSessionRequesterCancelsMessageComposer')).toHaveLength(1);
 
         fire('GuideSessionStartedMessageEvent', { guideUserId: 9, guideName: 'Henk', guideFigure: 'hd-3' });
-        fire('GuideSessionEndedMessageEvent', {});
+        fire('GuideSessionEndedMessageEvent', { endReason: 1 });
         fireEvent.click(screen.getByTestId('guide-feedback-yes'));
 
         expect(packets('GuideSessionFeedbackMessageComposer')).toEqual([[true]]);
+
+        fire('GuideSessionDetachedMessageEvent', {});
+        expect(screen.getByTestId('guide-page-thanks')).toBeTruthy();
+    });
+
+    it('closes a request that was cancelled while waiting, without asking about a helper', () => {
+        phone();
+        open();
+        fire('GuideSessionAttachedMessageEvent', { asGuide: false, helpRequestType: 1, helpRequestDescription: 'Help', roleSpecificWaitTime: 3 });
+        fire('GuideSessionDetachedMessageEvent', {});
+        fire('GuideSessionEndedMessageEvent', { endReason: 1 });
+
+        expect(screen.queryByTestId('guide-page-feedback')).toBeNull();
+        expect(document.querySelector('.octane-handheld-sheet')).toBeNull();
+    });
+
+    it('is the one being helped in their own session, also for a guide on duty, and keeps it when asked again', () => {
+        phone();
+        open();
+        fire('GuideOnDutyStatusMessageEvent', { onDuty: true, guidesOnDuty: 1, helpersOnDuty: 1, guardiansOnDuty: 0 });
+        fire('GuideSessionAttachedMessageEvent', { asGuide: false, helpRequestType: 1, helpRequestDescription: 'Help', roleSpecificWaitTime: 3 });
+        fire('GuideSessionStartedMessageEvent', { guideUserId: 9, guideName: 'Henk', guideFigure: 'hd-3', requesterUserId: 1, requesterName: 'Lotte' });
+
+        expect(screen.queryByTestId('guide-visit')).toBeNull();
+        expect(document.body.textContent).toContain('Henk');
+
+        act(() => hooks.uiHandlers.get(GuideToolEvent.CREATE_HELP_REQUEST)?.({ type: GuideToolEvent.CREATE_HELP_REQUEST }));
+        expect(screen.getByTestId('guide-chat')).toBeTruthy();
+    });
+
+    it('offers to send the request again when the helper lost the connection', () => {
+        phone();
+        open();
+        fire('GuideSessionAttachedMessageEvent', { asGuide: false, helpRequestType: 1, helpRequestDescription: 'Help', roleSpecificWaitTime: 3 });
+        fire('GuideSessionStartedMessageEvent', { guideUserId: 9, guideName: 'Henk', guideFigure: 'hd-3' });
+        fire('GuideSessionEndedMessageEvent', { endReason: 0 });
+        fireEvent.click(screen.getByTestId('guide-resubmit'));
+
+        expect(packets('GuideSessionCreateMessageComposer')).toEqual([[1, 'Help']]);
     });
 
     it('shows a chat review as pages: vote, then the results with a close', () => {

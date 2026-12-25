@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 const { handlers, roomUsers } = vi.hoisted(() => ({
-    handlers: new Map<unknown, (event: unknown) => void>(),
+    handlers: new Map<unknown, (event: any) => void>(),
     roomUsers: new Map<number, { webID: number; name: string }>()
 }));
 
@@ -68,7 +68,7 @@ vi.mock('../../api', async () => {
         TradingNotificationType: {}
     };
 });
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn(), showTradeAlert: vi.fn() }) }));
 vi.mock('./useInventoryFurni', () => ({ useInventoryFurni: () => ({ groupItems: [], setGroupItems: vi.fn(), activate: vi.fn(), deactivate: vi.fn() }) }));
 

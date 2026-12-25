@@ -2,7 +2,6 @@ import {
     FlatControllerAddedEvent,
     FlatControllerRemovedEvent,
     FlatControllersEvent,
-    type IMessageComposer,
     RemoveAllRightsMessageComposer,
     RoomGiveRightsComposer,
     RoomTakeRightsComposer,
@@ -48,7 +47,7 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
         if (inThisRoom) guardedSend(`take_${userId}`, new RoomTakeRightsComposer(userId));
     };
 
-    const guardedSend = (key: string, composer: IMessageComposer<unknown[]>) => {
+    const guardedSend = (key: string, composer: any) => {
         if (pendingActionsRef.current.has(key)) return;
 
         pendingActionsRef.current.add(key);
@@ -183,9 +182,9 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                     >
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
-                                {shownUsersWithRights.map(([id, name]) => {
+                                {shownUsersWithRights.map(([id, name], index) => {
                                     return (
-                                        <Flex key={id} shrink alignItems="center" gap={1} overflow="hidden">
+                                        <Flex key={`${id}-${index}`} shrink alignItems="center" gap={1} overflow="hidden">
                                             <UserProfileIconView userId={id} />
                                             <Text
                                                 pointer
@@ -222,9 +221,9 @@ export const NavigatorRoomSettingsRightsTabView: FC<NavigatorRoomSettingsTabView
                         {notInRoomNote && <Text small>{notInRoomNote}</Text>}
                         <Flex overflow="hidden" className="octane-card-panel p-2 list-container">
                             <Column fullWidth overflow="auto" gap={1}>
-                                {shownFriends.map((friend) => {
+                                {shownFriends.map((friend, index) => {
                                     return (
-                                        <Flex key={friend.id} shrink alignItems="center" gap={1} overflow="hidden">
+                                        <Flex key={`${friend.id}-${index}`} shrink alignItems="center" gap={1} overflow="hidden">
                                             <UserProfileIconView userId={friend.id} />
                                             <Text
                                                 pointer

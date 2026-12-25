@@ -15,15 +15,13 @@ const texts: Record<string, string> = {
     'wiredrewards.earnings': 'Je kunt de credits claimen in het <a href="event:habboUI/open/vault">verdien venster</a>'
 };
 
-let stub: typeof GetLocalizationManager | undefined;
+let stub: any;
 
 beforeEach(() => {
     vi.clearAllMocks();
     stub = vi.mocked(GetLocalizationManager).getMockImplementation();
-    vi.mocked(GetLocalizationManager).mockReturnValue({ getValueWithParameters: (key: string) => texts[key] ?? key } as unknown as ReturnType<
-        typeof GetLocalizationManager
-    >);
-    vi.mocked(useRoom).mockReturnValue({ roomSession: { roomId: 7 } } as unknown as ReturnType<typeof useRoom>);
+    vi.mocked(GetLocalizationManager).mockReturnValue({ getValueWithParameters: (key: string) => texts[key] ?? key } as any);
+    vi.mocked(useRoom).mockReturnValue({ roomSession: { roomId: 7 } } as any);
     useWiredRewardStore.setState({ receipts: {}, open: [], nextId: 1 });
 });
 
@@ -101,7 +99,7 @@ describe('wired reward popups (AIR RewardNotificationController / View)', () => 
         expect([0, 1, 2, 3, 4].map(wiredRewardOffset)).toEqual([0, 25, -25, 50, -50]);
 
         const { rerender } = render(<FurnitureWiredChestRewardView />);
-        vi.mocked(useRoom).mockReturnValue({ roomSession: { roomId: 8 } } as unknown as ReturnType<typeof useRoom>);
+        vi.mocked(useRoom).mockReturnValue({ roomSession: { roomId: 8 } } as any);
         rerender(<FurnitureWiredChestRewardView />);
 
         expect(useWiredRewardStore.getState().open).toEqual([]);

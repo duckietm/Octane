@@ -1,5 +1,4 @@
 /* @vitest-environment jsdom */
-import type { TargetedOfferData } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -58,7 +57,7 @@ const offer = {
     priceInCredits: 20,
     purchaseLimit: 3,
     title: 'targeted.offer.test.title'
-} as unknown as TargetedOfferData;
+} as any;
 
 const show = () => render(<OfferWindowView offer={offer} quantity={1} secondsLeft={null} onBuy={() => {}} onMinimize={() => {}} onQuantityChange={() => {}} />);
 

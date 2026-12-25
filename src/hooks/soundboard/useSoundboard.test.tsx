@@ -7,15 +7,15 @@ import { NotificationBubbleType } from '../../api/notification/NotificationBubbl
 import { useSoundboardActivityStore } from './soundboardActivityStore';
 import { useSoundboardFeedStore } from './soundboardFeedStore';
 import { normalizeSoundboardManifest } from './soundboardManifest';
-import { type ClientSoundboardSound, ROOM_MODE_MIN_INTERVAL_MS, useSoundboardState } from './useSoundboard';
+import { ROOM_MODE_MIN_INTERVAL_MS, useSoundboardState } from './useSoundboard';
 
 const mocks = vi.hoisted(() => ({
-    handlers: new Map<unknown, (event: unknown) => void>(),
+    handlers: new Map<unknown, (event: any) => void>(),
     playSoundboard: vi.fn().mockResolvedValue(true),
     stopSoundboard: vi.fn(),
     playSoundboardPreview: vi.fn().mockResolvedValue(true),
     stopSoundboardPreview: vi.fn(),
-    sendMessage: vi.fn<(composer: { id?: number; mode?: number }) => void>(),
+    sendMessage: vi.fn(),
     showSingleBubble: vi.fn(),
     loadGamedata: vi.fn().mockResolvedValue({}),
     manifest: { categories: [] as unknown[], byClassname: new Map<string, unknown>() },
@@ -79,7 +79,7 @@ vi.mock('./useSoundboardManifest', () => ({
 }));
 
 vi.mock('../events', () => ({
-    useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler)
+    useMessageEvent: (type: unknown, handler: (event: any) => void) => mocks.handlers.set(type, handler)
 }));
 
 vi.mock('../session/useSessionSnapshots', () => ({ useUserDataSnapshot: () => mocks.user }));
@@ -112,7 +112,7 @@ describe('useSoundboardState', () => {
                 getParser: () => ({ reason: 1, remainingSeconds: 12 })
             })
         );
-        act(() => result.current.play({ id: 7 } as ClientSoundboardSound));
+        act(() => result.current.play({ id: 7 } as any));
 
         expect(result.current.isCoolingDown).toBe(true);
         expect(mocks.sendMessage).not.toHaveBeenCalled();
@@ -122,7 +122,7 @@ describe('useSoundboardState', () => {
     it('locks only the pad its own cooldown holds, until the catalog comes again', () => {
         const { result } = renderHook(() => useSoundboardState());
 
-        act(() => result.current.play({ id: 7 } as ClientSoundboardSound));
+        act(() => result.current.play({ id: 7 } as any));
         act(() =>
             mocks.handlers.get(SoundboardPlayDeniedEvent)?.({
                 getParser: () => ({ reason: 5, remainingSeconds: 20 })
@@ -133,10 +133,10 @@ describe('useSoundboardState', () => {
         expect(result.current.isCoolingDown).toBe(false);
 
         mocks.sendMessage.mockClear();
-        act(() => result.current.play({ id: 7 } as ClientSoundboardSound));
-        act(() => result.current.play({ id: 8 } as ClientSoundboardSound));
+        act(() => result.current.play({ id: 7 } as any));
+        act(() => result.current.play({ id: 8 } as any));
         expect(mocks.sendMessage).toHaveBeenCalledTimes(1);
-        expect(mocks.sendMessage.mock.calls[0][0].id).toBe(8);
+        expect((mocks.sendMessage.mock.calls[0][0] as any).id).toBe(8);
 
         act(() =>
             mocks.handlers.get(SoundboardSettingsEvent)?.({
@@ -150,10 +150,10 @@ describe('useSoundboardState', () => {
         const { result } = renderHook(() => useSoundboardState());
 
         act(() => result.current.refresh());
-        act(() => result.current.play({ id: 7 } as ClientSoundboardSound));
+        act(() => result.current.play({ id: 7 } as any));
 
         expect(mocks.sendMessage).toHaveBeenCalledTimes(2);
-        expect(mocks.sendMessage.mock.calls[1][0].id).toBe(7);
+        expect((mocks.sendMessage.mock.calls[1][0] as any).id).toBe(7);
     });
 
     describe('the room mode', () => {
@@ -181,7 +181,7 @@ describe('useSoundboardState', () => {
 
             act(() => result.current.setRoomMode(2));
 
-            expect(mocks.sendMessage.mock.calls[0][0].mode).toBe(2);
+            expect((mocks.sendMessage.mock.calls[0][0] as any).mode).toBe(2);
             expect(result.current.roomMode).toBe(1);
             expect(result.current.requestedRoomMode).toBe(2);
 
@@ -205,7 +205,7 @@ describe('useSoundboardState', () => {
 
                 act(() => vi.advanceTimersByTime(ROOM_MODE_MIN_INTERVAL_MS));
                 expect(mocks.sendMessage).toHaveBeenCalledTimes(2);
-                expect(mocks.sendMessage.mock.calls[1][0].mode).toBe(1);
+                expect((mocks.sendMessage.mock.calls[1][0] as any).mode).toBe(1);
             } finally {
                 vi.useRealTimers();
             }
@@ -378,7 +378,7 @@ describe('useSoundboardState', () => {
         it('previews a pad for the player only and stops every sound on request', () => {
             const { result } = renderHook(() => useSoundboardState());
 
-            act(() => result.current.preview({ id: 7, url: '/bell.ogg', classname: '' } as ClientSoundboardSound));
+            act(() => result.current.preview({ id: 7, url: '/bell.ogg', classname: '' } as any));
             expect(mocks.playSoundboardPreview).toHaveBeenCalledWith('/bell.ogg');
             expect(mocks.sendMessage).not.toHaveBeenCalled();
 

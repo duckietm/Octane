@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { IPageLocalization } from '../../api';
 import { getCatalogHeaderDescription, getCatalogHeaderTextKey, getCatalogTextElementName } from './catalogLocalization.helpers';
 
-const localization = (texts: string[]) => ({ getText: (index: number) => texts[index] ?? '' }) as unknown as IPageLocalization;
+const localization = (texts: string[]) => ({ getText: (index: number) => texts[index] ?? '' }) as any;
 
 describe('standard catalog page localization mapping', () => {
     it('uses the first default text as the catalog header description', () => {

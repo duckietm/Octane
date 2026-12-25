@@ -85,7 +85,6 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                                             height={HANDHELD_CAMERA_VIEWFINDER_SIZE}
                                             width={HANDHELD_CAMERA_VIEWFINDER_SIZE}
                                         />
-                                        {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a video without controls takes no focus; the rule counts the tag as focusable */}
                                         <video ref={videoRef} aria-hidden="true" className="octane-camera-viewfinder__stream" muted playsInline />
                                     </>
                                 )}
@@ -109,7 +108,6 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
 
                             return (
                                 <ToggleButton
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the roll is a fixed strip of slots, empty ones included.
                                     key={index}
                                     aria-label={
                                         picture

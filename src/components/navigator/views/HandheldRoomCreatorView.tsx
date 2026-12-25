@@ -100,7 +100,6 @@ export const HandheldRoomCreatorView: FC<HandheldRoomCreatorViewProps> = (props)
                                         onChange={(event) => props.onCategory(Number(event.target.value))}
                                     >
                                         {categories.map((label, index) => (
-                                            // biome-ignore lint/suspicious/noArrayIndexKey: a category is chosen by its position, and two categories can share a name
                                             <option key={`${index}-${label}`} value={index}>
                                                 {label}
                                             </option>

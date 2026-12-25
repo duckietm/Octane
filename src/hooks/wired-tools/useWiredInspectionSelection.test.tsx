@@ -3,7 +3,7 @@ import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { handlers, selected, sent, furniInfo } = vi.hoisted(() => ({
-    handlers: new Map<unknown, Map<string, (event: unknown) => void>>(),
+    handlers: new Map<unknown, Map<string, (event: any) => void>>(),
     selected: { handler: null as (event: { id: number; category: number }) => void },
     sent: [] as unknown[],
     furniInfo: vi.fn()
@@ -34,7 +34,7 @@ vi.mock('../../api', async (importOriginal) => ({
     SendMessageComposer: (composer: unknown) => sent.push(composer)
 }));
 vi.mock('../events', () => ({
-    useMessageEvent: (type: unknown, handler: (event: unknown) => void) => {
+    useMessageEvent: (type: unknown, handler: (event: any) => void) => {
         // A hook can listen to one packet twice: keep the latest handler of each call site (its source text).
         if (!handlers.has(type)) handlers.set(type, new Map());
         handlers.get(type).set(handler.toString(), handler);

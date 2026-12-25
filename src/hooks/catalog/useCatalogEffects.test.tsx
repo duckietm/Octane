@@ -3,9 +3,7 @@ import {
     BuildersClubFurniCountMessageEvent,
     CatalogPublishedMessageEvent,
     GetSessionDataManager,
-    type IRoomUserData,
     LimitedEditionSoldOutEvent,
-    type NodeData,
     ProductOfferEvent,
     PurchaseNotAllowedMessageEvent,
     PurchaseOKMessageEvent,
@@ -20,7 +18,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CatalogNode, CatalogPage, CatalogType, DispatchUiEvent, type ICatalogNode, type IPurchasableOffer, PageLocalization, SearchResult } from '../../api';
+import { CatalogNode, CatalogPage, CatalogType, DispatchUiEvent, PageLocalization, SearchResult } from '../../api';
 import { CatalogInitGiftEvent } from '../../events';
 import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useBuildersClubPlaceMoreStore } from './buildersClubPlaceMore';
@@ -28,9 +26,7 @@ import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from './catalogStore';
 import { useCatalogEffects } from './useCatalogEffects';
 import { catalogIndexKey, catalogPageKey } from './useCatalogQueries';
 
-type DroppedOnUser = Pick<IRoomUserData, 'type' | 'webID' | 'name'>;
-
-const session = vi.hoisted(() => ({ room: null as { userDataManager: { getUserDataByIndex: () => DroppedOnUser | null } } | null }));
+const session = vi.hoisted(() => ({ room: null as any }));
 
 vi.mock('../events', async (importOriginal) => {
     const actual = await importOriginal<typeof import('../events')>();
@@ -61,18 +57,16 @@ vi.mock('../../api', async (importOriginal) => {
     };
 });
 
-type ParsedEvent = { type: string; getParser: () => unknown };
-
-const makeEvent = (klass: new (...args: never[]) => unknown, parser: unknown) => {
-    const event = new (klass as unknown as new () => ParsedEvent)();
+const makeEvent = (klass: any, parser: any) => {
+    const event = new klass();
     event.getParser = () => parser;
 
     return event;
 };
 
-const node = (pageId: number, pageName: string, parent: ICatalogNode | null, offerIds: number[] = []) => {
+const node = (pageId: number, pageName: string, parent: any, offerIds: number[] = []) => {
     const created = new CatalogNode(
-        { visible: true, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization: pageName, children: [], offerIds } as unknown as NodeData,
+        { visible: true, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization: pageName, children: [], offerIds } as any,
         parent ? parent.depth + 1 : 0,
         parent
     );
@@ -128,7 +122,7 @@ describe('useCatalogEffects', () => {
         const parser = productOfferParser(5);
 
         Object.assign(parser.offer.products[0], { uniqueLimitedItem: true, uniqueLimitedSeriesSize: 100, uniqueLimitedItemsLeft: 42 });
-        useCatalogStore.setState({ currentOffer: { offerId: 5, isLazy: false } as unknown as IPurchasableOffer, pageId: 2 });
+        useCatalogStore.setState({ currentOffer: { offerId: 5, isLazy: false } as any, pageId: 2 });
         renderHook(() => useCatalogEffects(), { wrapper });
 
         const before = useCatalogStore.getState().currentOffer;
@@ -159,19 +153,19 @@ describe('useCatalogEffects', () => {
     });
 
     describe('a shop furni dropped on a player', () => {
-        const drop = (userData: DroppedOnUser | null, giftable = true, droppedObjectId = -5) => {
-            vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1 } as never);
+        const drop = (userData: object | null, giftable = true, droppedObjectId = -5) => {
+            vi.mocked(GetSessionDataManager).mockReturnValue({ userId: 1 } as any);
             session.room = { userDataManager: { getUserDataByIndex: () => userData } };
             useCatalogStore.setState({
                 objectMoverRequested: true,
-                purchasableOffer: { offerId: 5, giftable, page: { pageId: 2 }, product: {} } as unknown as IPurchasableOffer,
+                purchasableOffer: { offerId: 5, giftable, page: { pageId: 2 }, product: {} } as any,
                 isVisible: false
             });
             renderHook(() => useCatalogEffects(), { wrapper });
 
             const event = new RoomEngineObjectPlacedOnUserEvent(RoomEngineObjectEvent.PLACED_ON_USER, 9, 3, 100, droppedObjectId, 10);
 
-            act(() => mockEventDispatcher.dispatchEvent(event));
+            act(() => mockEventDispatcher.dispatchEvent(event as any));
         };
 
         const gifts = () =>
@@ -218,7 +212,7 @@ describe('useCatalogEffects', () => {
     });
 
     it('a catalog publish invalidates the index and the pages', () => {
-        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: {} as ICatalogNode, offersToNodes: new Map() });
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: {} as any, offersToNodes: new Map() });
         client.setQueryData(catalogPageKey(CatalogType.NORMAL, 2), { page: null, frontPageItems: [], offerId: -1 });
         renderHook(() => useCatalogEffects(), { wrapper });
 
@@ -364,7 +358,7 @@ describe('useCatalogEffects', () => {
             ])
         });
 
-        const offers = [lazy(901, 11), wanted] as unknown as IPurchasableOffer[];
+        const offers = [lazy(901, 11), wanted] as any[];
         const results = new CatalogPage(-1, 'default_3x3', new PageLocalization([], []), offers, false, 1);
 
         useCatalogStore.setState({ currentOffer: wanted as never, searchResult: new SearchResult('chair', offers, []), pageOverride: results });

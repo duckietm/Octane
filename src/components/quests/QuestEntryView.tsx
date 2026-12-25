@@ -14,11 +14,11 @@ import {
     getQuestWaitSecondsLeft,
     isQuestRewardVisible,
     localizeWithFallback,
-    NEXT_QUEST_TIMER_REFRESH_MS
+    NEXT_QUEST_TIMER_REFRESH_MS,
+    SanitizeHtml
 } from '../../api';
 import { Button, LayoutCurrencyIcon, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
-import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 
 interface QuestEntryViewProps {
@@ -95,7 +95,7 @@ export const QuestEntryView: FC<QuestEntryViewProps> = (props) => {
                                 </>
                             )}
                             {!waiting && <Text className="octane-quest-desc">{description}</Text>}
-                            {!waiting && hint.length > 0 && <HtmlContent html={hint} policy="text" render={<Text className="octane-quest-hint" />} />}
+                            {!waiting && hint.length > 0 && <Text className="octane-quest-hint" dangerouslySetInnerHTML={{ __html: SanitizeHtml(hint) }} />}
                             {isQuestRewardVisible(quest.activityPointType, quest.rewardCurrencyAmount) && !waiting && (
                                 <div className="octane-quest-reward">
                                     <span>{localizeWithFallback('quests.list.rewardcaption', 'Reward:')}</span>

@@ -232,9 +232,8 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
                           : undefined;
 
                     return (
-                        // biome-ignore lint/a11y/useKeyWithClickEvents: the text field takes a variable by its name and Enter; the entry is the pointer's way to the same value
                         <div
-                            key={node.name}
+                            key={`${index}:${node.name}`}
                             aria-disabled={!selectable}
                             className={`octane-wired__vpicker-node ${selectable ? 'is-selectable' : ''}`}
                             role="option"
@@ -494,7 +493,6 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
     const widths = panelRect ? tabWidths(panelRect.width) : [];
 
     const input = (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: a click in the region opens the list; the field inside does the same on focus
         <div className="octane-wired__vpicker-input-region" onClick={() => expand()}>
             <input
                 ref={inputRef}

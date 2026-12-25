@@ -1,6 +1,5 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import type { ICatalogNode } from '../../../../api';
 import { CatalogNavigationView } from './CatalogNavigationView';
 
 const mocks = vi.hoisted(() => ({
@@ -36,11 +35,11 @@ const leaf = (pageId: number) =>
         isVisible: true,
         depth: 1,
         children: []
-    }) as unknown as ICatalogNode;
+    }) as any;
 
 describe('catalog navigation subscription cost', () => {
     it('subscribes to catalog and admin state once for a large subcategory list', () => {
-        const root = { children: Array.from({ length: 38 }, (_, index) => leaf(index + 1)) } as unknown as ICatalogNode;
+        const root = { children: Array.from({ length: 38 }, (_, index) => leaf(index + 1)) } as any;
 
         render(<CatalogNavigationView node={root} />);
 

@@ -1,10 +1,9 @@
 import type { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
 import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
-import { FriendlyTime, localizeWithFallback } from '../../api';
+import { FriendlyTime, localizeWithFallback, SanitizeHtml } from '../../api';
 import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
 import { Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
-import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import {
@@ -26,7 +25,9 @@ import {
     HandheldCollectiblesStage
 } from './HandheldCollectiblesParts';
 
-const html = (key: string, fallback: string, parameters: string[], replacements: string[]) => localizeWithFallback(key, fallback, parameters, replacements);
+const html = (key: string, fallback: string, parameters: string[], replacements: string[]) => ({
+    __html: SanitizeHtml(localizeWithFallback(key, fallback, parameters, replacements))
+});
 
 export interface HandheldCollectiblesCollectionsViewProps {
     /** Every set the wallet has (before the search). */
@@ -201,15 +202,14 @@ export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollecti
                     {selectedItem && (
                         <div className="octane-handheld-collectibles__card" data-testid="collectibles-item-detail">
                             <HandheldCollectiblesFacts product={selectedItem} />
-                            <HtmlContent
-                                html={html(
+                            <span
+                                className="octane-handheld-collectibles__text"
+                                dangerouslySetInnerHTML={html(
                                     selectedItem.amount > 0 ? 'collectibles.preview.product.complete' : 'collectibles.preview.product.incomplete',
                                     selectedItem.amount > 0 ? 'You earned <b>%amount%</b> XP with this item!' : 'Collect this item to get <b>%amount%</b> XP',
                                     ['amount'],
                                     [String(selectedItem.score)]
                                 )}
-                                policy="text"
-                                render={<span className="octane-handheld-collectibles__text" />}
                             />
                         </div>
                     )}
@@ -238,19 +238,19 @@ export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollecti
                     )}
                     {!selectedItem && (
                         <div className="octane-handheld-collectibles__card">
-                            <HtmlContent
-                                html={html(
+                            <span
+                                className="octane-handheld-collectibles__text"
+                                dangerouslySetInnerHTML={html(
                                     'collectibles.preview.score',
                                     'My current XP for this set: <b>%progress% / %goal%</b>',
                                     ['progress', 'goal'],
                                     [String(collection.score), String(collection.goal)]
                                 )}
-                                policy="text"
-                                render={<span className="octane-handheld-collectibles__text" />}
                             />
                             <HandheldCollectiblesBar ratio={collection.goal > 0 ? collection.score / collection.goal : 0} />
-                            <HtmlContent
-                                html={html(
+                            <span
+                                className="octane-handheld-collectibles__text is-muted"
+                                dangerouslySetInnerHTML={html(
                                     complete ? 'collectibles.preview.reward_collected' : 'collectibles.preview.reward',
                                     complete
                                         ? 'You get an extra <b>%amount%</b> XP boost for this complete set!'
@@ -258,8 +258,6 @@ export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollecti
                                     ['amount'],
                                     [String(collection.completionXp)]
                                 )}
-                                policy="text"
-                                render={<span className="octane-handheld-collectibles__text is-muted" />}
                             />
                         </div>
                     )}

@@ -1,7 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AvatarInfoPet } from '../../../../api';
 import { AvatarInfoPetRenameView, petRenameErrorText } from './AvatarInfoPetRenameView';
 
 const mocks = vi.hoisted(() => ({ sendMessageComposer: vi.fn(), handler: null as null | ((event: unknown) => void) }));
@@ -44,7 +43,7 @@ afterEach(() => {
     mocks.handler = null;
 });
 
-const pet = { id: 30, roomIndex: 4, name: 'Rex' } as unknown as AvatarInfoPet;
+const pet = { id: 30, roomIndex: 4, name: 'Rex' } as any;
 const result = (petId: number, code: number) => ({ getParser: () => ({ petId, result: code }) });
 
 describe('AvatarInfoPetRenameView', () => {

@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import type { ICatalogPage } from '../../../../../api';
 
 const links = vi.hoisted(() => [] as string[]);
 
@@ -23,7 +22,7 @@ const text =
 describe('AIR info pages with an illustration', () => {
     it('info_loyalty: the description with working client links and the diamond illustration', () => {
         const page = { layoutCode: 'info_loyalty', localization: { getText: (index: number) => (index === 0 ? text : ''), getImage: () => '' } };
-        const { container } = render(<CatalogLayoutInfoLoyaltyView page={page as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        const { container } = render(<CatalogLayoutInfoLoyaltyView page={page as any} hideNavigation={() => undefined} />);
 
         fireEvent.click(screen.getByText('Wired Reacties'));
 
@@ -36,7 +35,7 @@ describe('AIR info pages with an illustration', () => {
             layoutCode: 'info_duckets',
             localization: { getText: (index: number) => (index === 0 ? 'Duckets <b>info</b>' : ''), getImage: () => '' }
         };
-        const { container } = render(<CatalogLayoutInfoDucketsView page={page as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        const { container } = render(<CatalogLayoutInfoDucketsView page={page as any} hideNavigation={() => undefined} />);
         const description = container.querySelector('.octane-catalog-layout-info-illustration__description') as HTMLElement;
         const image = container.querySelector('img') as HTMLImageElement;
 

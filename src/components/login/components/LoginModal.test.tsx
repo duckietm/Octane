@@ -26,7 +26,7 @@ describe('LoginModal', () => {
     it('closes when the overlay itself is clicked', () => {
         const { onClose, dialog } = renderModal();
 
-        fireEvent.click(dialog.closest('.octane-login-modal'));
+        fireEvent.click(dialog.closest('.octane-login-modal')!);
 
         expect(onClose).toHaveBeenCalledOnce();
     });

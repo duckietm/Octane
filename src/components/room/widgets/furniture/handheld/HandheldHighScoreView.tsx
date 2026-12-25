@@ -68,7 +68,6 @@ export const HandheldHighScoreView: FC<HandheldHighScoreViewProps> = ({ boards }
                             </div>
                             <div className="octane-handheld-fw-score__rows" role="rowgroup">
                                 {board.rows.map((row, index) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: a row is a rank of the board, and a team and its score can repeat
                                     <div key={index} className="octane-handheld-fw-score__row" data-rank={index < 3 ? index + 1 : undefined} role="row">
                                         <span className="octane-handheld-fw-score__rank" role="cell">
                                             {index + 1}

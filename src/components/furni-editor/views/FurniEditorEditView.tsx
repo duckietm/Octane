@@ -770,7 +770,6 @@ export const FurniEditorEditView: FC<FurniEditorEditViewProps> = (props) => {
                                                             className="ml-auto inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#ffffff] text-slate-600 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-50 transition"
                                                         >
                                                             <svg
-                                                                aria-hidden="true"
                                                                 className="w-3.5 h-3.5"
                                                                 viewBox="0 0 20 20"
                                                                 fill="none"

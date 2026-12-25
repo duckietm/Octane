@@ -1,5 +1,4 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import type { MouseEventHandler, ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CatalogRef, FurniDetail, FurniItem } from '../../../hooks/furni-editor';
 import { FurniEditorEditView } from './FurniEditorEditView';
@@ -11,14 +10,14 @@ vi.mock('../../../api', () => ({
 }));
 
 vi.mock('../../../common', () => ({
-    Button: ({ children, onClick, disabled }: { children?: ReactNode; onClick?: MouseEventHandler<HTMLButtonElement>; disabled?: boolean }) => (
+    Button: ({ children, onClick, disabled }: any) => (
         <button type="button" onClick={onClick} disabled={disabled}>
             {children}
         </button>
     ),
-    Column: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-    Flex: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-    Text: ({ children }: { children?: ReactNode }) => <span>{children}</span>,
+    Column: ({ children }: any) => <div>{children}</div>,
+    Flex: ({ children }: any) => <div>{children}</div>,
+    Text: ({ children }: any) => <span>{children}</span>,
     LayoutFurniIconImageView: () => null,
     LayoutFurniImageView: () => null
 }));

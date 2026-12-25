@@ -168,7 +168,6 @@ export const FurniPreview: FC<FurniPreviewProps> = ({ item, width, length, modes
                     title={`Footprint ${width}×${length}${clipped ? ' (clipped)' : ''}`}
                 >
                     {Array.from({ length: cols * rows }, (_, i) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: the cells are positions of the footprint grid and carry nothing else.
                         <span key={i} className="h-1.5 w-1.5 bg-[#418db0] opacity-60" />
                     ))}
                 </div>

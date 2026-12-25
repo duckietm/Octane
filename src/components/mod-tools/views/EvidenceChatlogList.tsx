@@ -373,7 +373,6 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
                         if (item.kind === 'note') {
                             return (
                                 <div
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the rows of one delivery in order: a line has no id and its measured height is kept by this index
                                     key={`${evidence.serial}:${index}`}
                                     style={{
                                         position: 'absolute',
@@ -396,7 +395,6 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
 
                             return (
                                 <div
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the rows of one delivery in order: a line has no id and its measured height is kept by this index
                                     key={`${evidence.serial}:${index}`}
                                     style={{ position: 'absolute', left: 0, top: tops[index], width: header.width, height: header.height, overflow: 'hidden' }}
                                 >
@@ -447,7 +445,6 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
 
                         return (
                             <div
-                                // biome-ignore lint/suspicious/noArrayIndexKey: the rows of one delivery in order: a line has no id and its measured height is kept by this index
                                 key={`${evidence.serial}:${index}`}
                                 style={{ position: 'absolute', left: 0, top: tops[index], width: lineWidth, height: heights[index] }}
                             >

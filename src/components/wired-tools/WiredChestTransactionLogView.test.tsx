@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ sent: [] as unknown[], handlers: new Map<unknown, (event: unknown) => void>() }));
+const state = vi.hoisted(() => ({ sent: [] as any[], handlers: new Map<unknown, (event: unknown) => void>() }));
 
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../api')>()),

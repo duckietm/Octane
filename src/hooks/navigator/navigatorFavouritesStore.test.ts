@@ -7,7 +7,7 @@ describe('navigatorFavouritesStore', () => {
     beforeEach(reset);
 
     it('setAll replaces membership and coerces ids to numbers', () => {
-        useNavigatorFavouritesStore.getState().setAll(['1', 2, '3'] as unknown as number[]);
+        useNavigatorFavouritesStore.getState().setAll(['1', 2, '3'] as any);
         const { ids } = useNavigatorFavouritesStore.getState();
         expect(ids.has(1)).toBe(true);
         expect(ids.has(2)).toBe(true);

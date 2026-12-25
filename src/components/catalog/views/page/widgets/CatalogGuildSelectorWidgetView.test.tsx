@@ -1,8 +1,6 @@
-import { CreateLinkEvent, type HabboGroupEntryData, type StringDataType } from '@octane/renderer';
+import { CreateLinkEvent } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { MouseEventHandler, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { IPurchaseOptions } from '../../../../../api';
 import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';
 import { CatalogGuildSelectorWidgetView, filterGuildForumGroups, getInitialGuildIndex } from './CatalogGuildSelectorWidgetView';
 
@@ -38,12 +36,12 @@ vi.mock('../../../../../api', () => ({
 }));
 
 vi.mock('../../../../../common', () => ({
-    Button: ({ children, onClick }: { children?: ReactNode; onClick?: MouseEventHandler<HTMLButtonElement> }) => (
+    Button: ({ children, onClick }: any) => (
         <button type="button" onClick={onClick}>
             {children}
         </button>
     ),
-    Flex: ({ children }: { children?: ReactNode }) => <div>{children}</div>
+    Flex: ({ children }: any) => <div>{children}</div>
 }));
 
 vi.mock('../../../../../hooks', () => ({
@@ -63,16 +61,14 @@ const group = (groupId: number, extra: Partial<{ ownerId: number; hasForum: bool
         hasForum: false,
         favourite: false,
         ...extra
-    }) as unknown as HabboGroupEntryData;
+    }) as any;
 
-type GuildPurchaseOptions = IPurchaseOptions & { previewStuffData?: StringDataType };
-
-let purchaseOptions: GuildPurchaseOptions;
-const setPurchaseOptions = vi.fn((updater: (value: GuildPurchaseOptions) => GuildPurchaseOptions) => {
+let purchaseOptions: any;
+const setPurchaseOptions = vi.fn((updater: (value: any) => any) => {
     purchaseOptions = updater(purchaseOptions);
 });
 
-const withGroups = (groups: HabboGroupEntryData[]) => vi.mocked(useUserGroups).mockReturnValue({ data: groups, refresh: vi.fn() });
+const withGroups = (groups: any[]) => vi.mocked(useUserGroups).mockReturnValue({ data: groups, refresh: vi.fn() });
 
 afterEach(cleanup);
 
@@ -82,8 +78,8 @@ beforeEach(() => {
     renderer.send.mockClear();
     purchaseOptions = {};
     setPurchaseOptions.mockClear();
-    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: { offerId: 3 } } as unknown as ReturnType<typeof useCatalogData>);
-    vi.mocked(useCatalogUiState).mockReturnValue({ setPurchaseOptions } as unknown as ReturnType<typeof useCatalogUiState>);
+    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: { offerId: 3 } } as any);
+    vi.mocked(useCatalogUiState).mockReturnValue({ setPurchaseOptions } as any);
 });
 
 describe('guild forum selector filter (GuildForumSelectorCatalogWidget)', () => {

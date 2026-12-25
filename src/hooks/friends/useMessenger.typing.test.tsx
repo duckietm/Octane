@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { handlers, simpleAlert } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), simpleAlert: vi.fn() }));
+const { handlers, simpleAlert } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>(), simpleAlert: vi.fn() }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     const names = [
@@ -33,7 +33,7 @@ vi.mock('@/state/useSharedHook', () => ({
     registerSharedHook: vi.fn(),
     useSharedHook: (hook: () => unknown) => hook()
 }));
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert }) }));
 vi.mock('../translation', () => ({ useTranslation: () => ({ settings: { enabled: false }, translateIncoming: vi.fn() }) }));
 vi.mock('./messenger', () => ({

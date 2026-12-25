@@ -1,4 +1,3 @@
-import type { IWiredVariableData } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import {
     applyWiredVariableCatalogDiff,
@@ -28,7 +27,7 @@ const variable = (variableId: string, variableName: string, flags: Record<string
         textConnector: null,
         textConnectorFallback: null,
         ...flags
-    }) as IWiredVariableData;
+    }) as any;
 
 describe('WiredVariableCatalog', () => {
     it('applies the removals first, then the added or updated variables', () => {

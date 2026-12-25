@@ -1,4 +1,4 @@
-import { GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
+import { GetRoomEngine, RoomControllerLevel, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@octane/renderer';
 import { useState } from 'react';
 import { GetRoomSession, IsAnyRoomController, IsOwnerOfFurniture } from '../../../../api';
 import { clampStickieText } from '../../../../api/room/stickieText';
@@ -12,6 +12,8 @@ const useFurnitureStickieWidgetState = () => {
     const [text, setText] = useState('');
     const [type, setType] = useState('');
     const [canModify, setCanModify] = useState(false);
+    /** AIR: writing needs rights in the room only; the colours and the bin belong to the owners. */
+    const [canWrite, setCanWrite] = useState(false);
 
     const onClose = () => {
         setObjectId(-1);
@@ -20,6 +22,7 @@ const useFurnitureStickieWidgetState = () => {
         setText('');
         setType('');
         setCanModify(false);
+        setCanWrite(false);
     };
 
     const updateColor = (newColor: string) => {
@@ -65,7 +68,11 @@ const useFurnitureStickieWidgetState = () => {
         setColor(color || '0');
         setText(text || '');
         setType(roomObject.type || 'post_it');
-        setCanModify(GetRoomSession().isRoomOwner || IsAnyRoomController() || IsOwnerOfFurniture(roomObject));
+        const session = GetRoomSession();
+        const isController = session.isRoomOwner || IsAnyRoomController() || IsOwnerOfFurniture(roomObject);
+
+        setCanModify(isController);
+        setCanWrite(isController || session.controllerLevel >= RoomControllerLevel.GUEST);
     });
 
     useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {
@@ -74,7 +81,7 @@ const useFurnitureStickieWidgetState = () => {
         onClose();
     });
 
-    return { objectId, color, text, type, canModify, updateColor, updateText, trash, onClose };
+    return { objectId, color, text, type, canModify, canWrite, updateColor, updateText, trash, onClose };
 };
 
 export const useFurnitureStickieWidget = useFurnitureStickieWidgetState;

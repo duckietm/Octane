@@ -1,4 +1,3 @@
-import type { RoomDataParser } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useNavigatorRoomInfoPopupStore } from '../../../../hooks';
@@ -57,7 +56,7 @@ const room = {
     tags: [],
     tradeMode: 0,
     userCount: 3
-} as unknown as RoomDataParser;
+} as any;
 
 const Harness = () => (
     <>

@@ -1,7 +1,7 @@
 /* @vitest-environment jsdom */
-import { GetCommunication, type IEventDispatcher, MessageEvent } from '@octane/renderer';
+import { GetCommunication, MessageEvent } from '@octane/renderer';
 import { act, cleanup, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, type Mocked, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useEventDispatcher } from './useEventDispatcher';
 import { useMessageEvent } from './useMessageEvent';
@@ -14,7 +14,7 @@ describe('event hook registration', () => {
     it('useMessageEvent registers once and calls the newest handler', () => {
         const calls: string[] = [];
         const before = vi.mocked(GetCommunication).mock.calls.length;
-        const { rerender } = renderHook(({ label }) => useMessageEvent(RegistrationProbeEvent, () => calls.push(label)), {
+        const { rerender } = renderHook(({ label }) => useMessageEvent(RegistrationProbeEvent as any, () => calls.push(label)), {
             initialProps: { label: 'first' }
         });
 
@@ -23,13 +23,13 @@ describe('event hook registration', () => {
 
         expect(vi.mocked(GetCommunication).mock.calls.length - before).toBe(1);
 
-        act(() => mockEventDispatcher.dispatchEvent(new (RegistrationProbeEvent as unknown as new () => { type: string })()));
+        act(() => mockEventDispatcher.dispatchEvent(new (RegistrationProbeEvent as any)()));
         expect(calls).toEqual(['third']);
     });
 
     it('useEventDispatcher listens once for an inline type array and calls the newest handler', () => {
         const calls: string[] = [];
-        const dispatcher = { addEventListener: vi.fn(), removeEventListener: vi.fn() } as unknown as Mocked<IEventDispatcher>;
+        const dispatcher = { addEventListener: vi.fn(), removeEventListener: vi.fn() } as any;
         const { rerender, unmount } = renderHook(({ label }) => useEventDispatcher(['a', 'b'], dispatcher, () => calls.push(label)), {
             initialProps: { label: 'first' }
         });

@@ -74,6 +74,18 @@
     // Avatar editor also lists sellable clothing the user does not own.
     "avatareditor.show.unowned.sellables": false,
 
+    // Avatar editor lists Habbo Club clothing before the rest; false: after it.
+    "avatareditor.show.clubitems.first": false,
+
+    // Avatar editor shows clothing and colours above the user's club level dimmed; false: hides them.
+    "avatareditor.show.clubitems.dimmed": true,
+
+    // Shows the Get more tile, which opens the clothes shop, at the end of every clothing list of the avatar editor.
+    "avatareditor.support.sellablefurni": true,
+
+    // Catalog page opened by the Get more tile of the avatar editor.
+    "catalog.clothes.page": "clothing",
+
     // Shows the effects tab in the avatar editor (never in a clothing change booth).
     "effects.in.avatar.editor": true,
 

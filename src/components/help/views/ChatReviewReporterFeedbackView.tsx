@@ -1,10 +1,9 @@
 import type { FC } from 'react';
-import { guardianText, reporterFeedbackText } from '../../../api';
+import { guardianText, reporterFeedbackText, SanitizeHtml } from '../../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import bullyIllustration from '../../../assets/images/guide-tool/chat-review/illustrations-bully.png';
 import notificationIcon from '../../../assets/images/guide-tool/chat-review/notification.png';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../common';
-import { HtmlContent } from '../../../common/HtmlContent';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
@@ -26,7 +25,7 @@ export const ChatReviewReporterFeedbackView: FC = () => {
     if (isHandheld) {
         return (
             <HandheldGuardianNoticeView
-                bodyHtml={reporterFeedbackText(bullyReportFeedback, 'body')}
+                bodyHtml={SanitizeHtml(reporterFeedbackText(bullyReportFeedback, 'body'))}
                 caption={reporterFeedbackText(bullyReportFeedback, 'caption')}
                 closeLabel={guardianText('alert.close.button')}
                 illustration={bullyIllustration}
@@ -52,10 +51,9 @@ export const ChatReviewReporterFeedbackView: FC = () => {
                     <div className="octane-guardian-feedback__content">
                         <div className="octane-guardian-feedback__text">
                             <div className="octane-guardian-feedback__caption">{reporterFeedbackText(bullyReportFeedback, 'caption')}</div>
-                            <HtmlContent
-                                html={reporterFeedbackText(bullyReportFeedback, 'body')}
-                                policy="text"
-                                render={<div className="octane-guardian-feedback__body" />}
+                            <div
+                                className="octane-guardian-feedback__body"
+                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(reporterFeedbackText(bullyReportFeedback, 'body')) }}
                             />
                         </div>
                         <img alt="" className="octane-guardian-feedback__illustration" draggable={false} src={bullyIllustration} />

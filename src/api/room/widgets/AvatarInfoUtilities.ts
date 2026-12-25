@@ -198,7 +198,7 @@ export class AvatarInfoUtilities {
         userInfo.standId = userData.stand;
         userInfo.overlayId = userData.overlay;
         userInfo.cardBackgroundId = userData.cardBackground ?? 0;
-        userInfo.borderId = userData.borderId ?? 0;
+        userInfo.borderId = (userData as any).borderId ?? 0;
         userInfo.avatarDirection = userData.avatarDirection ?? 2;
         userInfo.avatarOffsetX = userData.avatarOffsetX ?? 0;
         userInfo.avatarOffsetY = userData.avatarOffsetY ?? 0;

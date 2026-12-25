@@ -5,7 +5,6 @@ import hcLogo from '../../assets/images/hc-center/hc_logo.gif';
 import { LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
-import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldActionBar, HandheldChevron, HandheldPageButton } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 
@@ -17,7 +16,7 @@ export interface HandheldHcCenterPayday {
 }
 
 export interface HandheldHcCenterGifts {
-    /** Html as it came, sanitized where it is rendered: the unclaimed gifts, or the general gift text. */
+    /** Sanitized html: the unclaimed gifts, or the general gift text. */
     infoHtml: string;
     /** A member with gifts waiting: the button redeems, otherwise it shows them. */
     canRedeem: boolean;
@@ -29,13 +28,13 @@ export interface HandheldHcCenterViewProps {
     /** A member now: the buy button extends. */
     clubActive: boolean;
     statusTitle: string;
-    /** Html of the status (time left, member since, streak), sanitized where it is rendered. */
+    /** Sanitized html of the status (time left, member since, streak). */
     statusInfoHtml: string;
     /** Null when the hotel hides the payday (`hc.center` `payday.info`). */
     payday: HandheldHcCenterPayday | null;
     /** Null when the hotel hides the gifts (`gift.info`). */
     gifts: HandheldHcCenterGifts | null;
-    /** Html of the benefits, sanitized where it is rendered, or null when the hotel hides them (`benefits.info`). */
+    /** Sanitized html of the benefits, or null when the hotel hides them (`benefits.info`). */
     benefitsInfoHtml: string | null;
     onBuy: () => void;
     onPaydayInfo: () => void;
@@ -102,7 +101,7 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
                                 </span>
                                 <div className="octane-handheld-club__status-text">
                                     <h2 className="octane-handheld-club__status-title">{statusTitle}</h2>
-                                    <HtmlContent html={statusInfoHtml} policy="text" render={<p className="octane-handheld-club__status-info" />} />
+                                    <p className="octane-handheld-club__status-info" dangerouslySetInnerHTML={{ __html: statusInfoHtml }} />
                                 </div>
                             </div>
                         </section>
@@ -143,7 +142,7 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
                         {gifts && (
                             <section className="octane-handheld-page__card octane-handheld-club__gifts" data-testid="hc-center-gifts">
                                 <h2 className="octane-handheld-club__title">{LocalizeText('hccenter.gift.title')}</h2>
-                                <HtmlContent html={gifts.infoHtml} policy="text" render={<p className="octane-handheld-page__text" />} />
+                                <p className="octane-handheld-page__text" dangerouslySetInnerHTML={{ __html: gifts.infoHtml }} />
                                 <HandheldPageButton className="octane-handheld-club__gifts-button" testId="hc-center-gifts-button" onClick={onGifts}>
                                     {LocalizeText(gifts.canRedeem ? 'hccenter.btn.gifts.redeem' : 'hccenter.btn.gifts.view')}
                                 </HandheldPageButton>
@@ -152,7 +151,7 @@ export const HandheldHcCenterView: FC<HandheldHcCenterViewProps> = (props) => {
                         {benefitsInfoHtml !== null && (
                             <section className="octane-handheld-page__card octane-handheld-club__benefits" data-testid="hc-center-benefits">
                                 <h2 className="octane-handheld-club__title">{LocalizeText('hccenter.general.title')}</h2>
-                                <HtmlContent html={benefitsInfoHtml} policy="text" render={<p className="octane-handheld-page__text" />} />
+                                <p className="octane-handheld-page__text" dangerouslySetInnerHTML={{ __html: benefitsInfoHtml }} />
                                 <CardLink label={LocalizeText('hccenter.general.infolink')} testId="hc-center-benefits-info" onClick={onBenefitsInfo} />
                             </section>
                         )}

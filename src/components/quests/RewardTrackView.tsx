@@ -757,7 +757,6 @@ export const RewardTrackView: FC = () => {
 
                                                     return (
                                                         <div
-                                                            // biome-ignore lint/suspicious/noArrayIndexKey: a level has no id, its position in the task is its level number
                                                             key={index}
                                                             className="octane-reward-track-level"
                                                             data-active={index === selectedTask.activeLevelIndex}

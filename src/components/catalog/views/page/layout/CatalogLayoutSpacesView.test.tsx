@@ -1,14 +1,12 @@
-import type { RoomPreviewer } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ICatalogPage, IPurchasableOffer, IPurchaseOptions } from '../../../../../api';
 
 const state = vi.hoisted(() => ({
-    currentOffer: null as IPurchasableOffer | null,
-    purchaseOptions: {} as IPurchaseOptions,
+    currentOffer: null as any,
+    purchaseOptions: {} as any,
     rooms: [] as string[][],
     windows: 0,
-    previewer: null as RoomPreviewer | null
+    previewer: null as any
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
@@ -20,10 +18,10 @@ vi.mock('../../../../../hooks', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../../../hooks')>()),
     useCatalogData: () => ({ currentOffer: state.currentOffer, roomPreviewer: state.previewer }),
     useCatalogUiState: () => ({
-        setCurrentOffer: (offer: IPurchasableOffer) => {
+        setCurrentOffer: (offer: any) => {
             state.currentOffer = offer;
         },
-        setPurchaseOptions: (update: (previous: IPurchaseOptions) => IPurchaseOptions) => {
+        setPurchaseOptions: (update: (previous: any) => any) => {
             state.purchaseOptions = update(state.purchaseOptions);
         }
     }),
@@ -41,7 +39,7 @@ vi.mock('../../../../../common', async (importOriginal) => ({
 }));
 
 vi.mock('../common/CatalogGridOfferView', () => ({
-    CatalogGridOfferView: (props: { offer: IPurchasableOffer; selectOffer: (offer: IPurchasableOffer) => void }) => (
+    CatalogGridOfferView: (props: { offer: any; selectOffer: (offer: any) => void }) => (
         <button type="button" onClick={() => props.selectOffer(props.offer)}>
             {props.offer.localizationName}
         </button>
@@ -62,7 +60,7 @@ const offer = (offerId: number, className: string, extraParam: string) => ({
 const page = {
     offers: [offer(1, 'floor', '101'), offer(2, 'floor', '102'), offer(3, 'wallpaper', '201'), offer(4, 'landscape', '1.1')],
     localization: { getText: () => '', getImage: () => null }
-} as unknown as ICatalogPage;
+} as any;
 
 describe('spaces page (AIR layout_spaces_new_xml)', () => {
     afterEach(cleanup);
@@ -81,7 +79,7 @@ describe('spaces page (AIR layout_spaces_new_xml)', () => {
             updateObjectRoom: (floor: string, wall: string, view: string) => state.rooms.push([floor, wall, view]),
             addWallItemIntoRoom: () => state.windows++,
             updatePreviewObjectBoundingRectangle: vi.fn()
-        } as unknown as RoomPreviewer;
+        };
     });
 
     it('starts on walls, previews the three choices together and keeps a choice per tab', () => {

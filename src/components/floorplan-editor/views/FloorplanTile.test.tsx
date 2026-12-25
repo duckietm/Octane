@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { FloorplanTile } from './FloorplanTile';
 
-const svg = (children: React.ReactNode) => <svg aria-hidden="true">{children}</svg>;
+const svg = (children: React.ReactNode) => <svg>{children}</svg>;
 
 describe('FloorplanTile', () => {
     it('renders nothing for blocked tile by default', () => {

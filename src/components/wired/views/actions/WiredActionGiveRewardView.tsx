@@ -394,7 +394,6 @@ export const WiredActionGiveRewardView: FC = () => {
                         const rewardTypeOptions = reward.rewardType === 'respect' ? REWARD_TYPES : SELECTABLE_REWARD_TYPES;
 
                         return (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a reward row has no identity (two can hold the same values) and every field is controlled by the row
                             <div key={index} className="flex flex-col gap-1 p-1 rounded bg-muted">
                                 <div className="flex items-center gap-1">
                                     <Select

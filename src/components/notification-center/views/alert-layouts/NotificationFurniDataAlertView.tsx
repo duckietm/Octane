@@ -144,7 +144,6 @@ export const NotificationFurniDataAlertView: FC<NotificationFurniDataAlertViewPr
                             </div>
                             <ul className="furnidata-rows">
                                 {section.rows.map((row, index) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the rows are the lines of one text, and a label can be empty or repeat
                                     <li key={index}>
                                         {row.label && <span className="furnidata-row-label">{row.label}</span>}
                                         <span className="furnidata-row-value">{row.value}</span>

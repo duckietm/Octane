@@ -76,7 +76,6 @@ const HandheldCatalogOfferTile: FC<HandheldCatalogOfferTileViewProps> = ({ offer
                 {withPrices && (
                     <span className="octane-handheld-shop__tile-price">
                         {prices.map((price, priceIndex) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a price is credits then points, in that order, and the points type is whatever the hotel sends.
                             <span key={`${price.type}-${priceIndex}`} className="octane-handheld-shop__tile-price-entry">
                                 <span className="octane-handheld-shop__tile-price-amount">{price.amount}</span>
                                 {!!currencyIconUrl(price.type) && <img alt="" draggable={false} src={currencyIconUrl(price.type)} />}

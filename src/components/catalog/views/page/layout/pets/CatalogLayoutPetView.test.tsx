@@ -1,9 +1,7 @@
-import type { MessageEvent } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { type ICatalogPage, SendMessageComposer } from '../../../../../../api';
+import { SendMessageComposer } from '../../../../../../api';
 import { useCatalogData, useCatalogUiState, useMessageEvent, useOctaneEvent, useSellablePetPalette, useUiEvent } from '../../../../../../hooks';
-import type { CatalogConfirmedPurchaseView } from '../../../CatalogConfirmedPurchaseView';
 import { CatalogLayoutPetView } from './CatalogLayoutPetView';
 
 const composerTypes = vi.hoisted(() => {
@@ -103,12 +101,10 @@ vi.mock('../../../../../../events', () => ({
     CatalogPurchaseSoldOutEvent: { SOLD_OUT: 'purchase-sold-out' }
 }));
 
-type ConfirmedPurchaseProps = React.ComponentProps<typeof CatalogConfirmedPurchaseView>;
-
-const confirmedPurchase = vi.hoisted(() => ({ props: null as ConfirmedPurchaseProps | null }));
+const confirmedPurchase = vi.hoisted(() => ({ props: null as any }));
 
 vi.mock('../../../CatalogConfirmedPurchaseView', () => ({
-    CatalogConfirmedPurchaseView: (props: ConfirmedPurchaseProps) => {
+    CatalogConfirmedPurchaseView: (props: any) => {
         confirmedPurchase.props = props;
 
         return <div data-testid="pet-confirm">{props.preview}</div>;
@@ -138,11 +134,7 @@ const roomPreviewer = {
     setAutomaticStateChange: vi.fn()
 };
 
-type CatalogData = ReturnType<typeof useCatalogData>;
-type CatalogUiState = ReturnType<typeof useCatalogUiState>;
-type SellablePetPalette = ReturnType<typeof useSellablePetPalette>;
-
-let approveNameHandler: ((event: { getParser: () => { result: number; validationInfo?: string } }) => void) | null = null;
+let approveNameHandler: ((event: { getParser: () => { result: number } }) => void) | null = null;
 let contentLoadedHandler: ((event: { contentType: string }) => void) | null = null;
 const uiEventHandlers = new Map<string, () => void>();
 
@@ -155,14 +147,14 @@ beforeEach(() => {
     uiEventHandlers.clear();
     petAssetState.colorsReady = true;
     userDataState.clubLevel = 0;
-    vi.mocked(useCatalogUiState).mockReturnValue({ setCurrentOffer: vi.fn(), setPurchaseOptions: vi.fn() } as unknown as CatalogUiState);
-    vi.mocked(useMessageEvent).mockImplementation((event: typeof MessageEvent, handler: (event: unknown) => void) => {
+    vi.mocked(useCatalogUiState).mockReturnValue({ setCurrentOffer: vi.fn(), setPurchaseOptions: vi.fn() } as any);
+    vi.mocked(useMessageEvent).mockImplementation((event: any, handler: any) => {
         if (event?.name !== 'NotEnoughBalanceMessageEvent') approveNameHandler = handler;
     });
-    vi.mocked(useOctaneEvent).mockImplementation((_type: string | string[], handler: (event: unknown) => void) => {
+    vi.mocked(useOctaneEvent).mockImplementation((_type: any, handler: any) => {
         contentLoadedHandler = handler;
     });
-    vi.mocked(useUiEvent).mockImplementation((event: string, handler: () => void) => {
+    vi.mocked(useUiEvent).mockImplementation((event: any, handler: any) => {
         uiEventHandlers.set(event, handler);
     });
 });
@@ -170,12 +162,10 @@ beforeEach(() => {
 describe('pet catalog layout', () => {
     it('renders a direct palette grid and the fifteen-character name field the server takes for new pets too', async () => {
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({
-            data: { palettes: [palette(8, 10), palette(7, 11), palette(8, 12, false)] }
-        } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10), palette(7, 11), palette(8, 12, false)] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         expect(await screen.findByTestId('pet-image')).toBeInTheDocument();
         expect(screen.queryByTestId('generic-product-preview')).not.toBeInTheDocument();
@@ -192,10 +182,10 @@ describe('pet catalog layout', () => {
     it('locks an HC-only breed for a non-HC member', async () => {
         userDataState.clubLevel = 0;
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [{ ...palette(8, 10), clubOnly: true }] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [{ ...palette(8, 10), clubOnly: true }] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         const lockedSwatch = await screen.findByRole('button', { name: 'catalog.pets.choose.color 1 — Habbo Club only' });
         expect(lockedSwatch).toBeDisabled();
@@ -204,10 +194,10 @@ describe('pet catalog layout', () => {
     it('unlocks an HC-only breed for an HC member', async () => {
         userDataState.clubLevel = 2;
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [{ ...palette(8, 10), clubOnly: true }] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [{ ...palette(8, 10), clubOnly: true }] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         const swatch = await screen.findByRole('button', { name: 'catalog.pets.choose.color 1' });
         expect(swatch).not.toBeDisabled();
@@ -216,10 +206,10 @@ describe('pet catalog layout', () => {
     it('downloads the pet asset and shows the palettes once its colors arrive for new pets', async () => {
         petAssetState.colorsReady = false;
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         expect(screen.queryByTestId('pet-image')).not.toBeInTheDocument();
         expect(petAssetState.downloadAsset).toHaveBeenCalledWith('pettype_8');
@@ -236,10 +226,10 @@ describe('pet catalog layout', () => {
 
     it('renders the legacy breed menu and colors with the fifteen-character name field', async () => {
         const currentOffer = offer(7);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(7, 20), palette(7, 21)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(7, 20), palette(7, 21)] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         fireEvent.click(await screen.findByRole('combobox'));
         const breedOptions = await screen.findAllByRole('option');
@@ -264,10 +254,10 @@ describe('pet catalog layout', () => {
     it('asks for the breeds of a classic pet by pet type, whatever the product data says', async () => {
         // A hotel whose product data has no entry for the pet: nothing to read the code from.
         const currentOffer = { localizationId: 'pet_3', offerId: 51, product: { productData: null } };
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(3, 0), palette(3, 1)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(3, 0), palette(3, 1)] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         expect(await screen.findByTestId('pet-image')).toHaveAttribute('data-type-id', '3');
         expect(vi.mocked(useSellablePetPalette)).toHaveBeenLastCalledWith('a0 pet3');
@@ -275,10 +265,10 @@ describe('pet catalog layout', () => {
 
     it('shows a classic pet from its own asset when the server lists no breeds', async () => {
         const currentOffer = { localizationId: 'pet_3', offerId: 51, product: { productData: null } };
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: null });
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: null } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         expect(await screen.findByTestId('pet-image')).toHaveAttribute('data-palette-id', '0');
         expect(screen.getByRole('combobox')).toBeInTheDocument();
@@ -286,10 +276,10 @@ describe('pet catalog layout', () => {
 
     it('falls back to the pet asset palettes when the server sends none for a classic pet', async () => {
         const currentOffer = offer(7);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: null });
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: null } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         const image = await screen.findByTestId('pet-image');
 
@@ -300,10 +290,10 @@ describe('pet catalog layout', () => {
 
     it('sends one approval request and asks to buy only after the matching approval succeeds', async () => {
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nova' } });
         fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
@@ -331,12 +321,10 @@ describe('pet catalog layout', () => {
     // An effect on the pending flag reset the answer in the same commit it arrived in: the error never showed.
     it('keeps a refused name on screen until the name is edited', async () => {
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        const { container } = render(
-            <CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />
-        );
+        const { container } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Bad' } });
         fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
@@ -351,18 +339,16 @@ describe('pet catalog layout', () => {
 
     it('drops an approval result when the user has already changed catalog page', async () => {
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        const { rerender } = render(
-            <CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />
-        );
+        const { rerender } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nova' } });
         fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
         expect(vi.mocked(SendMessageComposer)).toHaveBeenCalledTimes(1);
 
-        rerender(<CatalogLayoutPetView page={{ ...page, pageId: 92, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />);
+        rerender(<CatalogLayoutPetView page={{ ...page, pageId: 92, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
         approveNameHandler?.({ getParser: () => ({ result: 0 }) });
 
         await waitFor(() => expect(screen.getByRole('textbox')).toBeEnabled());
@@ -371,12 +357,10 @@ describe('pet catalog layout', () => {
 
     it('asks for a name when it is empty, and says which part of a refused name is wrong', async () => {
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        const { container } = render(
-            <CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />
-        );
+        const { container } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         fireEvent.click(await screen.findByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
         expect(simpleAlert).toHaveBeenCalledWith('catalog.alert.petname.empty', null, null, null, 'catalog.alert.purchaseerror.title');
@@ -384,19 +368,17 @@ describe('pet catalog layout', () => {
 
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Test 1' } });
         fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.buy' }));
-        act(() => approveNameHandler?.({ getParser: () => ({ result: 3, validationInfo: '_' }) }));
+        act(() => approveNameHandler?.({ getParser: () => ({ result: 3, validationInfo: '_' }) } as any));
 
         expect(container.querySelector('.octane-catalog-pet-name-error')).toHaveTextContent('catalog.alert.petname.chars.additionalInfo _');
     });
 
     it('names the breed of a newer pet when the hotel has a name for it', async () => {
         const currentOffer = offer(8);
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as unknown as CatalogData);
-        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as unknown as SellablePetPalette);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer, roomPreviewer } as any);
+        vi.mocked(useSellablePetPalette).mockReturnValue({ data: { palettes: [palette(8, 10)] } } as any);
 
-        const { container } = render(
-            <CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as unknown as ICatalogPage} hideNavigation={() => undefined} />
-        );
+        const { container } = render(<CatalogLayoutPetView page={{ ...page, offers: [currentOffer] } as any} hideNavigation={() => undefined} />);
 
         await waitFor(() => expect(container.querySelector('.octane-catalog-pet-breed-name')).toHaveTextContent('Spider'));
     });

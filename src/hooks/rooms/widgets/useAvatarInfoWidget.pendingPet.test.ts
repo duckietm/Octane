@@ -3,15 +3,15 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 const { handlers, on, roomSession } = vi.hoisted(() => {
-    const handlers = new Map<string, (event: unknown) => void>();
-    const on = (type: unknown, handler: (event: unknown) => void) => {
+    const handlers = new Map<string, (event: any) => void>();
+    const on = (type: unknown, handler: (event: any) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) if (typeof key === 'string') handlers.set(key, handler);
     };
     const petData = { type: 'mock:RoomObjectType:PET', webID: 50 };
     const roomSession = { userDataManager: { getUserDataByIndex: () => petData, requestPetInfo: () => {} } };
     return { handlers, on, roomSession };
 });
-const fire = (type: string, event: unknown) => act(() => handlers.get(type)?.(event));
+const fire = (type: string, event: any) => act(() => handlers.get(type)?.(event));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     const real = await importOriginal<Record<string, unknown>>();
@@ -26,8 +26,8 @@ vi.mock('../../events', () => ({
     useUiEvent: on
 }));
 vi.mock('../engine', () => ({
-    useObjectSelectedEvent: (handler: (event: unknown) => void) => on('selected', handler),
-    useObjectDeselectedEvent: (handler: (event: unknown) => void) => on('deselected', handler),
+    useObjectSelectedEvent: (handler: any) => on('selected', handler),
+    useObjectDeselectedEvent: (handler: any) => on('deselected', handler),
     useObjectRollOverEvent: () => {},
     useObjectRollOutEvent: () => {}
 }));
@@ -35,11 +35,11 @@ vi.mock('../../friends', () => ({ useFriends: () => ({ friends: [] }) }));
 vi.mock('../../wired', () => ({ useWired: () => ({}) }));
 vi.mock('../useRoom', () => ({ useRoom: () => ({ roomSession }) }));
 vi.mock('../../../api', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('../../../api')>()),
-    AvatarInfoUtilities: { getPetInfo: (data: IRoomPetData) => ({ id: data.id, kind: 'pet' }) }
+    ...(await importOriginal<any>()),
+    AvatarInfoUtilities: { getPetInfo: (data: any) => ({ id: data.id, kind: 'pet' }) }
 }));
 
-import { type IRoomPetData, RoomObjectCategory, RoomSessionPetInfoUpdateEvent } from '@octane/renderer';
+import { RoomObjectCategory, RoomSessionPetInfoUpdateEvent } from '@octane/renderer';
 import { useAvatarInfoWidget } from './useAvatarInfoWidget';
 
 describe('useAvatarInfoWidget pet info', () => {

@@ -1,7 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { RoomWidgetUpdateRentableBotChatEvent } from '../../../../api';
 import { AvatarInfoRentableBotChatView } from './AvatarInfoRentableBotChatView';
 
 const mocks = vi.hoisted(() => ({ sendMessageComposer: vi.fn() }));
@@ -42,15 +41,7 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-const chatEvent = {
-    objectId: 3,
-    category: 100,
-    botId: 77,
-    chat: 'hello',
-    automaticChat: true,
-    mixSentences: false,
-    chatDelay: 5
-} as unknown as RoomWidgetUpdateRentableBotChatEvent;
+const chatEvent = { objectId: 3, category: 100, botId: 77, chat: 'hello', automaticChat: true, mixSentences: false, chatDelay: 5 } as any;
 
 describe('AvatarInfoRentableBotChatView', () => {
     it('draws both checkboxes in the right-hand column of their row', () => {

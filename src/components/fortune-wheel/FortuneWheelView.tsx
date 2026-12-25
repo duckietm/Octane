@@ -247,7 +247,6 @@ export const FortuneWheelView: FC = () => {
 
                 return (
                     <span
-                        // biome-ignore lint/suspicious/noArrayIndexKey: a fixed ring of identical bulbs, each one a step of the rim's angle
                         key={`bulb-${i}`}
                         className={`wheel-bulb ${i % 2 ? 'is-alt' : ''}`}
                         style={{ transform: `rotate(${angle}deg) translateY(-${BULB_RADIUS}px)` }}
@@ -263,7 +262,6 @@ export const FortuneWheelView: FC = () => {
                 >
                     {prizes.map((_, i) => (
                         <div
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a divider is the edge of the slice at that position, not the prize on it
                             key={`divider-${i}`}
                             className="wheel-divider"
                             style={{ height: DISC_RADIUS, transform: `translateX(-1px) rotate(${i * sliceAngle}deg)` }}
@@ -369,7 +367,6 @@ export const FortuneWheelView: FC = () => {
                                             const currencyType = getWinCurrencyType(win.prizeLabel, prizes);
 
                                             return (
-                                                // biome-ignore lint/suspicious/noArrayIndexKey: a win carries no id, and one player can win the same prize twice
                                                 <div key={i} className="wheel-winner">
                                                     <div className="wheel-winner-avatar">
                                                         <LayoutAvatarImageView

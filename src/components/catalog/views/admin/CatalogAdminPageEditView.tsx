@@ -8,7 +8,6 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
 import { Hint } from '../../../../common/Tooltip';
 import { useCatalogData, useCatalogUiState, useTranslationActions, useTranslationState } from '../../../../hooks';
-import type { CatalogStudioPageSnapshot } from '../../admin/studio/CatalogStudioTypes';
 import { useCatalogStudio } from '../../admin/studio/useCatalogStudio';
 import { type IEditingPageDetails, type IPageEditData, useCatalogAdmin } from '../../CatalogAdminContext';
 import { parseCatalogTabLabel } from '../../useCatalogWindowWidth';
@@ -167,9 +166,7 @@ export const CatalogAdminPageEditView: FC = () => {
         submit: (draft) => (draft.pageId == null ? (catalogAdmin?.createPage(draft) ?? null) : (catalogAdmin?.savePage(draft) ?? null)),
         canSubmit: (draft) => studioSessionReady && !validateCatalogAdminPageForm(draft),
         toCommitted: (acknowledgement) =>
-            acknowledgement.entity
-                ? createCatalogAdminPageFormState(createCatalogAdminPageDetailsFromSnapshot(acknowledgement.entity as CatalogStudioPageSnapshot))
-                : null,
+            acknowledgement.entity ? createCatalogAdminPageFormState(createCatalogAdminPageDetailsFromSnapshot(acknowledgement.entity as any)) : null,
         onClose: closeForm
     });
     const {

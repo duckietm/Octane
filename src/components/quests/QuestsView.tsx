@@ -1,6 +1,6 @@
 import { AddLinkEventTracker, CreateLinkEvent, type ILinkEventTracker, type QuestMessageData, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useState } from 'react';
-import { localizeWithFallback } from '../../api';
+import { getQuestNavigatorLink, localizeWithFallback } from '../../api';
 import { Button, DraggableWindowPosition, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
@@ -22,10 +22,11 @@ export const QuestsView: FC = () => {
         quests = [],
         openRequests = 0,
         trackedQuest = null,
+        completion = null,
         requestQuests = null,
         acceptQuest = null,
         rejectQuest = null
-    } = useQuests('quests', 'openRequests', 'trackedQuest', 'requestQuests', 'acceptQuest', 'rejectQuest');
+    } = useQuests('quests', 'openRequests', 'trackedQuest', 'completion', 'requestQuests', 'acceptQuest', 'rejectQuest');
     const { enabled: seasonalCalendarEnabled = false, toggle: toggleSeasonalCalendar = null } = useSeasonalCalendar();
 
     const { clubLevel } = useUserDataSnapshot();
@@ -108,8 +109,16 @@ export const QuestsView: FC = () => {
 
         const current = quests.find((quest) => quest.id === detailsQuest.id);
 
-        if (current && current !== detailsQuest) setDetailsQuest(current);
+        if (!current || current === detailsQuest) return;
+
+        setDetailsQuest(detailsQuest.accepted && !current.accepted ? null : current);
     }, [quests, detailsQuest]);
+
+    useEffect(() => {
+        const completedId = completion?.quest.id;
+
+        if (completedId) setDetailsQuest((prevValue) => (prevValue?.id === completedId ? null : prevValue));
+    }, [completion]);
 
     const onAccept = useCallback(
         (quest: QuestMessageData) => {
@@ -148,6 +157,7 @@ export const QuestsView: FC = () => {
                         setDetailsQuest(null);
                     }}
                     onGetHc={() => CreateLinkEvent('catalog/open/hc_membership')}
+                    onOpenLink={CreateLinkEvent}
                     onOpenCatalog={(pageName) => CreateLinkEvent(`catalog/open/${pageName}`)}
                     onReject={onReject}
                     onSelect={setDetailsQuest}
@@ -199,6 +209,11 @@ export const QuestsView: FC = () => {
                         {detailsQuest.catalogPageName && detailsQuest.catalogPageName.length > 0 && (
                             <BaseButton className="octane-quest-link" onClick={() => CreateLinkEvent(`catalog/open/${detailsQuest.catalogPageName}`)}>
                                 {localizeWithFallback('quests.list.opencatalog', 'Open the catalogue')}
+                            </BaseButton>
+                        )}
+                        {getQuestNavigatorLink(detailsQuest) && (
+                            <BaseButton className="octane-quest-link" onClick={() => CreateLinkEvent(getQuestNavigatorLink(detailsQuest))}>
+                                {localizeWithFallback('quests.list.opennavigator', 'Search for rooms')}
                             </BaseButton>
                         )}
                     </OctaneCard.Content>

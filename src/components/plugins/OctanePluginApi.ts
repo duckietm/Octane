@@ -347,8 +347,8 @@ export function getRegisteredPlugins(): IOctanePlugin[] {
 }
 
 // Expose globally so external scripts can use it
-window.OctanePlugins = pluginApi;
+(window as any).OctanePlugins = pluginApi;
 // Legacy alias for plugins written against the old Nitro global
-window.NitroPlugins = pluginApi;
+(window as any).NitroPlugins = pluginApi;
 
 export { pluginApi };

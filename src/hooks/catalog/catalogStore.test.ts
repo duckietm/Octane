@@ -1,26 +1,13 @@
 /* @vitest-environment jsdom */
-
-import type { NodeData } from '@octane/renderer';
 import { QueryClient } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-    CatalogNode,
-    CatalogPage,
-    CatalogType,
-    type ICatalogNode,
-    type IPurchasableOffer,
-    Offer,
-    PageLocalization,
-    Product,
-    ProductTypeEnum,
-    SearchResult
-} from '../../api';
+import { CatalogNode, CatalogPage, CatalogType, Offer, PageLocalization, Product, ProductTypeEnum, SearchResult } from '../../api';
 import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from './catalogStore';
 import { bindCatalogQueryClient, catalogIndexKey, catalogPageKey } from './useCatalogQueries';
 
-const node = (pageId: number, pageName: string, parent: ICatalogNode | null, offerIds: number[] = [], visible = true) => {
+const node = (pageId: number, pageName: string, parent: any, offerIds: number[] = [], visible = true) => {
     const created = new CatalogNode(
-        { visible, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization: pageName, children: [], offerIds } as unknown as NodeData,
+        { visible, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization: pageName, children: [], offerIds } as any,
         parent ? parent.depth + 1 : 0,
         parent
     );
@@ -36,7 +23,7 @@ const buildIndex = () => {
     const chairs = node(2, 'chairs', furni, [100, 101]);
     const tables = node(3, 'tables', furni, [102]);
     const hidden = node(4, 'hidden', root, [], false);
-    const offersToNodes = new Map<number, ICatalogNode[]>([
+    const offersToNodes = new Map<number, any[]>([
         [100, [chairs]],
         [101, [chairs]],
         [102, [tables]]
@@ -185,7 +172,7 @@ describe('catalogStore visibility and type', () => {
     });
 
     it('switching type resets the visible state', () => {
-        useCatalogStore.setState({ isVisible: true, currentType: CatalogType.NORMAL, pageId: 2, activeNodes: [{} as ICatalogNode] });
+        useCatalogStore.setState({ isVisible: true, currentType: CatalogType.NORMAL, pageId: 2, activeNodes: [{} as any] });
         useCatalogStore.getState().openCatalogByType(CatalogType.BUILDER);
 
         const state = useCatalogStore.getState();
@@ -236,7 +223,7 @@ describe('catalogStore page override and search', () => {
     });
 
     it('setCurrentPage drops the offer selected on the page before it', () => {
-        useCatalogStore.setState({ currentOffer: { offerId: 9 } as unknown as IPurchasableOffer });
+        useCatalogStore.setState({ currentOffer: { offerId: 9 } as any });
 
         useCatalogStore.getState().setCurrentPage(syntheticPage());
 
@@ -344,18 +331,14 @@ describe('catalogStore page override and search', () => {
 
     it('setCurrentOffer resets the purchase options', () => {
         useCatalogStore.setState({ purchaseOptions: { quantity: 4, extraData: 'x', extraParamRequired: true, previewStuffData: null } });
-        useCatalogStore.getState().setCurrentOffer({ offerId: 1, product: null } as unknown as IPurchasableOffer);
+        useCatalogStore.getState().setCurrentOffer({ offerId: 1, product: null } as any);
         expect(useCatalogStore.getState().purchaseOptions).toEqual({ quantity: 1, extraData: null, extraParamRequired: false, previewStuffData: null });
     });
 
     it('selectCatalogOffer resets purchaseOptions.extraData to null for a WALL offer, matching the old reset-effect outcome', () => {
         useCatalogStore.setState({ purchaseOptions: { quantity: 4, extraData: 'stale', extraParamRequired: true, previewStuffData: null } });
 
-        const wallOffer = {
-            offerId: 5,
-            isLazy: false,
-            product: { productType: ProductTypeEnum.WALL, extraParam: 'some_param' }
-        } as unknown as IPurchasableOffer;
+        const wallOffer = { offerId: 5, isLazy: false, product: { productType: ProductTypeEnum.WALL, extraParam: 'some_param' } } as any;
 
         useCatalogStore.getState().selectCatalogOffer(wallOffer);
 
@@ -369,9 +352,9 @@ describe('catalogStore localization refresh', () => {
         const clonedOffer = { offerId: 1 };
         const clone = vi.fn(() => clonedOffer);
         const offer = { offerId: 1, clone };
-        const page = new CatalogPage(-1, 'default_3x3', new PageLocalization([], []), [offer as unknown as IPurchasableOffer], false, 1);
+        const page = new CatalogPage(-1, 'default_3x3', new PageLocalization([], []), [offer as any], false, 1);
 
-        useCatalogStore.setState({ pageOverride: page });
+        useCatalogStore.setState({ pageOverride: page as any });
         useCatalogStore.getState().bumpLocalizationVersion();
 
         expect(clone).toHaveBeenCalledOnce();
@@ -389,7 +372,7 @@ describe('catalogStore localization refresh', () => {
 
 describe('catalogStore refresh actions', () => {
     it('refreshIndex and refreshCurrentPage invalidate the matching queries', () => {
-        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: {} as ICatalogNode, offersToNodes: new Map() });
+        client.setQueryData(catalogIndexKey(CatalogType.NORMAL), { rootNode: {} as any, offersToNodes: new Map() });
         client.setQueryData(catalogPageKey(CatalogType.NORMAL, 2), { page: null, frontPageItems: [], offerId: -1 });
         useCatalogStore.setState({ pageId: 2 });
 

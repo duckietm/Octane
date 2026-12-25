@@ -11,7 +11,6 @@ const PageDots: FC<{ count: number; position: number; label: string }> = ({ coun
         <span className="octane-handheld-help__dots-label">{label}</span>
         <span aria-hidden="true" className="octane-handheld-help__dots-row">
             {Array.from({ length: count }, (_, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a dot is the page number it stands for.
                 <span key={index} data-state={index + 1 === position ? 'current' : index + 1 < position || position === 0 ? 'done' : 'next'} />
             ))}
         </span>

@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import type { ClubGiftInfoParser } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { snapshotClubGifts } from './useClubGifts';
 
@@ -10,7 +9,7 @@ const parser = (giftsAvailable: number) =>
         giftsAvailable,
         offers: [{ offerId: 1, localizationId: 'gift_one' }],
         giftData: new Map([[1, { offerId: 1, daysRequired: 31, isSelectable: true, isVip: false }]])
-    }) as unknown as ClubGiftInfoParser;
+    }) as any;
 
 describe('snapshotClubGifts', () => {
     it('is nothing without a parser', () => {

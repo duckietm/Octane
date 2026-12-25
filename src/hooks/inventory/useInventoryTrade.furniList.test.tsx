@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { handlers } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>() }));
+const { handlers } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>() }));
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<object>()),
@@ -38,7 +38,7 @@ vi.mock('../../api', async (importOriginal) => ({
     GetRoomSession: () => null,
     SendMessageComposer: vi.fn()
 }));
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
 vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn(), showTradeAlert: vi.fn() }) }));
 vi.mock('./useInventoryUnseenTracker', () => ({ useInventoryUnseenTracker: () => ({ isUnseen: () => false, resetCategory: () => false }) }));
 

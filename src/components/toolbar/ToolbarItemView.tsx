@@ -10,7 +10,6 @@ type ToolbarItemViewProps = PropsWithChildren<{
 
 export const ToolbarItemView = ({ ref, icon = null, className = null, onClick = null, ...rest }: ToolbarItemViewProps) => {
     return (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: a toolbar entry, a pointer target the toolbar sheets style as this element
         <div
             ref={ref}
             className={classNames('cursor-pointer relative', `octane-icon icon-${icon}`, className)}

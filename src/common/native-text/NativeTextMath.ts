@@ -22,9 +22,9 @@ export function quantizeAlphaMultiplier(alphaMultiplier: number) {
 }
 export function premultiplyColor(color: ColorChannels) {
     const channels = normalizeColor(color),
-        alpha = channels[3],
+        alpha = channels[3]!,
         alphaScale = alpha + 1;
-    return [Math.floor((channels[0] * alphaScale) / 256), Math.floor((channels[1] * alphaScale) / 256), Math.floor((channels[2] * alphaScale) / 256), alpha];
+    return [Math.floor((channels[0]! * alphaScale) / 256), Math.floor((channels[1]! * alphaScale) / 256), Math.floor((channels[2]! * alphaScale) / 256), alpha];
 }
 export function blendComponent(destination: number, foregroundPremultiplied: number, globalAlpha: number, mask: number) {
     for (const [name, value] of [

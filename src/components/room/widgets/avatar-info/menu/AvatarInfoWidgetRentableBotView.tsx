@@ -207,7 +207,6 @@ export const AvatarInfoWidgetRentableBotView: FC<AvatarInfoWidgetRentableBotView
                     {dialogue?.text && <div className="air-avatar-menu-dialogue">{dialogue.text}</div>}
                     {dialogue?.options.map((option, index) => (
                         <ContextMenuListItemView
-                            // biome-ignore lint/suspicious/noArrayIndexKey: the server matches a choice by its position on the page, and two options can read the same
                             key={`${dialogue.nonce}-${index}`}
                             classNames={['air-avatar-menu-dialogue-option']}
                             onClick={() => chooseOption(index)}

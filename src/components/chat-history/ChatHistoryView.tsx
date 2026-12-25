@@ -127,7 +127,6 @@ export const ChatHistoryView: FC = () => {
                 <div className="octane-chat-history-content">
                     <div ref={elementRef} className="octane-chat-history-scroll">
                         {filteredChatHistory.map((row, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a history kept from an earlier session can repeat an id, so the position completes the key
                             <div key={`${row.id}-${index}`} className="octane-chat-history-row">
                                 <div className="octane-chat-history-time">{row.timestamp}</div>
                                 {row.type === ChatEntryType.TYPE_CHAT && (

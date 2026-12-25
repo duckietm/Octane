@@ -199,7 +199,6 @@ export const LayoutRoomPreviewerView: FC<{
     }, [roomPreviewer, height, fitParent]);
 
     return (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: the preview is a picture the pointer plays with (a click changes its state, a drag takes it out); the controls beside it are the buttons
         <div
             ref={elementRef}
             className="relative w-full overflow-hidden rounded-md shadow-room-previewer"
@@ -223,7 +222,6 @@ export const LayoutRoomPreviewerView: FC<{
                 pressedRef.current = false;
             }}
         >
-            {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas takes no focus without a tabindex; the rule counts the tag as focusable */}
             <canvas
                 ref={canvasRef}
                 aria-hidden="true"

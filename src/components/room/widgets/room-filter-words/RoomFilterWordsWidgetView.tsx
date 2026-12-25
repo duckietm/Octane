@@ -99,12 +99,12 @@ export const RoomFilterWordsWidgetView: FC = () => {
                     >
                         {wordsFilter &&
                             wordsFilter.length > 0 &&
-                            wordsFilter.map((word) => {
+                            wordsFilter.map((word, index) => {
                                 return (
                                     <Flex
                                         component={BaseButton}
                                         type="button"
-                                        key={word}
+                                        key={index}
                                         pointer
                                         alignItems="center"
                                         className={classNames('rounded p-1', selectedWord === word && 'bg-muted')}

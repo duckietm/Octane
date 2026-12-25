@@ -106,7 +106,7 @@ vi.mock('@/state/useSharedHook', () => ({
 import { TriggerDefinition, WiredSaveSuccessEvent } from '@octane/renderer';
 import { useWiredState } from './useWired';
 
-const makeTrigger = (id: number) => Object.assign(new (TriggerDefinition as unknown as new () => TriggerDefinition)(), { id, selectedItems2: [] });
+const makeTrigger = (id: number) => Object.assign(new (TriggerDefinition as unknown as new () => object)(), { id, selectedItems2: [] }) as any;
 
 const saveSuccess = { getParser: () => ({}) };
 

@@ -9,7 +9,7 @@ import { type FC, type KeyboardEvent, useCallback, useEffect, useRef, useState }
 import { canSendGuideChat, GUIDE_CHAT_MAX_LENGTH, type GuideToolMessageGroup, LocalizeText, SendMessageComposer, TryVisitRoom } from '../../../api';
 import { Button, Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { useGuideSessionTyping, useMessageEvent, useUserDataSnapshot } from '../../../hooks';
+import { useGuideSessionTyping, useMessageEvent, useNotificationActions, useUserDataSnapshot } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { classNames, OctaneInput } from '../../../layout';
 import { HandheldGuideOngoingPage } from './HandheldGuideToolPages';
@@ -31,6 +31,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
 
     const [messageText, setMessageText] = useState<string>('');
     const lastSentAtRef = useRef<number | null>(null);
+    const { simpleAlert = null } = useNotificationActions();
     const isHandheld = useIsHandheld();
     const { userId: ownUserId, userName: ownUserName, figure: ownFigure } = useUserDataSnapshot();
     const { restart: restartTyping } = useGuideSessionTyping(messageText.length);
@@ -53,6 +54,11 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
 
     useMessageEvent<GuideSessionRequesterRoomMessageEvent>(GuideSessionRequesterRoomMessageEvent, (event) => {
         const parser = event.getParser();
+
+        if (parser.requesterRoomId <= 0) {
+            simpleAlert?.(LocalizeText('guide.help.request.guide.ongoing.user.not.in.room.error'));
+            return;
+        }
 
         TryVisitRoom(parser.requesterRoomId);
     });
@@ -147,7 +153,6 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                     <Column overflow="auto">
                         {messageGroups.map((group, index) => {
                             return (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: the blocks of one conversation carry no id and the list only grows at the end.
                                 <Flex key={index} fullWidth gap={2} justifyContent={isOwnChat(group.userId) ? 'end' : 'start'}>
                                     <div className="shrink-0 message-avatar">
                                         {!isOwnChat(group.userId) && <LayoutAvatarImageView direction={2} figure={userFigure} />}
@@ -163,9 +168,7 @@ export const GuideToolOngoingView: FC<GuideToolOngoingViewProps> = (props) => {
                                             {!isOwnChat(group.userId) && userName}
                                         </Text>
                                         {group.messages.map((chat, index) => (
-                                            // biome-ignore lint/a11y/useKeyWithClickEvents: a chat line that carries a room is the pointer's shortcut to it, drawn as underlined text in the conversation
                                             <div
-                                                // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one chat block are only added at the end, and the same text can repeat.
                                                 key={index}
                                                 className={classNames(
                                                     chat.roomId ? 'text-break text-underline' : 'text-break',

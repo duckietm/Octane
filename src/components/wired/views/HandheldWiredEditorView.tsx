@@ -184,7 +184,6 @@ export const HandheldWiredEditorView: FC<HandheldWiredEditorViewProps> = (props)
                                                     </Menu.CheckboxItem>
                                                 )
                                             ) : (
-                                                // biome-ignore lint/suspicious/noArrayIndexKey: a gap is a null entry of the menu list; its place between two groups is all it has
                                                 <div key={`gap-${index}`} className="octane-wired-phone__menu-gap" />
                                             )
                                         )}
@@ -198,7 +197,6 @@ export const HandheldWiredEditorView: FC<HandheldWiredEditorViewProps> = (props)
                             </svg>
                         </BaseButton>
                     </header>
-                    {/* biome-ignore lint/a11y/useKeyWithClickEvents: the selection toggles inside are the buttons; the body only starts the picking after a tap on one */}
                     <main className={`octane-handheld-sheet__body octane-wired-phone__body ${bodyClassName}`} style={styleVariables} onClick={onBodyClick}>
                         {headerButton && (
                             <div className="octane-wired-phone__strip">

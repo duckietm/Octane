@@ -1,36 +1,16 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CatalogStudioSession } from '../../admin/studio/CatalogStudioTypes';
-import type { CatalogStudioContextValue } from '../../admin/studio/useCatalogStudio';
-import type { useCatalogAdmin } from '../../CatalogAdminContext';
 import { CatalogAdminManagerView } from './CatalogAdminManagerView';
 
-type Offer = ReturnType<typeof offer>;
-
-type CatalogAdminStub = Partial<ReturnType<typeof useCatalogAdmin>>;
-
-type CatalogStudioStub = Partial<Omit<CatalogStudioContextValue, 'session'>> & { session: Partial<CatalogStudioSession> };
-
-interface PageNode {
-    pageId: number;
-    pageName: string;
-    localization: { name: string };
-    children: PageNode[];
-    iconId: number;
-    isVisible: boolean;
-    parent: PageNode | null;
-}
-
 const mocks = vi.hoisted(() => ({
-    rootNode: null as PageNode | null,
-    currentPage: null as { pageId: number; offers: Offer[] } | null,
-    currentOffer: null as Offer | null,
+    rootNode: null as any,
+    currentPage: null as any,
+    currentOffer: null as any,
     setCurrentOffer: vi.fn(),
     setCurrentPage: vi.fn(),
     activateNode: vi.fn(),
-    catalogAdmin: null as CatalogAdminStub | null,
-    studio: null as CatalogStudioStub | null
+    catalogAdmin: null as any,
+    studio: null as any
 }));
 
 vi.mock('../../../../api', () => ({
@@ -41,9 +21,9 @@ vi.mock('../../../../api', () => ({
 }));
 
 vi.mock('../../../../common', () => ({
-    OctaneCardView: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+    OctaneCardView: ({ children }: any) => <div>{children}</div>,
     OctaneCardHeaderView: () => null,
-    OctaneCardContentView: ({ children }: { children?: ReactNode }) => <div>{children}</div>
+    OctaneCardContentView: ({ children }: any) => <div>{children}</div>
 }));
 
 vi.mock('../../../../hooks', () => ({
@@ -77,11 +57,11 @@ vi.mock('../../admin/studio/CatalogStudioProblemsHistoryPanel', () => ({
 }));
 
 vi.mock('../../useCatalogWindowWidth', () => ({
-    parseCatalogTabLabel: (localization: { name?: string } | null) => ({ name: localization?.name ?? '' })
+    parseCatalogTabLabel: (localization: any) => ({ name: localization?.name ?? '' })
 }));
 
 vi.mock('./CatalogAdminDraftTree', () => ({
-    buildCatalogAdminDraftTree: (rootNode: PageNode | null) => rootNode,
+    buildCatalogAdminDraftTree: (rootNode: any) => rootNode,
     planCatalogAdminPageDrop: () => null,
     resolveCatalogAdminPageDropPosition: () => 'inside'
 }));
@@ -110,7 +90,7 @@ const offer = (offerId: number, name: string) => {
     };
 };
 
-const pageNode = (pageId: number, name: string): PageNode => ({
+const pageNode = (pageId: number, name: string) => ({
     pageId,
     pageName: name,
     localization: { name },
@@ -121,10 +101,10 @@ const pageNode = (pageId: number, name: string): PageNode => ({
 });
 
 describe('CatalogAdminManagerView selection synchronization', () => {
-    let pageOne: PageNode;
-    let pageTwo: PageNode;
-    let offerOne: Offer;
-    let offerTwo: Offer;
+    let pageOne: any;
+    let pageTwo: any;
+    let offerOne: any;
+    let offerTwo: any;
 
     beforeEach(() => {
         vi.clearAllMocks();

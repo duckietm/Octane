@@ -289,7 +289,6 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                     <div className="octane-wired-leaderboard__headers">
                         <div style={{ width: LEADERBOARD_RANK_GUTTER }}>#</div>
                         {columns.map((column, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a column is its place in the table, and the editor's draft can hold one type twice
                             <div key={index} className={columnAlign(column.type)} style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}>
                                 {column.label}
                             </div>
@@ -312,7 +311,6 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                                     column.type === LeaderboardColumnType.USERNAME ? (
                                         <BaseButton
                                             type="button"
-                                            // biome-ignore lint/suspicious/noArrayIndexKey: a cell is its column's place in the table, and the editor's draft can hold one type twice
                                             key={index}
                                             className="octane-wired-leaderboard__user"
                                             style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}
@@ -327,7 +325,6 @@ export const WiredLeaderboardPanelView: FC<WiredLeaderboardPanelViewProps> = (pr
                                         </BaseButton>
                                     ) : (
                                         <div
-                                            // biome-ignore lint/suspicious/noArrayIndexKey: a cell is its column's place in the table, and the editor's draft can hold one type twice
                                             key={index}
                                             className={`octane-wired-leaderboard__cell ${columnAlign(column.type)}`}
                                             style={{ width: LEADERBOARD_COLUMN_PIXELS[column.width] }}

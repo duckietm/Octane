@@ -1,8 +1,7 @@
 import type { FC } from 'react';
-import type { ICatalogNode } from '../../../../../api';
+import { type ICatalogNode, SanitizeHotelHtml } from '../../../../../api';
 import { catalogCategoryChildren } from '../../../../../api/catalog/CatalogCategoryIndex';
 import { BaseButton } from '../../../../../common/BaseButton';
-import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { CatalogIconView } from '../../catalog-icon/CatalogIconView';
 
@@ -26,7 +25,7 @@ export const CatalogLayoutCategoryIndexView: FC<CatalogLayoutCategoryIndexViewPr
     return (
         <NativeTextTree>
             <div className="octane-catalog-category-index">
-                {hasText && <HtmlContent html={text} policy="hotel" render={<div className="octane-catalog-category-index__text" />} />}
+                {hasText && <div className="octane-catalog-category-index__text" dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(text) }} />}
                 <div className="octane-catalog-category-index__list" role="list">
                     {children.map((child) => (
                         <BaseButton

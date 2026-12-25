@@ -1,6 +1,5 @@
 /* @vitest-environment jsdom */
 
-import type { IWiredLogEntry } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,7 +7,7 @@ import { selectOption } from '../../test-utils/selectOption';
 
 const mocks = vi.hoisted(() => ({
     send: vi.fn(),
-    handlers: [] as Array<(event: unknown) => void>
+    handlers: [] as Array<(event: any) => void>
 }));
 
 vi.mock('../../api', () => ({
@@ -38,7 +37,7 @@ vi.mock('../../common', () => ({
 }));
 
 vi.mock('../../hooks', () => ({
-    useMessageEvent: (_eventType: unknown, handler: (event: unknown) => void) => {
+    useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
         mocks.handlers.push(handler);
     }
 }));
@@ -48,7 +47,7 @@ import { WiredRoomLogsView } from './WiredRoomLogsView';
 const deliverPage = (page: {
     totalEntries: number;
     currentPage: number;
-    entries: IWiredLogEntry[];
+    entries: any[];
     logLevelFilter?: number;
     logSourceFilter?: number;
     query?: string;

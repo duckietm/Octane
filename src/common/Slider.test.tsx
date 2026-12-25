@@ -10,7 +10,7 @@ const getButtons = () => ({
 });
 
 // Button renders a styled div, so "disabled" shows up as the pointer-events-none class.
-const isOff = (element: HTMLElement | null) => element.classList.contains('pointer-events-none');
+const isOff = (element: HTMLElement | null) => element!.classList.contains('pointer-events-none');
 
 describe('Slider', () => {
     afterEach(() => cleanup());
@@ -62,10 +62,10 @@ describe('Slider', () => {
         const onChange = vi.fn();
         const { rerender } = render(<Slider min={0} max={10} step={2} value={4} onChange={onChange} />);
 
-        fireEvent.click(getButtons().left);
+        fireEvent.click(getButtons().left!);
         expect(onChange).toHaveBeenLastCalledWith(2, 0);
 
-        fireEvent.click(getButtons().right);
+        fireEvent.click(getButtons().right!);
         expect(onChange).toHaveBeenLastCalledWith(6, 0);
 
         rerender(<Slider min={0} max={10} step={2} value={0} onChange={onChange} />);
@@ -79,7 +79,7 @@ describe('Slider', () => {
         const onChange = vi.fn();
 
         render(<Slider min={0} max={1} step={0.1} value={0.2} onChange={onChange} />);
-        fireEvent.click(getButtons().right);
+        fireEvent.click(getButtons().right!);
 
         expect(onChange).toHaveBeenLastCalledWith(0.3, 0);
     });
@@ -98,10 +98,10 @@ describe('Slider', () => {
 
         expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('4');
 
-        fireEvent.click(getButtons().right);
+        fireEvent.click(getButtons().right!);
         expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('7');
 
-        fireEvent.click(getButtons().right);
+        fireEvent.click(getButtons().right!);
         expect((screen.getByRole('slider') as HTMLInputElement).value).toBe('10');
     });
 
@@ -109,7 +109,7 @@ describe('Slider', () => {
         const onChange = vi.fn();
 
         render(<Slider min={0} max={10} step={4} value={9} onChange={onChange} />);
-        fireEvent.click(getButtons().right);
+        fireEvent.click(getButtons().right!);
 
         expect(onChange).toHaveBeenLastCalledWith(10, 0);
     });

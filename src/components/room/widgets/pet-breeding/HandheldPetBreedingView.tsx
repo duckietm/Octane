@@ -79,7 +79,6 @@ export const HandheldPetBreedingConfirmView: FC<HandheldPetBreedingConfirmViewPr
                 <div className="octane-handheld-fd-breed__chances">
                     <span className="octane-handheld-fd__caption">{localizeWithFallback('breedpets.confirmation.widget.breeding.info', 'BREEDING INFO')}</span>
                     {chances.map((chance, index) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: one line per rarity category in order, and two categories can read the same
                         <span key={index} className="octane-handheld-fd-breed__chance">
                             {chance}
                         </span>

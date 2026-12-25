@@ -1,12 +1,11 @@
 /* @vitest-environment jsdom */
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { IPurchasableOffer } from '../../../../../api';
 import { CatalogItemGridWidgetView } from './CatalogItemGridWidgetView';
 
 const state = vi.hoisted(() => ({
-    currentPage: { offers: [], pageId: 1 } as { offers: IPurchasableOffer[]; pageId: number; localization?: Record<string, unknown> },
-    currentOffer: null as IPurchasableOffer | null
+    currentPage: { offers: [] as any[], pageId: 1 } as any,
+    currentOffer: null as any
 }));
 
 vi.mock('../../../../../hooks', async () => {
@@ -22,22 +21,12 @@ vi.mock('../../../../../hooks', async () => {
 });
 
 vi.mock('../../../CatalogAdminContext', () => ({ useCatalogAdmin: () => ({ adminMode: false, reorderOffers: vi.fn() }) }));
-vi.mock('../common/CatalogOfferTileView', () => ({
-    CatalogOfferTileView: ({ offer }: { offer: IPurchasableOffer }) => <div data-testid={`tile-${offer.offerId}`} />
-}));
+vi.mock('../common/CatalogOfferTileView', () => ({ CatalogOfferTileView: ({ offer }: any) => <div data-testid={`tile-${offer.offerId}`} /> }));
 
 const makeOffers = (count: number) =>
     Array.from(
         { length: count },
-        (_, offerId) =>
-            ({
-                offerId,
-                priceInCredits: 10,
-                priceInActivityPoints: 0,
-                product: {},
-                localizationId: `offer_${offerId}`,
-                clubLevel: 0
-            }) as unknown as IPurchasableOffer
+        (_, offerId) => ({ offerId, priceInCredits: 10, priceInActivityPoints: 0, product: {}, localizationId: `offer_${offerId}`, clubLevel: 0 }) as any
     );
 
 const viewportOf = (container: HTMLElement) => container.querySelector('.octane-classic-scroll-area-viewport') as HTMLElement;
@@ -72,7 +61,7 @@ describe.each([30, 120])('catalogue grid scroll position (%i offers)', (count) =
     it('stays when the same page arrives again as a new object', () => {
         const { rerender, container, viewport } = open();
 
-        state.currentPage = { offers: state.currentPage.offers.map((offer: IPurchasableOffer) => ({ ...offer })), pageId: 1 };
+        state.currentPage = { offers: state.currentPage.offers.map((offer: any) => ({ ...offer })), pageId: 1 };
         rerender(<CatalogItemGridWidgetView className="octane-catalog-grid-density-standard" />);
 
         expect(viewportOf(container)).toBe(viewport);

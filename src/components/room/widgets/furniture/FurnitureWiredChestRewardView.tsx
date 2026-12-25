@@ -101,7 +101,6 @@ const RewardWindow: FC<{ receipt: IWiredRewardReceipt; index: number; onClose: (
                             {receipt.nodes.map((node, position) => (
                                 // AIR onClickNode: coins open the earnings window, furni the inventory.
                                 <BaseButton
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the nodes of a reward carry no id and the same prize can be listed twice
                                     key={position}
                                     className="octane-wired-chest-reward-node"
                                     aria-label={`${node.amount}`}

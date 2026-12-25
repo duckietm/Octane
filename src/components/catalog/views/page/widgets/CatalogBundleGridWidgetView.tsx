@@ -31,7 +31,6 @@ export const CatalogBundleGridWidgetView: FC<CatalogBundleGridWidgetViewProps> =
                         const iconUrl = GetProductIconUrl(product, currentOffer);
 
                         return (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: a bundle's products carry no id, and the same product can be listed twice
                             <LayoutGridItem key={index} itemCount={product.productCount}>
                                 {iconUrl && <img alt="" className="octane-catalog-grid-offer-icon" draggable={false} src={iconUrl} />}
                             </LayoutGridItem>

@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { type CatalogAdminSaveAcknowledgement, useCatalogAdminSmartSave } from './useCatalogAdminSmartSave';
+import { useCatalogAdminSmartSave } from './useCatalogAdminSmartSave';
 
 interface FormState {
     caption: string;
@@ -18,7 +18,7 @@ describe('useCatalogAdminSmartSave', () => {
                     submit,
                     toCommitted: (value) => value.entity as FormState
                 }),
-            { initialProps: { acknowledgement: null as CatalogAdminSaveAcknowledgement | null } }
+            { initialProps: { acknowledgement: null as any } }
         );
 
         act(() => result.current.patch({ caption: 'First' }));
@@ -53,7 +53,7 @@ describe('useCatalogAdminSmartSave', () => {
                     onClose: close,
                     toCommitted: (value) => value.entity as FormState
                 }),
-            { initialProps: { acknowledgement: null as CatalogAdminSaveAcknowledgement | null } }
+            { initialProps: { acknowledgement: null as any } }
         );
 
         act(() => result.current.patch({ caption: 'First' }));
@@ -103,7 +103,7 @@ describe('useCatalogAdminSmartSave', () => {
                     confirmClose,
                     toCommitted: (value) => value.entity as FormState
                 }),
-            { initialProps: { acknowledgement: null as CatalogAdminSaveAcknowledgement | null } }
+            { initialProps: { acknowledgement: null as any } }
         );
 
         act(() => result.current.patch({ caption: '' }));

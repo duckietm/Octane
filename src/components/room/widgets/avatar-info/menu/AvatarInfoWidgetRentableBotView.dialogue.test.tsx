@@ -1,7 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AvatarInfoRentableBot } from '../../../../../api';
 
 const mocks = vi.hoisted(() => ({
     sendMessageComposer: vi.fn(),
@@ -60,15 +59,7 @@ afterEach(() => {
     mocks.handlers.clear();
 });
 
-const bot = {
-    webID: -7,
-    roomIndex: 3,
-    name: 'Clerk',
-    amIOwner: false,
-    amIAnyRoomController: false,
-    botSkills: [],
-    botSkillsWithCommands: []
-} as unknown as AvatarInfoRentableBot;
+const bot = { webID: -7, roomIndex: 3, name: 'Clerk', amIOwner: false, amIAnyRoomController: false, botSkills: [], botSkillsWithCommands: [] } as any;
 
 const page = (botId: number, nonce: number, text: string, options: string[]) => {
     act(() => mocks.handlers.get(BotDialogueEvent)?.({ getParser: () => ({ botId, nonce, text, options, closed: nonce === 0 }) }));
@@ -80,7 +71,7 @@ describe('AvatarInfoWidgetRentableBotView dialogue', () => {
     it('asks the bot for its dialogue when the menu opens', () => {
         render(<AvatarInfoWidgetRentableBotView avatarInfo={bot} onClose={vi.fn()} />);
 
-        expect(sent(BotDialogueOpenComposer).map((composer: { args: unknown[] }) => composer.args)).toEqual([[-7]]);
+        expect(sent(BotDialogueOpenComposer).map((composer: any) => composer.args)).toEqual([[-7]]);
     });
 
     it('shows what the bot says and sends the option picked with the page code', () => {
@@ -90,7 +81,7 @@ describe('AvatarInfoWidgetRentableBotView dialogue', () => {
         expect(screen.getByText('What do you need?')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Goodbye' }));
 
-        expect(sent(BotDialogueChooseComposer).map((composer: { args: unknown[] }) => composer.args)).toEqual([[-7, 42, 1]]);
+        expect(sent(BotDialogueChooseComposer).map((composer: any) => composer.args)).toEqual([[-7, 42, 1]]);
     });
 
     it('ignores another bot and closes the menu when the dialogue ends', () => {

@@ -74,9 +74,9 @@ export const NavigatorRoomSettingsModTabView: FC<NavigatorRoomSettingsTabViewPro
                             <Column fullWidth overflow="auto" gap={1}>
                                 {bannedUsers &&
                                     bannedUsers.length > 0 &&
-                                    bannedUsers.map((user) => {
+                                    bannedUsers.map((user, index) => {
                                         return (
-                                            <Flex key={user.userId} shrink alignItems="center" gap={1} overflow="hidden">
+                                            <Flex key={index} shrink alignItems="center" gap={1} overflow="hidden">
                                                 <UserProfileIconView userId={user.userId} />
                                                 <Text
                                                     pointer

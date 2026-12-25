@@ -59,7 +59,6 @@ export const NotificationSeachAlertView: FC<NotificationDefaultAlertViewProps> =
                 <Column fullHeight className="py-1" overflow="hidden">
                     <AutoGrid columnCount={1} gap={1}>
                         {results?.map((n, index) => {
-                            // biome-ignore lint/suspicious/noArrayIndexKey: the results are plain strings from the server, and the same one can come twice
                             return <span key={index}>{n}</span>;
                         })}
                     </AutoGrid>

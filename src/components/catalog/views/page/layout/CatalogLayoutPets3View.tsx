@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { FaPaw } from 'react-icons/fa';
-import { HtmlContent } from '../../../../../common/HtmlContent';
+import { SanitizeHotelHtml } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
@@ -18,20 +18,20 @@ export const CatalogLayoutPets3View: FC<CatalogLayoutProps> = (props) => {
                     <div>
                         <div className="flex items-center gap-1.5 mb-0.5">
                             <FaPaw className="text-primary text-xs" />
-                            <HtmlContent html={page.localization.getText(1)} policy="hotel" render={<span className="text-sm font-bold" />} />
+                            <span className="text-sm font-bold" dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(1)) }} />
                         </div>
                     </div>
                 </div>
 
                 {/* Content */}
                 <div className="flex-1 overflow-auto bg-white rounded border-2 border-card-grid-item-border p-3">
-                    <HtmlContent html={page.localization.getText(2)} policy="hotel" render={<div className="text-[11px] leading-relaxed" />} />
+                    <div className="text-[11px] leading-relaxed" dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(2)) }} />
                 </div>
 
                 {/* Footer */}
                 {!!page.localization.getText(3) && (
                     <div className="p-2 bg-card-grid-item rounded border border-card-grid-item-border">
-                        <HtmlContent html={page.localization.getText(3)} policy="hotel" render={<span className="text-[11px] font-bold" />} />
+                        <span className="text-[11px] font-bold" dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(3)) }} />
                     </div>
                 )}
             </div>

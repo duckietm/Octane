@@ -1,12 +1,11 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
-import type { DiscordPreferences } from '../../hooks';
 import { useHandheldStore } from '../../state/handheldStore';
 
-const state = vi.hoisted(() => ({ discord: null as { preferences: DiscordPreferences; updatePreferences: Mock } | null, opened: [] as string[] }));
+const state = vi.hoisted(() => ({ discord: null as any, opened: [] as string[] }));
 
 vi.mock('../../api', async () => {
     const actual = await vi.importActual<typeof import('../../api')>('../../api');
@@ -40,7 +39,7 @@ const open = () => {
 
     const tracker = [...vi.mocked(AddLinkEventTracker).mock.calls]
         .reverse()
-        .map((call) => call[0])
+        .map((call) => call[0] as any)
         .find((entry) => entry.eventUrlPrefix === 'discord-settings/');
 
     act(() => tracker.linkReceived('discord-settings/show'));

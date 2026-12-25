@@ -1,6 +1,5 @@
 import type { FC } from 'react';
-import { LocalizeText, Offer, ProductTypeEnum } from '../../../../../api';
-import { HtmlContent } from '../../../../../common/HtmlContent';
+import { LocalizeText, Offer, ProductTypeEnum, SanitizeHotelHtml } from '../../../../../api';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { getCatalogGridMetrics, useCatalogData, useCatalogDisplayPreferences } from '../../../../../hooks';
 import { CatalogAddOnBadgeWidgetView } from '../widgets/CatalogAddOnBadgeWidgetView';
@@ -44,7 +43,7 @@ export const CatalogLayoutBadgeDisplayView: FC<CatalogLayoutProps> = (props) => 
                     {!currentOffer && (
                         <div className="octane-catalog-badge-intro">
                             {!!page.localization.getImage(1) && <img alt="" src={page.localization.getImage(1)} />}
-                            <HtmlContent html={page.localization.getText(0)} policy="hotel" />
+                            <span dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(0)) }} />
                         </div>
                     )}
                     {currentOffer && (

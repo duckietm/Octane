@@ -31,7 +31,6 @@ export const NavigatorLiftedRoomsView: FC<NavigatorLiftedRoomsViewProps> = ({ ro
                 <div className="octane-navigator-lifted__track">
                     {rooms.map((room, index) => (
                         <BaseButton
-                            // biome-ignore lint/suspicious/noArrayIndexKey: the same room can be lifted more than once, each time with its own image and caption
                             key={`${room.roomId}:${index}`}
                             className="octane-navigator-lifted__room"
                             aria-label={localizeServerText(room.caption) || label}

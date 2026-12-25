@@ -49,7 +49,6 @@ export const HotelAlertToastView: FC = () => {
 
     return (
         <NativeTextTree>
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: a click only sends the toast away sooner; it leaves by itself */}
             <div className={`hotel-alert-toast phase-${phase}${toast.variant === 'staff' ? ' is-staff' : ''}`} role="status" onClick={dismissEarly}>
                 <div className="hotel-alert-toast-circle">
                     <img alt="" draggable={false} src={frankImage} />

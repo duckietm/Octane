@@ -1,9 +1,8 @@
-import type { IAvatarImageListener } from '@octane/renderer';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LayoutAvatarImageView } from './LayoutAvatarImageView';
 
-const mocks = vi.hoisted(() => ({ listeners: [] as IAvatarImageListener[], create: vi.fn() }));
+const mocks = vi.hoisted(() => ({ listeners: [] as any[], create: vi.fn() }));
 
 vi.mock('@octane/renderer', () => ({
     AvatarScaleType: { LARGE: 'h', SMALL: 'sh' },

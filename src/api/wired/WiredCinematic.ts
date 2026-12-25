@@ -430,7 +430,7 @@ export const placeCinematicBubble = (
         { left: speaker.left - gap - size.width, top: centreY - size.height / 2, ...size },
         { left: speaker.left + speaker.width + gap, top: centreY - size.height / 2, ...size }
     ];
-    const keepInside = (rect: ICinematicRect): ICinematicRect => ({
+    const fit = (rect: ICinematicRect): ICinematicRect => ({
         ...rect,
         left: clamp(rect.left, area.left, Math.max(area.left, area.left + area.width - rect.width)),
         top: clamp(rect.top, area.top, Math.max(area.top, area.top + area.height - rect.height))
@@ -441,14 +441,14 @@ export const placeCinematicBubble = (
     for (const candidate of candidates) if (inside(candidate) && !placed.some((other) => overlaps(candidate, other))) return candidate;
 
     // Nothing free: the spot above, kept inside the area and stepped past the bubbles it would cover.
-    let rect = keepInside(candidates[0]);
+    let rect = fit(candidates[0]);
 
     for (let guard = 0; guard < placed.length; guard++) {
         const covered = placed.find((other) => overlaps(rect, other));
 
         if (!covered) break;
 
-        rect = keepInside({ ...rect, top: covered.top + covered.height + gap });
+        rect = fit({ ...rect, top: covered.top + covered.height + gap });
     }
 
     return rect;

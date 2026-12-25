@@ -1,4 +1,3 @@
-import type { RoomPreviewer } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProductTypeEnum } from '../../../../../api';
@@ -13,9 +12,9 @@ describe('standard catalog product preview controls', () => {
             changeRoomObjectDirection: (clockwise: boolean) => rotations.push(clockwise),
             zoomIn: vi.fn(),
             zoomOut: vi.fn()
-        };
+        } as any;
 
-        render(<CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer as unknown as RoomPreviewer} />);
+        render(<CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer} />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Rotate left' }));
         fireEvent.click(screen.getByRole('button', { name: 'Rotate right' }));
@@ -43,9 +42,9 @@ describe('standard catalog product preview controls', () => {
             subscribePreviewCapabilities: () => () => undefined,
             zoomIn: vi.fn(),
             zoomOut: vi.fn()
-        };
+        } as any;
 
-        render(<CatalogPreviewControls productType={ProductTypeEnum.WALL} roomPreviewer={roomPreviewer as unknown as RoomPreviewer} />);
+        render(<CatalogPreviewControls productType={ProductTypeEnum.WALL} roomPreviewer={roomPreviewer} />);
 
         expect(screen.getByRole('button', { name: 'Rotate left' })).toBeEnabled();
         expect(screen.getByRole('button', { name: 'Rotate right' })).toBeEnabled();
@@ -67,9 +66,9 @@ describe('standard catalog product preview controls', () => {
             subscribePreviewCapabilities: () => () => undefined,
             zoomIn: vi.fn(),
             zoomOut: vi.fn()
-        };
+        } as any;
 
-        render(<CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer as unknown as RoomPreviewer} />);
+        render(<CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer} />);
 
         expect(screen.getByRole('button', { name: 'Rotate left' })).toBeDisabled();
         expect(screen.getByRole('button', { name: 'Rotate right' })).toBeDisabled();
@@ -91,9 +90,9 @@ describe('standard catalog product preview controls', () => {
             subscribePreviewCapabilities: () => () => undefined,
             zoomIn: vi.fn(),
             zoomOut: vi.fn()
-        };
+        } as any;
 
-        render(<CatalogPreviewControls productType={ProductTypeEnum.WALL} roomPreviewer={roomPreviewer as unknown as RoomPreviewer} />);
+        render(<CatalogPreviewControls productType={ProductTypeEnum.WALL} roomPreviewer={roomPreviewer} />);
 
         expect(screen.queryByRole('toolbar', { name: 'Product preview' })).not.toBeInTheDocument();
     });
@@ -114,9 +113,9 @@ describe('standard catalog product preview controls', () => {
             subscribePreviewCapabilities: () => () => undefined,
             zoomIn: vi.fn(),
             zoomOut: vi.fn()
-        };
+        } as any;
 
-        render(<CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer as unknown as RoomPreviewer} />);
+        render(<CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer} />);
 
         expect(screen.getByRole('toolbar', { name: 'Product preview' })).toHaveClass('is-avatar');
         expect(screen.queryByRole('button', { name: 'Change state' })).not.toBeInTheDocument();
@@ -144,11 +143,11 @@ describe('standard catalog product preview controls', () => {
             changeRoomObjectState: vi.fn(),
             zoomIn: vi.fn(),
             zoomOut: vi.fn()
-        };
+        } as any;
 
         const view = render(
             <div onClick={canvasClick}>
-                <CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer as unknown as RoomPreviewer} />
+                <CatalogPreviewControls productType={ProductTypeEnum.FLOOR} roomPreviewer={roomPreviewer} />
             </div>
         );
 

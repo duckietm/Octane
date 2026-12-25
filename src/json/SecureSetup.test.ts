@@ -151,8 +151,8 @@ describe('secure setup', () => {
             }) as typeof fetch);
 
             expect(state).toEqual({ state: 'ready', fingerprint: 'abcd' });
-            expect(seen.url).toBe('https://nitro.example.com:2096/nitro-sec/bootstrap');
-            expect(Buffer.from(seen.key, 'base64').length).toBe(91);
+            expect(seen!.url).toBe('https://nitro.example.com:2096/nitro-sec/bootstrap');
+            expect(Buffer.from(seen!.key, 'base64').length).toBe(91);
         });
 
         it('says rejected when the server answers with an error or no key', async () => {

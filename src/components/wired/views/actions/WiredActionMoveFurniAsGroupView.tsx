@@ -44,7 +44,6 @@ export const WiredActionMoveFurniAsGroupView: FC = () => {
                         {WIRED_DIRECTION_GRID.flatMap((row, rowIndex) =>
                             row.map((value, columnIndex) => {
                                 if (value === null) {
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: an empty cell is a fixed place of the constant direction grid
                                     return <div key={`group-dir-empty-${rowIndex}-${columnIndex}`} />;
                                 }
 

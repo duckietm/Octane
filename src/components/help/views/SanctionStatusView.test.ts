@@ -6,7 +6,6 @@ vi.mock('../../../api', () => ({
     LocalizeText: (key: string) => key
 }));
 vi.mock('../../../common', () => ({}));
-vi.mock('../../../common/HtmlContent', () => ({ HtmlContent: () => null }));
 vi.mock('../../../hooks', () => ({ useHelp: () => ({}) }));
 
 const { formatServerDate } = await import('./SanctionStatusView');

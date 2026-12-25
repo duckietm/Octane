@@ -613,7 +613,6 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
                                                     </Menu.CheckboxItem>
                                                 )
                                             ) : (
-                                                // biome-ignore lint/suspicious/noArrayIndexKey: a spacer is a null entry of the menu list; its place between two groups is all it has
                                                 <div key={`spacer-${index}`} className="octane-wired__menu-spacer" />
                                             )
                                         )}

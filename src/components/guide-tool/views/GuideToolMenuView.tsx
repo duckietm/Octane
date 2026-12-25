@@ -1,10 +1,9 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import type { FC } from 'react';
-import { GetConfigurationValue, LocalizeText } from '../../../api';
+import { GetConfigurationValue, LocalizeText, SanitizeHtml } from '../../../api';
 import { Button, Column, Flex, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
-import { HtmlContent } from '../../../common/HtmlContent';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldGuideMenuPage } from './HandheldGuideToolPages';
@@ -134,20 +133,20 @@ export const GuideToolMenuView: FC<GuideToolMenuViewProps> = (props) => {
                 <div className="flex items-center gap-2">
                     <div className="info-icon" />
                     <div className="flex flex-col gap-1">
-                        <HtmlContent
-                            html={LocalizeText('guide.help.guide.tool.guidesonduty', ['amount'], [guidesOnDuty.toString()])}
-                            policy="text"
-                            render={<div />}
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.guidesonduty', ['amount'], [guidesOnDuty.toString()]))
+                            }}
                         />
-                        <HtmlContent
-                            html={LocalizeText('guide.help.guide.tool.helpersonduty', ['amount'], [helpersOnDuty.toString()])}
-                            policy="text"
-                            render={<div />}
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.helpersonduty', ['amount'], [helpersOnDuty.toString()]))
+                            }}
                         />
-                        <HtmlContent
-                            html={LocalizeText('guide.help.guide.tool.guardiansonduty', ['amount'], [guardiansOnDuty.toString()])}
-                            policy="text"
-                            render={<div />}
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: SanitizeHtml(LocalizeText('guide.help.guide.tool.guardiansonduty', ['amount'], [guardiansOnDuty.toString()]))
+                            }}
                         />
                     </div>
                 </div>

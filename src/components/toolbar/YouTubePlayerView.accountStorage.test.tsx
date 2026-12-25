@@ -2,8 +2,8 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const { on, sent } = vi.hoisted(() => {
-    const handlers = new Map<unknown, (event: unknown) => void>();
-    const on = (type: unknown, handler: (event: unknown) => void) => {
+    const handlers = new Map<unknown, (event: any) => void>();
+    const on = (type: unknown, handler: (event: any) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) handlers.set(key, handler);
     };
     return { on, sent: [] as unknown[] };
@@ -39,14 +39,14 @@ vi.mock('../../hooks', () => ({
     useOctaneEvent: on
 }));
 vi.mock('../../api', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('../../api')>()),
+    ...(await importOriginal<any>()),
     GetRoomSession: () => null,
     getYoutubeRoomEnabled: () => true,
     SendMessageComposer: (composer: unknown) => sent.push(composer)
 }));
 const account = vi.hoisted(() => ({ user: { userId: 11 } as { userId: number } }));
 vi.mock('../../hooks/session/useSessionSnapshots', () => ({ useUserDataSnapshot: () => account.user }));
-vi.mock('../../common', async (importOriginal) => ({ ...(await importOriginal<typeof import('../../common')>()), LayoutAvatarImageView: () => null }));
+vi.mock('../../common', async (importOriginal) => ({ ...(await importOriginal<any>()), LayoutAvatarImageView: () => null }));
 
 import { YouTubePlayerView } from './YouTubePlayerView';
 

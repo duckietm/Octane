@@ -274,7 +274,6 @@ export const NativeText: FC<NativeTextProps> = ({
             data-native-text={size ? textStyle : 'fallback'}
             style={{ display: 'inline-block', verticalAlign: 'top', position: 'relative', ...size, ...(align ? { textAlign: align } : {}), ...style }}
         >
-            {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas takes no focus without a tabindex; the rule counts the tag as focusable */}
             <canvas
                 ref={canvasRef}
                 aria-hidden="true"

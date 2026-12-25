@@ -4,7 +4,6 @@ import { localizeWithFallback, ProductImageUtility } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
-import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
@@ -102,21 +101,21 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
                                     'This can hold additional information relevant to the wired transaction.'
                                 )}
                             </div>
-                            <HtmlContent
-                                html={localizeWithFallback(
-                                    'wiredchests.log_details.extra.desc.2',
-                                    '<b>1. </b>For <b>WIRED</b> transactions: the furni id of the wired action and the amount of items / currency.'
-                                )}
-                                policy="text"
-                                render={<div />}
+                            <div
+                                dangerouslySetInnerHTML={{
+                                    __html: localizeWithFallback(
+                                        'wiredchests.log_details.extra.desc.2',
+                                        '<b>1. </b>For <b>WIRED</b> transactions: the furni id of the wired action and the amount of items / currency.'
+                                    )
+                                }}
                             />
-                            <HtmlContent
-                                html={localizeWithFallback(
-                                    'wiredchests.log_details.extra.desc.3',
-                                    '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.'
-                                )}
-                                policy="text"
-                                render={<div />}
+                            <div
+                                dangerouslySetInnerHTML={{
+                                    __html: localizeWithFallback(
+                                        'wiredchests.log_details.extra.desc.3',
+                                        '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.'
+                                    )
+                                }}
                             />
                         </div>
                     )}
@@ -189,21 +188,21 @@ export const WiredChestTransactionDetailsView: FC<WiredChestTransactionDetailsVi
                                         'This can hold additional information relevant to the wired transaction.'
                                     )}
                                 </div>
-                                <HtmlContent
-                                    html={localizeWithFallback(
-                                        'wiredchests.log_details.extra.desc.2',
-                                        '<b>1. </b>For <b>WIRED</b> transactions: the furni id of the wired action and the amount of items / currency.'
-                                    )}
-                                    policy="text"
-                                    render={<div />}
+                                <div
+                                    dangerouslySetInnerHTML={{
+                                        __html: localizeWithFallback(
+                                            'wiredchests.log_details.extra.desc.2',
+                                            '<b>1. </b>For <b>WIRED</b> transactions: the furni id of the wired action and the amount of items / currency.'
+                                        )
+                                    }}
                                 />
-                                <HtmlContent
-                                    html={localizeWithFallback(
-                                        'wiredchests.log_details.extra.desc.3',
-                                        '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.'
-                                    )}
-                                    policy="text"
-                                    render={<div />}
+                                <div
+                                    dangerouslySetInnerHTML={{
+                                        __html: localizeWithFallback(
+                                            'wiredchests.log_details.extra.desc.3',
+                                            '<b>2. </b>For <b>CONTRACT</b> transactions: the contract id and the multiplier used.'
+                                        )
+                                    }}
                                 />
                             </div>
                         )}

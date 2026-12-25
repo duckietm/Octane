@@ -10,7 +10,7 @@ import {
     ScrSendKickbackInfoMessageEvent
 } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
-import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SendMessageComposer } from '../../api';
+import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../api';
 import benefitsBg from '../../assets/images/hc-center/benefits.png';
 import clockIcon from '../../assets/images/hc-center/clock.png';
 import hcLogo from '../../assets/images/hc-center/hc_logo.gif';
@@ -28,7 +28,6 @@ import {
 } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Popover, PopoverContent, PopoverTrigger } from '../../common/FloatingPopover';
-import { HtmlContent } from '../../common/HtmlContent';
 import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import '../../css/hc-center/HcCenterView.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -167,20 +166,22 @@ export const HcCenterView: FC = () => {
         return (
             <HandheldHcCenterView
                 badgeCode={badgeCode}
-                benefitsInfoHtml={hcCenter['benefits.info'] ? LocalizeText('hccenter.general.info') : null}
+                benefitsInfoHtml={hcCenter['benefits.info'] ? SanitizeHtml(LocalizeText('hccenter.general.info')) : null}
                 clubActive={clubStatus === ClubStatus.ACTIVE}
                 gifts={
                     hcCenter['gift.info']
                         ? {
                               canRedeem: canRedeemGifts,
-                              infoHtml: canRedeemGifts
-                                  ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
-                                  : LocalizeText('hccenter.gift.info')
+                              infoHtml: SanitizeHtml(
+                                  canRedeemGifts
+                                      ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
+                                      : LocalizeText('hccenter.gift.info')
+                              )
                           }
                         : null
                 }
                 payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: paydayAmount } : null}
-                statusInfoHtml={getInfoText()}
+                statusInfoHtml={SanitizeHtml(getInfoText())}
                 statusTitle={LocalizeText(`hccenter.status.${clubStatus}`)}
                 userFigure={userFigure}
                 onBenefitsInfo={() => CreateLinkEvent(`habbopages/${hcCenter['benefits.habbopage']}`)}
@@ -224,7 +225,7 @@ export const HcCenterView: FC = () => {
                             <Text bold className="octane-hc-center__status-title">
                                 {LocalizeText(`hccenter.status.${clubStatus}`)}
                             </Text>
-                            <HtmlContent html={getInfoText()} policy="text" render={<Text className="octane-hc-center__status-info" />} />
+                            <Text className="octane-hc-center__status-info" dangerouslySetInnerHTML={{ __html: SanitizeHtml(getInfoText()) }} />
                         </Column>
                     </Flex>
                     {GetConfigurationRecord('hc.center')['payday.info'] && (
@@ -297,14 +298,16 @@ export const HcCenterView: FC = () => {
                                 <Text bold variant="white" className="octane-hc-center__title">
                                     {LocalizeText('hccenter.gift.title')}
                                 </Text>
-                                <HtmlContent
-                                    html={
-                                        canRedeemGifts
-                                            ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
-                                            : LocalizeText('hccenter.gift.info')
-                                    }
-                                    policy="text"
-                                    render={<Text variant="white" className="octane-hc-center__info" />}
+                                <Text
+                                    variant="white"
+                                    className="octane-hc-center__info"
+                                    dangerouslySetInnerHTML={{
+                                        __html: SanitizeHtml(
+                                            canRedeemGifts
+                                                ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
+                                                : LocalizeText('hccenter.gift.info')
+                                        )
+                                    }}
                                 />
                             </Column>
                             <Button
@@ -325,7 +328,10 @@ export const HcCenterView: FC = () => {
                             <Text bold variant={null} className="octane-hc-center__title octane-hc-center__title--blue">
                                 {LocalizeText('hccenter.general.title')}
                             </Text>
-                            <HtmlContent html={LocalizeText('hccenter.general.info')} policy="text" render={<Text className="octane-hc-center__info" />} />
+                            <Text
+                                className="octane-hc-center__info"
+                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('hccenter.general.info')) }}
+                            />
                             <BaseButton
                                 type="button"
                                 className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer mt-1"

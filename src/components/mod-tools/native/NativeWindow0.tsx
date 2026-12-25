@@ -167,7 +167,6 @@ export const Native0Text: FC<Native0TextProps> = ({
                 >
                     {words
                         ? words.map((word, index) => (
-                              // biome-ignore lint/suspicious/noArrayIndexKey: the words of one text, in order, and a word can repeat
                               <Fragment key={index}>
                                   {index > 0 && ' '}
                                   <span

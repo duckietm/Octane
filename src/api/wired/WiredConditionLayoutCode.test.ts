@@ -58,8 +58,7 @@ const OFFICIAL: Record<string, number> = {
 
 describe('wired condition codes', () => {
     it('match the official client', () => {
-        for (const [name, code] of Object.entries(OFFICIAL))
-            expect([name, (WiredConditionlayout as unknown as Record<string, number>)[name]]).toEqual([name, code]);
+        for (const [name, code] of Object.entries(OFFICIAL)) expect([name, (WiredConditionlayout as any)[name]]).toEqual([name, code]);
     });
 
     it('keep conditions the official client does not have at 1000 and up', () => {

@@ -163,7 +163,6 @@ export const HandheldFortuneWheelView: FC<HandheldFortuneWheelViewProps> = (prop
                                         const currencyType = getWinCurrencyType(win.prizeLabel, prizes);
 
                                         return (
-                                            // biome-ignore lint/suspicious/noArrayIndexKey: a win carries no id, and one player can win the same prize twice
                                             <div key={index} className="octane-handheld-wheel__winner">
                                                 <span className="octane-handheld-wheel__winner-head">
                                                     <LayoutAvatarImageView

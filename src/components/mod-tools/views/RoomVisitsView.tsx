@@ -118,7 +118,6 @@ export const RoomVisitsView: FC<RoomVisitsProps> = ({ userId, x, y, width, heigh
                         <div style={{ position: 'absolute', left: 0, top: -clamped, width: listWidth, height: contentHeight }}>
                             <Native0Rows colors={rowColors} height={contentHeight} rowHeight={row.height} width={listWidth} />
                             {data.rooms.map((room, index) => (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: a visit has no id, and the log lists a room once for every time the user entered it
                                 <div key={index} style={{ position: 'absolute', left: 0, top: index * row.height, width: listWidth, height: row.height }}>
                                     <Native0Text
                                         bold

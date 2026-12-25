@@ -34,6 +34,7 @@ export const FurnitureStickieView: FC = () => {
         text = '',
         type = '',
         canModify = false,
+        canWrite = false,
         updateColor = null,
         updateText = null,
         trash = null,
@@ -55,6 +56,7 @@ export const FurnitureStickieView: FC = () => {
             <HandheldStickieView
                 key={`${objectId}-${color}-${text}-${type}`}
                 canModify={canModify}
+                canWrite={canWrite}
                 color={getStickieColor(color)}
                 colors={isThemed ? [] : STICKIE_COLORS}
                 mode="commit"
@@ -103,9 +105,8 @@ export const FurnitureStickieView: FC = () => {
                         <BaseButton type="button" className="flex items-center octane-stickie-image stickie-close header-close" onClick={onClose}></BaseButton>
                     </div>
                     <div className="stickie-context">
-                        {!isEditing || !canModify ? (
-                            // biome-ignore lint/a11y/useKeyWithClickEvents: a click on the note's text turns it into the text field; the note has no other control to put it on
-                            <div className="context-text" onClick={() => canModify && setIsEditing(true)}>
+                        {!isEditing || !canWrite ? (
+                            <div className="context-text" onClick={() => canWrite && setIsEditing(true)}>
                                 {text}
                             </div>
                         ) : (

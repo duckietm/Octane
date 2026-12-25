@@ -150,8 +150,8 @@ describe('own colours', () => {
         const style = parseProfileBackgroundStyle('1e7cb8;0b2a40;135;21');
 
         expect(style).toEqual({ from: '#1e7cb8', to: '#0b2a40', angle: 135, pattern: 21 });
-        expect(formatProfileBackgroundStyle(style)).toBe('1e7cb8;0b2a40;135;21');
-        expect(profileBackgroundStyleCss(style).backgroundImage).toBe('linear-gradient(135deg, #1e7cb8, #0b2a40)');
+        expect(formatProfileBackgroundStyle(style!)).toBe('1e7cb8;0b2a40;135;21');
+        expect(profileBackgroundStyleCss(style!).backgroundImage).toBe('linear-gradient(135deg, #1e7cb8, #0b2a40)');
         expect(parseProfileBackgroundStyle('')).toBeNull();
         expect(parseProfileBackgroundStyle('1e7cb8;0b2a40;30;0')).toBeNull();
         expect(parseProfileBackgroundStyle('1e7cb8;0b2a40;0;0);url(x')).toBeNull();

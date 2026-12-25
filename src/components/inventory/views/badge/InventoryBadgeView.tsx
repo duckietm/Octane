@@ -259,7 +259,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         <div className="octane-handheld-inv__wearing-slots">
                             {Array.from({ length: maxSlots }).map((_, index) => (
                                 <ActiveBadgeSlot
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the slots are the fixed places of the worn badges, empty ones included.
                                     key={index}
                                     badgeCode={activeBadgeCodes[index]}
                                     isSelected={selectedBadgeCode === activeBadgeCodes[index] && !!activeBadgeCodes[index]}
@@ -295,7 +294,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         {pageCount > 1 && (
                             <div className="octane-handheld-inv__pages">
                                 {Array.from({ length: pageCount }, (_, index) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: a button is the page number it opens.
                                     <BaseButton key={index} aria-current={index === currentPage ? 'page' : undefined} onClick={() => setPage(index)}>
                                         {index + 1}
                                     </BaseButton>
@@ -364,7 +362,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         {pageCount > 1 && (
                             <div className="octane-inventory-badges-pages">
                                 {Array.from({ length: pageCount }, (_, index) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: a button is the page number it opens.
                                     <BaseButton key={index} type="button" className={currentPage === index ? 'is-active' : ''} onClick={() => setPage(index)}>
                                         {index}
                                     </BaseButton>
@@ -377,7 +374,6 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         <div className="octane-inventory-badges-wearing-grid">
                             {Array.from({ length: maxSlots }).map((_, index) => (
                                 <ActiveBadgeSlot
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the slots are the fixed places of the worn badges, empty ones included.
                                     key={index}
                                     badgeCode={activeBadgeCodes[index]}
                                     isSelected={selectedBadgeCode === activeBadgeCodes[index] && !!activeBadgeCodes[index]}

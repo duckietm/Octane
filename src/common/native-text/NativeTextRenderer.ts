@@ -144,16 +144,16 @@ export class NativeTextRenderer {
             if (resolved.stageQuality === 'low') {
                 const coverage = rasterizeLowNormalRun(this.font, layout, metrics, resolved, width, height);
                 retainedPipeline
-                    ? compositeLowNormalRetainedCoverage(coverage, retained, resolved.color)
+                    ? compositeLowNormalRetainedCoverage(coverage, retained!, resolved.color)
                     : compositeLowNormalCoverage(coverage, pixels, resolved.color);
             } else {
                 const coverage = rasterizeNormalRun(this.font, layout, metrics, resolved, width, height);
                 retainedPipeline
-                    ? compositeNormalRetainedCoverage(coverage, retained, resolved.color)
+                    ? compositeNormalRetainedCoverage(coverage, retained!, resolved.color)
                     : compositeNormalCoverage(coverage, pixels, resolved.color);
             }
         else {
-            const colorType = air32ColorType(resolved.color, resolved.color[3]),
+            const colorType = air32ColorType(resolved.color, resolved.color[3]!),
                 cutoffs = resolveTextFieldCsm(size, resolved.thickness, resolved.sharpness, colorType, this.font.swfFont.alignmentZones?.csmTableHint ?? 0);
             if (retainedPipeline)
                 resolved.etching &&
@@ -164,7 +164,7 @@ export class NativeTextRenderer {
                         resolved,
                         width,
                         height,
-                        retained,
+                        retained!,
                         cutoffs,
                         resolved.etching.glyphColor,
                         resolved.etching.offset.x,
@@ -178,7 +178,7 @@ export class NativeTextRenderer {
                         resolved,
                         width,
                         height,
-                        retained,
+                        retained!,
                         cutoffs,
                         resolved.transformedGlyphColor ?? resolved.color,
                         resolved.target?.offsetX ?? 0,
@@ -188,7 +188,7 @@ export class NativeTextRenderer {
             else {
                 if (this.font.swfFont.alignmentZones != null)
                     for (let placementIndex = layout.placements.length - 1; placementIndex >= 0; placementIndex--) {
-                        const placement = layout.placements[placementIndex];
+                        const placement = layout.placements[placementIndex]!;
                         if (!placement.hasInk) continue;
                         const glyph = requireNativeGlyph(this.font, placement.codepoint),
                             prepared = prepareOccurrence(glyph, placement, metrics, resolved.padding),
@@ -223,7 +223,7 @@ export class NativeTextRenderer {
             }
         }
         return (
-            retainedPipeline && !resolved.target && (pixels = compositeRetainedToOpaque(retained, resolved.background)),
+            retainedPipeline && !resolved.target && (pixels = compositeRetainedToOpaque(retained!, resolved.background)),
             { ...layout, ...metrics, width: width, height: height, pixels: pixels, ...(retainedPipeline ? { retainedPixels: retained } : {}) }
         );
     }
@@ -313,9 +313,9 @@ export function layoutZonedNativeText(font: NativeFont, text: string, size: numb
                 cachedScale = [setup.normalizedScaleX, setup.residualX];
             }
             cache.set(cacheKey, cachedScale),
-                cache.size > maxZonedLayoutCacheEntries && cache.delete(cache.keys().next().value),
-                (scale = cachedScale[0]),
-                (residual = cachedScale[1]);
+                cache.size > maxZonedLayoutCacheEntries && cache.delete(cache.keys().next().value!),
+                (scale = cachedScale[0]!),
+                (residual = cachedScale[1]!);
         }
         let advance = glyph.advance;
         if (useKerning && stringIndex + 1 < text.length) {
@@ -357,13 +357,13 @@ export function resolveOptions(options: NativeRenderOptions) {
     if (colorTransform) {
         const clamp = (value: number) => Math.max(0, Math.min(255, Math.trunc(value)));
         (transformedLineColor = [
-            clamp(color[0] * colorTransform.redMultiplier + colorTransform.redOffset),
-            clamp(color[1] * colorTransform.greenMultiplier + colorTransform.greenOffset),
-            clamp(color[2] * colorTransform.blueMultiplier + colorTransform.blueOffset),
-            clamp(color[3] * colorTransform.alphaMultiplier + colorTransform.alphaOffset)
+            clamp(color[0]! * colorTransform.redMultiplier + colorTransform.redOffset),
+            clamp(color[1]! * colorTransform.greenMultiplier + colorTransform.greenOffset),
+            clamp(color[2]! * colorTransform.blueMultiplier + colorTransform.blueOffset),
+            clamp(color[3]! * colorTransform.alphaMultiplier + colorTransform.alphaOffset)
         ]),
             (transformedGlyphColor = [...transformedLineColor]),
-            (transformedGlyphColor[3] = quantizeAlphaMultiplier(transformedLineColor[3] / 255));
+            (transformedGlyphColor[3]! = quantizeAlphaMultiplier(transformedLineColor[3]! / 255));
     }
     if ((options.backgroundAlpha ?? 1) !== 1) throw new RangeError('native translucent backgrounds require an AIR grayscale alpha-mask plane');
     const background = normalizeOpaqueColor(options.background ?? defaultOptions.background, 'background'),
@@ -404,7 +404,7 @@ export function resolveHabboEtching(color: number | string | null | undefined, p
         alpha = argb >>> 24;
     if (alpha === 0) return null;
     const resolvedPosition = position ?? 'bottom',
-        offset = etchingOffsets[resolvedPosition];
+        offset = etchingOffsets[resolvedPosition]!;
     if (!offset) throw new RangeError(`unsupported etchingPosition ${JSON.stringify(resolvedPosition)}`);
     const red = (argb >>> 16) & 255,
         green = (argb >>> 8) & 255,
@@ -499,7 +499,7 @@ export function renderAdvancedRetainedPass(
                 ? JSON.stringify([placement.codepoint, metrics.size, metrics.baseline, options.padding, placement.maskPenX, cutoffs.outside, cutoffs.inside])
                 : null,
             occurrence = rasterCache?.entries.get(occurrenceKey);
-        if (occurrence) rasterCache.entries.delete(occurrenceKey), rasterCache.entries.set(occurrenceKey, occurrence);
+        if (occurrence) rasterCache!.entries.delete(occurrenceKey), rasterCache!.entries.set(occurrenceKey, occurrence);
         else {
             let glyph = requireNativeGlyph(font, placement.codepoint),
                 prepared = prepareRetainedOccurrence(glyph, placement, metrics, options.padding),
@@ -509,7 +509,7 @@ export function renderAdvancedRetainedPass(
                     ? air32GlyphRasterKey(placement.codepoint, prepared.setup, [Math.fround(cutoffs.outside), Math.fround(cutoffs.inside)])
                     : null,
                 cachedRaster = fontCache?.entries.get(glyphKey);
-            if (cachedRaster) fontCache.entries.delete(glyphKey), fontCache.entries.set(glyphKey, cachedRaster);
+            if (cachedRaster) fontCache!.entries.delete(glyphKey), fontCache!.entries.set(glyphKey, cachedRaster);
             else {
                 const raster = rasterizeRetainedOccurrence(glyph, prepared.setup, cutoffs);
                 if (
@@ -517,11 +517,11 @@ export function renderAdvancedRetainedPass(
                     fontCache && cachedRaster.coverage.byteLength <= 512 * 1024)
                 )
                     for (
-                        fontCache.entries.set(glyphKey, cachedRaster), fontCache.bytes += cachedRaster.coverage.byteLength;
-                        fontCache.entries.size > 4096 || fontCache.bytes > 512 * 1024;
+                        fontCache!.entries.set(glyphKey, cachedRaster), fontCache!.bytes += cachedRaster.coverage.byteLength;
+                        fontCache!.entries.size > 4096 || fontCache!.bytes > 512 * 1024;
                     ) {
-                        const [oldKey, oldRaster] = fontCache.entries.entries().next().value;
-                        fontCache.entries.delete(oldKey), (fontCache.bytes -= oldRaster.coverage.byteLength);
+                        const [oldKey, oldRaster] = fontCache!.entries.entries().next().value!;
+                        fontCache!.entries.delete(oldKey), (fontCache!.bytes -= oldRaster.coverage.byteLength);
                     }
             }
             if (
@@ -529,11 +529,11 @@ export function renderAdvancedRetainedPass(
                 rasterCache && occurrence.coverage.byteLength <= maxRasterCacheBytes)
             )
                 for (
-                    rasterCache.entries.set(occurrenceKey, occurrence), rasterCache.bytes += occurrence.coverage.byteLength;
-                    rasterCache.entries.size > maxRasterCacheEntries || rasterCache.bytes > maxRasterCacheBytes;
+                    rasterCache!.entries.set(occurrenceKey, occurrence), rasterCache!.bytes += occurrence.coverage.byteLength;
+                    rasterCache!.entries.size > maxRasterCacheEntries || rasterCache!.bytes > maxRasterCacheBytes;
                 ) {
-                    const [oldKey, oldRaster] = rasterCache.entries.entries().next().value;
-                    rasterCache.entries.delete(oldKey), (rasterCache.bytes -= oldRaster.coverage.byteLength);
+                    const [oldKey, oldRaster] = rasterCache!.entries.entries().next().value!;
+                    rasterCache!.entries.delete(oldKey), (rasterCache!.bytes -= oldRaster.coverage.byteLength);
                 }
         }
         compositeRetainedNativeGlyph(occurrence, pixels, width, height, occurrence.originX + offsetX, occurrence.originY + offsetY, premultiplied);
@@ -554,7 +554,7 @@ export function prepareNativeBundle(bundle: NativeBundle) {
     }
     const metricCodepoints = new Set(bundle.swfFont.glyphs.map((glyph) => glyph.code)),
         missing = [...codepoints].filter((glyph) => !metricCodepoints.has(glyph));
-    if (missing.length) throw new Error(`DefineFont3 metrics are missing U+${missing[0].toString(16).toUpperCase()}`);
+    if (missing.length) throw new Error(`DefineFont3 metrics are missing U+${missing[0]!.toString(16).toUpperCase()}`);
     if (bundle.coverage?.codepointCount != null && bundle.coverage.codepointCount !== codepoints.size)
         throw new Error('native bundle coverage count does not match its glyphs');
     if (bundle.coverage?.imp1GlyphCount != null && bundle.coverage.imp1GlyphCount !== codepoints.size)

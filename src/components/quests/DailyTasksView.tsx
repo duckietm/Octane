@@ -1,6 +1,7 @@
 import { AddLinkEventTracker, CreateLinkEvent, DailyTaskData, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import {
+    GetConfigurationValue,
     getDailyTaskImageUrl,
     getDailyTaskProgressPercent,
     getDailyTaskRewardIcon,
@@ -66,7 +67,6 @@ const DailyTaskRowView: FC<{ task: DailyTaskData; onClaim: (task: DailyTaskData)
                             const icon = getDailyTaskRewardIcon(reward);
 
                             return (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: a task's rewards carry no id and the same reward can be listed twice
                                 <div key={index} className="octane-daily-task-reward">
                                     {icon?.kind === 'currency' && <LayoutCurrencyIcon type={icon.type} className="octane-daily-task-reward-icon" />}
                                     {icon?.kind === 'badge' && <LayoutBadgeImageView badgeCode={icon.code} />}
@@ -122,6 +122,8 @@ export const DailyTasksView: FC = () => {
                 const parts = url.split('/');
 
                 if (parts.length < 2) return;
+
+                if (GetConfigurationValue<boolean>('dailytasks.enabled', true) === false) return;
 
                 switch (parts[1]) {
                     case 'open':

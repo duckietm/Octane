@@ -63,7 +63,6 @@ const NativeRegion: FC<{ node: NativeNode; context: NativeLayoutContext }> = ({ 
     const [over, setOver] = useState(false);
 
     return (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: a region of a layout file, drawn at the coordinates the file gives: the file names a click handler for it and nothing else
         <div
             className="native-region"
             data-native-name={name}

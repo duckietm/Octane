@@ -8,10 +8,10 @@ import {
     getQuestWaitSecondsLeft,
     localizeWithFallback,
     NEXT_QUEST_TIMER_REFRESH_MS,
-    QUEST_TIMER_IMAGE
+    QUEST_TIMER_IMAGE,
+    SanitizeHtml
 } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
-import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useQuests } from '../../hooks';
 
@@ -73,10 +73,9 @@ export const NextQuestTimerView: FC = () => {
                 {expanded && (
                     <>
                         <img alt="" className="octane-next-quest-timer-pic" draggable={false} src={getQuestingImageUrl(QUEST_TIMER_IMAGE)} />
-                        <HtmlContent
-                            html={getNextQuestTimerMessage(trackedQuest, time)}
-                            policy="text"
-                            render={<div className="octane-next-quest-timer-desc" />}
+                        <div
+                            className="octane-next-quest-timer-desc"
+                            dangerouslySetInnerHTML={{ __html: SanitizeHtml(getNextQuestTimerMessage(trackedQuest, time)) }}
                         />
                         {isInRoom && (
                             <BaseButton className="octane-next-quest-timer-moreinfo" onClick={() => CreateLinkEvent('quests/details')}>

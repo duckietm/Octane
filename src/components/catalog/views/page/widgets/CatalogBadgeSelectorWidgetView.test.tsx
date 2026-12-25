@@ -1,8 +1,6 @@
-import type { StringDataType } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ButtonHTMLAttributes, HTMLAttributes } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GetConfigurationList, type IPurchaseOptions } from '../../../../../api';
+import { GetConfigurationList } from '../../../../../api';
 import { useCatalogData, useCatalogUiState, useInventoryBadges } from '../../../../../hooks';
 import { CatalogBadgeSelectorWidgetView } from './CatalogBadgeSelectorWidgetView';
 
@@ -40,14 +38,10 @@ vi.mock('../../../../../common', () => ({
         columnMinWidth: _columnMinWidth,
         overflow: _overflow,
         ...props
-    }: HTMLAttributes<HTMLDivElement> & { columnCount?: number; columnMinHeight?: number; columnMinWidth?: number; overflow?: string }) => (
-        <div {...props}>{children}</div>
-    ),
-    ClassicScrollAreaView: ({ children, scrollStep: _scrollStep, ...props }: HTMLAttributes<HTMLDivElement> & { scrollStep?: number }) => (
-        <div {...props}>{children}</div>
-    ),
-    LayoutBadgeImageView: ({ badgeCode }: { badgeCode: string }) => <span>{badgeCode}</span>,
-    LayoutGridItem: ({ children, itemActive, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { itemActive?: boolean }) => (
+    }: any) => <div {...props}>{children}</div>,
+    ClassicScrollAreaView: ({ children, scrollStep: _scrollStep, ...props }: any) => <div {...props}>{children}</div>,
+    LayoutBadgeImageView: ({ badgeCode }: any) => <span>{badgeCode}</span>,
+    LayoutGridItem: ({ children, itemActive, ...props }: any) => (
         <button aria-pressed={itemActive} type="button" {...props}>
             {children}
         </button>
@@ -61,10 +55,8 @@ vi.mock('../../../../../hooks', () => ({
 }));
 
 let badgeCodes: string[];
-type BadgePurchaseOptions = IPurchaseOptions & { previewStuffData?: StringDataType };
-
-let purchaseOptions: BadgePurchaseOptions;
-const setPurchaseOptions = vi.fn((updater: (value: BadgePurchaseOptions) => BadgePurchaseOptions) => {
+let purchaseOptions: any;
+const setPurchaseOptions = vi.fn((updater: (value: any) => any) => {
     purchaseOptions = updater(purchaseOptions);
 });
 
@@ -77,15 +69,15 @@ beforeEach(() => {
     badgeCodes = ['ALPHA', 'BETA', 'GAMMA'];
     purchaseOptions = { extraData: null, extraParamRequired: false, previewStuffData: null };
     vi.mocked(GetConfigurationList).mockReturnValue(['GAMMA']);
-    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: { offerId: 10 } } as unknown as ReturnType<typeof useCatalogData>);
-    vi.mocked(useCatalogUiState).mockReturnValue({ setPurchaseOptions } as unknown as ReturnType<typeof useCatalogUiState>);
+    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: { offerId: 10 } } as any);
+    vi.mocked(useCatalogUiState).mockReturnValue({ setPurchaseOptions } as any);
     vi.mocked(useInventoryBadges).mockImplementation(
         () =>
             ({
                 activate: () => 1,
                 badgeCodes,
                 deactivate: () => undefined
-            }) as unknown as ReturnType<typeof useInventoryBadges>
+            }) as any
     );
 });
 

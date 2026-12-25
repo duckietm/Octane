@@ -294,7 +294,6 @@ export const CatalogLayoutPetView: FC<CatalogLayoutProps> = ({ page = null }) =>
                                 >
                                     {legacyColors.map((colors, index) => (
                                         <ToggleButton
-                                            // biome-ignore lint/suspicious/noArrayIndexKey: the swatches are positions of the pet type's colour table, and the selection is that position
                                             key={`${colors[0]}-${index}`}
                                             aria-label={`${colorLabel} ${index + 1}`}
                                             pressed={selectedColorIndex === index}

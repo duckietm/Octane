@@ -2,6 +2,7 @@
 
 import { RoomObjectCategory } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RoomWidgetUpdateRoomObjectEvent, UI_EVENT_DISPATCHER } from '../../api';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
@@ -9,12 +10,14 @@ import { useHandheldStore } from '../../state/handheldStore';
 
 const mocks = vi.hoisted(() => ({
     // The signed-in player: one stable object, as the renderer's user data snapshot is.
-    userData: { userName: 'DeployCheck', figure: 'hd-180-1', gender: 'M' },
+    userData: { userName: 'DeployCheck', figure: 'hd-180-1', gender: 'M', canChangeName: false },
+    dropOutfit: vi.fn(),
+    uiEvent: vi.fn(),
     tracker: null as { linkReceived: (url: string) => void } | null,
     send: vi.fn(),
     createLinkEvent: vi.fn(),
     clubLevel: 1,
-    editor: null as ReturnType<typeof editor> | null,
+    editor: null as Record<string, any> | null,
     effects: { activeEffectType: 0, activateEffect: vi.fn(), effects: [] as Record<string, unknown>[] }
 }));
 
@@ -58,6 +61,9 @@ vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     AvatarEditorThumbnailsHelper: { build: () => Promise.resolve('thumb.png'), buildForFace: () => Promise.resolve('face.png') },
     CreateLinkEvent: mocks.createLinkEvent,
+    DispatchUiEvent: mocks.uiEvent,
+    isClothesShopOffered: () => true,
+    openClothesShop: () => mocks.createLinkEvent('catalog/open/clothing'),
     GetClubMemberLevel: () => mocks.clubLevel,
     GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
     GetRenamedSwitch: (_key: string, _oldKey: string, fallback = true) => fallback,
@@ -70,9 +76,23 @@ vi.mock('../../hooks', async () => ({
     useUserDataSnapshot: (await vi.importActual<typeof import('../../hooks/session/useSessionSnapshots')>('../../hooks/session/useSessionSnapshots'))
         .useUserDataSnapshot,
     useAvatarEditor: () => mocks.editor,
+    useClubMemberLevel: () => mocks.clubLevel,
+    useAvatarEditorEffect: () => {
+        const [effectSelection, selectEffect] = useState<number | null>(null);
+
+        return { effectSelection, selectEffect, previewEffect: Math.max(effectSelection ?? mocks.effects.activeEffectType, 0) };
+    },
     useAvatarEffects: () => mocks.effects,
     useHotLooks: () => ({ M: [{ figure: 'hd-190-2', gender: 'M' }], F: [] }),
-    useNftWardrobe: () => ({ outfits: [], selectedOutfit: null, wornOutfit: null, selectOutfit: vi.fn(), onTabChange: vi.fn(), save: () => false }),
+    useNftWardrobe: () => ({
+        outfits: [],
+        selectedOutfit: null,
+        wornOutfit: null,
+        selectOutfit: vi.fn(),
+        onTabChange: vi.fn(),
+        dropOutfit: mocks.dropOutfit,
+        save: () => false
+    }),
     formatNftOutfitLabel: () => '',
     getNftCollectionStyle: () => null
 }));
@@ -83,7 +103,6 @@ vi.mock('../../layout', async (importOriginal) => {
     const Grid = ({ items, itemRender, columnCount }: { items: unknown[]; itemRender: (item: unknown, index: number) => unknown; columnCount: number }) => (
         <div data-columns={columnCount} data-testid="part-grid">
             {items.map((item, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: the stub grid takes items of any shape, so the cell position is the only identity it has
                 <span key={index}>{itemRender(item, index) as never}</span>
             ))}
         </div>
@@ -125,7 +144,6 @@ const editor = (overrides: object = {}) => ({
     randomizeCurrentFigure: vi.fn(),
     getFigureString: 'hd-180-1.ch-210-66',
     getValidFigureString: 'hd-180-1.ch-210-66',
-    maxPaletteCount: 1,
     selectedParts: { hd: 1 },
     selectedColorParts: { hd: [colour(10, 0xff0000)] },
     selectEditorPart: vi.fn(),
@@ -156,6 +174,8 @@ afterEach(() => {
     vi.clearAllMocks();
     mocks.clubLevel = 1;
     mocks.effects.effects = [];
+    mocks.effects.activeEffectType = 0;
+    mocks.userData.canChangeName = false;
 });
 
 describe('AvatarEditorView on a phone', () => {
@@ -214,7 +234,7 @@ describe('AvatarEditorView on a phone', () => {
         const tiles = grid.querySelectorAll('.octane-handheld-looks__part');
 
         expect(grid).toHaveAttribute('data-columns', '5');
-        expect(tiles).toHaveLength(4);
+        expect(tiles).toHaveLength(5);
         expect(tiles[1]).toHaveClass('part-selected');
         // The club part and the one that has to be bought keep their marks.
         expect(tiles[2].querySelector('.avatar-editor-part-hc')).not.toBeNull();
@@ -242,7 +262,10 @@ describe('AvatarEditorView on a phone', () => {
 
         cleanup();
 
-        open({ maxPaletteCount: 3 });
+        const threeColours = category('hd');
+
+        threeColours.partItems[1] = part(1, { maxPaletteCount: 3 });
+        open({ avatarModels: { hd: [threeColours] } });
 
         expect(document.querySelectorAll('.octane-handheld-looks__palette')).toHaveLength(3);
         fireEvent.click(document.querySelectorAll('.octane-handheld-looks__palette')[2].querySelectorAll('.avatar-editor-palette-item')[1]);
@@ -302,6 +325,12 @@ describe('AvatarEditorView on a phone', () => {
         expect(within(slots[1] as HTMLElement).getByRole('button', { name: 'widget.generic_usable.button.use' })).toBeDisabled();
         expect(slots[5]).toHaveClass('is-locked');
 
+        expect(mocks.dropOutfit).toHaveBeenCalledTimes(1);
+        expect(mocks.createLinkEvent).not.toHaveBeenCalled();
+        fireEvent.click(within(slots[5] as HTMLElement).getByRole('button', { name: 'avatareditor.wardrobe.save' }));
+        expect(mocks.createLinkEvent).toHaveBeenCalledWith('habboUI/open/hccenter');
+        expect(mocks.send).not.toHaveBeenCalled();
+
         fireEvent.click(within(slots[1] as HTMLElement).getByRole('button', { name: 'avatareditor.wardrobe.save' }));
         expect(mocks.send).toHaveBeenCalledWith(expect.objectContaining({ slot: 2, figure: 'hd-180-1.ch-210-66', gender: 'M' }));
 
@@ -318,6 +347,59 @@ describe('AvatarEditorView on a phone', () => {
         fireEvent.click(screen.getByRole('button', { name: 'fx_5' }));
         expect(document.querySelector('.effect-preview')).not.toBeNull();
         expect(screen.getByRole('button', { name: 'fx_5' })).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    it('shows the worn effect from the start', () => {
+        mocks.effects.activeEffectType = 5;
+        open();
+
+        expect(document.querySelector('.effect-preview')).not.toBeNull();
+    });
+
+    it('ends a clothing list with the way to the clothes shop, but not for a football gate', () => {
+        open();
+        fireEvent.click(screen.getByRole('button', { name: 'Get more' }));
+        expect(mocks.createLinkEvent).toHaveBeenCalledWith('catalog/open/clothing');
+        expect(mocks.editor?.selectEditorPart).not.toHaveBeenCalled();
+
+        cleanup();
+        open({ clothingChangeData: { objectId: 7, gender: 'M' } });
+        expect(screen.queryByRole('button', { name: 'Get more' })).toBeNull();
+    });
+
+    it('says so when a category has nothing in it', () => {
+        open({ avatarModels: { misc: [{ ...category('mc'), partItems: [{ id: -1, isClear: true }] }] }, activeModelKey: 'misc' });
+
+        expect(screen.getByText('avatar.editor.content.title')).toBeInTheDocument();
+        expect(screen.queryByTestId('part-grid')).toBeNull();
+    });
+
+    it('offers a new name only while the hotel allows it', () => {
+        open();
+        expect(screen.queryByRole('button', { name: 'Change your name' })).toBeNull();
+
+        cleanup();
+        mocks.userData.canChangeName = true;
+        open();
+        fireEvent.click(screen.getByRole('button', { name: 'Change your name' }));
+        expect(mocks.uiEvent).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes back to the kind of clothing last shown on a tab', () => {
+        const colours = { hr: [colour(10, 0xff0000)], ha: [colour(10, 0xff0000)], ch: [colour(10, 0xff0000)] };
+        const view = open({ activeModelKey: 'head', selectedColorParts: colours });
+        const showTab = (activeModelKey: string) => {
+            mocks.editor = { ...mocks.editor, activeModelKey };
+            view.rerender(<AvatarEditorView />);
+            phone('landscape');
+            phone();
+        };
+
+        fireEvent.click(screen.getByRole('button', { name: 'Hats' }));
+        showTab('torso');
+        expect(screen.queryByRole('button', { name: 'Hats' })).toBeNull();
+        showTab('head');
+        expect(screen.getByRole('button', { name: 'Hats' })).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('lists the popular looks and the companions', () => {
@@ -349,6 +431,19 @@ describe('AvatarEditorView on the desktop', () => {
         expect(document.querySelector('.octane-avatar-editor-preview-shell .figure-preview-container')).not.toBeNull();
         expect(document.querySelector('.octane-avatar-editor-secondary-actions')).not.toBeNull();
         expect(document.querySelector('.octane-avatar-editor-save')).not.toBeNull();
+    });
+
+    it('offers the club for a click on a slot it does not include, and shows that slot empty', () => {
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        mocks.clubLevel = 0;
+        open();
+        const slot = document.querySelector('.octane-avatar-editor-wardrobe-slot');
+
+        expect(slot).toHaveClass('is-locked');
+        expect(slot?.querySelector('.octane-avatar-editor-wardrobe-empty')).not.toBeNull();
+        fireEvent.click(slot?.querySelector('.octane-avatar-editor-wardrobe-slot-figure') as HTMLElement);
+        expect(mocks.createLinkEvent).toHaveBeenCalledWith('habboUI/open/hccenter');
+        expect(mocks.editor?.loadAvatarData).not.toHaveBeenCalled();
     });
 });
 

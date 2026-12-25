@@ -1,7 +1,6 @@
 import type { FC } from 'react';
-import { GetConfigurationValue, LocalizeText } from '../../../../../api';
+import { GetConfigurationValue, LocalizeText, SanitizeHotelHtml } from '../../../../../api';
 import { Column, Flex, Grid } from '../../../../../common';
-import { HtmlContent } from '../../../../../common/HtmlContent';
 import { LayoutImage } from '../../../../../common/layout/LayoutImage';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';
@@ -34,10 +33,9 @@ export const CatalogLayouGuildForumView: FC<CatalogLayoutProps> = (props) => {
             <CatalogFirstProductSelectorWidgetView />
             <Grid overflow="hidden">
                 <Column overflow="hidden" size={8}>
-                    <HtmlContent
-                        html={page.localization.getText(1)}
-                        policy="hotel"
-                        render={<div className="octane-catalog-forum-text grow! min-h-0 overflow-auto text-black" />}
+                    <div
+                        className="octane-catalog-forum-text grow! min-h-0 overflow-auto text-black"
+                        dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(page.localization.getText(1)) }}
                     />
                     {/* The forum selector keeps its "start a group" route visible before an article is picked; the
                             badge, price and purchase stay tied to the picked offer. */}

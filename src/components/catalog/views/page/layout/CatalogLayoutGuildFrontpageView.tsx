@@ -1,8 +1,7 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import type { FC } from 'react';
-import { localizeWithFallback } from '../../../../../api';
+import { handleInternalLinkClick, localizeWithFallback, SanitizeHtmlWithInternalLinks } from '../../../../../api';
 import { Button } from '../../../../../common/Button';
-import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
@@ -19,8 +18,16 @@ export const CatalogLayouGuildFrontpageView: FC<CatalogLayoutProps> = (props) =>
     return (
         <NativeTextTree>
             <div className="octane-catalog-air-info is-guild-frontpage">
-                <HtmlContent html={page?.localization?.getText(2) ?? ''} policy="links" render={<div className="octane-catalog-air-info__guild-title" />} />
-                <HtmlContent html={page?.localization?.getText(1) ?? ''} policy="links" render={<div className="octane-catalog-air-info__guild-text" />} />
+                <div
+                    className="octane-catalog-air-info__guild-title"
+                    onClick={handleInternalLinkClick}
+                    dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(page?.localization?.getText(2) ?? '') }}
+                />
+                <div
+                    className="octane-catalog-air-info__guild-text"
+                    onClick={handleInternalLinkClick}
+                    dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(page?.localization?.getText(1) ?? '') }}
+                />
                 <Button classNames={['octane-catalog-air-info__guild-buy']} onClick={() => CreateLinkEvent('groups/create')}>
                     {localizeWithFallback('catalog.start.guild.purchase.button', 'Buy a group')}
                 </Button>

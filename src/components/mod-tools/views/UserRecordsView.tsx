@@ -201,7 +201,6 @@ export const UserRecordsView: FC<UserRecordsProps> = ({ userId, userName, kind, 
                             <Native0Rows colors={rowColors} height={contentHeight} rowHeight={ROW_HEIGHT} width={listWidth} />
                             {answer.records.map((record, index) => (
                                 <div
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: a record has no id, and two can carry the same time, staff and reason
                                     key={index}
                                     data-testid="user-record"
                                     style={{ position: 'absolute', left: 0, top: index * ROW_HEIGHT, width: listWidth, height: ROW_HEIGHT }}

@@ -40,7 +40,7 @@ export function air32ColorType(color: TextColor, globalAlpha = 255) {
 export function normalizeRgb(color: TextColor): [number, number, number] {
     if (isSafeInteger(color) && color >= 0 && color <= 16777215) return [color >>> 16, (color >>> 8) & 255, color & 255];
     if ((isArray(color) || ArrayBuffer.isView(color)) && color.length >= 3 && [...color.slice(0, 3)].every((e) => Number.isInteger(e) && e >= 0 && e <= 255))
-        return [color[0], color[1], color[2]];
+        return [color[0]!, color[1]!, color[2]!];
     throw new RangeError('color must be a 24-bit integer or RGB byte array');
 }
 var float32BitsView = new DataView(new ArrayBuffer(4));
@@ -127,15 +127,15 @@ export function rasterizeImp1(glyph: Imp1Glyph, setup: Imp1RasterSetup) {
         for (let column = 0; column < setup.width; column++) {
             const masks = lcdSampleOffsets.map((_l, _) => {
                     const h = column * 3 + _ - 1,
-                        p = h < 0 ? -1e3 : distances.values[row * distances.width + h];
+                        p = h < 0 ? -1e3 : distances.values[row * distances.width + h]!;
                     return air32DistanceToMask(p, setup.outsideCutoff, setup.insideCutoff);
                 }),
-                channels = setup.useColorReduction === !1 ? masks : reduceLcdColor(masks[0], masks[1], masks[2], setup.colorReductionAmount ?? 0.5),
+                channels = setup.useColorReduction === !1 ? masks : reduceLcdColor(masks[0]!, masks[1]!, masks[2]!, setup.colorReductionAmount ?? 0.5),
                 offset = row * rowStride + column * 4;
-            (pixels[offset] = channels[2]),
-                (pixels[offset + 1] = channels[1]),
-                (pixels[offset + 2] = channels[0]),
-                (pixels[offset + 3] = channels[0] || channels[1] || channels[2] ? 255 : 0);
+            (pixels[offset]! = channels[2]!),
+                (pixels[offset + 1]! = channels[1]!),
+                (pixels[offset + 2]! = channels[0]!),
+                (pixels[offset + 3]! = channels[0]! || channels[1]! || channels[2]! ? 255 : 0);
         }
     return { width: setup.width, height: setup.height, rowStride: rowStride, pixels: pixels, lines: lines, distances: distances.values };
 }
@@ -208,7 +208,7 @@ export function pointLineSquaredDistance(x: number, y: number, from: RasterPoint
 export function validateSetup(setup: DistanceSetup) {
     if (!setup || !isSafeInteger(setup.width) || setup.width < 1 || !isSafeInteger(setup.height) || setup.height < 1)
         throw new TypeError('setup must contain positive integer width and height');
-    for (const e of ['outsideCutoff', 'insideCutoff'] as const) if (!isFiniteNumber(setup[e])) throw new TypeError(`setup.${e} must be finite`);
+    for (const e of ['outsideCutoff', 'insideCutoff'] as const) if (!isFiniteNumber(setup[e]!)) throw new TypeError(`setup.${e} must be finite`);
 }
 var lcdAxisBias = 1 / 3,
     lcdImagePadding = 5 / 3,
@@ -326,7 +326,7 @@ export function deriveAdvancedRetainedSetup(glyph: Imp1Glyph, options: AdvancedS
                   }),
         width = Math.trunc(setup.scaleX + 1);
     if (width < 1 || width > 65535) throw new RangeError('derived retained glyph image is outside uint16 bounds');
-    const matrix = Object.freeze([setup.scaleX, 0, xAxis.translation, 0, setup.scaleY, setup.matrix[5], 0, 0, 1]);
+    const matrix = Object.freeze([setup.scaleX, 0, xAxis.translation, 0, setup.scaleY, setup.matrix[5]!, 0, 0, 1]);
     return {
         ...setup,
         matrix: matrix,
@@ -346,10 +346,10 @@ export function decodeStandardAlignmentZones(glyph: Imp1Glyph) {
         mask = glyph.sazMask ?? 0;
     return Object.freeze({
         mask: mask,
-        xCoordinate: (mask & 1) === 0 ? 0 : zones[0],
-        yCoordinate: (mask & 2) === 0 ? 0 : zones[1],
-        xSpan: (mask & 1) === 0 ? 0 : zones[2],
-        ySpan: (mask & 2) === 0 ? 0 : zones[3]
+        xCoordinate: (mask & 1) === 0 ? 0 : zones[0]!,
+        yCoordinate: (mask & 2) === 0 ? 0 : zones[1]!,
+        xSpan: (mask & 1) === 0 ? 0 : zones[2]!,
+        ySpan: (mask & 2) === 0 ? 0 : zones[3]!
     });
 }
 export function fitStandardAlignmentZoneScale(scale: number, normalizedEm: number, span: number, bias: number) {
@@ -447,7 +447,7 @@ export function parseImp1(input: ArrayBuffer | ArrayBufferView) {
         if (opcode > 2) throw new Error(`unsupported IMP1 opcode ${opcode}`);
         glyph.commands.push({
             opcode: opcode,
-            type: ['move', 'line', 'quadratic'][opcode],
+            type: ['move', 'line', 'quadratic'][opcode]!,
             x: view.getFloat32(offset + 4, !0),
             y: view.getFloat32(offset + 8, !0),
             controlX: view.getFloat32(offset + 12, !0),
@@ -484,7 +484,7 @@ export function decodeBase64(text: string) {
     if (typeof globalThis.atob === 'function') {
         const binary = globalThis.atob(text),
             bytes = new Uint8Array(binary.length);
-        for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+        for (let index = 0; index < binary.length; index++) bytes[index]! = binary.charCodeAt(index);
         return bytes;
     }
     throw new Error('a standards-compatible atob implementation is required');

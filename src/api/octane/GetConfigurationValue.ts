@@ -47,8 +47,8 @@ export function GetConfigurationList(key: string, separator = ','): string[] {
  * A configuration value that is an object of settings (`hc.center`, `catalog.links`, ...), or an empty one when the
  * key is missing or holds something else, so reading one field of it never throws on a partial or older config.
  */
-export function GetConfigurationRecord<T extends object = Record<string, string | number | boolean>>(key: string): Partial<T> {
+export function GetConfigurationRecord(key: string): Record<string, any> {
     const value = GetConfiguration().getValue<unknown>(key, null);
 
-    return value && typeof value === 'object' && !Array.isArray(value) ? (value as Partial<T>) : {};
+    return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, any>) : {};
 }

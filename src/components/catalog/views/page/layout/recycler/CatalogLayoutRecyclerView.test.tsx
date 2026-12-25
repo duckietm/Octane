@@ -39,7 +39,6 @@ import {
     RecyclerFinishedMessageEvent,
     RecyclerStatusMessageEvent
 } from '@octane/renderer';
-import type { GroupItem, ICatalogPage } from '../../../../../../api';
 import { useRecyclerSessionStore } from '../../../../../../state/recyclerSessionStore';
 import { CatalogLayoutRecyclerView } from './CatalogLayoutRecyclerView';
 
@@ -78,7 +77,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     });
 
     it('fills the slots from the chooser and recycles them', () => {
-        const { container } = render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        const { container } = render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
 
@@ -100,13 +99,13 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
         runMachine();
         expect(screen.queryByRole('button', { name: 'catalog.recycler.button.abort' })).toBeNull();
 
-        const recycle = state.sent.find((composer) => composer instanceof RecycleItemsMessageComposer) as RecycleItemsMessageComposer;
+        const recycle = state.sent.find((composer) => composer instanceof RecycleItemsMessageComposer) as any;
 
         expect(recycle.getMessageArray().map((entry: { itemId: number }) => entry.itemId)).toEqual([100, 101, 102, 103, 104, 105, 106, 107]);
     });
 
     it('takes an item back out of its slot', () => {
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fireEvent.click(screen.getByRole('listitem', { name: '1' }));
@@ -117,7 +116,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     });
 
     it('shows Frank when the recycler is closed', () => {
-        const { container } = render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        const { container } = render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_DISABLED);
 
@@ -134,7 +133,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     };
 
     it('keeps the furni in their slots and says so when the recycle fails (FINISHED_FAIL)', () => {
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fillAndRecycle();
@@ -154,7 +153,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     });
 
     it('ends the run on a purchase error from an emulator without FINISHED_FAIL', () => {
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
 
@@ -172,7 +171,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     const sentRecycle = () => state.sent.some((composer) => composer instanceof RecycleItemsMessageComposer);
 
     it('sends nothing when the run is aborted', () => {
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fillAndRecycle();
@@ -191,7 +190,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     it('does not start outside a room, during a trade or without the duckets', () => {
         state.room = null;
 
-        const { unmount } = render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        const { unmount } = render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fillAndRecycle();
@@ -200,7 +199,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
 
         state.room = {};
         state.trading = true;
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fillAndRecycle();
         expect(state.alerts).toEqual(['recycler.alert.trading']);
@@ -210,7 +209,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
         state.trading = false;
         state.config['recycler.ducket_cost'] = 50;
         state.duckets = 49;
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fillAndRecycle();
         expect(state.alerts).toEqual(['recycler.alert.trading', 'catalog.alert.notenough.activitypoints.title.0']);
@@ -221,7 +220,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
 
     it('waits recycler.timeout_seconds after a run', () => {
         state.config['recycler.timeout_seconds'] = 10;
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         fillAndRecycle();
@@ -242,13 +241,13 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
             cancelRoomObjectInsert,
             cancelRoomObjectPlacement: () => undefined,
             setObjectMoverIconSpriteVisible: () => undefined
-        } as unknown as ReturnType<typeof GetRoomEngine>);
+        } as any);
 
         return cancelRoomObjectInsert;
     };
 
     it('takes a furni dropped from the inventory and lets go of it', () => {
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
 
         const cancel = hold({ id: 103, operation: 'OBJECT_PLACE' });
@@ -268,7 +267,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
 
     it('refuses a furni that is being moved in the room or cannot be recycled', () => {
         state.groups = [{ name: 'rare', iconUrl: 'rare.png', items: [{ id: 500, recyclable: false, locked: false }] }];
-        render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
 
         hold({ id: 500, operation: 'OBJECT_MOVE' });
@@ -284,7 +283,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     it('draws the held furni at the pointer over the catalog window only', () => {
         const { container } = render(
             <div className="octane-catalog-window">
-                <CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />
+                <CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />
             </div>
         );
 
@@ -305,16 +304,8 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     });
 
     it('locks the furni of a slot in the inventory and releases them when the page is left', () => {
-        type LockableGroup = {
-            name: string;
-            iconUrl: string;
-            items: { id: number; ref: number; recyclable: boolean; locked: boolean }[];
-            clone?: () => LockableGroup;
-            lockItemIds?: (refs: number[]) => boolean;
-        };
-
         const lockable = (id: number, name: string) => {
-            const group: LockableGroup = { name, iconUrl: `${name}.png`, items: [{ id, ref: id, recyclable: true, locked: false }] };
+            const group: any = { name, iconUrl: `${name}.png`, items: [{ id, ref: id, recyclable: true, locked: false }] };
 
             group.clone = () => group;
             group.lockItemIds = (refs: number[]) => {
@@ -329,7 +320,7 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
         state.groups = [lockable(100, 'furni0'), lockable(101, 'furni1')];
         state.setGroups = (update) => void update(state.groups);
 
-        const { unmount } = render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        const { unmount } = render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
         hold({ id: 101, operation: 'OBJECT_PLACE' });
@@ -342,20 +333,20 @@ describe('recycler page (AIR layout_recycler_xml + recyclerWidget_xml)', () => {
     });
 
     it('is open for the inventory while the page shows, and takes a furni it sends', () => {
-        const { unmount } = render(<CatalogLayoutRecyclerView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        const { unmount } = render(<CatalogLayoutRecyclerView page={{} as any} hideNavigation={() => undefined} />);
 
         setStatus(RecyclerStatusMessageEvent.SYSTEM_STATUS_ENABLED);
 
         // AIR recycleSelectedFurni: a double click in the inventory puts one of the stack in the next free slot.
-        act(() => useRecyclerSessionStore.getState().place?.(state.groups[4] as GroupItem));
-        act(() => useRecyclerSessionStore.getState().place?.(state.groups[2] as GroupItem));
+        act(() => useRecyclerSessionStore.getState().place?.(state.groups[4] as any));
+        act(() => useRecyclerSessionStore.getState().place?.(state.groups[2] as any));
 
         const filled = screen.getAllByRole('listitem').map((slot) => slot.getAttribute('aria-label'));
 
         expect(filled.slice(0, 3)).toEqual(['furni4', 'furni2', '3']);
 
         // The stack has one furni and it is in a slot already: nothing more of it can go in.
-        act(() => useRecyclerSessionStore.getState().place?.(state.groups[4] as GroupItem));
+        act(() => useRecyclerSessionStore.getState().place?.(state.groups[4] as any));
         expect(state.alerts).toEqual(['recycler.alert.non.recyclable']);
 
         unmount();

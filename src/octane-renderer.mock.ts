@@ -41,7 +41,7 @@ export const OctaneLogger = {
 // a server push. `clearMockEventDispatcher()` resets the listener map
 // between cases so subscriptions from a previous test don't leak.
 
-type Listener = (event: unknown) => void;
+type Listener = (event: any) => void;
 
 // OctaneEvent listeners — registered via GetEventDispatcher() / useOctaneEvent.
 // Cleared by clearMockEventDispatcher() between test cases.
@@ -284,8 +284,8 @@ export class MessageEvent {
 
     // Concrete subclasses override this; the no-arg construction path used
     // by makeParserlessEvent in tests leaves it returning null — tests
-    // assign their own getParser on the instance.
-    public getParser(): unknown {
+    // override it with (ev as any).getParser = () => parser.
+    public getParser(): any {
         return null;
     }
 }
@@ -1008,14 +1008,13 @@ const stubManager = () => {
     const sentinel = new Proxy(() => undefined, {
         get(target, prop) {
             if (prop === 'then') return undefined;
-            const cache = target as unknown as Record<string | symbol, unknown>;
-            const cached = cache[prop];
+            const cached = (target as any)[prop];
             if (cached !== undefined) return cached;
             // Most fields read from a real manager are either methods
             // (return functions) or sub-objects (return proxies). We
             // return another callable proxy so chained access works.
             const value = stubManager();
-            cache[prop] = value;
+            (target as any)[prop] = value;
             return value;
         },
         apply() {
@@ -1037,12 +1036,12 @@ export const GetAvatarRenderManager = vi.fn(stubManager);
 // A WeakMap stores the wrapper fn keyed by the MessageEvent instance so
 // that removeMessageEvent can remove the exact listener added by
 // registerMessageEvent.
-const _msgEventWrappers = new WeakMap<MessageEvent, (ev: unknown) => void>();
+const _msgEventWrappers = new WeakMap<MessageEvent, (ev: any) => void>();
 
 export const GetCommunication = vi.fn(() => ({
     registerMessageEvent(event: MessageEvent) {
         if (!event.callBack) return;
-        const wrapper = (ev: unknown) => event.callBack(ev);
+        const wrapper = (ev: any) => event.callBack!(ev);
         _msgEventWrappers.set(event, wrapper);
         let bucket = msgListeners.get(event.type);
         if (!bucket) {
@@ -1058,7 +1057,7 @@ export const GetCommunication = vi.fn(() => ({
     // The real manager takes the event class, builds one around the callback and
     // answers an unsubscribe. awaitMessageEvent is the only caller; keying the
     // bucket by the class name matches what dispatchEvent looks up.
-    subscribeMessage(eventCtor: new (callBack: (ev: unknown) => void) => MessageEvent, callBack: (ev: unknown) => void) {
+    subscribeMessage(eventCtor: new (callBack: (ev: any) => void) => MessageEvent, callBack: (ev: any) => void) {
         const type = eventCtor.name;
         let bucket = msgListeners.get(type);
         if (!bucket) {

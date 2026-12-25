@@ -133,7 +133,6 @@ export const NuxView: FC = () => {
                         </div>
                         <div className="octane-nux-gifts__list">
                             {step.options.map((option, index) => (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: a gift option has no id, the server takes the choice by its position in the step
                                 <div key={index} className="octane-nux-gifts__option">
                                     <div className="octane-nux-gifts__thumbnail">
                                         {getNuxGiftThumbnailUrl(library, option) && <LibraryImageView src={getNuxGiftThumbnailUrl(library, option)} />}

@@ -48,7 +48,7 @@ vi.mock('../../../../../api', async (importOriginal) => ({
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
-    const original = await importOriginal<typeof import('@octane/renderer')>();
+    const original = await importOriginal<Record<string, any>>();
     const avatar = Object.assign(original.GetAvatarRenderManager(), { createFigureContainer: () => ({ getFigureString: () => 'hd-1' }) });
 
     return {
@@ -386,6 +386,7 @@ describe('the content windows on a phone (sheets and cards)', () => {
             videoId: null,
             currentVideoState: 1,
             selectedVideo: 'b',
+            hasControl: true,
             playlists: [
                 { video: 'a', title: 'Party' },
                 { video: 'b', title: 'Chill' }
@@ -413,6 +414,14 @@ describe('the content windows on a phone (sheets and cards)', () => {
         expect(state.next).toHaveBeenCalledTimes(1);
         expect(state.previous).toHaveBeenCalledTimes(1);
         expect(state.play).not.toHaveBeenCalled();
+        cleanup();
+
+        use('useFurnitureYoutubeWidget', { ...state, hasControl: false });
+        render(<FurnitureYoutubeDisplayView />);
+
+        expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+        fireEvent.click(button('Party'));
+        expect(state.selectVideo).toHaveBeenCalledTimes(1);
     });
 
     it('saves a Vimeo id on Enter for whoever may edit, and keeps the same sandboxed frame', () => {

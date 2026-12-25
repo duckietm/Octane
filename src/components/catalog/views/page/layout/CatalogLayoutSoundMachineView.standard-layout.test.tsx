@@ -1,7 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ICatalogPage } from '../../../../../api';
 import { CatalogLayoutSoundMachineView } from './CatalogLayoutSoundMachineView';
 
 const sound = vi.hoisted(() => {
@@ -47,9 +45,7 @@ vi.mock('../../../../../hooks', () => ({
     useOctaneEvent: vi.fn()
 }));
 
-vi.mock('../../../../../layout', () => ({
-    OctaneButton: ({ children, ...props }: { children?: ReactNode } & Record<string, unknown>) => <button {...props}>{children}</button>
-}));
+vi.mock('../../../../../layout', () => ({ OctaneButton: ({ children, ...props }: any) => <button {...props}>{children}</button> }));
 vi.mock('../widgets/CatalogItemGridWidgetView', () => ({ CatalogItemGridWidgetView: () => <div /> }));
 vi.mock('../widgets/CatalogPriceDisplayWidgetView', () => ({ CatalogPriceDisplayWidgetView: () => <div /> }));
 vi.mock('../widgets/CatalogPurchaseSelectionPrompt', () => ({ CatalogPurchaseSelectionPrompt: () => <div /> }));
@@ -63,7 +59,7 @@ beforeEach(() => {
 
 describe('CatalogLayoutSoundMachineView AIR6 playback', () => {
     it('starts and cleans up the purchase preview through the renderer music controller', async () => {
-        const view = render(<CatalogLayoutSoundMachineView page={{} as ICatalogPage} hideNavigation={() => undefined} />);
+        const view = render(<CatalogLayoutSoundMachineView page={{} as any} hideNavigation={() => undefined} />);
 
         const listenButton = await screen.findByRole('button', { name: 'play_preview_button' });
 

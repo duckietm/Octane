@@ -1,25 +1,23 @@
 /* @vitest-environment jsdom */
 
-import { GetSessionDataManager, type MarketplaceConfigurationMessageParser } from '@octane/renderer';
+import { GetSessionDataManager } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { FurnitureItem } from '../../../../../../api';
-import type { MarketplaceItemStats } from '../../../../../../hooks/catalog/useMarketplaceItemStats';
 
 const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     showConfirm: vi.fn(),
     setGroupItems: vi.fn(),
     simpleAlert: vi.fn(),
-    uiHandler: null as (event: unknown) => void,
-    messageHandler: null as (event: unknown) => void,
-    balanceHandler: null as (event: unknown) => void,
+    uiHandler: null as (event: any) => void,
+    messageHandler: null as (event: any) => void,
+    balanceHandler: null as (event: any) => void,
     openUrl: vi.fn(),
-    stats: null as Partial<MarketplaceItemStats> | null,
+    stats: null as any,
     statsArgs: [] as number[][],
     nftStatsArgs: [] as string[],
-    configuration: null as Partial<MarketplaceConfigurationMessageParser> | null
+    configuration: null as any
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -91,11 +89,11 @@ vi.mock('../../../../../../hooks', () => ({
 
         return productCode ? mocks.stats : null;
     },
-    useMessageEvent: (type: { name?: string }, handler: (event: unknown) => void) => {
+    useMessageEvent: (type: { name?: string }, handler: (event: any) => void) => {
         if (type?.name === 'NotEnoughBalanceMessageEvent') mocks.balanceHandler = handler;
         else mocks.messageHandler = handler;
     },
-    useUiEvent: (_type: unknown, handler: (event: unknown) => void) => {
+    useUiEvent: (_type: unknown, handler: (event: any) => void) => {
         mocks.uiHandler = handler;
     },
     useNotificationActions: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert })
@@ -112,7 +110,7 @@ const furni = (id: number, type = 2270) =>
         category: 1,
         extra: 0,
         stuffData: { uniqueNumber: 0, uniqueSeries: 0, rarityLevel: -1, getLegacyString: () => '' }
-    }) as unknown as FurnitureItem;
+    }) as any;
 
 const open = (items = [furni(11)]) => {
     act(() => mocks.uiHandler({ item: items[0], items }));
@@ -133,7 +131,7 @@ describe('MarketplacePostOfferView', () => {
             getFloorItemData: (id: number) =>
                 id === 2270 ? { name: 'Troon', className: 'throne' } : id === 9002 ? { name: 'Bunny', className: 'nft_bunny' } : null,
             getWallItemData: () => null
-        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        } as any);
     });
 
     afterEach(() => {
@@ -384,9 +382,9 @@ describe('MarketplacePostOfferView', () => {
 
             return self;
         };
-        let groups: { items: { ref: number; locked: boolean }[] }[] = [group([11, 12, 13])];
+        let groups: any = [group([11, 12, 13])];
 
-        mocks.setGroupItems.mockImplementation((next: (value: typeof groups) => typeof groups) => {
+        mocks.setGroupItems.mockImplementation((next: (value: unknown) => unknown) => {
             groups = next(groups);
         });
 

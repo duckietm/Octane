@@ -43,7 +43,7 @@ export const HandheldInventoryFurnitureDeleteView: FC<HandheldInventoryFurniture
                 >
                     <div className="octane-handheld-invdlg__head">
                         <span aria-hidden="true" className="octane-handheld-invdlg__badge is-danger">
-                            <svg aria-hidden="true" viewBox="0 0 16 16">
+                            <svg viewBox="0 0 16 16">
                                 <path d="M3 4.5 H13 M6.5 4.5 V3 H9.5 V4.5 M4.5 4.5 L5.2 13 H10.8 L11.5 4.5 M7 7 V11 M9 7 V11" />
                             </svg>
                         </span>

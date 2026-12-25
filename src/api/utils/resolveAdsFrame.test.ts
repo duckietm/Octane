@@ -7,7 +7,7 @@ const SLOT = { publisherId: 'pub-123', slot: '456' };
 describe('resolveAdsFrame', () => {
     it('passes the ad unit to the ad page in the query', () => {
         const frame = resolveAdsFrame('https://ads.example.net/ads-frame.html', { ...SLOT, format: 'rectangle', fullWidthResponsive: false }, CLIENT);
-        const src = new URL(frame.src);
+        const src = new URL(frame!.src);
 
         expect(src.origin).toBe('https://ads.example.net');
         expect(src.searchParams.get('client')).toBe('ca-pub-123');
@@ -17,7 +17,7 @@ describe('resolveAdsFrame', () => {
     });
 
     it('lets the ad open the advertiser but never navigate the client', () => {
-        const sandbox = resolveAdsFrame('https://ads.example.net/ads-frame.html', SLOT, CLIENT).sandbox;
+        const sandbox = resolveAdsFrame('https://ads.example.net/ads-frame.html', SLOT, CLIENT)!.sandbox;
 
         expect(sandbox).toContain('allow-scripts');
         expect(sandbox).toContain('allow-popups-to-escape-sandbox');
@@ -25,8 +25,8 @@ describe('resolveAdsFrame', () => {
     });
 
     it('gives an ad page on the client origin no access to the client storage', () => {
-        expect(resolveAdsFrame('/ads-frame.html', SLOT, CLIENT).sandbox).not.toContain('allow-same-origin');
-        expect(resolveAdsFrame('https://ads.example.net/ads-frame.html', SLOT, CLIENT).sandbox).toContain('allow-same-origin');
+        expect(resolveAdsFrame('/ads-frame.html', SLOT, CLIENT)!.sandbox).not.toContain('allow-same-origin');
+        expect(resolveAdsFrame('https://ads.example.net/ads-frame.html', SLOT, CLIENT)!.sandbox).toContain('allow-same-origin');
     });
 
     it('refuses what is not a web URL', () => {

@@ -33,7 +33,6 @@ export const ChatInputCommandSelectorView: FC<ChatInputCommandSelectorViewProps>
                         const rowClass = ['chat-input-command-row', isSelected ? 'is-selected' : ''].filter(Boolean).join(' ');
 
                         return (
-                            // biome-ignore lint/a11y/useKeyWithClickEvents: the chat input drives the list with the arrow keys and Enter; the option only adds the pointer
                             <div
                                 key={cmd.key}
                                 aria-selected={isSelected}

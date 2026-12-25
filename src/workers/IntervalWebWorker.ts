@@ -4,7 +4,7 @@ export default () => {
     self.onmessage = (message: MessageEvent) => {
         if (!message) return;
 
-        const data: { action: 'START' | 'STOP'; content?: number } = message.data;
+        const data: { [index: string]: any } = message.data;
 
         switch (data.action) {
             case 'START':

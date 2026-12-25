@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOUNDBOARD_CATALOG_NO_ANSWER_CODE, SOUNDBOARD_CATALOG_TIMEOUT_MS, useSoundboardCatalog } from './useSoundboardCatalog';
 
 const mocks = vi.hoisted(() => ({
-    handlers: new Map<unknown, (event: unknown) => void>(),
+    handlers: new Map<unknown, (event: any) => void>(),
     sendMessage: vi.fn()
 }));
 
@@ -18,8 +18,8 @@ vi.mock('@octane/renderer', () => {
         constructor(public ids: number[]) {}
     }
     class SoundboardCatalogUpsertComposer {
-        public values: unknown[];
-        constructor(...values: unknown[]) {
+        public values: any[];
+        constructor(...values: any[]) {
             this.values = values;
         }
     }
@@ -35,7 +35,7 @@ vi.mock('@octane/renderer', () => {
 
 vi.mock('../../api', () => ({ SendMessageComposer: mocks.sendMessage }));
 vi.mock('../events', () => ({
-    useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler)
+    useMessageEvent: (type: unknown, handler: (event: any) => void) => mocks.handlers.set(type, handler)
 }));
 
 describe('useSoundboardCatalog', () => {

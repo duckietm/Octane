@@ -4,7 +4,6 @@ import { type ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases,
 import { isNotificationChatStyle } from '../../../../api/room/widgets/NotificationChatStyles';
 import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
 import { UserIdentityView } from '../../../../common';
-import { HtmlContent } from '../../../../common/HtmlContent';
 import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
 import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, type ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
@@ -186,7 +185,6 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 1 && !isNotice ? ' italic text-[#595959]' : ''}${chat.type === 2 ? ' font-bold' : ''}`;
 
     return (
-        // biome-ignore lint/a11y/useKeyWithClickEvents: a click on a bubble selects its speaker in the room, the pointer's shortcut for a click on the avatar
         <div
             ref={elementRef}
             className={`bubble-container chat-text-size ${inHistory ? 'octane-chat-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
@@ -240,14 +238,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                                     username={chat.username}
                                 />
                             )}
-                            <HtmlContent
-                                html={formattedText}
-                                policy="formatted"
-                                render={
-                                    // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
-                                    <span className={`${messageClassName} align-middle`} onClick={onClickChat} />
-                                }
-                            />
+                            <span className={`${messageClassName} align-middle`} dangerouslySetInnerHTML={{ __html: formattedText }} onClick={onClickChat} />
                         </ChatNativeContent>
                     )}
                     {chat.showTranslation && !hideUsername && (
@@ -268,19 +259,18 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                         />
                     )}
                     {chat.showTranslation && (
-                        // biome-ignore lint/a11y/useKeyWithClickEvents: the links in the message are the controls; the element only hands their clicks to the confirm
                         <div className="mt-0.5 flex flex-col gap-0.5" onClick={onClickChat}>
                             <div className="flex items-start gap-1 leading-[1.1]">
                                 <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                     {localizeWithFallback('octane.room.original', 'original:')}
                                 </span>
-                                <HtmlContent html={originalFormattedText} policy="formatted" render={<span className={messageClassName} />} />
+                                <span className={messageClassName} dangerouslySetInnerHTML={{ __html: originalFormattedText }} />
                             </div>
                             <div className="flex items-start gap-1 leading-[1.1]">
                                 <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                     {localizeWithFallback('octane.room.translate', 'translate:')}
                                 </span>
-                                <HtmlContent html={translatedFormattedText} policy="formatted" render={<span className={messageClassName} />} />
+                                <span className={messageClassName} dangerouslySetInnerHTML={{ __html: translatedFormattedText }} />
                             </div>
                         </div>
                     )}

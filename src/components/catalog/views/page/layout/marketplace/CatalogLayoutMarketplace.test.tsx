@@ -1,6 +1,6 @@
 /* @vitest-environment jsdom */
 
-import { CreateLinkEvent, GetSessionDataManager, type MarketplaceConfigurationMessageParser } from '@octane/renderer';
+import { CreateLinkEvent, GetSessionDataManager } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -9,8 +9,8 @@ const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     showConfirm: vi.fn(),
     simpleAlert: vi.fn(),
-    handlers: new Map<unknown, (event: unknown) => void>(),
-    configuration: null as Partial<MarketplaceConfigurationMessageParser> | null
+    handlers: new Map<unknown, (event: any) => void>(),
+    configuration: null as any
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -63,7 +63,7 @@ vi.mock('../../../../../../hooks', () => ({
     useMarketplaceConfiguration: () => ({ data: mocks.configuration ?? { displayTime: 7 } }),
     useMarketplaceItemStats: () => null,
     useNftMarketplaceItemStats: () => null,
-    useMessageEvent: (type: { eventName: string }, handler: (event: unknown) => void) => {
+    useMessageEvent: (type: { eventName: string }, handler: (event: any) => void) => {
         mocks.handlers.set(type.eventName, handler);
     },
     useNotificationActions: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert }),
@@ -142,7 +142,7 @@ describe('marketplace catalog pages', () => {
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getFloorItemData: (id: number) => (id === 2270 ? { name: 'Troon', className: 'throne', description: 'Voor belangrijke Habbis' } : null),
             getWallItemData: () => null
-        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        } as any);
     });
 
     afterEach(() => {
@@ -324,7 +324,7 @@ describe('marketplace catalog pages', () => {
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getFloorItemData: (id: number) => ({ 1: { name: 'Troon', className: 'throne' }, 2: { name: 'Bank', className: 'sofa' } })[id] ?? null,
             getWallItemData: () => null
-        } as unknown as ReturnType<typeof GetSessionDataManager>);
+        } as any);
 
         render(<CatalogLayoutMarketplaceOwnItemsView page={null} hideNavigation={null} />);
         emit('ownOffers', { creditsWaiting: 0, offers: [offer(1, 1), offer(2, 2)] });

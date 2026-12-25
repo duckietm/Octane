@@ -212,7 +212,7 @@ const useChatWidgetState = () => {
             case RoomSessionChatEvent.CHAT_TYPE_RESPECT:
                 text = LocalizeText('widgets.chatbubble.respect', ['username'], [username]);
 
-                if (GetConfigurationRecord('respect.options').enabled) PlaySound(GetConfigurationRecord<{ sound: string }>('respect.options').sound);
+                if (GetConfigurationRecord('respect.options').enabled) PlaySound(GetConfigurationRecord('respect.options').sound);
 
                 break;
             case RoomSessionChatEvent.CHAT_TYPE_PETREVIVE:

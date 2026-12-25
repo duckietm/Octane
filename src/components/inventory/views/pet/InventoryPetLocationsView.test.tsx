@@ -1,5 +1,4 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { SelectHTMLAttributes } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { InventoryPetLocationsView } from './InventoryPetLocationsView';
 
@@ -10,12 +9,7 @@ vi.mock('../../../../api', () => ({ localizeWithFallback: (_key: string, fallbac
 vi.mock('../../../../hooks', () => ({ petLocationFigure: (pet: { typeId: number }) => `${pet.typeId} 0 FFFFFF` }));
 vi.mock('./InventoryPetImageView', () => ({ InventoryPetImageView: () => null }));
 vi.mock('../../../../common/Select', () => ({
-    Select: ({
-        children,
-        value,
-        onChange,
-        ...rest
-    }: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange'> & { onChange: (event: { target: { value: string } }) => void }) => (
+    Select: ({ children, value, onChange, ...rest }: any) => (
         <select value={value} onChange={(event) => onChange({ target: { value: event.target.value } })} {...rest}>
             {children}
         </select>

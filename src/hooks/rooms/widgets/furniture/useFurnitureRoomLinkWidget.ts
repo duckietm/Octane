@@ -33,7 +33,7 @@ const useFurnitureRoomLinkWidgetState = () => {
 
         if (!roomObject) return;
 
-        const data = roomObject.model.getValue<Record<string, string>>(RoomObjectVariable.FURNITURE_DATA);
+        const data = roomObject.model.getValue<any>(RoomObjectVariable.FURNITURE_DATA);
 
         let link = data?.[INTERNALLINK];
 

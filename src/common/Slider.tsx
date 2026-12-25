@@ -1,5 +1,5 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
-import { type CSSProperties, type ReactNode, useState } from 'react';
+import { type CSSProperties, type FC, type ReactNode, useState } from 'react';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
 import { Button } from './Button';
 import { Flex } from './Flex';
@@ -10,14 +10,13 @@ export interface SliderThumbState {
     valueNow: number;
 }
 
-export interface SliderProps<V extends number | number[] = number> {
+export interface SliderProps {
     min?: number;
     max?: number;
     step?: number;
-    value?: V;
-    defaultValue?: V;
-    /** A slider with one thumb reports a number, a range the array of its thumbs. */
-    onChange?: (value: V, thumbIndex: number) => void;
+    value?: number | number[];
+    defaultValue?: number | number[];
+    onChange?: (value: any, thumbIndex: number) => void;
     disabled?: boolean;
     disabledButton?: boolean;
     className?: string;
@@ -45,7 +44,7 @@ const toArray = (value: number | number[] | undefined, fallback = 0): number[] =
 
 const cn = (...parts: (string | undefined | false)[]) => parts.filter(Boolean).join(' ');
 
-export const Slider = <V extends number | number[] = number>(props: SliderProps<V>) => {
+export const Slider: FC<SliderProps> = (props) => {
     const {
         disabledButton,
         disabled,
@@ -91,8 +90,8 @@ export const Slider = <V extends number | number[] = number>(props: SliderProps<
 
         if (!onChange) return;
 
-        if (isRange) onChange(next as V, thumbIndex);
-        else onChange(next[0] as V, thumbIndex);
+        if (isRange) onChange(next, thumbIndex);
+        else onChange(next[0], thumbIndex);
     };
 
     const stepDown = () => {
@@ -141,7 +140,6 @@ export const Slider = <V extends number | number[] = number>(props: SliderProps<
                 <BaseSlider.Control className={cn(`${prefix}-control`, controlClassName)}>
                     <BaseSlider.Track className={cn(`${prefix}-track`, trackClassName)} style={trackStyle} data-testid={trackTestId} />
                     {valueArr.map((_, i) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: a thumb is its position in the value array, the number the slider takes as index.
                         <BaseSlider.Thumb key={i} index={i} aria-label={thumbAriaLabel} className={cn(`${prefix}-thumb`, thumbClassName)}>
                             {renderThumbContent?.({ index: i, value: isRange ? valueArr : currentValue, valueNow: valueArr[i] ?? 0 })}
                         </BaseSlider.Thumb>

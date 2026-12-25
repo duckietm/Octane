@@ -103,15 +103,17 @@ export const GoogleAdsView: FC = () => {
 
         const tryPush = () => {
             try {
-                window.adsbygoogle = window.adsbygoogle || [];
-                window.adsbygoogle.push({});
+                const w = window as any;
+                w.adsbygoogle = w.adsbygoogle || [];
+                w.adsbygoogle.push({});
                 pushedRef.current = true;
             } catch {
                 // AdSense script may not be ready yet; retry once
                 setTimeout(() => {
                     try {
-                        window.adsbygoogle = window.adsbygoogle || [];
-                        window.adsbygoogle.push({});
+                        const w = window as any;
+                        w.adsbygoogle = w.adsbygoogle || [];
+                        w.adsbygoogle.push({});
                         pushedRef.current = true;
                     } catch {
                         /* give up */

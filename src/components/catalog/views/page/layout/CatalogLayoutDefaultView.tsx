@@ -1,8 +1,7 @@
 import type { FC } from 'react';
-import { CatalogType, GetConfigurationValue, LocalizeText, ProductTypeEnum } from '../../../../../api';
+import { CatalogType, GetConfigurationValue, LocalizeText, ProductTypeEnum, SanitizeHotelHtml } from '../../../../../api';
 import { findActiveCatalogNode, isCatalogHeadingPage } from '../../../../../api/catalog/CatalogCategoryIndex';
 import { LayoutChatStyleImageView, Text } from '../../../../../common';
-import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { getCatalogGridMetrics, useCatalogActions, useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
 import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
@@ -96,7 +95,7 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = (props) => {
                             {!!page?.localization.getImage(1) && (
                                 <img alt="" className="w-17.5 h-17.5 object-contain rounded shrink-0" src={page.localization.getImage(1)} />
                             )}
-                            {hasTeaserText && <HtmlContent html={teaserText} policy="hotel" render={<Text className="text-[11px]! text-muted" />} />}
+                            {hasTeaserText && <Text className="text-[11px]! text-muted" dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(teaserText) }} />}
                         </div>
                     )}
                 </div>

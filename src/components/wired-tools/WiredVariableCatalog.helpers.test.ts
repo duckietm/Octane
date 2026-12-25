@@ -1,11 +1,10 @@
-import type { IWiredVariableData } from '@octane/renderer';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../api', () => ({ localizeWithFallback: (_key: string, fallback: string) => fallback }));
 
 import { wiredVariablePropertyRows, wiredVariableToDefinition } from './WiredVariableCatalog.helpers';
 
-const variable: IWiredVariableData = {
+const variable = {
     variableId: 'user:12',
     variableType: 0,
     variableName: 'score',
@@ -22,7 +21,7 @@ const variable: IWiredVariableData = {
     canReadLastUpdateTime: false,
     textConnector: [{ key: 1, value: 'one' }],
     textConnectorFallback: null
-};
+} as any;
 
 describe('WiredVariableCatalog.helpers', () => {
     it('takes every flag of a picker row from the server', () => {

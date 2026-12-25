@@ -2,7 +2,6 @@
 
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { IRoomData } from '../../../../api';
 import { NavigatorRoomSettingsAccessTabView } from './NavigatorRoomSettingsAccessTabView';
 
 vi.mock('@octane/renderer', () => ({
@@ -19,7 +18,7 @@ vi.mock('../../../../api', () => ({
 vi.mock('../../../../hooks/handheld/useHandheldLayout', () => ({ useIsHandheld: () => false }));
 
 const roomData = (changes: Record<string, unknown> = {}) =>
-    ({ roomId: 1, lockState: 0, allowPets: false, allowPetsEat: false, muteAllPets: false, hiddenByBc: false, ...changes }) as unknown as IRoomData;
+    ({ roomId: 1, lockState: 0, allowPets: false, allowPetsEat: false, muteAllPets: false, hiddenByBc: false, ...changes }) as any;
 
 const passwordFields = () => screen.getAllByPlaceholderText(/navigator\.roomsettings\.password/) as HTMLInputElement[];
 

@@ -252,7 +252,6 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                             <InfiniteScroll
                                 rows={filteredItems}
                                 rowRender={(row) => (
-                                    // biome-ignore lint/a11y/useKeyWithClickEvents: the row holds its own checkbox, so it cannot be a button; a click picks the user or furni, as a click on it in the room does
                                     <div
                                         aria-selected={isRowSelected(row)}
                                         className={classNames('octane-chooser-row octane-chooser-item', isRowSelected(row) && 'is-selected')}

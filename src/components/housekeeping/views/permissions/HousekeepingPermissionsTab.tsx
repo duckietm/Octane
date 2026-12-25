@@ -156,7 +156,6 @@ export const HousekeepingPermissionsTab: FC = () => {
                                                         onChange={(event) => change(row.key, rank, rankIndex, value, Number(event.target.value))}
                                                     >
                                                         {Array.from({ length: row.max + 1 }, (_, option) => (
-                                                            // biome-ignore lint/suspicious/noArrayIndexKey: the options are the levels 0 to max; the index is the level.
                                                             <option key={option} value={option}>
                                                                 {option}
                                                             </option>
@@ -227,7 +226,6 @@ export const HousekeepingPermissionsTab: FC = () => {
                                                             onChange={(event) => change(row.key, rank, rankIndex, value, Number(event.target.value))}
                                                         >
                                                             {Array.from({ length: row.max + 1 }, (_, option) => (
-                                                                // biome-ignore lint/suspicious/noArrayIndexKey: the options are the levels 0 to max; the index is the level.
                                                                 <option key={option} value={option}>
                                                                     {option}
                                                                 </option>

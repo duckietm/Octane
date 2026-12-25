@@ -52,7 +52,7 @@ export const HandheldInventoryTradeNameScamWarningView: FC<HandheldInventoryTrad
                 >
                     <div className="octane-handheld-invdlg__head">
                         <span aria-hidden="true" className="octane-handheld-invdlg__badge is-warning">
-                            <svg aria-hidden="true" viewBox="0 0 16 16">
+                            <svg viewBox="0 0 16 16">
                                 <path d="M8 2.5 L14 13 H2 Z M8 6.5 V9.5" />
                                 <circle cx="8" cy="11.4" r="0.5" />
                             </svg>

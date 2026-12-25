@@ -1,4 +1,4 @@
-import { GetConfiguration, GetSessionDataManager, type IConfigurationManager, type SessionDataManager } from '@octane/renderer';
+import { GetConfiguration, GetSessionDataManager } from '@octane/renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchBadgeLeaderboard, getCachedBadgeLeaderboard, resetBadgeLeaderboardCache } from './BadgeLeaderboardApi';
 
@@ -11,9 +11,9 @@ describe('badge leaderboard cache', () => {
     beforeEach(() => {
         viewer = 1;
         resetBadgeLeaderboardCache();
-        vi.mocked(GetSessionDataManager).mockImplementation(() => ({ userId: viewer }) as unknown as SessionDataManager);
+        vi.mocked(GetSessionDataManager).mockImplementation(() => ({ userId: viewer }) as any);
         vi.mocked(GetConfiguration).mockImplementation(
-            () => ({ getValue: (_key: string, fallback: string) => fallback, interpolate: (value: string) => value }) as unknown as IConfigurationManager
+            () => ({ getValue: (_key: string, fallback: string) => fallback, interpolate: (value: string) => value }) as any
         );
     });
 

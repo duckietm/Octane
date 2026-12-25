@@ -574,7 +574,6 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                             {loaded &&
                                 Array.from({ length: emptySlots }, (_, index) => (
                                     <div
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: the free song slots are identical placeholders, counted from the first.
                                         key={`empty-${index}`}
                                         className="flex items-center gap-2 rounded-lg border border-dashed p-2"
                                         style={{ borderColor: 'rgba(0, 0, 0, 0.25)', background: 'rgba(0, 0, 0, 0.03)' }}
@@ -676,9 +675,7 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                             const set = TraxSoundSets[slotSets[slot] - 1];
 
                                             return (
-                                                // biome-ignore lint/a11y/useKeyWithClickEvents: the card holds the sample buttons, so it cannot be one; each of them makes the track the active one too
                                                 <div
-                                                    // biome-ignore lint/suspicious/noArrayIndexKey: the index is the track's number, one of the mixer's fixed channels.
                                                     key={slot}
                                                     onClick={() => setActiveSlot(slot)}
                                                     className={`cursor-pointer rounded-sm border p-1 ${activeSlot === slot ? 'border-white' : 'border-black/50 opacity-80'}`}
@@ -720,7 +717,6 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                                     </Flex>
                                                     <div className="grid grid-cols-9 gap-0.5">
                                                         {(set?.sampleLengths ?? []).map((length, index) => (
-                                                            // biome-ignore lint/suspicious/noArrayIndexKey: the index is the sample's number in its sound set, and the lengths repeat.
                                                             <Hint key={index} content={`#${index + 1} — ${length * 2}s`}>
                                                                 <BaseButton
                                                                     onClick={(event) => {
@@ -862,9 +858,7 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                             />
                                             <Column gap={1}>
                                                 {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, channel) => (
-                                                    // biome-ignore lint/a11y/useKeyWithClickEvents: a track of the timeline: a click places the sample at the cell under the pointer, which has no key to stand for it
                                                     <div
-                                                        // biome-ignore lint/suspicious/noArrayIndexKey: the index is the channel's number, one of the mixer's fixed channels.
                                                         key={channel}
                                                         onClick={(event) => onChannelClick(event, channel)}
                                                         onMouseMove={(event) => onChannelMouseMove(event, channel)}
@@ -909,7 +903,6 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                                             const sampleNumber = placement.sampleId - (cd - 1) * 9;
 
                                                             return (
-                                                                // biome-ignore lint/a11y/useKeyWithClickEvents: a block on the timeline: it only keeps its click from the track under it
                                                                 <div
                                                                     key={`${placement.position}-${placement.sampleId}`}
                                                                     title={`${TraxSoundSets[cd - 1]?.title ?? ''} #${sampleNumber} — ${localizeWithFallback('trax.editor.remove.hint', 'right-click to remove')}`}
@@ -944,7 +937,6 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
                                             >
                                                 {Array.from({ length: Math.floor(songLength / 5) }, (_, index) => (
                                                     <div
-                                                        // biome-ignore lint/suspicious/noArrayIndexKey: the time stamps mark every fifth cell of the ruler, so the index is the place on it.
                                                         key={index}
                                                         className="absolute top-1 text-[9px] font-bold"
                                                         style={{ left: (index + 1) * 5 * CELL_WIDTH - 12, color: 'rgba(255, 255, 255, 0.5)' }}

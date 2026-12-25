@@ -88,7 +88,7 @@ const track = {
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
 const renderTrack = (onSelectTask = vi.fn(), onOpenTrack = vi.fn(), onClose = vi.fn()) =>
-    render(<TalentTrackView track={track} onClose={onClose} onOpenTrack={onOpenTrack} onSelectTask={onSelectTask} />);
+    render(<TalentTrackView track={track as any} onClose={onClose} onOpenTrack={onOpenTrack} onSelectTask={onSelectTask} />);
 
 afterEach(() => {
     cleanup();

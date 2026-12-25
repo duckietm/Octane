@@ -2,7 +2,7 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../../api', async (importOriginal) => ({
-    ...(await importOriginal<typeof import('../../../../api')>()),
+    ...(await importOriginal<any>()),
     AddAnimationTickerCallback: () => () => {},
     GetRoomSession: () => ({ roomId: 1 }),
     GetRoomObjectBounds: () => null,

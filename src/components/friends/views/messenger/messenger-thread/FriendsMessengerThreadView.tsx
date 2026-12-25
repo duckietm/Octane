@@ -9,7 +9,5 @@ export const FriendsMessengerThreadView: FC<{ thread: MessengerThread }> = (prop
     // held in state from here would bypass React.
     if (!thread) return null;
 
-    return (
-        <>{thread.groups.length > 0 && thread.groups.map((group) => <FriendsMessengerThreadGroup key={group.chats[0].id} group={group} thread={thread} />)}</>
-    );
+    return <>{thread.groups.length > 0 && thread.groups.map((group, index) => <FriendsMessengerThreadGroup key={index} group={group} thread={thread} />)}</>;
 };

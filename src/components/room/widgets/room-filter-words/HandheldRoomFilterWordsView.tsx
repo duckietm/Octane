@@ -62,8 +62,8 @@ export const HandheldRoomFilterWordsView: FC<HandheldRoomFilterWordsViewProps> =
                                     {localizeWithFallback('octane.handheld.room_settings.filter.empty', 'No words are filtered in this room yet.')}
                                 </HandheldRsEmpty>
                             )}
-                            {words.map((filtered) => (
-                                <div key={filtered} className="octane-handheld-rs__word">
+                            {words.map((filtered, index) => (
+                                <div key={`${index}-${filtered}`} className="octane-handheld-rs__word">
                                     <span className="octane-handheld-rs__word-text">{filtered}</span>
                                     <BaseButton
                                         aria-label={`${remove}: ${filtered}`}

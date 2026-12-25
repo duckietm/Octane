@@ -32,13 +32,13 @@ import {
     profileBackgroundStyleCss,
     profileImageUrl,
     restoreUserAccent,
+    SanitizeHtml,
     SendMessageComposer
 } from '../../api';
 import pencilIcon from '../../assets/images/infostand/pencil-icon.png';
 import { frankStop } from '../../assets/images/user-profile';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
-import { HtmlContent } from '../../common/HtmlContent';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
@@ -209,7 +209,7 @@ export const UserProfileView: FC = () => {
     });
 
     useOctaneEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.SELECTED, (event) => {
-        if (!userProfile) return;
+        if (!userProfile || customizeOnly) return;
 
         if (event.category !== RoomObjectCategory.UNIT) return;
 
@@ -217,6 +217,8 @@ export const UserProfileView: FC = () => {
         const userData = GetRoomSession()?.userDataManager?.getUserDataByIndex(event.objectId);
 
         if (!userData || userData.type !== RoomObjectType.USER) return;
+
+        if (userData.webID === userProfile.id) return;
 
         GetUserProfile(userData.webID);
     });
@@ -268,23 +270,21 @@ export const UserProfileView: FC = () => {
         // opens the unblock confirm (it carries no href, so it is never followed as a
         // page), and Frank's stop sign.
         <div className="octane-extended-profile__blocked-overlay">
-            <HtmlContent
-                html={localizeWithFallback('extendedprofile.blocked', 'You are blocking this user. <a href="event:profile/unblock">Unblock</a>')
-                    .split(' href="event:profile/unblock"')
-                    .join('')}
-                policy="text"
-                render={
-                    // biome-ignore lint/a11y/useKeyWithClickEvents: the link in the text is the control; the element hands its click to the unblock action, which the profile's block button has too
-                    <div
-                        className="octane-extended-profile__blocked-text"
-                        onClick={(event) => {
-                            if (!(event.target as HTMLElement).closest('a')) return;
+            <div
+                className="octane-extended-profile__blocked-text"
+                dangerouslySetInnerHTML={{
+                    __html: SanitizeHtml(
+                        localizeWithFallback('extendedprofile.blocked', 'You are blocking this user. <a href="event:profile/unblock">Unblock</a>')
+                            .split(' href="event:profile/unblock"')
+                            .join('')
+                    )
+                }}
+                onClick={(event) => {
+                    if (!(event.target as HTMLElement).closest('a')) return;
 
-                            event.preventDefault();
-                            toggleBlock();
-                        }}
-                    />
-                }
+                    event.preventDefault();
+                    toggleBlock();
+                }}
             />
             <img className="octane-extended-profile__blocked-frank" src={frankStop} alt="" draggable={false} />
         </div>

@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const { handlers, sent } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), sent: [] as unknown[] }));
+const { handlers, sent } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>(), sent: [] as unknown[] }));
 
 vi.mock('@octane/renderer', async (importOriginal) => {
     const actual = await importOriginal<Record<string, unknown>>();
@@ -27,7 +27,7 @@ vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     SendMessageComposer: (composer: unknown) => sent.push(composer)
 }));
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
 
 import { WiredMonitorDataEvent, WiredRoomStatsEvent } from '@octane/renderer';
 import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredCreatorToolsUiStore';

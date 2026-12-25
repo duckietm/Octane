@@ -65,7 +65,6 @@ export const WiredUICutsceneEditorView: FC<WiredUIEditorProps> = ({ draft, readO
                 <span className="octane-wired-ui-config__section-title">{localizeWithFallback('wired.ui.cutscene.options', 'Options')}</span>
                 <ol className="octane-wired-ui-cutscene-editor__options" data-testid="wired-ui-cutscene-options">
                     {options.map((option, index) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: an option's id is typed in its own row and may be empty, so the row is its numbered position
                         <li key={index} className="octane-wired-ui-cutscene-editor__option">
                             <span className="octane-wired-ui-cutscene-editor__number">{index + 1}</span>
                             <input

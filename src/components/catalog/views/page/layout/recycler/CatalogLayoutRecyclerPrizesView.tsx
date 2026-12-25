@@ -132,7 +132,6 @@ export const CatalogLayoutRecyclerPrizesView: FC<CatalogLayoutProps> = ({ page }
                             <div className="octane-catalog-air-prizes__items">
                                 {level.products.map((prize, index) => (
                                     <BaseButton
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: a level's prizes carry no id, and two of them can share a name and a class id
                                         key={`${prize.name}-${prize.productClassId}-${index}`}
                                         aria-label={prizeName(prize)}
                                         aria-pressed={selected === prize}

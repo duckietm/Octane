@@ -226,7 +226,6 @@ export const HandheldInfoDrawer: FC<HandheldInfoDrawerProps> = ({
                             {details}
                         </div>
                     )}
-                    {/* biome-ignore lint/a11y/useKeyWithClickEvents: the rows inside are the buttons; the container only notices a tap on one of them to unfold the drawer */}
                     <div className="octane-handheld-drawer__actions" onClick={onActionsClick}>
                         {actionsLabel && <HandheldDrawerSection>{actionsLabel}</HandheldDrawerSection>}
                         <div ref={setActionsSlot} className="octane-handheld-drawer__slot" />

@@ -33,8 +33,6 @@ interface ElementProps {
     className?: unknown;
     disabled?: unknown;
     dangerouslySetInnerHTML?: unknown;
-    /** The string an HtmlContent element renders as HTML. */
-    html?: unknown;
     'aria-pressed'?: unknown;
     'aria-selected'?: unknown;
 }
@@ -92,7 +90,6 @@ const isTextlessElement = (part: unknown) =>
     isValidElement<ElementProps>(part) &&
     (part.props.children === undefined || part.props.children === null) &&
     !part.props.dangerouslySetInnerHTML &&
-    typeof part.props.html !== 'string' &&
     !(typeof part.type === 'string' && SKIP.has(part.type) && part.type !== 'input' && part.type !== 'svg');
 
 // Consecutive text parts become one label each; the elements between them stay as they are.

@@ -476,7 +476,6 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
 
                                         return (
                                             <BaseButton
-                                                // biome-ignore lint/suspicious/noArrayIndexKey: the slots are positions of the recycler grid, empty ones included
                                                 key={index}
                                                 aria-label={slot?.name ?? `${index + 1}`}
                                                 className={`octane-catalog-air-recycler__slot${slot ? ' is-filled' : ''}`}

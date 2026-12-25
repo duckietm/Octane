@@ -82,7 +82,6 @@ export const HandheldNameChangeInputView: FC<HandheldNameChangeInputViewProps> =
                 {suggestions.length > 0 && (
                     <div className="octane-handheld-help__chips">
                         {suggestions.map((suggestion, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: the server draws the suggested names at random, so two can be the same.
                             <BaseButton key={index} className="octane-handheld-help__chip is-suggestion" onClick={() => onName(suggestion)}>
                                 {suggestion}
                             </BaseButton>

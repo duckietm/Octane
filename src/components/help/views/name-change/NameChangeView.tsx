@@ -19,11 +19,17 @@ export const NameChangeView: FC = () => {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [layout, setLayout] = useState<string>(INIT);
     const [newUsername, setNewUsername] = useState<string>('');
+    const [refusedName, setRefusedName] = useState<string>('');
     const isHandheld = useIsHandheld();
 
     const onAction = (action: string, value?: string) => {
         switch (action) {
             case 'start':
+                setRefusedName('');
+                setLayout(INPUT);
+                break;
+            case 'refused':
+                setRefusedName(value);
                 setLayout(INPUT);
                 break;
             case 'confirmation':
@@ -58,7 +64,7 @@ export const NameChangeView: FC = () => {
     const content = (
         <>
             {layout === INIT && <NameChangeInitView onAction={onAction} />}
-            {layout === INPUT && <NameChangeInputView onAction={onAction} />}
+            {layout === INPUT && <NameChangeInputView username={refusedName} onAction={onAction} />}
             {layout === CONFIRMATION && <NameChangeConfirmationView username={newUsername} onAction={onAction} />}
         </>
     );

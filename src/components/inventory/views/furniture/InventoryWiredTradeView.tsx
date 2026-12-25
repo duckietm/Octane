@@ -24,6 +24,7 @@ import {
     LocalizeText,
     localizeWithFallback,
     ProductImageUtility,
+    SanitizeHtml,
     wiredTradePaymentLayout,
     wiredTradeTimeLeft
 } from '../../../../api';
@@ -39,7 +40,6 @@ import requirementsIcon from '../../../../assets/images/inventory/air/wired-trad
 import requirementsMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-met.png';
 import requirementsNotMetIcon from '../../../../assets/images/inventory/air/wired-trading-requirements-not-met.png';
 import { AutoGrid, BaseButton, Button, Column, Flex, LayoutGridItem } from '../../../../common';
-import { HtmlContent } from '../../../../common/HtmlContent';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useInventoryFurni, useWiredTrading } from '../../../../hooks';
@@ -271,7 +271,6 @@ export const InventoryWiredTradeView: FC = () => {
             {index > 0 && <div className="octane-wired-trade-or">{localizeWithFallback('inventory.wired_trading.requirements.or', 'or')}</div>}
             <div className="octane-wired-trade-rule">
                 {rule.nodes.map((node, position) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: the nodes of one rule have no id and the rule only ever arrives whole
                     <Fragment key={position}>
                         {position > 0 && <span className="octane-wired-trade-and">&amp;</span>}
                         {renderNode(node, `${index}-${position}`)}
@@ -299,7 +298,6 @@ export const InventoryWiredTradeView: FC = () => {
                     );
                 }
 
-                // biome-ignore lint/suspicious/noArrayIndexKey: an empty slot is only its position in the grid
                 if (!slot) return <div key={index} className="octane-wired-trade-slot" />;
 
                 const active = isHandheld && own && ownSlotKey === slot.key;
@@ -317,7 +315,6 @@ export const InventoryWiredTradeView: FC = () => {
                             <InventoryItemPlaquesView groupItem={group} />
                             {slot.items.length > 1 && <span className="octane-wired-trade-slot-count">{slot.items.length}</span>}
                             {active && canChangeOffer && (
-                                // biome-ignore lint/a11y/useKeyWithClickEvents: sits inside the slot's button, so it cannot be one; it shows on the phone layout, where a double tap on the slot withdraws too
                                 <span
                                     className="octane-wired-trade-slot-remove"
                                     onClick={(event) => {
@@ -359,7 +356,6 @@ export const InventoryWiredTradeView: FC = () => {
 
                                 return (
                                     <LayoutGridItem
-                                        // biome-ignore lint/suspicious/noArrayIndexKey: a stack has no id, its furni and data are not guaranteed unique among the stacks, and the tile keeps no state
                                         key={index}
                                         className={offerable ? '' : 'opacity-50'}
                                         component="div"
@@ -472,38 +468,44 @@ export const InventoryWiredTradeView: FC = () => {
                                     )}
                                 </div>
                                 <div className="octane-wired-trade-bubble-met">
-                                    <HtmlContent html={indicatorText} policy="text" />
+                                    <span dangerouslySetInnerHTML={{ __html: SanitizeHtml(indicatorText) }} />
                                     <img alt="" src={canAccept ? requirementsMetIcon : requirementsNotMetIcon} />
                                 </div>
                                 {rulesType === WIRED_TRADE_RULES_AUTO && (
-                                    <HtmlContent
-                                        html={localizeWithFallback(
-                                            paymentOnly
-                                                ? 'inventory.wired_trading.requirements.auto_mode_hint_payment'
-                                                : 'inventory.wired_trading.requirements.auto_mode_hint_trade',
-                                            localizeWithFallback(
-                                                'octane.inventory.you_can_keep_adding_items_to',
-                                                'You can keep adding items to run this %trade_type_lower% several times (max %auto_multiplier_max%x)',
-                                                ['trade_type_lower', 'auto_multiplier_max'],
-                                                [String(tradeTypeLower), String(autoMultiplierMax)]
-                                            ),
-                                            ['amount'],
-                                            [String(autoMultiplierMax)]
-                                        )}
-                                        policy="text"
-                                        render={<div className="octane-wired-trade-bubble-note" />}
+                                    <div
+                                        className="octane-wired-trade-bubble-note"
+                                        dangerouslySetInnerHTML={{
+                                            __html: SanitizeHtml(
+                                                localizeWithFallback(
+                                                    paymentOnly
+                                                        ? 'inventory.wired_trading.requirements.auto_mode_hint_payment'
+                                                        : 'inventory.wired_trading.requirements.auto_mode_hint_trade',
+                                                    localizeWithFallback(
+                                                        'octane.inventory.you_can_keep_adding_items_to',
+                                                        'You can keep adding items to run this %trade_type_lower% several times (max %auto_multiplier_max%x)',
+                                                        ['trade_type_lower', 'auto_multiplier_max'],
+                                                        [String(tradeTypeLower), String(autoMultiplierMax)]
+                                                    ),
+                                                    ['amount'],
+                                                    [String(autoMultiplierMax)]
+                                                )
+                                            )
+                                        }}
                                     />
                                 )}
                                 {paymentOnly && showYouGet && (
-                                    <HtmlContent
-                                        html={localizeWithFallback(
-                                            'inventory.wired_trading.requirements.receive_text_disclaimer',
-                                            'Disclaimer: the creator can write any text in the "you receive" box.',
-                                            ['you_get_name'],
-                                            [localizeWithFallback('inventory.wired_trading.requirements.receiving', 'You receive')]
-                                        )}
-                                        policy="text"
-                                        render={<div className="octane-wired-trade-bubble-note is-disclaimer" />}
+                                    <div
+                                        className="octane-wired-trade-bubble-note is-disclaimer"
+                                        dangerouslySetInnerHTML={{
+                                            __html: SanitizeHtml(
+                                                localizeWithFallback(
+                                                    'inventory.wired_trading.requirements.receive_text_disclaimer',
+                                                    'Disclaimer: the creator can write any text in the "you receive" box.',
+                                                    ['you_get_name'],
+                                                    [localizeWithFallback('inventory.wired_trading.requirements.receiving', 'You receive')]
+                                                )
+                                            )
+                                        }}
                                     />
                                 )}
                             </div>

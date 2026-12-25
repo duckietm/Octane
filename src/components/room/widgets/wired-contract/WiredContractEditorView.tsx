@@ -200,7 +200,6 @@ export const ContractRuleView: FC<ContractRuleViewProps> = ({ title, rule, onEdi
         )}
         <div className="wired-contract__nodes">
             {rule.nodes.map((node, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: an element has no id and a rule can hold the same one twice; edit and remove address it by position
                 <div className="wired-contract__node" key={index}>
                     <BaseButton
                         type="button"
@@ -283,7 +282,6 @@ export const WiredContractEditorView: FC<WiredContractEditorViewProps> = ({ cont
         <div className="wired-contract__rule-list">
             {give.map((rule, index) => (
                 <ContractRuleView
-                    // biome-ignore lint/suspicious/noArrayIndexKey: a rule has no id; its position is the rule number in its title
                     key={index}
                     title={LocalizeText('wiredcontracts.payment_rule', ['i'], [String(index + 1)])}
                     rule={rule}

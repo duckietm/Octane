@@ -131,7 +131,6 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[]; requestsCount
                         </motion.div>
                     ))}
                     {Array.from({ length: findFriendsSlotCount }, (_, index) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: the empty slots that fill the bar are alike but for their position
                         <motion.div key={`friend-search-${index}`} variants={itemVariants} layout initial="hidden" animate="visible" exit="exit">
                             <FriendBarItemView friend={null} />
                         </motion.div>

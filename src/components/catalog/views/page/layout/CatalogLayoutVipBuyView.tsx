@@ -1,10 +1,17 @@
 import { type ClubOfferData, CreateLinkEvent, NotEnoughBalanceMessageEvent, PurchaseFromCatalogComposer } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CatalogPurchaseState, DispatchUiEvent, GetConfigurationValue, LocalizeText, SendMessageComposer, ShowVipBenefits } from '../../../../../api';
+import {
+    CatalogPurchaseState,
+    DispatchUiEvent,
+    GetConfigurationValue,
+    LocalizeText,
+    SanitizeHotelHtml,
+    SendMessageComposer,
+    ShowVipBenefits
+} from '../../../../../api';
 import vipIconMedium from '../../../../../assets/images/catalog/air/vip-icon-medium.png';
 import { Button, LayoutCurrencyIcon, LayoutLoadingSpinnerView } from '../../../../../common';
 import { BaseButton } from '../../../../../common/BaseButton';
-import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import {
     type CatalogEvent,
@@ -335,26 +342,21 @@ export const CatalogLayoutVipBuyView: FC<CatalogLayoutProps> = ({ page = null })
                                 {LocalizeText('catalog.vip.buy.link')}
                             </BaseButton>
                         ) : (
-                            <HtmlContent
-                                html={LocalizeText('catalog.vip.buy.hccenter')}
-                                policy="hotel"
-                                render={
-                                    <div
-                                        className="octane-club-center-link"
-                                        role="link"
-                                        tabIndex={0}
-                                        onClick={(event) => {
-                                            event.preventDefault();
-                                            CreateLinkEvent('habboUI/open/hccenter');
-                                        }}
-                                        onKeyDown={(event) => {
-                                            if (event.key !== 'Enter' && event.key !== ' ') return;
+                            <div
+                                className="octane-club-center-link"
+                                dangerouslySetInnerHTML={{ __html: SanitizeHotelHtml(LocalizeText('catalog.vip.buy.hccenter')) }}
+                                role="link"
+                                tabIndex={0}
+                                onClick={(event) => {
+                                    event.preventDefault();
+                                    CreateLinkEvent('habboUI/open/hccenter');
+                                }}
+                                onKeyDown={(event) => {
+                                    if (event.key !== 'Enter' && event.key !== ' ') return;
 
-                                            event.preventDefault();
-                                            CreateLinkEvent('habboUI/open/hccenter');
-                                        }}
-                                    />
-                                }
+                                    event.preventDefault();
+                                    CreateLinkEvent('habboUI/open/hccenter');
+                                }}
                             />
                         )}
                     </>

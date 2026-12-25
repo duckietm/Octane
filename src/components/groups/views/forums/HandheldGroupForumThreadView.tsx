@@ -121,7 +121,6 @@ export const HandheldGroupForumThreadView: FC<HandheldGroupForumThreadViewProps>
                                     <div className="octane-handheld-forum__text">
                                         {/* What somebody typed stays browser text (a <pre> is never drawn as a label): any length, any character, its own line breaks. */}
                                         {forumMessageBlocks(message.messageText).map((block, index) => (
-                                            // biome-ignore lint/suspicious/noArrayIndexKey: the blocks are consecutive parts of one message text.
                                             <pre key={index} className={block.quote ? 'octane-handheld-forum__quote' : 'octane-handheld-forum__lines'}>
                                                 {block.lines.join('\n')}
                                             </pre>

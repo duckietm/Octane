@@ -579,6 +579,12 @@
     height: 16px;
 }
 
+.octane-icon.icon-pf-hidden {
+    background: url("@/assets/images/profile/icons/hidden.png");
+    width: 40px;
+    height: 18px;
+}
+
 .octane-icon.icon-pf-tick {
     background: url("@/assets/images/profile/icons/tick.png");
     width: 11px;

@@ -417,7 +417,7 @@ export const App: FC = () => {
     });
 
     const startRenderer = useCallback(
-        (width: number, height: number) =>
+        (width: number, height: number): Promise<any> =>
             runBootStep('renderer', () => {
                 const rawUseBackBuffer = window.OctaneConfig?.['renderer.useBackBuffer'];
                 const useBackBuffer = rawUseBackBuffer === undefined ? true : rawUseBackBuffer === true || rawUseBackBuffer === 'true';
@@ -490,7 +490,7 @@ export const App: FC = () => {
 
                 loginImageUrls.forEach(preloadImage);
 
-                const warmupTasks: { promise: Promise<unknown>; label: string }[] = [
+                const warmupTasks: { promise: Promise<any>; label: string }[] = [
                     {
                         promise: runBootStep('assets', () => GetAssetManager().downloadAssets(assetUrls)),
                         label: taskLabel('loading.task.assets', localizeWithFallback('octane.app.loading_game_assets', 'Loading game assets...'))

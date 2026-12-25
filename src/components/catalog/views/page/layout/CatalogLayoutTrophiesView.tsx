@@ -1,8 +1,7 @@
 import { type FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { LocalizeText, localizeWithFallback } from '../../../../../api';
+import { handleInternalLinkClick, LocalizeText, localizeWithFallback, SanitizeHtmlWithInternalLinks } from '../../../../../api';
 import { BaseButton } from '../../../../../common/BaseButton';
-import { HtmlContent } from '../../../../../common/HtmlContent';
 import { LayoutFurniImageView } from '../../../../../common/layout/LayoutFurniImageView';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogActions, useCatalogData, useCatalogUiState } from '../../../../../hooks';
@@ -68,7 +67,11 @@ export const CatalogLayoutTrophiesView: FC<CatalogLayoutProps> = (props) => {
     return (
         <NativeTextTree>
             <div className="octane-catalog-air-trophies">
-                <HtmlContent html={page?.localization?.getText(0) ?? ''} policy="links" render={<div className="octane-catalog-air-trophies__description" />} />
+                <div
+                    className="octane-catalog-air-trophies__description"
+                    onClick={handleInternalLinkClick}
+                    dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(page?.localization?.getText(0) ?? '') }}
+                />
                 <div className="octane-catalog-air-trophies__preview">
                     {!!product && (
                         <LayoutFurniImageView

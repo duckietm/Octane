@@ -27,7 +27,7 @@ const makeFakeDispatcher = () => {
                 listeners.set(type, bucket);
             }
             bucket.add(cb);
-            return () => bucket.delete(cb);
+            return () => bucket!.delete(cb);
         },
         dispatch(type: string): void {
             listeners.get(type)?.forEach((cb) => {
@@ -69,9 +69,9 @@ describe('useHasPermission + useUserPermissions', () => {
         vi.mocked(GetSessionDataManager).mockReturnValue({
             getUserDataSnapshot: () => userSnapshot,
             getPermissionsSnapshot: () => permissionsSnapshot
-        } as never);
+        } as any);
 
-        vi.mocked(GetEventDispatcher).mockReturnValue(fakeDispatcher as never);
+        vi.mocked(GetEventDispatcher).mockReturnValue(fakeDispatcher as any);
     });
 
     afterEach(() => {

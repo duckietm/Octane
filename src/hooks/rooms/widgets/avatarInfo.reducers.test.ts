@@ -1,4 +1,3 @@
-import type { RoomSessionFavoriteGroupUpdateEvent, RoomSessionUserBadgesEvent, RoomSessionUserFigureUpdateEvent } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { AvatarInfoUser } from '../../../api/room/widgets/AvatarInfoUser';
 import type { IAvatarInfo } from '../../../api/room/widgets/IAvatarInfo';
@@ -27,14 +26,14 @@ const buildAvatarInfoUser = (overrides: Partial<AvatarInfoUser> = {}): AvatarInf
 describe('applyUserBadgesUpdate', () => {
     it('returns the same reference when state is not an AvatarInfoUser', () => {
         const state: IAvatarInfo = { type: 'NOT_USER' } as IAvatarInfo;
-        const event = { userId: 42, badges: ['a'] } as RoomSessionUserBadgesEvent;
+        const event = { userId: 42, badges: ['a'] } as any;
 
         expect(applyUserBadgesUpdate(state, event)).toBe(state);
     });
 
     it('takes a badge moved to another slot, though the codes read alike without the gaps', () => {
         const state = buildAvatarInfoUser({ webID: 42, badges: ['', 'TAIL'] });
-        const event = { userId: 42, badges: ['TAIL', ''] } as RoomSessionUserBadgesEvent;
+        const event = { userId: 42, badges: ['TAIL', ''] } as any;
 
         const next = applyUserBadgesUpdate(state, event) as AvatarInfoUser;
 
@@ -43,28 +42,28 @@ describe('applyUserBadgesUpdate', () => {
     });
 
     it('returns the same reference when state is null', () => {
-        const event = { userId: 42, badges: ['a'] } as RoomSessionUserBadgesEvent;
+        const event = { userId: 42, badges: ['a'] } as any;
 
         expect(applyUserBadgesUpdate(null, event)).toBeNull();
     });
 
     it('returns the same reference when the event is for a different user', () => {
         const state = buildAvatarInfoUser({ webID: 1, badges: [] });
-        const event = { userId: 99, badges: ['a'] } as RoomSessionUserBadgesEvent;
+        const event = { userId: 99, badges: ['a'] } as any;
 
         expect(applyUserBadgesUpdate(state, event)).toBe(state);
     });
 
     it('returns the same reference when the dedup result equals the existing badges', () => {
         const state = buildAvatarInfoUser({ webID: 42, badges: ['a', 'b'] });
-        const event = { userId: 42, badges: ['a', 'b'] } as RoomSessionUserBadgesEvent;
+        const event = { userId: 42, badges: ['a', 'b'] } as any;
 
         expect(applyUserBadgesUpdate(state, event)).toBe(state);
     });
 
     it('returns a cloned AvatarInfoUser with deduped badges when the event applies', () => {
         const state = buildAvatarInfoUser({ webID: 42, badges: ['a'], name: 'alice' });
-        const event = { userId: 42, badges: ['b', 'b', 'c'] } as RoomSessionUserBadgesEvent;
+        const event = { userId: 42, badges: ['b', 'b', 'c'] } as any;
 
         const next = applyUserBadgesUpdate(state, event) as AvatarInfoUser;
 
@@ -79,14 +78,14 @@ describe('applyUserBadgesUpdate', () => {
 describe('applyUserFigureUpdate', () => {
     it('returns the same reference when state is not an AvatarInfoUser', () => {
         const state: IAvatarInfo = { type: 'NOT_USER' } as IAvatarInfo;
-        const event = { roomIndex: 5, figure: 'hr-100' } as RoomSessionUserFigureUpdateEvent;
+        const event = { roomIndex: 5, figure: 'hr-100' } as any;
 
         expect(applyUserFigureUpdate(state, event)).toBe(state);
     });
 
     it('ignores events targeting a different roomIndex', () => {
         const state = buildAvatarInfoUser({ roomIndex: 3, figure: 'old' });
-        const event = { roomIndex: 7, figure: 'new' } as RoomSessionUserFigureUpdateEvent;
+        const event = { roomIndex: 7, figure: 'new' } as any;
 
         expect(applyUserFigureUpdate(state, event)).toBe(state);
     });
@@ -108,7 +107,7 @@ describe('applyUserFigureUpdate', () => {
             standId: 4,
             overlayId: 2,
             cardBackgroundId: 9
-        } as RoomSessionUserFigureUpdateEvent;
+        } as any;
 
         const next = applyUserFigureUpdate(state, event) as AvatarInfoUser;
 
@@ -130,7 +129,7 @@ describe('applyUserFigureUpdate', () => {
 
     it('carries the prefix font and the border on a live update', () => {
         const state = buildAvatarInfoUser({ roomIndex: 3 });
-        const event = { roomIndex: 3, prefixFont: 'pixel', borderId: 6 } as RoomSessionUserFigureUpdateEvent;
+        const event = { roomIndex: 3, prefixFont: 'pixel', borderId: 6 } as any;
 
         const next = applyUserFigureUpdate(state, event) as AvatarInfoUser;
 
@@ -141,13 +140,8 @@ describe('applyUserFigureUpdate', () => {
     it("carries the profile picture pose on a live update, today's look when the event has none", () => {
         const state = buildAvatarInfoUser({ roomIndex: 3 });
 
-        const posed = applyUserFigureUpdate(state, {
-            roomIndex: 3,
-            avatarDirection: 6,
-            avatarOffsetX: -4,
-            avatarOffsetY: 7
-        } as RoomSessionUserFigureUpdateEvent) as AvatarInfoUser;
-        const plain = applyUserFigureUpdate(posed, { roomIndex: 3 } as RoomSessionUserFigureUpdateEvent) as AvatarInfoUser;
+        const posed = applyUserFigureUpdate(state, { roomIndex: 3, avatarDirection: 6, avatarOffsetX: -4, avatarOffsetY: 7 } as any) as AvatarInfoUser;
+        const plain = applyUserFigureUpdate(posed, { roomIndex: 3 } as any) as AvatarInfoUser;
 
         expect([posed.avatarDirection, posed.avatarOffsetX, posed.avatarOffsetY]).toEqual([6, -4, 7]);
         expect([plain.avatarDirection, plain.avatarOffsetX, plain.avatarOffsetY]).toEqual([2, 0, 0]);
@@ -170,7 +164,7 @@ describe('applyUserFigureUpdate', () => {
             standId: 0,
             overlayId: 0
             // no cardBackgroundId
-        } as RoomSessionUserFigureUpdateEvent;
+        } as any;
 
         const next = applyUserFigureUpdate(state, event) as AvatarInfoUser;
 
@@ -183,21 +177,21 @@ describe('applyFavouriteGroupUpdate', () => {
 
     it('returns the same reference when state is not an AvatarInfoUser', () => {
         const state: IAvatarInfo = { type: 'NOT_USER' } as IAvatarInfo;
-        const event = { roomIndex: 5, status: 1, habboGroupId: 42, habboGroupName: 'Cool Group' } as RoomSessionFavoriteGroupUpdateEvent;
+        const event = { roomIndex: 5, status: 1, habboGroupId: 42, habboGroupName: 'Cool Group' } as any;
 
         expect(applyFavouriteGroupUpdate(state, event, resolveGroupBadge)).toBe(state);
     });
 
     it('ignores events targeting a different roomIndex', () => {
         const state = buildAvatarInfoUser({ roomIndex: 3 });
-        const event = { roomIndex: 7, status: 1, habboGroupId: 42, habboGroupName: 'g' } as RoomSessionFavoriteGroupUpdateEvent;
+        const event = { roomIndex: 7, status: 1, habboGroupId: 42, habboGroupName: 'g' } as any;
 
         expect(applyFavouriteGroupUpdate(state, event, resolveGroupBadge)).toBe(state);
     });
 
     it('applies a fresh group when status is positive and groupId is positive', () => {
         const state = buildAvatarInfoUser({ roomIndex: 3, groupId: -1 });
-        const event = { roomIndex: 3, status: 1, habboGroupId: 42, habboGroupName: 'Cool Group' } as RoomSessionFavoriteGroupUpdateEvent;
+        const event = { roomIndex: 3, status: 1, habboGroupId: 42, habboGroupName: 'Cool Group' } as any;
 
         const next = applyFavouriteGroupUpdate(state, event, resolveGroupBadge) as AvatarInfoUser;
 
@@ -208,7 +202,7 @@ describe('applyFavouriteGroupUpdate', () => {
 
     it('clears the group when status is -1', () => {
         const state = buildAvatarInfoUser({ roomIndex: 3, groupId: 42, groupName: 'old', groupBadgeId: 'badge-42' });
-        const event = { roomIndex: 3, status: -1, habboGroupId: 42, habboGroupName: 'ignored' } as RoomSessionFavoriteGroupUpdateEvent;
+        const event = { roomIndex: 3, status: -1, habboGroupId: 42, habboGroupName: 'ignored' } as any;
 
         const next = applyFavouriteGroupUpdate(state, event, resolveGroupBadge) as AvatarInfoUser;
 
@@ -219,7 +213,7 @@ describe('applyFavouriteGroupUpdate', () => {
 
     it('clears the group when habboGroupId is 0 (no favourite)', () => {
         const state = buildAvatarInfoUser({ roomIndex: 3, groupId: 7 });
-        const event = { roomIndex: 3, status: 1, habboGroupId: 0, habboGroupName: 'ignored' } as RoomSessionFavoriteGroupUpdateEvent;
+        const event = { roomIndex: 3, status: 1, habboGroupId: 0, habboGroupName: 'ignored' } as any;
 
         const next = applyFavouriteGroupUpdate(state, event, resolveGroupBadge) as AvatarInfoUser;
 

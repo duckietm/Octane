@@ -1,11 +1,11 @@
 import type { FC, KeyboardEvent, ReactNode, RefObject } from 'react';
-import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback } from '../../../api';
+import { GUIDE_CHAT_MAX_LENGTH, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../../api';
 import { LayoutAvatarImageView } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
-import { HtmlContent } from '../../../common/HtmlContent';
 import { HandheldActionBar, HandheldBackButton, HandheldPageButton } from '../../../common/handheld/HandheldPageParts';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { guideRequestTitle, guideRequestTypeText } from './guideRequestTexts';
 
 /*
  * The pages of the guide tool on a phone (HandheldLeftovers.css). Each desktop view of the tool keeps its packets and
@@ -28,10 +28,10 @@ const GuidePage: FC<{ testId: string; actions?: ReactNode; children?: ReactNode;
 );
 
 /** The request a session is about: its title, its type and the user's own words. */
-const RequestCard: FC<{ description: string }> = ({ description }) => (
+const RequestCard: FC<{ description: string; requestType: number }> = ({ description, requestType }) => (
     <div className="octane-handheld-page__card octane-handheld-guide__request">
-        <span className="octane-handheld-page__title">{LocalizeText('guide.help.request.guide.accept.request.title')}</span>
-        <span className="octane-handheld-page__muted">{LocalizeText('guide.help.request.type.1')}</span>
+        <span className="octane-handheld-page__title">{guideRequestTitle(requestType)}</span>
+        <span className="octane-handheld-page__muted">{guideRequestTypeText(requestType)}</span>
         <span className="octane-handheld-guide__quote">{description}</span>
     </div>
 );
@@ -81,8 +81,7 @@ export const HandheldGuideMenuPage: FC<HandheldGuideMenuPageProps> = ({ isOnDuty
         <div className="octane-handheld-page__card octane-handheld-guide__counts">
             {counts.map((count, index) => (
                 // The counts carry the hotel's own markup (bold numbers).
-                // biome-ignore lint/suspicious/noArrayIndexKey: the counts are lines of text in the caller's fixed order and carry no id.
-                <HtmlContent key={index} html={count} policy="text" />
+                <span key={index} dangerouslySetInnerHTML={{ __html: SanitizeHtml(count) }} />
             ))}
         </div>
         <div className="octane-handheld-guide__links">
@@ -98,7 +97,13 @@ export const HandheldGuideMenuPage: FC<HandheldGuideMenuPageProps> = ({ isOnDuty
 
 // ---------------------------------------------------------------- a request offered to the helper
 
-export const HandheldGuideAcceptPage: FC<{ description: string; onAccept: () => void; onSkip: () => void }> = ({ description, onAccept, onSkip }) => (
+export const HandheldGuideAcceptPage: FC<{ description: string; requestType: number; countdown: ReactNode; onAccept: () => void; onSkip: () => void }> = ({
+    description,
+    requestType,
+    countdown,
+    onAccept,
+    onSkip
+}) => (
     <GuidePage
         actions={
             <>
@@ -112,7 +117,8 @@ export const HandheldGuideAcceptPage: FC<{ description: string; onAccept: () => 
         }
         testId="guide-page-accept"
     >
-        <RequestCard description={description} />
+        <RequestCard description={description} requestType={requestType} />
+        {countdown}
     </GuidePage>
 );
 
@@ -270,7 +276,12 @@ export const HandheldGuideCreatePage: FC<{ text: string; maxLength: number; canS
     </GuidePage>
 );
 
-export const HandheldGuidePendingPage: FC<{ description: string; waitingText: string; onCancel: () => void }> = ({ description, waitingText, onCancel }) => (
+export const HandheldGuidePendingPage: FC<{ description: string; requestType: number; waitingText: string; onCancel: () => void }> = ({
+    description,
+    requestType,
+    waitingText,
+    onCancel
+}) => (
     <GuidePage
         actions={
             <HandheldPageButton testId="guide-cancel" tone="danger" onClick={onCancel}>
@@ -279,7 +290,7 @@ export const HandheldGuidePendingPage: FC<{ description: string; waitingText: st
         }
         testId="guide-page-pending"
     >
-        <RequestCard description={description} />
+        <RequestCard description={description} requestType={requestType} />
         <div className="octane-handheld-page__card">
             <span className="octane-handheld-page__title">{LocalizeText('guide.help.request.user.pending.info.title')}</span>
             <span className="octane-handheld-page__text">{LocalizeText('guide.help.request.user.pending.info.message')}</span>
@@ -331,8 +342,13 @@ export const HandheldGuideFeedbackPage: FC<{ userName: string; canReport: boolea
 };
 
 /** The end of a request without more to do: thanks, no helpers, something went wrong. */
-export const HandheldGuideMessagePage: FC<{ testId: string; title?: string; text: string }> = ({ testId, title, text }) => (
-    <GuidePage testId={testId}>
+export const HandheldGuideMessagePage: FC<{ testId: string; title?: string; text: string; actions?: ReactNode }> = ({
+    testId,
+    title,
+    text,
+    actions = null
+}) => (
+    <GuidePage actions={actions} testId={testId}>
         <div className="octane-handheld-page__card octane-handheld-guide__message-card">
             {title && <span className="octane-handheld-page__title">{title}</span>}
             <span className="octane-handheld-page__text">{text}</span>

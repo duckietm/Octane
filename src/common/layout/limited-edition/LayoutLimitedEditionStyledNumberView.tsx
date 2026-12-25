@@ -11,7 +11,6 @@ export const LayoutLimitedEditionStyledNumberView: FC<LayoutLimitedEditionStyled
     return (
         <>
             {numbers.map((number, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: the digits of one number, which can repeat.
                 <i key={index} className={`limited-edition-number n-${number}`} />
             ))}
         </>

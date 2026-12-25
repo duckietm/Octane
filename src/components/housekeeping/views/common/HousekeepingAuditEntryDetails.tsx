@@ -59,7 +59,6 @@ export const HousekeepingAuditEntryDetails: FC<{ entry: IHousekeepingActionLogEn
                 <table className="w-full border-collapse overflow-hidden rounded border border-zinc-200 bg-white">
                     <tbody>
                         {fields.map((field, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: the fields of one detail text in the order written; a key can repeat.
                             <tr key={`${field.key}-${index}`} className="border-b border-zinc-100 last:border-b-0">
                                 <td className="w-27.5 px-1.5 py-0.5 align-top font-mono text-[10px] text-zinc-500">
                                     {field.key || LocalizeText('housekeeping.audit.detail.note')}

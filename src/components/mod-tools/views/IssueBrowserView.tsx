@@ -248,7 +248,6 @@ export const IssueBrowserView: FC<IssueBrowserProps> = ({ x, y, width, height, c
                     >
                         {header.children.map((node, index) => (
                             <Native0Text
-                                // biome-ignore lint/suspicious/noArrayIndexKey: the header cells are the unnamed text nodes of the fixed window layout, in its order
                                 key={index}
                                 bold
                                 text={label(node)}

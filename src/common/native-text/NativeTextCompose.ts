@@ -30,7 +30,7 @@ export function rasterizeNormalImp1(glyph: Imp1Glyph, { sampleMasks, width, heig
                 const y = row + sampleY;
                 for (const sampleX of normalSampleOffsets) hasNonZeroWinding(lines, column + sampleX, y) && (mask |= bit), (bit <<= 1);
             }
-            sampleMasks[row * width + column] |= mask;
+            sampleMasks[row * width + column]! |= mask;
         }
     return sampleMasks;
 }
@@ -51,7 +51,7 @@ export function rasterizeAirLowNormalImp1(glyph: Imp1Glyph, { coverage, width, h
     const { firstX, lastX, firstY, lastY } = rasterBounds(lines, width, height);
     for (let row = firstY; row < lastY; row++) {
         const y = row + 0.5;
-        for (let column = firstX; column < lastX; column++) hasNonZeroWinding(lines, column + 0.5, y) && (coverage[row * width + column] = 255);
+        for (let column = firstX; column < lastX; column++) hasNonZeroWinding(lines, column + 0.5, y) && (coverage[row * width + column]! = 255);
     }
     return coverage;
 }
@@ -121,7 +121,7 @@ export function validateRasterArguments(glyph: Imp1Glyph, setup: NormalSampleSet
     const { sampleMasks: r, width: t, height: i } = setup;
     if (!(r instanceof Uint16Array) || !isSafeInteger(t) || t <= 0 || !isSafeInteger(i) || i <= 0 || r.length !== t * i)
         throw new TypeError('sampleMasks must be a width-by-height Uint16Array');
-    for (const s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s])) throw new TypeError(`${s} must be finite`);
+    for (const s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s]!)) throw new TypeError(`${s} must be finite`);
     if (setup.size <= 0 || setup.emSquare <= 0) throw new RangeError('size and emSquare must be positive');
 }
 export function validateLowRasterArguments(glyph: Imp1Glyph, setup: LowNormalSetup) {
@@ -137,7 +137,7 @@ export function validateLowRasterArguments(glyph: Imp1Glyph, setup: LowNormalSet
     const { coverage: r, width: t, height: i } = setup;
     if (!(r instanceof Uint8Array) || !isSafeInteger(t) || t <= 0 || !isSafeInteger(i) || i <= 0 || r.length !== t * i)
         throw new TypeError('coverage must be a width-by-height Uint8Array');
-    for (const s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s])) throw new TypeError(`${s} must be finite`);
+    for (const s of ['originX', 'baselineY', 'size', 'emSquare'] as const) if (!isFiniteNumber(setup[s]!)) throw new TypeError(`${s} must be finite`);
     if (setup.size <= 0 || setup.emSquare <= 0) throw new RangeError('size and emSquare must be positive');
 }
 export function validateLineOnlyImp1(glyph: Imp1Glyph) {
@@ -154,10 +154,10 @@ export function compositeRetainedCoverage(destination: BytePixels, offset: numbe
     if (!Number.isInteger(coverage) || coverage < 0 || coverage > 255) throw new RangeError('coverage must be an 8-bit integer');
     if (coverage === 0) return;
     const premultiplied = premultiplyColor(color),
-        alpha = premultiplied[3];
+        alpha = premultiplied[3]!;
     for (let channel = 0; channel < 3; channel++)
-        destination[offset + channel] = blendComponent(destination[offset + channel], premultiplied[channel], alpha, coverage);
-    destination[offset + 3] = blendComponent(destination[offset + 3], alpha, alpha, coverage);
+        destination[offset + channel]! = blendComponent(destination[offset + channel]!, premultiplied[channel]!, alpha, coverage);
+    destination[offset + 3]! = blendComponent(destination[offset + 3]!, alpha, alpha, coverage);
 }
 export function setNormalRetainedCoverage(destination: BytePixels, offset: number, color: ColorChannels, coverage: number) {
     if (!(destination instanceof Uint8Array || destination instanceof Uint8ClampedArray)) throw new TypeError('destination must be an 8-bit typed array');
@@ -165,10 +165,10 @@ export function setNormalRetainedCoverage(destination: BytePixels, offset: numbe
     if (!Number.isInteger(coverage) || coverage < 0 || coverage > 255) throw new RangeError('coverage must be an 8-bit integer');
     if (coverage === 0) return;
     const foreground = normalizeOpaqueForeground(color);
-    (destination[offset] = (foreground[0] * (coverage + 1)) >> 8),
-        (destination[offset + 1] = (foreground[1] * (coverage + 1)) >> 8),
-        (destination[offset + 2] = (foreground[2] * (coverage + 1)) >> 8),
-        (destination[offset + 3] = coverage);
+    (destination[offset]! = (foreground[0]! * (coverage + 1)) >> 8),
+        (destination[offset + 1]! = (foreground[1]! * (coverage + 1)) >> 8),
+        (destination[offset + 2]! = (foreground[2]! * (coverage + 1)) >> 8),
+        (destination[offset + 3]! = coverage);
 }
 export function compositeRetainedToOpaque(retained: BytePixels, background: ColorChannels) {
     if (!(retained instanceof Uint8Array || retained instanceof Uint8ClampedArray) || retained.length % 4 !== 0)
@@ -176,22 +176,22 @@ export function compositeRetainedToOpaque(retained: BytePixels, background: Colo
     const channels = normalizeOpaqueBackground(background),
         pixels = new Uint8ClampedArray(retained.length);
     for (let offset = 0; offset < retained.length; offset += 4) {
-        const inverseAlpha = 256 - retained[offset + 3];
+        const inverseAlpha = 256 - retained[offset + 3]!;
         for (let channel = 0; channel < 3; channel++)
-            pixels[offset + channel] = Math.min(255, retained[offset + channel] + ((channels[channel] * inverseAlpha) >> 8));
-        pixels[offset + 3] = 255;
+            pixels[offset + channel]! = Math.min(255, retained[offset + channel]! + ((channels[channel]! * inverseAlpha) >> 8));
+        pixels[offset + 3]! = 255;
     }
     return pixels;
 }
 export function normalizeOpaqueForeground(color: ColorChannels) {
     if ((!isArray(color) && !ArrayBuffer.isView(color)) || color.length !== 4 || [...color].some((e) => !Number.isInteger(e) || e < 0 || e > 255))
         throw new RangeError('foreground must contain RGBA bytes');
-    if (color[3] !== 255) throw new RangeError('exact AIR32 NORMAL retained rendering requires opaque text');
+    if (color[3]! !== 255) throw new RangeError('exact AIR32 NORMAL retained rendering requires opaque text');
     return color;
 }
 export function normalizeOpaqueBackground(color: ColorChannels) {
     if ((!isArray(color) && !ArrayBuffer.isView(color)) || color.length !== 4 || [...color].some((e) => !Number.isInteger(e) || e < 0 || e > 255))
         throw new RangeError('background must contain RGBA bytes');
-    if (color[3] !== 255) throw new RangeError('retained destination background must be opaque');
+    if (color[3]! !== 255) throw new RangeError('retained destination background must be opaque');
     return color;
 }

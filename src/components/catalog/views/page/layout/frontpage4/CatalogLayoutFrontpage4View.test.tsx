@@ -1,9 +1,7 @@
-import type { FrontPageItem } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { ICatalogPage } from '../../../../../../api';
 
-const state = vi.hoisted(() => ({ links: [] as string[], items: [] as FrontPageItem[] }));
+const state = vi.hoisted(() => ({ links: [] as string[], items: [] as any[] }));
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@octane/renderer')>()),
@@ -28,8 +26,7 @@ vi.mock('../../common/CatalogRedeemVoucherView', () => ({ CatalogRedeemVoucherVi
 
 import { CatalogLayoutFrontpage4View } from './CatalogLayoutFrontpage4View';
 
-const item = (itemName: string, type: number, extra: Record<string, unknown>) =>
-    ({ itemName, itemPromoImage: `${itemName}.png`, type, ...extra }) as unknown as FrontPageItem;
+const item = (itemName: string, type: number, extra: Record<string, unknown>) => ({ itemName, itemPromoImage: `${itemName}.png`, type, ...extra });
 
 describe('front page (AIR layout_frontpage_featured_xml)', () => {
     afterEach(cleanup);
@@ -43,9 +40,7 @@ describe('front page (AIR layout_frontpage_featured_xml)', () => {
             item('Five', 0, { catalogPageLocation: 'wired' })
         ];
         const hideNavigation = vi.fn();
-        const page = {
-            localization: { getText: (index: number) => (index === 1 ? 'Got a voucher code?' : ''), getImage: () => null }
-        } as unknown as ICatalogPage;
+        const page = { localization: { getText: (index: number) => (index === 1 ? 'Got a voucher code?' : ''), getImage: () => null } } as any;
         const { container } = render(<CatalogLayoutFrontpage4View page={page} hideNavigation={hideNavigation} />);
 
         expect(hideNavigation).toHaveBeenCalled();
@@ -66,7 +61,7 @@ describe('front page (AIR layout_frontpage_featured_xml)', () => {
 
     it('hides the navigation once when the page opens, not again when it re-renders before the next tab loads', () => {
         state.items = [];
-        const page = { localization: { getText: () => '', getImage: () => null } } as unknown as ICatalogPage;
+        const page = { localization: { getText: () => '', getImage: () => null } } as any;
         const first = vi.fn();
         const { rerender } = render(<CatalogLayoutFrontpage4View page={page} hideNavigation={first} />);
 

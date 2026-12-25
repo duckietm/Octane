@@ -95,7 +95,7 @@ export const AvatarInfoWidgetView: FC = () => {
     useWiredContextMenuEvents();
 
     const updateAvatarClickControl = useCallback((updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
-        const globalScope = globalThis as unknown as { __octaneAvatarClickControl?: { suppressMenuUntil: number; suppressRotateUntil: number } };
+        const globalScope = globalThis as any;
 
         if (!globalScope.__octaneAvatarClickControl) {
             globalScope.__octaneAvatarClickControl = {

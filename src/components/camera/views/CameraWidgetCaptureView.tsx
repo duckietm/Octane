@@ -313,7 +313,6 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                             {!selectedPicture && (
                                 <>
                                     <canvas ref={elementRef} className="octane-camera-viewfinder__fallback" width={320} height={320} />
-                                    {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a video without controls takes no focus; the rule counts the tag as focusable */}
                                     <video ref={videoRef} className="octane-camera-viewfinder__stream" aria-hidden="true" muted playsInline />
                                 </>
                             )}
@@ -357,7 +356,6 @@ export const CameraWidgetCaptureView: FC<CameraWidgetCaptureViewProps> = (props)
                             const isActive = index === activeSlotIndex;
 
                             return (
-                                // biome-ignore lint/suspicious/noArrayIndexKey: the roll is a fixed strip of slots, empty ones included.
                                 <div key={index} className={`octane-camera-roll__slot${isActive ? ' octane-camera-roll__slot--active' : ''}`}>
                                     <BaseButton
                                         type="button"

@@ -1,20 +1,10 @@
 /* @vitest-environment jsdom */
 
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import type { IHousekeepingActionLogEntry, IHousekeepingDashboard, RecentLookupEntry } from '../../../../api';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HousekeepingDashboardTab } from './HousekeepingDashboardTab';
 
-const storeState: {
-    dashboard: IHousekeepingDashboard | null;
-    isDashboardLoading: boolean;
-    refreshDashboard: Mock;
-    actionLog: IHousekeepingActionLogEntry[];
-    recentLookups: RecentLookupEntry[];
-    lookupUserById: Mock;
-    lookupRoomById: Mock;
-    setActiveTab: Mock;
-} = {
+const storeState: any = {
     dashboard: null,
     isDashboardLoading: false,
     refreshDashboard: vi.fn(),
@@ -25,7 +15,7 @@ const storeState: {
     setActiveTab: vi.fn()
 };
 
-const notificationState = {
+const notificationState: any = {
     simpleAlert: vi.fn()
 };
 

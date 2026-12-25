@@ -15,9 +15,7 @@ export const RewardTrackAdminModalView: FC<{ title: ReactNode; width?: number; o
     };
 
     return createPortal(
-        // biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop: a click outside the window closes it, as its close button does
         <div className="octane-reward-track-admin-overlay" onClick={onClose} data-testid="rt-admin-modal">
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: only keeps a click inside the window from reaching the backdrop */}
             <div className="octane-reward-track-admin-modal" style={{ width }} onClick={(event) => event.stopPropagation()}>
                 <div className="octane-reward-track-admin-modal-head">
                     <span className="octane-reward-track-admin-modal-title">{title}</span>

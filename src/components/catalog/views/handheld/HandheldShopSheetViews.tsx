@@ -1,6 +1,5 @@
 import { type FC, type ReactNode, useId } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
-import { HtmlContent } from '../../../../common/HtmlContent';
 import { NumberInput } from '../../../../common/NumberInput';
 import { HandheldShopButton, HandheldShopPrice, type HandheldShopPricePart, HandheldShopSection, HandheldShopSheet } from './HandheldShopDialogParts';
 
@@ -175,9 +174,8 @@ export interface HandheldVipBenefitsViewProps {
     teaserImage: string;
     title: string;
     /** Sanitised hotel html. */
-    /** The hotel's own text, as it came: it is sanitized where it is rendered. */
-    descriptionHtml: string;
-    detailsHtml: string;
+    descriptionHtml: { __html: string };
+    detailsHtml: { __html: string };
     onClose: () => void;
 }
 
@@ -214,10 +212,10 @@ export const HandheldVipBenefitsView: FC<HandheldVipBenefitsViewProps> = ({
                 </strong>
             </HandheldShopSection>
             <HandheldShopSection>
-                <HtmlContent html={descriptionHtml} policy="hotel" render={<div className="octane-handheld-shop-vip__html" />} />
+                <div className="octane-handheld-shop-vip__html" dangerouslySetInnerHTML={descriptionHtml} />
             </HandheldShopSection>
             <HandheldShopSection>
-                <HtmlContent html={detailsHtml} policy="hotel" render={<div className="octane-handheld-shop-vip__html is-details" />} />
+                <div className="octane-handheld-shop-vip__html is-details" dangerouslySetInnerHTML={detailsHtml} />
             </HandheldShopSection>
         </div>
     </HandheldShopSheet>
@@ -229,8 +227,7 @@ export interface HandheldOfferWindowViewProps {
     title: string;
     imageUrl: string;
     /** Sanitised hotel html. */
-    /** The hotel's own text, as it came: it is sanitized where it is rendered. */
-    descriptionHtml: string;
+    descriptionHtml: { __html: string };
     /** "Time left" line, or null for an offer without an end. */
     timeLeft: string | null;
     priceLabel: string;
@@ -298,7 +295,7 @@ export const HandheldOfferWindowView: FC<HandheldOfferWindowViewProps> = (props)
                 )}
                 <HandheldShopSection>
                     <strong className="octane-handheld-shop-sheet__name">{title}</strong>
-                    <HtmlContent html={descriptionHtml} policy="hotel" render={<div className="octane-handheld-shop-offer__html" />} />
+                    <div className="octane-handheld-shop-offer__html" dangerouslySetInnerHTML={descriptionHtml} />
                 </HandheldShopSection>
                 <HandheldShopSection className="octane-handheld-shop-offer__buy">
                     <HandheldShopPrice label={priceLabel} parts={price} />

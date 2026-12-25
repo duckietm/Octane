@@ -2,6 +2,8 @@ import type { IFigurePartSet } from '@octane/renderer';
 
 export const AvatarEditorPartSorter = (hcFirst: boolean) => {
     return (a: { partSet: IFigurePartSet; usesColor: boolean; isClear?: boolean }, b: { partSet: IFigurePartSet; usesColor: boolean; isClear?: boolean }) => {
+        if (a.isClear || b.isClear) return Number(!!b.isClear) - Number(!!a.isClear);
+
         const clubLevelA = !a.partSet ? -1 : a.partSet.clubLevel;
         const clubLevelB = !b.partSet ? -1 : b.partSet.clubLevel;
         const isSellableA = !a.partSet ? false : a.partSet.isSellable;

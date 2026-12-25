@@ -169,7 +169,6 @@ export const HandheldModRoomToolView: FC<HandheldModRoomToolViewProps> = (props)
                     >
                         <option value="-1">{templateCaption}</option>
                         {templates.map((template, index) => (
-                            // biome-ignore lint/suspicious/noArrayIndexKey: an option is its position in the list (its value is the index), and two can read the same
                             <option key={index} value={String(index)}>
                                 {template}
                             </option>

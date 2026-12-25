@@ -1,12 +1,11 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { IPurchasableOffer } from '../../../../../api';
 import { getVisibleAirGridEntries, layoutAirCatalogOffers } from '../common/catalogAirGrid.helpers';
 import { CatalogItemGridWidgetView } from './CatalogItemGridWidgetView';
 
 const state = vi.hoisted(() => ({
-    currentPage: { offers: [] as IPurchasableOffer[], pageId: 1 },
+    currentPage: { offers: [] as any[], pageId: 1 },
     currentType: 'NORMAL',
     adminMode: false
 }));
@@ -28,7 +27,7 @@ vi.mock('../../../CatalogAdminContext', () => ({
 }));
 
 vi.mock('../common/CatalogOfferTileView', () => ({
-    CatalogOfferTileView: ({ offer }: { offer: IPurchasableOffer }) => <div data-testid={`tile-${offer.offerId}`} />
+    CatalogOfferTileView: ({ offer }: any) => <div data-testid={`tile-${offer.offerId}`} />
 }));
 
 const makeOffer = (offerId: number, priced: boolean) =>
@@ -39,7 +38,7 @@ const makeOffer = (offerId: number, priced: boolean) =>
         product: {},
         localizationId: `offer_${offerId}`,
         clubLevel: 0
-    }) as unknown as IPurchasableOffer;
+    }) as any;
 
 const getViewport = (container: HTMLElement) => container.querySelector('.octane-classic-scroll-area-viewport') as HTMLElement;
 
