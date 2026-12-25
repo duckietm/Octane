@@ -25,6 +25,8 @@ import {
 import { GetTraxSampleId, GetTraxSoundSetForSample, TraxSoundSets } from './TraxSoundSets';
 
 const CELL_WIDTH = 22;
+/** Milliseconds the player takes over one song unit (88000 samples of 44.1 kHz). */
+const UNIT_MS = 88000 / 44.1;
 const CARTRIDGES_PER_PAGE = 8;
 const RACK_PAGES = Math.ceil(TraxSoundSets.length / CARTRIDGES_PER_PAGE);
 
@@ -133,7 +135,7 @@ export const TraxEditorPanel: FC<Props> = ({ onHide }) => {
         const startedAt = performance.now();
 
         const step = () => {
-            const units = startUnit + (performance.now() - startedAt) / 2000;
+            const units = startUnit + (performance.now() - startedAt) / UNIT_MS;
             const node = playheadRef.current;
 
             if (node) node.style.left = `${Math.min(units, totalUnits) * cellWidthRef.current}px`;

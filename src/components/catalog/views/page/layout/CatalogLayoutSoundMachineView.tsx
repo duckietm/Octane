@@ -40,7 +40,7 @@ export const CatalogLayoutSoundMachineView: FC<CatalogLayoutProps> = () => {
 
         if (!controller) return;
 
-        controller.playSong(previewSongId, MusicPriorities.PRIORITY_PURCHASE_PREVIEW, 15, 40, 0.5, 2);
+        controller.playSong(previewSongId, MusicPriorities.PRIORITY_PURCHASE_PREVIEW, 15, 40, 0, 2);
     };
 
     useMessageEvent<OfficialSongIdMessageEvent>(OfficialSongIdMessageEvent, (event) => {
