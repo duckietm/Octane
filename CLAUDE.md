@@ -504,6 +504,10 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   they are never turned into a `data:` URL in between. The LRU budgets real image bytes (48 MB, was
   200 MB of base64 characters) and revokes evicted URLs after a grace period, so a render already in
   flight keeps its image. A browser without `toBlob`/`createObjectURL` falls back to a data URL.
+- Avatar editor rules (AIR's): palettes, colours per layer and empty categories are the pure helpers in
+  `src/api/avatar/AvatarEditorParts.ts`; `useAvatarEditor` only goes to the first tab when it opens; the preview's effect is
+  `useAvatarEditorEffect` (picked, else given by the room, else worn); club locks read `useClubMemberLevel()`, which updates when
+  the club is bought; a look put on in the editor calls `useNftWardrobe().dropOutfit()` or a picked collectible is saved instead.
 - Floorplan editor preview panel defaults to the flat `FloorplanPreviewSVG`; the 2D/3D switch in its head mounts
   the WebGL view on demand and remembers the choice in localStorage (`octane.floorplan.preview3d`), so legacy
   devices never pay for a second GL context unless asked.

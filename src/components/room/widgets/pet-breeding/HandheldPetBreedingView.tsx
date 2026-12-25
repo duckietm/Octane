@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { localizeWithFallback } from '../../../../api/utils/localizeWithFallback';
 import { LayoutPetImageView } from '../../../../common/layout/LayoutPetImageView';
+import type { PlantSeedAction } from '../../../../hooks/rooms/widgets/usePlantSeedActions';
 import { HandheldFurniButton, HandheldFurniCard, HandheldFurniHero } from '../furniture/handheld/HandheldFurniDialogParts';
 
 /*
@@ -20,6 +21,14 @@ export interface HandheldBreedingParent {
     picture?: ReactNode;
     /** A line under the owner (a seed's mutation). */
     note?: string;
+    /** The owner's button for a seed: place it or pick it up. */
+    action?: PlantSeedAction | null;
+}
+
+/** One rarity category: its chance and the pictures of the babies in it. */
+export interface HandheldBreedingChance {
+    text: string;
+    figures: string[];
 }
 
 /** Two parents (or two seeds) side by side. */
@@ -34,6 +43,11 @@ export const HandheldBreedingPair: FC<{ parents: HandheldBreedingParent[] }> = (
                 <span className="octane-handheld-fd-breed__level">{parent.level}</span>
                 <span className="octane-handheld-fd-breed__owner">{parent.owner}</span>
                 {parent.note && <span className="octane-handheld-fd-breed__note">{parent.note}</span>}
+                {parent.action && (
+                    <HandheldFurniButton disabled={parent.action.isDisabled} onClick={parent.action.run}>
+                        {parent.action.label}
+                    </HandheldFurniButton>
+                )}
             </div>
         ))}
     </div>
@@ -41,7 +55,7 @@ export const HandheldBreedingPair: FC<{ parents: HandheldBreedingParent[] }> = (
 
 export interface HandheldPetBreedingConfirmViewProps {
     parents: HandheldBreedingParent[];
-    chances: string[];
+    chances: HandheldBreedingChance[];
     babyName: string;
     maxNameLength: number;
     onBabyName: (name: string) => void;
@@ -81,7 +95,14 @@ export const HandheldPetBreedingConfirmView: FC<HandheldPetBreedingConfirmViewPr
                     {chances.map((chance, index) => (
                         // biome-ignore lint/suspicious/noArrayIndexKey: one line per rarity category in order, and two categories can read the same
                         <span key={index} className="octane-handheld-fd-breed__chance">
-                            {chance}
+                            {chance.text}
+                            {chance.figures.length > 0 && (
+                                <span className="octane-handheld-fd-breed__babies">
+                                    {chance.figures.map((figure) => (
+                                        <LayoutPetImageView key={figure} headOnly direction={2} figure={figure} />
+                                    ))}
+                                </span>
+                            )}
                         </span>
                     ))}
                 </div>

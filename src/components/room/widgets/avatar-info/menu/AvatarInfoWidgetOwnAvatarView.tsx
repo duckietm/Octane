@@ -214,7 +214,7 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
     };
 
     const isShowDecorate = () =>
-        hasClub && (avatarInfo.amIOwner || avatarInfo.amIAnyRoomController || avatarInfo.roomControllerLevel > RoomControllerLevel.GUEST);
+        hasClub && (avatarInfo.amIOwner || avatarInfo.amIAnyRoomController || avatarInfo.roomControllerLevel >= RoomControllerLevel.GUEST);
     const canUsePremiumExpression = !hasActiveEffect && !isSwimming;
     const premiumExpressionClassNames = hasVip ? [] : ['air-avatar-menu-item--locked'];
 

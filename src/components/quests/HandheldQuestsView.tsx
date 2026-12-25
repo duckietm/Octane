@@ -10,6 +10,7 @@ import {
     getQuestHint,
     getQuestImageUrl,
     getQuestName,
+    getQuestNavigatorLink,
     getQuestWaitSecondsLeft,
     isQuestRewardVisible,
     localizeWithFallback,
@@ -125,16 +126,18 @@ interface QuestPageProps {
     onAccept: (quest: QuestMessageData) => void;
     onReject: (quest: QuestMessageData) => void;
     onOpenCatalog: (pageName: string) => void;
+    onOpenLink: (link: string) => void;
 }
 
 /** A quest as a page: the campaign, the quest's picture, text, hint and reward, and its actions in the bottom bar. */
-const QuestPage: FC<QuestPageProps> = ({ quest, onBack, onAccept, onReject, onOpenCatalog }) => {
+const QuestPage: FC<QuestPageProps> = ({ quest, onBack, onAccept, onReject, onOpenCatalog, onOpenLink }) => {
     const waitSeconds = useWaitSeconds(quest);
     const waiting = waitSeconds > 0;
     const hint = waiting ? '' : getQuestHint(quest);
     const description = getQuestDescription(quest);
     const hasCatalog = !!quest.catalogPageName && quest.catalogPageName.length > 0;
-    const showActions = !quest.completedCampaign && ((!quest.accepted && !waiting) || quest.accepted || hasCatalog);
+    const navigatorLink = getQuestNavigatorLink(quest);
+    const showActions = !quest.completedCampaign && ((!quest.accepted && !waiting) || quest.accepted || hasCatalog || !!navigatorLink);
 
     return (
         <div className="octane-handheld-page__detail" data-quest={quest.id} data-testid="quest-page">
@@ -199,6 +202,11 @@ const QuestPage: FC<QuestPageProps> = ({ quest, onBack, onAccept, onReject, onOp
                             {localizeWithFallback('quests.list.opencatalog', 'Open the catalogue')}
                         </HandheldPageButton>
                     )}
+                    {navigatorLink && (
+                        <HandheldPageButton testId="quest-navigator" onClick={() => onOpenLink(navigatorLink)}>
+                            {localizeWithFallback('quests.list.opennavigator', 'Search for rooms')}
+                        </HandheldPageButton>
+                    )}
                     {quest.accepted && (
                         <HandheldPageButton testId="quest-page-reject" tone="danger" onClick={() => onReject(quest)}>
                             {localizeWithFallback('quests.list.reject', 'Cancel quest')}
@@ -241,6 +249,7 @@ export interface HandheldQuestsViewProps {
     onAccept: (quest: QuestMessageData) => void;
     onReject: (quest: QuestMessageData) => void;
     onOpenCatalog: (pageName: string) => void;
+    onOpenLink: (link: string) => void;
     onGetHc: () => void;
     onClose: () => void;
 }
@@ -252,7 +261,7 @@ export interface HandheldQuestsViewProps {
  * player is on is open from the start). QuestsView keeps the state, links and packets.
  */
 export const HandheldQuestsView: FC<HandheldQuestsViewProps> = (props) => {
-    const { quests, selected, hasClub, onSelect, onBack, onAccept, onReject, onOpenCatalog, onGetHc, onClose } = props;
+    const { quests, selected, hasClub, onSelect, onBack, onAccept, onReject, onOpenCatalog, onOpenLink, onGetHc, onClose } = props;
     const { orientation } = useHandheldLayout();
     const sideBySide = orientation === 'landscape';
     const fallback = sideBySide ? (quests.find((quest) => quest.accepted && !quest.completedCampaign) ?? quests[0] ?? null) : null;
@@ -295,6 +304,7 @@ export const HandheldQuestsView: FC<HandheldQuestsViewProps> = (props) => {
                             onAccept={onAccept}
                             onBack={sideBySide ? null : onBack}
                             onOpenCatalog={onOpenCatalog}
+                            onOpenLink={onOpenLink}
                             onReject={onReject}
                         />
                     )}

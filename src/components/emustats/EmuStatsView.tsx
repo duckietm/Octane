@@ -135,6 +135,8 @@ const MemoryChart: FC<{ history: EmuStatsMemoryPoint[] }> = ({ history }) => {
                     </div>
                     <div className="octane-emustats__chart-canvas">
                         <svg
+                            aria-label={localizeWithFallback('octane.emustats.realtime_memory_usage', 'Realtime Memory Usage')}
+                            role="img"
                             viewBox="0 0 100 100"
                             preserveAspectRatio="none"
                             className="octane-emustats__chart"

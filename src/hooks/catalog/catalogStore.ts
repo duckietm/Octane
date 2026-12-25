@@ -19,6 +19,7 @@ import { createOctaneStore } from '../../state/createOctaneStore';
 import { recolorableObjectData, recolorablePlacementColor } from './recolorableColorStore';
 import {
     findDeepLinkedOffer,
+    findFirstNodeByName,
     findNodeById,
     findNodeByName,
     getNodesByOfferIdFromMap,
@@ -332,7 +333,7 @@ export const useCatalogStore = createOctaneStore<CatalogStoreState>((set, get) =
             return;
         }
 
-        const node = findNodeByName(name, index.rootNode, index.rootNode);
+        const node = findFirstNodeByName(name, index.rootNode);
 
         if (node) get().activateNode(node);
         else openFrontPage(index.rootNode, get().activateNode);

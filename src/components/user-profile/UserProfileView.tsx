@@ -209,7 +209,7 @@ export const UserProfileView: FC = () => {
     });
 
     useOctaneEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.SELECTED, (event) => {
-        if (!userProfile) return;
+        if (!userProfile || customizeOnly) return;
 
         if (event.category !== RoomObjectCategory.UNIT) return;
 
@@ -217,6 +217,8 @@ export const UserProfileView: FC = () => {
         const userData = GetRoomSession()?.userDataManager?.getUserDataByIndex(event.objectId);
 
         if (!userData || userData.type !== RoomObjectType.USER) return;
+
+        if (userData.webID === userProfile.id) return;
 
         GetUserProfile(userData.webID);
     });

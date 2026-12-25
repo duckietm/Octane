@@ -1,5 +1,5 @@
 import { RoomEngineTriggerWidgetEvent } from '@octane/renderer';
-import { type CSSProperties, type FC, type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, type PointerEvent, useMemo, useRef, useState } from 'react';
 import { ColorUtils, FurnitureDimmerUtilities, GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../../../api';
 import colorButton from '../../../../assets/images/room-widgets/dimmer-widget/air-color_button.png';
 import colorFrame from '../../../../assets/images/room-widgets/dimmer-widget/air-color_frame.png';
@@ -267,8 +267,9 @@ const FurnitureDimmerDesktopLayout: FC<FurnitureDimmerLayoutProps> = ({
 
 /** The furni dimmer widget: the presets and state of the dimmer in the room, drawn by FurnitureDimmerLayout. */
 export const FurnitureDimmerView: FC = () => {
-    const [isVisible, setIsVisible] = useState(false);
     const {
+        isOpen = false,
+        closeWidget = null,
         presets = [],
         dimmerState = 0,
         selectedPresetId = 0,
@@ -291,22 +292,16 @@ export const FurnitureDimmerView: FC = () => {
     const onClose = () => {
         FurnitureDimmerUtilities.previewDimmer(color, brightness, effectId === 2, keepLights);
 
-        setIsVisible(false);
+        closeWidget();
     };
 
-    useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REMOVE_DIMMER, () => setIsVisible(false));
-
-    useEffect(() => {
-        if (!presets?.length) return;
-
-        setIsVisible(true);
-    }, [presets]);
+    useOctaneEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REMOVE_DIMMER, () => closeWidget());
 
     const isFreeColorMode = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.colorwheel', false), []);
     const isKeepLightsEnabled = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.keep_lights.enabled', false), []);
     const isHexColorEnabled = useMemo(() => GetConfigurationValue<boolean>('widget.dimmer.hex.enabled', false), []);
 
-    if (!isVisible) return null;
+    if (!isOpen) return null;
 
     return (
         <FurnitureDimmerLayout
