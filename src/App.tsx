@@ -44,6 +44,7 @@ import {
     withRememberLock
 } from './api';
 import { getRoomRenderResolution, isRoomCovered, RoomDrawGate, readHandheldRoomMaxFps } from './api/handheld/handheldRoomRendering';
+import { getHotelViewportSize } from './api/handheld/hotelViewport';
 import { isLivecamTicket } from './api/livecam/LivecamStatus';
 import { Base } from './common';
 import { LivecamView } from './components/livecam/LivecamView';
@@ -62,24 +63,13 @@ import {
     useOctaneEvent,
     useSessionLifecycle
 } from './hooks';
-import { isHandheldActive, useHandheldStore } from './state/handheldStore';
+import { isHandheldActive } from './state/handheldStore';
 import { SharedHookRegistry } from './state/useSharedHook';
 
 OctaneVersion.UI_VERSION = GetUIVersion();
 
-const getViewportDimensions = () => {
-    const viewport = window.visualViewport;
-    const width = Math.max(1, Math.floor(viewport?.width ?? window.innerWidth));
-    // Phone layout: the on-screen keyboard must not shrink the hotel (the room would resize on every focus);
-    // the chat is lifted above the keyboard by the handheld stylesheet instead.
-    const keyboardOpen = isHandheldActive() && useHandheldStore.getState().keyboardInset > 0;
-    const height = Math.max(1, Math.floor(keyboardOpen ? window.innerHeight : (viewport?.height ?? window.innerHeight)));
-
-    return { width, height };
-};
-
 const syncViewportCssVars = () => {
-    const { width, height } = getViewportDimensions();
+    const { width, height } = getHotelViewportSize();
 
     document.documentElement.style.setProperty('--octane-app-width', `${width}px`);
     document.documentElement.style.setProperty('--octane-app-height', `${height}px`);
@@ -721,7 +711,7 @@ export const App: FC = () => {
         if (lastPrepareTriggerRef.current === prepareTrigger) return;
         lastPrepareTriggerRef.current = prepareTrigger;
 
-        const { width, height } = getViewportDimensions();
+        const { width, height } = getHotelViewportSize();
 
         void prepare(width, height);
 

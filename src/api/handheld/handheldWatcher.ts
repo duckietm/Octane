@@ -16,6 +16,9 @@ export const HANDHELD_KEYBOARD_PROPERTY = '--octane-keyboard-inset';
 /** `blur` on <html> while the phone layout is on and ui.handheld.glass.blur asks for the frosted glass (HandheldTokens.css). */
 export const HANDHELD_GLASS_ATTRIBUTE = 'data-handheld-glass';
 
+/** The element the room chat input is mounted in (ToolbarView draws it, ChatInputView fills it). */
+export const HANDHELD_CHAT_HOST_ID = 'toolbar-chat-input-container';
+
 const TEXT_INPUT_TYPES = new Set(['text', 'search', 'email', 'url', 'tel', 'number', 'password', '']);
 
 let stopWatching: (() => void) | null = null;
@@ -93,6 +96,18 @@ export const applyHandheldRootAttributes = (root: HTMLElement, layout: HandheldL
     else root.removeAttribute(HANDHELD_GLASS_ATTRIBUTE);
 };
 
+/**
+ * iOS Safari moves the page up to show a field the keyboard would cover, and does not always move it back. The chat
+ * composer is lifted above the keyboard by the stylesheet, so under it the page returns to its place, as it does once
+ * no field has the focus. Any other field keeps the move: it may be what keeps that field in sight.
+ */
+const takeBackPagePan = (viewport: VisualViewport): void => {
+    if (viewport.offsetTop <= 0 && window.scrollY <= 0) return;
+    if (isTextFieldFocused() && !document.activeElement?.closest(`#${HANDHELD_CHAT_HOST_ID}`)) return;
+
+    window.scrollTo(0, 0);
+};
+
 const applyKeyboard = (root: HTMLElement, inset: number): void => {
     root.style.setProperty(HANDHELD_KEYBOARD_PROPERTY, `${inset}px`);
 
@@ -138,6 +153,10 @@ export const startHandheldWatcher = (): (() => void) => {
     const measureKeyboard = () => {
         const viewport = window.visualViewport;
         const active = useHandheldStore.getState().layout.active;
+
+        // Before measuring: a pan about as tall as the keyboard would read as a closed keyboard.
+        if (active && viewport) takeBackPagePan(viewport);
+
         const inset =
             active && viewport
                 ? resolveKeyboardInset({
@@ -177,6 +196,7 @@ export const startHandheldWatcher = (): (() => void) => {
 
     window.addEventListener('resize', update);
     window.addEventListener('orientationchange', update);
+    window.addEventListener('scroll', measureKeyboard);
     window.visualViewport?.addEventListener('resize', measureKeyboard);
     window.visualViewport?.addEventListener('scroll', measureKeyboard);
     document.addEventListener('focusin', onFocusChange);
@@ -187,6 +207,7 @@ export const startHandheldWatcher = (): (() => void) => {
     stopWatching = () => {
         window.removeEventListener('resize', update);
         window.removeEventListener('orientationchange', update);
+        window.removeEventListener('scroll', measureKeyboard);
         window.visualViewport?.removeEventListener('resize', measureKeyboard);
         window.visualViewport?.removeEventListener('scroll', measureKeyboard);
         document.removeEventListener('focusin', onFocusChange);

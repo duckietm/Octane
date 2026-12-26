@@ -93,6 +93,9 @@ export const parseHandheldForce = (value: string | null | undefined): HandheldFo
 /** Smaller than this, a shrunk visual viewport is browser chrome moving, not an on-screen keyboard. */
 export const KEYBOARD_MIN_INSET = 120;
 
+/** Whether the visual viewport is short enough for an on-screen keyboard, wherever the browser panned it. */
+export const isKeyboardCovering = (layoutHeight: number, visualHeight: number): boolean => layoutHeight - visualHeight >= KEYBOARD_MIN_INSET;
+
 export interface KeyboardMeasure {
     readonly layoutHeight: number;
     readonly visualHeight: number;

@@ -33,19 +33,11 @@ import {
     StartRoomSession
 } from '../../api';
 import { getRoomRenderResolution } from '../../api/handheld/handheldRoomRendering';
+import { getHotelViewportSize } from '../../api/handheld/hotelViewport';
 import { useHandheldStore } from '../../state/handheldStore';
 import { useOctaneEvent, useUiEvent } from '../events';
 import { applyRoomDimmerColor, type RoomTintTarget, updateRoomTint } from './updateRoomTint';
 import { useWiredFurniOpacity } from './useWiredFurniOpacity';
-
-const getViewportSize = () => {
-    const viewport = window.visualViewport;
-
-    return {
-        width: Math.max(1, Math.floor(viewport?.width ?? window.innerWidth)),
-        height: Math.max(1, Math.floor(viewport?.height ?? window.innerHeight))
-    };
-};
 
 const useRoomState = () => {
     const [roomSession, setRoomSession] = useState<IRoomSession>(null);
@@ -253,7 +245,7 @@ const useRoomState = () => {
         const roomEngine = GetRoomEngine();
         const roomId = roomSession.roomId;
         const canvasId = 1;
-        const { width, height } = getViewportSize();
+        const { width, height } = getHotelViewportSize();
         const renderer = GetRenderer();
 
         if (renderer) renderer.resize(width, height, getRoomRenderResolution());
@@ -305,7 +297,7 @@ const useRoomState = () => {
         SetActiveRoomId(roomSession.roomId);
 
         const resize = () => {
-            const { width: newWidth, height: newHeight } = getViewportSize();
+            const { width: newWidth, height: newHeight } = getHotelViewportSize();
 
             const offsetX = canvas.screenOffsetX - (newWidth - canvas.width) / 2;
             const offsetY = canvas.screenOffsetY - (newHeight - canvas.height) / 2;

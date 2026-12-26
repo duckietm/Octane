@@ -1,10 +1,8 @@
 import { type Dispatch, type SetStateAction, useEffect, useState } from 'react';
+import { HANDHELD_CHAT_HOST_ID } from '../../api/handheld/handheldWatcher';
 import { useHandheldChatComposerStore } from '../../state/handheldChatComposerStore';
 import { useHandheldHudStore } from '../../state/handheldHudStore';
 import { useIsHandheld } from './useHandheldLayout';
-
-/** The element the room chat input is mounted in (ToolbarView draws it, ChatInputView fills it). */
-export const HANDHELD_CHAT_HOST_ID = 'toolbar-chat-input-container';
 
 const findChatField = (): HTMLInputElement | null => document.querySelector<HTMLInputElement>(`#${HANDHELD_CHAT_HOST_ID} input`);
 
