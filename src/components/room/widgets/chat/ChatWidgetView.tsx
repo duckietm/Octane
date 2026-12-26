@@ -146,7 +146,7 @@ export const ChatWidgetView: FC = () => {
         [getBounds]
     );
 
-    // biome-ignore lint/correctness/useExhaustiveDependencies: another chat mode or layout has other bounds.
+    // Another chat mode or layout has other bounds.
     useEffect(() => {
         batcherRef.current.request();
     }, [isLineByLine, isHandheld]);
