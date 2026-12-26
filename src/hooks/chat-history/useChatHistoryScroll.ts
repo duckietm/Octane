@@ -35,7 +35,7 @@ export const useChatHistoryScroll = (elementRef: RefObject<HTMLDivElement>, isOp
         return () => element.removeEventListener('scroll', onScroll);
     }, [elementRef, isOpen, isHandheld]);
 
-    // biome-ignore lint/correctness/useExhaustiveDependencies: new lines and the keyboard are what asks for the scroll.
+    // New lines and the keyboard are what asks for the scroll.
     useEffect(() => {
         const element = elementRef.current;
 
