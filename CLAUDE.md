@@ -47,8 +47,7 @@ read that before starting anything non-trivial.
 | Serve production build | `yarn preview` (defaults to http://localhost:4173) |
 | Bundle treemap | `yarn build:analyze` → `bundle-stats/bundle.html` (gitignored) |
 | Initial bundle size | `yarn size` after a build (`--check` fails over the gzip budget in `bundle-budget.json`; CI runs it) |
-| Lint | `yarn lint` (Biome) |
-| Hook-order lint (CI gate) | `yarn lint:hooks` |
+| Lint (rules of hooks included, CI gate) | `yarn lint` (Biome) |
 | Type-check (TS 7 native, fast) | `yarn typecheck` |
 | Test (Vitest, once) | `yarn test` |
 | Test (watch) | `yarn test:watch` |
@@ -142,8 +141,7 @@ login/WebGL, so they're not usable for in-game verification.
   `src/test-utils/selectOption.ts`, and use `getByRole('checkbox'|'radio', { name })` rather
   than `getByLabelText` for wrapped boxes (the label also matches the hidden input).
 - Vite 8 + `@vitejs/plugin-react` 6 + `babel-plugin-react-compiler` 1.0.
-- Biome for lint and format; ESLint 10 + `@typescript-eslint/parser` 8 + `eslint-plugin-react-hooks@7`
-  only for the Rules of Hooks gate (`yarn lint:hooks`).
+- Biome for lint and format, the Rules of Hooks included (`correctness/useHookAtTopLevel`). ESLint is retired.
 - TanStack Query 5 (`@tanstack/react-query`; the devtools package is no longer installed).
 - Zustand 5.
 - Vitest 5 + jsdom + `@testing-library/react` + `@testing-library/jest-dom`.
@@ -239,7 +237,7 @@ registerSharedHook(useSessionInfoState);
 
 Regression guard: `src/hooks/session/useSessionSnapshots.test.tsx`
 and `src/state/useSharedHook.test.tsx` cover snapshot and shared-source
-lifecycle behavior. A CI gate (`yarn lint:hooks` →
+lifecycle behavior. A CI gate (`yarn lint` →
 `react-hooks/rules-of-hooks: error`) blocks any future commit that
 reintroduces hook-order issues.
 
@@ -438,7 +436,7 @@ into `configurePreviewServer` so `yarn preview` keeps working.
 |---|---|
 | Split `useChatWidget` / `useAvatarInfoWidget` (data/actions) | Both state-driven via events with no clean imperative actions to extract — split still skip-motivated, but `useAvatarInfoWidget` got a typed `__octaneAvatarClickControl` accessor + module-scope DEBOUNCE const in 2026-05-18 (commit `05ff7df`). `useChatWidget.ownUserId` reactive migration re-applied 2026-05-19 in `d28819d` via `useUserDataSnapshot`. |
 | Split `usePetPackageWidget` / `useWordQuizWidget` / `useChatCommandSelector` (data/actions) | Data/actions split remains a bad fit, but all three got real modernization in 2026-05-18 instead: usePetPackageWidget → useReducer + extracted `getPetPackageNameError` pure helper + 4 tests; useWordQuizWidget → fixed stale-closure bug in `setUserAnswers` updater + `useRef` for the timeout handle; useChatCommandSelector → module-level `let` cache replaced with a Zustand store. |
-| Migrate more consumers to renderer snapshot hooks | **Unblocked.** Three pilot consumers shipped 2026-05-19 (`d28819d`), pattern documented above. Next candidates: any code reading from `GetSessionDataManager().userId / userName / clubLevel / securityLevel`, `GetRoomSessionManager().getActiveSession()`, or `GetSoundManager().<volume>` synchronously — those don't re-render today when the value changes. CI gate `yarn lint:hooks` and `src/hooks/session/useSessionSnapshots.test.tsx` guard hook correctness. |
+| Migrate more consumers to renderer snapshot hooks | **Unblocked.** Three pilot consumers shipped 2026-05-19 (`d28819d`), pattern documented above. Next candidates: any code reading from `GetSessionDataManager().userId / userName / clubLevel / securityLevel`, `GetRoomSessionManager().getActiveSession()`, or `GetSoundManager().<volume>` synchronously — those don't re-render today when the value changes. CI gate `yarn lint` and `src/hooks/session/useSessionSnapshots.test.tsx` guard hook correctness. |
 | Widen the component / hook test coverage | Mock layer is in place (`src/octane-renderer.mock.ts`) and 3+ hook/component pilots pass. Good follow-up targets: `LoginView` Form Actions happy/error paths, `OfferView` with `useOctaneQuery`. (Acceptable only as a side-effect of a real change — coverage growth on its own is deprioritized per session feedback.) |
 
 ## Known open logic bugs
@@ -462,9 +460,59 @@ See `docs/ARCHITECTURE.md` "Recently fixed" for fix shapes.
   forcing a bad split.
 - **`yarn test` must stay green**. `yarn typecheck` + `yarn test --run`
   must both pass.
-- **Lint baseline**: don't regress. Some pre-existing errors (`FC<{}>`,
-  `IMessageEvent | undefined` redundant union in the local sandbox where
-  the renderer SDK isn't installed) are out of scope here.
+- **Every line of code follows the Biome rules**: see "Code rules" below. `yarn lint` must report no errors.
+
+## Code rules (all code, new and changed)
+
+All code in `src/`, tests included, works like this. The rules are errors in `biome.json`. Never lower a rule or
+switch it off to get a change through: fix the code, or give the reason on the line.
+
+- **No `any`** (`noExplicitAny`), tests and mocks included: name the type, use `unknown` and narrow it, or
+  cast a test stub to the type it stands in for.
+- **No non-null `!`** (`noNonNullAssertion`): check the value, return early, or use `?.` / `??`.
+- **HTML goes through `HtmlContent`** (`src/common/HtmlContent.tsx`), never through `dangerouslySetInnerHTML`. Pass the
+  string as it came and pick the `policy` by who could have written it: `text` for anything a player, staff member or the
+  server can fill in, `hotel` for the hotel's own texts, `links` for hotel texts with `event:` links, `page` for help
+  pages, `formatted` only for markup this client built from escaped text. When in doubt: `text`.
+- **A list `key` is the item's identity** (`noArrayIndexKey`): an id, a code, a name. The index is only right when the
+  position is the identity (the slots of a grid, the steps of a ruler), and then the line says so.
+- **A click handler works with the keyboard too** (`useKeyWithClickEvents`): use `BaseButton` / `ToggleButton`. A plain
+  element with `onClick` is only for what the keyboard reaches another way, and the line says how.
+- **An element with an interactive role takes focus** (`useFocusableInteractive`), or the line says what holds the
+  focus instead (an option of a list its text field drives, a read-only table).
+- **An `<svg>` is decoration (`aria-hidden="true"`) or a named image** (`role="img"` with a label)
+  (`noSvgWithoutTitle`), and `aria-hidden` never sits on something that can take focus (`noAriaHiddenOnFocusable`).
+- **A name needs a role that takes one** (`useAriaPropsSupportedByRole`): `aria-label` on a plain `div` or `span` is not
+  read. Give a picture, dot or bar `role="img"`, make a named block a `<section>`.
+- **A `<label>` is tied to its field** (`noLabelWithoutControl`): around it, or `htmlFor` with an `id` built from
+  `useId()`. Text above a value that is only shown is not a label.
+- **A role is the element it stands for** (`useSemanticElements`): `role="group"` is `<fieldset className="... min-w-auto">`
+  (`min-w-auto` always: a fieldset otherwise refuses to become smaller than its content, and a row of chips stops
+  scrolling), `role="list"` / `"listitem"` are `<ul>` / `<li>`, `role="button"` is `BaseButton`. Keep the role only when
+  the element cannot do it (a button inside a button, table roles on a CSS grid, rows a scroller places), and say so.
+- **An element that only listens says why** (`noStaticElementInteractions`): a frame that hears Enter for its fields, a
+  drop target, a surface the pointer draws on.
+- **No class with only static members** (`noStaticOnlyClass`): `export const Foo = { ... }`, with what was private as
+  module-level `const` and functions above it. A module-level `let` still has to register with the session lifecycle or
+  be listed in `ModuleState.test.ts`. An object is no type: use `typeof Foo` or a type of its own.
+- **Tailwind classes in their short, current form**: `bg-linear-to-r` (not `bg-gradient-to-r`), `wrap-break-word` (not
+  `break-words`), the important mark at the end (`p-0!`, not `!p-0`), and the scale instead of a value it has (`pl-7.5` for
+  `pl-[30px]`, `rounded-t-sm` for `rounded-t-[4px]`, `-my-px` for `-my-[1px]`, `bg-black/6` for `bg-black/[0.06]`).
+- **Animations import from `motion/react`**, not `framer-motion`. Tailwind runs as the Vite plugin (`@tailwindcss/vite` in
+  `vite.config.mjs`); there is no `postcss.config.js`.
+- **Tests wait for what they read**: something drawn a render later is read inside `await waitFor(...)` or with
+  `findBy...`, or the test fails only when the machine is busy.
+- **An assignment is a statement of its own** (`noAssignInExpressions`): never inside a condition, a `&&` chain, a `return`
+  or an arrow body. Use `if`, and `for (const match of text.matchAll(pattern))` instead of a `while ((match = ...))` loop.
+- **No `fit` / `.only`** left in tests (`noFocusedTests`); a local function is not called `fit` either.
+- In tests `useKeyWithClickEvents`, `noLabelWithoutControl` and `noStaticElementInteractions` are off; every other rule counts.
+- `autoFocus` is fine on a field the user just opened (`noAutofocus` is off).
+
+An exception is one line above the code, with the real reason, never "needed" or "false positive":
+
+```tsx
+// biome-ignore lint/suspicious/noArrayIndexKey: the nine slots are positions of the trade grid, empty ones included
+```
 
 ## Where everything lives
 
