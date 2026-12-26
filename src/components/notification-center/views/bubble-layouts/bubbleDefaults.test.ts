@@ -10,6 +10,10 @@ describe('bubble defaults', () => {
         expect(getBubbleIcon(NotificationBubbleType.PETLEVEL, null)).toBeNull();
     });
 
+    it('shows a record when a song starts', () => {
+        expect(getBubbleIcon(NotificationBubbleType.SOUNDMACHINE, null)).toContain('record');
+    });
+
     it('opens the pets, or the friends list, when the server sent no link', () => {
         expect(getBubbleLink(NotificationBubbleType.PETLEVEL, null)).toBe('inventory/show/pets');
         expect(getBubbleLink(NotificationBubbleType.FRIENDOFFLINE, '')).toBe('friends/show');
