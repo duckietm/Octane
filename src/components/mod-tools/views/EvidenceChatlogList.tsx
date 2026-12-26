@@ -7,6 +7,9 @@ import {
     GetConfiguration,
     GetRoomChatlogMessageComposer,
     GetUserChatlogMessageComposer,
+    type IMessageComposer,
+    ModerateMessageMessageComposer,
+    ModerateThreadMessageComposer,
     RoomChatlogEvent,
     UserChatlogEvent
 } from '@octane/renderer';
@@ -59,12 +62,17 @@ interface HeaderButton {
 interface HeaderOptions {
     onOpenRoomTool: (roomId: number) => void;
     onEnterRoom: (roomId: number) => void;
+    /** The forum thread or message of the record was hidden: the window that showed it is done. */
+    onHidden?: () => void;
 }
+
+/** The state of a thread or message hidden by staff. */
+const HIDDEN_BY_STAFF = 20;
 
 /**
  * AIR ChatlogCtrl.populateEvidence: what a record's header says and which buttons it carries, by the record type. A room chat names its room (Room tool, View room),
  * an IM session has no buttons, a forum thread or message opens its forum, a selfie opens its picture and a photo its moderation page (when one is configured), both
- * with the room tool of the room they were taken in. The forum "Delete" button is left out: this server's thread delete erases the thread instead of hiding it.
+ * with the room tool of the room they were taken in. A forum thread or message also has "Delete", which hides it as staff (it can be shown again from the forum) and closes the window.
  */
 export const headerOf = (record: ChatRecordData, options: HeaderOptions): { label: string; action: HeaderButton | null; action2: HeaderButton | null } => {
     const roomTool =
@@ -72,6 +80,14 @@ export const headerOf = (record: ChatRecordData, options: HeaderOptions): { labe
             ? { label: localizeWithFallback('octane.mod_tools.room_tool', 'Room tool'), onClick: () => options.onOpenRoomTool(record.roomId) }
             : null;
     const context = record.context;
+    const isForumPost = record.groupId > 0 && record.threadId > 0;
+    const hide = (composer: IMessageComposer<unknown[]>): HeaderButton => ({
+        label: localizeWithFallback('generic.delete', 'Delete'),
+        onClick: () => {
+            SendMessageComposer(composer);
+            options.onHidden?.();
+        }
+    });
 
     switch (record.recordType) {
         case ChatRecordData.TYPE_IM_SESSION:
@@ -79,24 +95,30 @@ export const headerOf = (record: ChatRecordData, options: HeaderOptions): { labe
         case ChatRecordData.TYPE_DISCUSSION_THREAD:
             return {
                 label: localizeWithFallback('octane.mod_tools.forum_thread', 'Forum thread'),
-                action: null,
+                action: isForumPost ? hide(new ModerateThreadMessageComposer(record.groupId, record.threadId, HIDDEN_BY_STAFF)) : null,
                 action2:
                     record.groupId > 0
                         ? {
                               label: localizeWithFallback('octane.mod_tools.open_thread', 'Open thread'),
-                              onClick: () => CreateLinkEvent(`groupforum/${record.groupId}`)
+                              onClick: () => CreateLinkEvent(isForumPost ? `groupforum/${record.groupId}/${record.threadId}` : `groupforum/${record.groupId}`)
                           }
                         : null
             };
         case ChatRecordData.TYPE_DISCUSSION_MESSAGE:
             return {
                 label: localizeWithFallback('octane.mod_tools.forum_message', 'Forum message'),
-                action: null,
+                action:
+                    isForumPost && record.messageId > 0
+                        ? hide(new ModerateMessageMessageComposer(record.groupId, record.threadId, record.messageId, HIDDEN_BY_STAFF))
+                        : null,
                 action2:
                     record.groupId > 0
                         ? {
                               label: localizeWithFallback('octane.mod_tools.open_message', 'Open Message'),
-                              onClick: () => CreateLinkEvent(`groupforum/${record.groupId}`)
+                              onClick: () =>
+                                  CreateLinkEvent(
+                                      isForumPost ? `groupforum/${record.groupId}/${record.threadId}/${record.messageIndex}` : `groupforum/${record.groupId}`
+                                  )
                           }
                         : null
             };
@@ -160,6 +182,7 @@ export interface EvidenceChatlogListProps {
     onOpenUserInfo: (userId: number) => void;
     onOpenRoomTool: (roomId: number) => void;
     onEnterRoom: (roomId: number) => void;
+    onHidden?: () => void;
 }
 
 let evidenceSerial = 0;
@@ -274,7 +297,8 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
     noMatchText,
     onOpenUserInfo,
     onOpenRoomTool,
-    onEnterRoom
+    onEnterRoom,
+    onHidden
 }) => {
     const root = useMemo(() => parseNativeLayout(evidenceXml), []);
     const list = findNativeNode(root, 'evidence_list');
@@ -286,7 +310,8 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
     const time = rectOf(findNativeNode(root, 'time_txt'));
     const chatter = rectOf(findNativeNode(root, 'chatter_txt'));
     const message = rectOf(findNativeNode(root, 'msg_txt'));
-    const [offset, setOffset] = useState(0);
+    const [scrolled, setScrolled] = useState({ serial: -1, offset: 0 });
+    const setOffset = (value: number) => setScrolled({ serial: evidence?.serial ?? -1, offset: value });
     // wrapped line count of each message, by item index, of the evidence they were measured for
     const [measured, setMeasured] = useState<{ serial: number; lines: Record<number, number> }>({ serial: -1, lines: {} });
     const messageHeights = measured.serial === evidence?.serial ? measured.lines : NO_LINES;
@@ -346,6 +371,8 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
     const width = listWidth + (scrollerShown ? 0 : hiddenExtra);
     const viewport = viewportWidth ?? width;
     const range = Math.max(0, contentHeight - viewHeight);
+    const firstPicked = items.findIndex((item) => item.kind === 'line' && item.line.hasHighlighting);
+    const offset = evidence && scrolled.serial === evidence.serial ? scrolled.offset : firstPicked >= 0 ? tops[firstPicked] : 0;
     const clamped = Math.max(0, Math.min(range, offset));
     const rowColors = items.map((item) => (item.kind === 'header' ? FRAME_COLOR : item.kind === 'note' ? WHITE : item.color));
     const heights = items.map((item, index) => rowHeight(index, item));
@@ -392,7 +419,7 @@ export const EvidenceChatlogList: FC<EvidenceChatlogListProps> = ({
                         }
 
                         if (item.kind === 'header') {
-                            const heading = headerOf(item.record, { onEnterRoom, onOpenRoomTool });
+                            const heading = headerOf(item.record, { onEnterRoom, onOpenRoomTool, onHidden });
 
                             return (
                                 <div

@@ -1,11 +1,26 @@
-import { type CallForHelpCategoryData, CloseIssueDefaultActionMessageComposer, CloseIssuesMessageComposer, type ModeratorInitData } from '@octane/renderer';
-import { type FC, useMemo, useRef, useState } from 'react';
+import {
+    type CallForHelpCategoryData,
+    CloseIssueDefaultActionMessageComposer,
+    CloseIssuesMessageComposer,
+    type ModeratorInitData,
+    ModToolSanctionComposer
+} from '@octane/renderer';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../../api';
 import { centredCaptionX } from '../../../api/mod-tools/ModToolsCaption';
 import issueHandlerXml from '../../../assets/mod-tools/xml/issue_handler.xml?raw';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
-import { type IssueManagerContext, issueOpenTime, pickNext, releaseBundle, showModAlert, useIssueManagerStore, useModTools } from '../../../hooks';
+import {
+    type IssueManagerContext,
+    issueOpenTime,
+    pickNext,
+    releaseBundle,
+    showModAlert,
+    useIssueManagerStore,
+    useModTools,
+    useSavedHandlerPlace
+} from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldModNote, HandheldModPage } from '../handheld/HandheldModPage';
 import { HandheldModIssueHandlerView } from '../handheld/HandheldModTicketsView';
@@ -95,11 +110,12 @@ export interface IssueHandlerProps {
     onClose: () => void;
     onResize: (width: number, height: number) => void;
     /** The user info window of a user, opened next to the given parent rectangle (the handler, or the chat container whose local position the classic client uses). */
-    onOpenUserInfo: (userId: number, parent: { x: number; y: number; width: number; height: number } | null) => void;
+    onOpenUserInfo: (userId: number, parent: { x: number; y: number; width: number; height: number } | null, issueId: number) => void;
     onOpenRoomTool: (roomId: number) => void;
     onEnterRoom: (roomId: number) => void;
-    onOpenSendMessage: (userId: number, userName: string) => void;
-    onOpenModAction: (userId: number, userName: string) => void;
+    /** `issueId`: the report the message or sanction is for. */
+    onOpenSendMessage: (userId: number, userName: string, issueId: number) => void;
+    onOpenModAction: (userId: number, userName: string, issueId: number) => void;
     onOpenRoomVisits: (userId: number) => void;
     onOpenChatlog: (userId: number) => void;
     onOpenRecords: (userId: number, kind: UserRecordKind, userName: string) => void;
@@ -163,6 +179,21 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
     const evidence = useEvidence('cfh', evidenceIssue?.issue.issueId ?? 0);
     const { issueSanctions = {} } = useModTools('issueSanctions');
     const isHandheld = useIsHandheld();
+    const primaryId = primary?.issue.issueId ?? 0;
+
+    useSavedHandlerPlace(!isHandheld, x, y, width, height);
+
+    useEffect(() => {
+        if (primaryId > 0) SendMessageComposer(new ModToolSanctionComposer(primaryId, -1, -1));
+    }, [primaryId]);
+
+    const chooseTopic = (index: number) => {
+        setChosenTopic(index);
+
+        const topicId = topics[index]?.id ?? 0;
+
+        if (primaryId > 0 && topicId > 0) SendMessageComposer(new ModToolSanctionComposer(primaryId, -1, topicId));
+    };
 
     // phone: a ticket that is gone (closed or released elsewhere) keeps its page until it is closed, saying so
     if (isHandheld && (!bundle || !current)) {
@@ -253,8 +284,6 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
             return;
         }
 
-        const primaryId = primary.issue.issueId;
-
         SendMessageComposer(
             new CloseIssueDefaultActionMessageComposer(
                 primaryId,
@@ -282,12 +311,12 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
 
     const callerId = current.issue.reporterUserId;
     const chatRect = { x: chatCont.x, y: chatCont.y, width: chatCont.width, height: chatCont.height };
-    const panelHandlers = (userId: number) => ({
+    const panelHandlers = (userId: number, issueId: number) => ({
         onOpenChatlog: () => onOpenChatlog(userId),
-        onOpenModAction: (userName: string) => onOpenModAction(userId, userName),
+        onOpenModAction: (userName: string) => onOpenModAction(userId, userName, issueId),
         onOpenRoomVisits: () => onOpenRoomVisits(userId),
         onOpenRecords: (kind: UserRecordKind, userName: string) => onOpenRecords(userId, kind, userName),
-        onOpenSendMessage: (userName: string) => onOpenSendMessage(userId, userName)
+        onOpenSendMessage: (userName: string) => onOpenSendMessage(userId, userName, issueId)
     });
 
     // phone: the bundle, its messages, the evidence chatlog and both users as parts of one page, the closing actions in its bar
@@ -298,7 +327,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
             <HandheldModIssueHandlerView
                 autoNext={autoNext}
                 autoNextLabel={nativeCaption(buttonNode('handle_next_text'))}
-                callerPanel={<UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId)} />}
+                callerPanel={<UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId, current.issue.issueId)} />}
                 closeActions={[
                     { id: 'useless', label: buttonCaption('close_useless'), tone: 'danger', onClick: () => closeAs(CLOSE_USELESS) },
                     {
@@ -339,7 +368,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                             key={bundle.reportedUserId}
                             settings={settings}
                             userId={bundle.reportedUserId}
-                            {...panelHandlers(bundle.reportedUserId)}
+                            {...panelHandlers(bundle.reportedUserId, primaryId)}
                         />
                     ) : null
                 }
@@ -361,7 +390,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                 onClose={() => onClose()}
                 onEnterRoom={onEnterRoom}
                 onOpenRoomTool={onOpenRoomTool}
-                onOpenUserInfo={(userId) => onOpenUserInfo(userId, chatRect)}
+                onOpenUserInfo={(userId) => onOpenUserInfo(userId, chatRect, evidenceIssue?.issue.issueId ?? -1)}
                 onSelectIssue={(issueId) => {
                     const tracked = issues.find((entry) => entry.issue.issueId === issueId);
 
@@ -369,7 +398,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
 
                     if (tracked && tracked.issue.reporterUserId !== 0) setEvidenceIssueId(issueId);
                 }}
-                onTopic={setChosenTopic}
+                onTopic={chooseTopic}
             />
         );
     }
@@ -505,7 +534,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                             </div>
                         </div>
                         <div style={{ position: 'absolute', left: 0, top: yCaller, width: 280, height: 207 }}>
-                            <UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId)} />
+                            <UserInfoPanel key={callerId} settings={settings} userId={callerId} {...panelHandlers(callerId, current.issue.issueId)} />
                         </div>
                         <div className="native0-box" style={{ left: 0, top: yMessages, width: 280, height: rows.messages, backgroundColor: '#fff' }} />
                         <div
@@ -551,7 +580,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                     key={bundle.reportedUserId}
                                     settings={settings}
                                     userId={bundle.reportedUserId}
-                                    {...panelHandlers(bundle.reportedUserId)}
+                                    {...panelHandlers(bundle.reportedUserId, primaryId)}
                                 />
                             </div>
                         )}
@@ -659,7 +688,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                                 viewHeight={evidenceList.height + stretch}
                                 onEnterRoom={onEnterRoom}
                                 onOpenRoomTool={onOpenRoomTool}
-                                onOpenUserInfo={(userId) => onOpenUserInfo(userId, chatRect)}
+                                onOpenUserInfo={(userId) => onOpenUserInfo(userId, chatRect, evidenceIssue?.issue.issueId ?? -1)}
                             />
                         </div>
                     )}
@@ -672,10 +701,7 @@ export const IssueHandlerView: FC<IssueHandlerProps> = ({
                         width={menu.width}
                         x={menu.x}
                         y={menu.y}
-                        onSelect={(index) => {
-                            // the classic client asks for the default sanction of the topic here (My(issueId, -1, topic)); that lookup is held, so only the choice is kept
-                            setChosenTopic(index);
-                        }}
+                        onSelect={chooseTopic}
                     />
                 </Native0Frame>
             </NativeWindowShell>

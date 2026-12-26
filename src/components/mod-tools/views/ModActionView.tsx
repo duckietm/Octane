@@ -8,6 +8,7 @@ import {
     ModKickMessageComposer,
     ModMessageMessageComposer,
     ModMuteMessageComposer,
+    ModToolSanctionComposer,
     ModTradingLockMessageComposer
 } from '@octane/renderer';
 import { type FC, useMemo, useRef, useState } from 'react';
@@ -83,6 +84,8 @@ export interface ModActionProps {
     userId: number;
     userName: string;
     settings: ModeratorInitData;
+    /** The report the sanction is for (-1: none). */
+    issueId?: number;
     x: number;
     y: number;
     onClose: () => void;
@@ -92,7 +95,7 @@ export interface ModActionProps {
 // message, "Default sanction" and "Custom sanction" (the chosen type, checked against the moderator's permissions). Either one sends the sanction and closes the
 // window. Kept from the earlier mod action window: an empty message falls back to the topic's text, a template menu fills the message, the irreversible sanctions
 // ask for confirmation first and what this moderator already applied to the user this session is listed under the buttons.
-export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, x, y, onClose }) => {
+export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, issueId = -1, x, y, onClose }) => {
     const root = useMemo(() => parseNativeLayout(modActionXml), []);
     const topicMenu = rectOf(findNativeNode(root, 'cfh_topics'));
     const sanctionMenu = rectOf(findNativeNode(root, 'sanction_type'));
@@ -143,6 +146,8 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
 
         setTopicIndex(index);
 
+        if (topicId > 0) SendMessageComposer(new ModToolSanctionComposer(-1, userId, topicId));
+
         if (sanctionId) setSanctionIndex(SANCTIONS.findIndex((sanction) => sanction.actionId === sanctionId));
     };
 
@@ -161,7 +166,7 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
         const topicId = topics[topicIndex].id;
 
         sentRef.current = true;
-        SendMessageComposer(new DefaultSanctionMessageComposer(userId, topicId, messageOrDefault(topicId)));
+        SendMessageComposer(new DefaultSanctionMessageComposer(userId, topicId, messageOrDefault(topicId), issueId));
         // Listed like the other sanctions, so a second sanction for the same report does not look safe.
         recordSanction?.(userId, defaultLabel || localizeWithFallback('octane.mod_tools.default_sanction', 'Default sanction'));
         onClose();
@@ -178,23 +183,23 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
             case ModActionDefinition.ALERT:
                 if (!settings.alertPermission) return denied();
 
-                SendMessageComposer(new ModAlertMessageComposer(userId, text, topicId));
+                SendMessageComposer(new ModAlertMessageComposer(userId, text, topicId, issueId));
                 break;
             case ModActionDefinition.MUTE:
-                SendMessageComposer(new ModMuteMessageComposer(userId, text, topicId));
+                SendMessageComposer(new ModMuteMessageComposer(userId, text, topicId, issueId));
                 break;
             case ModActionDefinition.BAN:
                 if (!settings.banPermission) return denied();
 
-                SendMessageComposer(new ModBanMessageComposer(userId, text, topicId, sanction.actionId, sanction.actionId === 106));
+                SendMessageComposer(new ModBanMessageComposer(userId, text, topicId, sanction.actionId, sanction.actionId === 106, issueId));
                 break;
             case ModActionDefinition.KICK:
                 if (!settings.kickPermission) return denied();
 
-                SendMessageComposer(new ModKickMessageComposer(userId, text, topicId));
+                SendMessageComposer(new ModKickMessageComposer(userId, text, topicId, issueId));
                 break;
             case ModActionDefinition.TRADE_LOCK:
-                SendMessageComposer(new ModTradingLockMessageComposer(userId, text, tradeLockSeconds(sanction.actionLengthHours), topicId));
+                SendMessageComposer(new ModTradingLockMessageComposer(userId, text, tradeLockSeconds(sanction.actionLengthHours), topicId, issueId));
                 break;
             case ModActionDefinition.MESSAGE:
                 if (message.trim().length === 0) {
@@ -203,7 +208,7 @@ export const ModActionView: FC<ModActionProps> = ({ userId, userName, settings, 
                     return;
                 }
 
-                SendMessageComposer(new ModMessageMessageComposer(userId, message, topicId));
+                SendMessageComposer(new ModMessageMessageComposer(userId, message, topicId, issueId));
                 break;
         }
 

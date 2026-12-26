@@ -134,7 +134,7 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
     const caption = (name: string) => text(findNativeNode(fields, name));
     const at = (name: string) => rectOf(findNativeNode(fields, name));
     // Sanction age: the last sanction time turns red for forty-eight hours, fading with the age.
-    const sanctionColor = data && data.sanctionAgeHours <= 48 ? Math.trunc((255 * (48 - data.sanctionAgeHours)) / 48) << 16 : 0;
+    const sanctionColor = data?.lastSanctionTime && data.sanctionAgeHours <= 48 ? Math.trunc((255 * (48 - data.sanctionAgeHours)) / 48) << 16 : 0;
     const canMessage = settings.alertPermission;
     const canModAction = (settings.alertPermission || settings.kickPermission || settings.banPermission) && data?.primaryEmailAddress !== 'No identity';
     const countRow = (name: string, value: number, linkName?: string, onLink?: () => void, linkBackground = SHADE) => (

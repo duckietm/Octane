@@ -1,5 +1,5 @@
 import type { ChatlineData } from '@octane/renderer';
-import type { FC } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import { localizeWithFallback } from '../../../api';
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -13,6 +13,7 @@ interface HandheldModChatlogListProps {
     onOpenUserInfo: (userId: number) => void;
     onOpenRoomTool: (roomId: number) => void;
     onEnterRoom: (roomId: number) => void;
+    onHidden?: () => void;
 }
 
 const chatterName = (line: ChatlineData) =>
@@ -21,9 +22,18 @@ const chatterName = (line: ChatlineData) =>
 /**
  * A chatlog as cards: each record opens with what it is of and its buttons (as the desktop rows: Room tool, View room,
  * Open thread, ...), then one card per line with the time, who said it (a link to their user info) and what was said.
- * The users the log was opened for are marked as on the desktop (`data-mark` 0 / 1), a highlighted line is bold.
+ * It opens at the first line the reporter picked. The users the log was opened for are marked as on the desktop (`data-mark` 0 / 1), a highlighted line is bold.
  */
-export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ evidence, query = '', onOpenUserInfo, onOpenRoomTool, onEnterRoom }) => {
+export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ evidence, query = '', onOpenUserInfo, onOpenRoomTool, onEnterRoom, onHidden }) => {
+    const listRef = useRef<HTMLDivElement>(null);
+    const serial = evidence?.serial;
+
+    useEffect(() => {
+        if (serial === undefined) return;
+
+        listRef.current?.querySelector('[data-picked]')?.scrollIntoView?.({ block: 'center' });
+    }, [serial]);
+
     if (!evidence) return <HandheldModNote text={handheldModLoading()} />;
 
     const filtering = query.trim().length > 0;
@@ -33,7 +43,7 @@ export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ eviden
 
     return (
         <NativeTextTree>
-            <div className="octane-handheld-modtools__chatlog" data-testid="mod-chatlog">
+            <div ref={listRef} className="octane-handheld-modtools__chatlog" data-testid="mod-chatlog">
                 {!records.length && (
                     <HandheldModNote
                         text={
@@ -44,7 +54,7 @@ export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ eviden
                     />
                 )}
                 {records.map(({ record, lines }, recordIndex) => {
-                    const heading = headerOf(record, { onEnterRoom, onOpenRoomTool });
+                    const heading = headerOf(record, { onEnterRoom, onOpenRoomTool, onHidden });
 
                     return (
                         // biome-ignore lint/suspicious/noArrayIndexKey: a record has no id, and one chatlog can list the same room more than once
@@ -59,8 +69,13 @@ export const HandheldModChatlogList: FC<HandheldModChatlogListProps> = ({ eviden
                                 const mark = evidence.highlights.get(line.userId);
 
                                 return (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: a chat line has no id, and the same line can be said twice
-                                    <div key={index} className="octane-handheld-modtools__line" data-mark={mark}>
+                                    <div
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: a chat line has no id, and the same line can be said twice
+                                        key={index}
+                                        className="octane-handheld-modtools__line"
+                                        data-mark={mark}
+                                        data-picked={line.hasHighlighting || undefined}
+                                    >
                                         <div className="octane-handheld-modtools__line-head">
                                             {line.userId > 0 ? (
                                                 <BaseButton
@@ -105,7 +120,8 @@ export const HandheldModChatlogPageView: FC<HandheldModChatlogPageViewProps> = (
     onClose,
     onOpenUserInfo,
     onOpenRoomTool,
-    onEnterRoom
+    onEnterRoom,
+    onHidden
 }) => (
     <NativeTextTree>
         <HandheldModPage className="is-chatlog" title={title} onClose={onClose}>
@@ -126,6 +142,7 @@ export const HandheldModChatlogPageView: FC<HandheldModChatlogPageViewProps> = (
                 evidence={evidence}
                 query={query}
                 onEnterRoom={onEnterRoom}
+                onHidden={onHidden}
                 onOpenRoomTool={onOpenRoomTool}
                 onOpenUserInfo={onOpenUserInfo}
             />

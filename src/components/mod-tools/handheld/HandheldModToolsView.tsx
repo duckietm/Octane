@@ -290,3 +290,22 @@ export const HandheldModToolsView: FC<HandheldModToolsViewProps> = ({
         </NativeTextTree>
     );
 };
+
+interface HandheldModSheetProps {
+    title: string;
+    onClose: () => void;
+    children?: ReactNode;
+}
+
+/** A sheet with one page and no start page: for someone who is no moderator but may open one list (an ambassador's `:anew`). */
+export const HandheldModSheet: FC<HandheldModSheetProps> = ({ title, onClose, children = null }) => (
+    <NativeTextTree>
+        <DraggableWindow handheldSheet uniqueKey="mod-tools">
+            <HandheldSheetFrame className="octane-handheld-modtools" icon="icon-modtools" title={title} onClose={onClose}>
+                <div className="octane-handheld-modtools__layout" data-page="tool">
+                    <div className="octane-handheld-modtools__pages">{children}</div>
+                </div>
+            </HandheldSheetFrame>
+        </DraggableWindow>
+    </NativeTextTree>
+);

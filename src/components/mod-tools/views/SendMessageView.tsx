@@ -23,6 +23,8 @@ export interface SendMessageProps {
     userId: number;
     userName: string;
     settings: ModeratorInitData;
+    /** The report the message is about (-1: none). */
+    issueId?: number;
     x: number;
     y: number;
     onClose: () => void;
@@ -31,7 +33,7 @@ export interface SendMessageProps {
 // Classic v75 send_msgs window ($pe): the caption is "Msg To: <name>", the first focus of the field clears its hint text, a template from the menu replaces the field text,
 // and sending an empty (or still hinted) field raises the alert; otherwise the message goes out with the issue id of the moderator tool and the window closes. The character
 // count under the field is kept from the earlier message window.
-export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settings, x, y, onClose }) => {
+export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settings, issueId = -1, x, y, onClose }) => {
     const root = useMemo(() => parseNativeLayout(sendMessagesXml), []);
     const menu = rectOf(findNativeNode(root, 'msgTemplatesSelect'));
     const input = findNativeNode(root, 'message_input');
@@ -56,7 +58,7 @@ export const SendMessageView: FC<SendMessageProps> = ({ userId, userName, settin
         }
 
         sentRef.current = true;
-        SendMessageComposer(new ModMessageMessageComposer(userId, message, SEND_MESSAGE_TOPIC));
+        SendMessageComposer(new ModMessageMessageComposer(userId, message, SEND_MESSAGE_TOPIC, issueId));
         onClose();
     };
 
