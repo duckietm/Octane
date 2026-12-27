@@ -1,3 +1,4 @@
+import type { RelationshipStatusInfo } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -20,7 +21,7 @@ describe('InfoStandWidgetUserRelationshipsRelationshipItemView', () => {
         render(
             <InfoStandWidgetUserRelationshipsRelationshipItemView
                 type={1}
-                relationship={{ randomFriendId: 7, randomFriendName: 'alice', friendCount: 3 } as any}
+                relationship={{ randomFriendId: 7, randomFriendName: 'alice', friendCount: 3 } as unknown as RelationshipStatusInfo}
             />
         );
 
@@ -37,7 +38,7 @@ describe('InfoStandWidgetUserRelationshipsRelationshipItemView', () => {
         render(
             <InfoStandWidgetUserRelationshipsRelationshipItemView
                 type={2}
-                relationship={{ randomFriendId: 8, randomFriendName: 'bob', friendCount: 1 } as any}
+                relationship={{ randomFriendId: 8, randomFriendName: 'bob', friendCount: 1 } as unknown as RelationshipStatusInfo}
             />
         );
 

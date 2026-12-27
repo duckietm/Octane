@@ -34,26 +34,27 @@
         "rules": {
             "preset": "recommended",
             "a11y": {
-                "noAriaHiddenOnFocusable": "warn",
-                "noAutofocus": "warn",
+                "noAriaHiddenOnFocusable": "error",
+                "noAutofocus": "off",
                 "noLabelWithoutControl": {
-                    "level": "warn",
+                    "level": "error",
                     "options": {
                         "inputComponents": ["Checkbox", "Radio", "Select", "NumberInput", "Slider", "SuggestInput"]
                     }
                 },
-                "noStaticElementInteractions": "warn",
-                "noSvgWithoutTitle": "warn",
-                "useAriaPropsSupportedByRole": "warn",
+                "noStaticElementInteractions": "error",
+                "noSvgWithoutTitle": "error",
+                "useAriaPropsSupportedByRole": "error",
                 "useButtonType": "error",
-                "useFocusableInteractive": "warn",
-                "useKeyWithClickEvents": "warn",
-                "useSemanticElements": "warn"
+                "useFocusableInteractive": "error",
+                "useKeyWithClickEvents": "error",
+                "useSemanticElements": "error"
             },
             "complexity": {
                 "noBannedTypes": "error",
                 "noCommaOperator": "error",
                 "noImportantStyles": "off",
+                "noStaticOnlyClass": "error",
                 "noThisInStatic": "error",
                 "noUselessConstructor": "error",
                 "noUselessFragments": "error",
@@ -68,6 +69,7 @@
             },
             "style": {
                 "noDescendingSpecificity": "off",
+                "noNonNullAssertion": "error",
                 "useArrayLiterals": "error",
                 "useAsConstAssertion": "error",
                 "useConst": "error",
@@ -111,15 +113,17 @@
                 "noAccumulatingSpread": "error"
             },
             "security": {
-                "noDangerouslySetInnerHtml": "warn"
+                "noDangerouslySetInnerHtml": "error"
             },
             "suspicious": {
                 "noApproximativeNumericConstant": "error",
-                "noArrayIndexKey": "warn",
-                "noAssignInExpressions": "warn",
+                "noArrayIndexKey": "error",
+                "noAssignInExpressions": "error",
                 "noConfusingVoidType": "error",
                 "noDoubleEquals": "error",
                 "noEmptyBlockStatements": "error",
+                "noExplicitAny": "error",
+                "noFocusedTests": "error",
                 "noGlobalIsFinite": "error",
                 "noGlobalIsNan": "error",
                 "noImplicitAnyLet": "error",
@@ -156,6 +160,11 @@
             "includes": ["src/**/*.test.tsx"],
             "linter": {
                 "rules": {
+                    "a11y": {
+                        "noLabelWithoutControl": "off",
+                        "noStaticElementInteractions": "off",
+                        "useKeyWithClickEvents": "off"
+                    },
                     "correctness": {
                         "noComponentHookFactories": "off"
                     }

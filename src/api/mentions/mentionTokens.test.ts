@@ -27,6 +27,12 @@ describe('classifyMentionToken', () => {
         expect(classifyMentionToken('nothing', 'Bob')).toBe('');
     });
 
+    it('returns "" for a colour tag, even one named after the viewer or an alias', () => {
+        expect(classifyMentionToken('@red@', 'Bob')).toBe('');
+        expect(classifyMentionToken('@bob@', 'Bob')).toBe('');
+        expect(classifyMentionToken('@all@', 'Bob')).toBe('');
+    });
+
     it('still tags others when the own username is empty', () => {
         expect(classifyMentionToken('@Charlie', '')).toBe('tag');
     });

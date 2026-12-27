@@ -12,12 +12,8 @@ vi.mock('@octane/renderer', async (importOriginal) => {
 
     return {
         ...actual,
-        RoomSessionPresentEvent: class {
-            static RSPE_PRESENT_OPENED = 'RSPE_PRESENT_OPENED';
-        },
-        RoomEngineTriggerWidgetEvent: class {
-            static REQUEST_PRESENT = 'REQUEST_PRESENT';
-        },
+        RoomSessionPresentEvent: { RSPE_PRESENT_OPENED: 'RSPE_PRESENT_OPENED' },
+        RoomEngineTriggerWidgetEvent: { REQUEST_PRESENT: 'REQUEST_PRESENT' },
         GetRoomEngine: () => ({
             activeRoomId: 1,
             getRoomObject: () => roomObject,

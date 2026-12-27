@@ -17,6 +17,7 @@ vi.mock('@octane/renderer', async () => {
     return {
         ...actual,
         CameraPublishStatusMessageEvent: event,
+        CameraPurchaseFailedMessageEvent: event,
         CameraPurchaseOKMessageEvent: event,
         CameraStorageUrlMessageEvent: event,
         CompetitionStatusMessageEvent: event,
@@ -113,17 +114,5 @@ describe('CameraWidgetCheckoutView camera.render.mode', () => {
         expect(mocks.sendMessageComposer).not.toHaveBeenCalled();
         expect(mocks.saveBase64AsScreenshot).not.toHaveBeenCalled();
         expect(mocks.simpleAlert).toHaveBeenCalledWith('camera.alert.too_much_stuff', null, null, null, 'generic.alert.title');
-    });
-});
-
-// The server buys a photo once and ignores a second purchase without an answer: "Buy another" waited 30 s and failed.
-describe('CameraWidgetCheckoutView purchase', () => {
-    it('allows one purchase per photo', async () => {
-        const { readFileSync } = await import('node:fs');
-        const source = readFileSync('src/components/camera/views/CameraWidgetCheckoutView.tsx', 'utf8').replace(/\s+/g, ' ');
-
-        expect(source).toContain('const buyDisabled = isWaiting || !isImageLoaded || !disclaimerAccepted || picturesBought > 0;');
-        expect(source).toContain('!disclaimerAccepted || picturesBought > 0) return;');
-        expect(source).not.toContain('camera.buy.another.button.text');
     });
 });

@@ -164,6 +164,7 @@ export const HotelDayNightSceneView: FC<HotelDayNightSceneViewProps> = ({ fitted
     const renderLayers = (kind: string, layers: DayNightLayer[]) =>
         layers.map((layer, index) => (
             <img
+                // biome-ignore lint/suspicious/noArrayIndexKey: a scene lays the same picture down several times; a layer is its place in the stack.
                 key={`${kind}-${index}-${layer.image}`}
                 className={`octane-daynight-layer is-${kind}`}
                 src={url(layer.image)}
@@ -184,6 +185,7 @@ export const HotelDayNightSceneView: FC<HotelDayNightSceneViewProps> = ({ fitted
                 {ambience && ambience.stars > 0 && (
                     <div className="octane-daynight-stars" style={{ opacity: ambience.stars }} aria-hidden="true">
                         {STAR_SHADOWS.map((shadow, group) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the index is the number of the star group the element draws.
                             <i key={group} data-group={group} style={{ boxShadow: shadow }} />
                         ))}
                         {ambience.shootingStars && <b className="octane-daynight-shooting-star" />}
@@ -224,6 +226,7 @@ export const HotelDayNightSceneView: FC<HotelDayNightSceneViewProps> = ({ fitted
                     <div className="octane-daynight-fireflies" aria-hidden="true">
                         {DAY_NIGHT_FIREFLIES.map((fly, index) => (
                             <i
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the fireflies are a constant list built once; one is only its place in it.
                                 key={index}
                                 style={
                                     {

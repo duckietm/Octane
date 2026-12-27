@@ -14,9 +14,10 @@ import {
     RejectQuestMessageComposer,
     StartCampaignMessageComposer
 } from '@octane/renderer';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHook';
 import { GetConfigurationValue, isSeasonalQuest, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../api';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { useRoom } from '../rooms';
@@ -48,6 +49,17 @@ const useQuestsState = () => {
     const { simpleAlert = null } = useNotificationActions();
 
     const isInRoom = !!roomSession;
+
+    useEffect(
+        () =>
+            onSessionReset(() => {
+                setQuests([]);
+                setTrackedQuest(null);
+                setCompletion(null);
+                setDailyQuest(null);
+            }),
+        []
+    );
 
     const requestQuests = useCallback(() => SendMessageComposer(new GetQuestsMessageComposer()), []);
 

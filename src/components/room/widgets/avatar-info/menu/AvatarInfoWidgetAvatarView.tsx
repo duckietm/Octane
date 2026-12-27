@@ -76,6 +76,7 @@ import {
     useSessionInfo,
     useWiredTools
 } from '../../../../../hooks';
+import { useIsHandheld } from '../../../../../hooks/handheld/useHandheldLayout';
 import { useGroupInvitationsStore } from '../../../../../state/groupInvitationsStore';
 import { ContextMenuHeaderView } from '../../context-menu/ContextMenuHeaderView';
 import { ContextMenuListItemView } from '../../context-menu/ContextMenuListItemView';
@@ -99,7 +100,8 @@ const DUCKETS = 0;
 export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (props) => {
     const { avatarInfo = null, onClose = null } = props;
     const [mode, setMode] = useState(MODE_NORMAL);
-    const { canRequestFriend = null } = useFriends('canRequestFriend');
+    const { canRequestFriend = null, getFriend = null } = useFriends('canRequestFriend', 'getFriend');
+    const canSetRelationship = !!getFriend(avatarInfo.webID) && GetConfigurationValue<boolean>('relationship.status.enabled', true) !== false;
     const { report = null } = useHelp('report');
     const { roomSession = null } = useRoom('roomSession');
     const isInvitingOwnerOnly = useGroupInvitationsStore((state) => state.ownerOnlyGroupIds.includes(roomSession?.groupId ?? 0));
@@ -114,6 +116,7 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
     // React dispatcher.
     const isIgnored = useIsUserIgnored(avatarInfo.webID);
     const isBlocked = useIsUserBlocked(avatarInfo.webID);
+    const isHandheld = useIsHandheld();
     // Reactive controller level: starts from the cached value at popup
     // open time, then updates from FlatControllerAdded/Removed events
     // and from optimistic clicks so the Give/Remove Rights buttons flip
@@ -244,6 +247,9 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                 case 'back':
                     hideMenu = false;
                     setMode(MODE_NORMAL);
+                    break;
+                case 'open_profile':
+                    GetUserProfile(avatarInfo.webID);
                     break;
                 case 'whisper':
                     DispatchUiEvent(new RoomWidgetUpdateChatInputContentEvent(RoomWidgetUpdateChatInputContentEvent.WHISPER, avatarInfo.name));
@@ -385,59 +391,68 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                 onClose={onClose}
             >
                 <ContextMenuHeaderView className="cursor-pointer" onClick={() => GetUserProfile(avatarInfo.webID)}>
-                    {avatarInfo.name}
+                    {isBlocked ? <i>{localizeWithFallback('infostand.blocked_user', 'Blocked user')}</i> : avatarInfo.name}
                 </ContextMenuHeaderView>
-                {isBlocked && <div className="px-2 pb-1 text-[11px] italic opacity-80">{localizeWithFallback('infostand.blocked_user', 'Blocked user')}</div>}
                 <div className="air-avatar-menu-buttons">
                     {mode === MODE_NORMAL && (
                         <>
-                            {canRequestFriend(avatarInfo.webID) && (
+                            {isBlocked && !isHandheld && (
+                                <ContextMenuListItemView onClick={() => processAction('open_profile')}>
+                                    {localizeWithFallback('infostand.button.open_profile', 'Open profile')}
+                                </ContextMenuListItemView>
+                            )}
+                            {!isBlocked && canRequestFriend(avatarInfo.webID) && (
                                 <ContextMenuListItemView icon={<FaUserPlus />} onClick={() => processAction('friend')}>
                                     {LocalizeText('infostand.button.friend')}
                                 </ContextMenuListItemView>
                             )}
-                            {shouldShowTrade(avatarInfo.canTrade, isBlocked, GetConfigurationValue<boolean>('talent.track.citizenship.enabled', true)) && (
-                                <ContextMenuListItemView
-                                    disabled={!!tradeBlockedKey}
-                                    title={tradeBlockedKey ? LocalizeText(tradeBlockedKey) : undefined}
-                                    icon={<FaExchangeAlt />}
-                                    onClick={() => processAction('trade')}
-                                >
-                                    {LocalizeText('infostand.button.trade')}
+                            {!isBlocked &&
+                                shouldShowTrade(avatarInfo.canTrade, isBlocked, GetConfigurationValue<boolean>('talent.track.citizenship.enabled', true)) && (
+                                    <ContextMenuListItemView
+                                        disabled={!!tradeBlockedKey}
+                                        title={tradeBlockedKey ? LocalizeText(tradeBlockedKey) : undefined}
+                                        icon={<FaExchangeAlt />}
+                                        onClick={() => processAction('trade')}
+                                    >
+                                        {LocalizeText('infostand.button.trade')}
+                                    </ContextMenuListItemView>
+                                )}
+                            {!isBlocked && (
+                                <ContextMenuListItemView icon={<FaCommentDots />} onClick={() => processAction('whisper')}>
+                                    {LocalizeText('infostand.button.whisper')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaCommentDots />} onClick={() => processAction('whisper')}>
-                                {LocalizeText('infostand.button.whisper')}
-                            </ContextMenuListItemView>
-                            {userRespectRemaining > 0 && (
+                            {!isBlocked && userRespectRemaining > 0 && (
                                 <ContextMenuListItemView icon={<FaThumbsUp />} onClick={() => processAction('respect')}>
                                     {LocalizeText('infostand.button.respect', ['count'], [userRespectRemaining.toString()])}
                                 </ContextMenuListItemView>
                             )}
-                            {canReplenishRespect(userRespectRemaining, respectReplenishesLeft) && (
+                            {!isBlocked && canReplenishRespect(userRespectRemaining, respectReplenishesLeft) && (
                                 <ContextMenuListItemView icon={<FaCoins />} onClick={() => processAction('replenish_respect')}>
                                     {LocalizeText('infostand.button.replenish_respect')}
                                 </ContextMenuListItemView>
                             )}
-                            {!canRequestFriend(avatarInfo.webID) && (
+                            {!isBlocked && canSetRelationship && (
                                 <ContextMenuListItemView icon={<FaHeart />} onClick={() => processAction('relationship')}>
                                     {LocalizeText('infostand.link.relationship')}
                                     <FaChevronRight className="right fa-icon" />
                                 </ContextMenuListItemView>
                             )}
-                            {!isIgnored && (
+                            {!isBlocked && !isIgnored && (
                                 <ContextMenuListItemView icon={<FaVolumeMute />} onClick={() => processAction('ignore')}>
                                     {LocalizeText('infostand.button.ignore')}
                                 </ContextMenuListItemView>
                             )}
-                            {isIgnored && (
+                            {!isBlocked && isIgnored && (
                                 <ContextMenuListItemView icon={<FaVolumeUp />} onClick={() => processAction('unignore')}>
                                     {LocalizeText('infostand.button.unignore')}
                                 </ContextMenuListItemView>
                             )}
-                            <ContextMenuListItemView icon={<FaFlag />} onClick={() => processAction('report')}>
-                                {LocalizeText('infostand.button.report')}
-                            </ContextMenuListItemView>
+                            {!isBlocked && (
+                                <ContextMenuListItemView icon={<FaFlag />} onClick={() => processAction('report')}>
+                                    {LocalizeText('infostand.button.report')}
+                                </ContextMenuListItemView>
+                            )}
                             {showInspectButton && (
                                 <ContextMenuListItemView icon={<FaSearch />} onClick={() => processAction('inspect')}>
                                     {localizeWithFallback('octane.room.inspect', 'Inspect')}
@@ -469,18 +484,18 @@ export const AvatarInfoWidgetAvatarView: FC<AvatarInfoWidgetAvatarViewProps> = (
                     )}
                     {mode === MODE_MODERATE && (
                         <>
-                            {(avatarInfo.canBeKicked || !canInviteToGroup) && (
+                            {avatarInfo.canBeKicked && (
                                 <ContextMenuListItemView icon={<FaDoorOpen />} tone="danger" onClick={() => processAction('kick')}>
                                     {LocalizeText('infostand.button.kick')}
                                 </ContextMenuListItemView>
                             )}
-                            {(avatarInfo.canBeMuted || !canInviteToGroup) && (
+                            {avatarInfo.canBeMuted && (
                                 <ContextMenuListItemView icon={<FaMicrophoneSlash />} onClick={() => processAction('mute')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.button.mute')}
                                 </ContextMenuListItemView>
                             )}
-                            {(avatarInfo.canBeBanned || !canInviteToGroup) && (
+                            {avatarInfo.canBeBanned && (
                                 <ContextMenuListItemView icon={<FaBan />} tone="danger" onClick={() => processAction('ban')}>
                                     <FaChevronRight className="right fa-icon" />
                                     {LocalizeText('infostand.button.ban')}

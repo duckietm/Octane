@@ -22,6 +22,40 @@
     min-width: 0;
 }
 
+/* The inventory's filter bar in this narrower column: the search over the two drop menus. */
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-bar {
+    flex: 0 0 49px;
+    width: 100%;
+    height: 49px;
+}
+
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-search {
+    width: calc(100% - 8px);
+}
+
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-input {
+    width: calc(100% - 24px) !important;
+}
+
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-clear {
+    left: auto;
+    right: 0;
+}
+
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-choice {
+    left: 4px;
+    top: 25px;
+    width: calc(50% - 6px);
+}
+
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-choice + .octane-inventory-filter-choice {
+    left: calc(50% + 2px);
+}
+
+:root:not([data-handheld]) .octane-inventory-window .octane-wired-trade .octane-inventory-filter-select {
+    width: 100%;
+}
+
 .octane-wired-trade-amount {
     width: 49px;
 }

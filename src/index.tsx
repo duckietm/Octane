@@ -101,6 +101,7 @@ import './css/quests/QuestsView.css';
 import './css/quests/RewardTrackView.css';
 import './css/quests/SeasonalCalendarView.css';
 
+import './css/room/AvatarEffects.css';
 import './css/room/InfoStand.css';
 import './css/room/NavigatorRoomInfo.css';
 import './css/room/NavigatorRoomSettings.css';

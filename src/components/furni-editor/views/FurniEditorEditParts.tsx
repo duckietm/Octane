@@ -158,6 +158,7 @@ export const FurniPreview: FC<FurniPreviewProps> = ({ item, width, length, modes
                 <LayoutFurniImageView productType={item.type} productClassId={item.spriteId} direction={direction} state={state} className="relative" />
                 <div
                     className="absolute top-1 right-1 grid gap-px"
+                    role="img"
                     style={{ gridTemplateColumns: `repeat(${cols}, 6px)` }}
                     aria-label={localizeWithFallback(
                         'octane.furni_editor.footprint_width_by_length',
@@ -168,6 +169,7 @@ export const FurniPreview: FC<FurniPreviewProps> = ({ item, width, length, modes
                     title={`Footprint ${width}×${length}${clipped ? ' (clipped)' : ''}`}
                 >
                     {Array.from({ length: cols * rows }, (_, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the cells are positions of the footprint grid and carry nothing else.
                         <span key={i} className="h-1.5 w-1.5 bg-[#418db0] opacity-60" />
                     ))}
                 </div>
@@ -310,6 +312,7 @@ export const Tip: FC<{ field: string }> = ({ field }) => {
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a help mark beside a field's label: its bubble shows while the pointer is over it */}
             <span
                 ref={ref}
                 onMouseEnter={show}

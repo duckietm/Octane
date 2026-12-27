@@ -68,11 +68,37 @@ describe('ChatWidgetMessageView hidden username', () => {
         const notice = bubble(220);
         expect(notice.querySelector('.username')).toBeNull();
         expect(notice.querySelector('.pointer')).toBeNull();
-        expect(notice.querySelector('.message')).not.toHaveClass('italic');
+        expect(notice.querySelector('.chat-bubble')).not.toHaveClass('is-aside');
         expect(selectRoomObject).not.toHaveBeenCalled();
 
-        const whisper = bubble(1);
-        expect(whisper.querySelector('.message')).toHaveClass('italic');
+        const whisper = bubble(24);
+        expect(whisper.querySelector('.chat-bubble')).toHaveClass('is-aside');
+        expect(whisper.querySelector('.pointer')).not.toBeNull();
         expect(selectRoomObject).toHaveBeenCalledTimes(1);
+    });
+
+    it('fades what is not said aloud, and gives a player bubble a maximum height', () => {
+        const classes = (type: number, styleId: number) => {
+            const chat = new ChatBubbleMessage(1, 1, 42, 'hello', 'hello', 'Frank', { x: 100, y: 100 }, type, styleId);
+
+            return renderBubble(chat).container.querySelector('.chat-bubble').className;
+        };
+
+        expect(classes(0, 0)).not.toContain('is-aside');
+        expect(classes(2, 0)).not.toContain('is-aside');
+        expect(classes(1, 0)).toContain('is-aside');
+        expect(classes(1, 1)).not.toContain('is-aside');
+        expect(classes(0, 0)).toContain('is-clipped');
+        expect(classes(0, 2)).not.toContain('is-clipped');
+    });
+
+    it('puts a new bubble below the chat area, where it rises from', () => {
+        const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(200);
+        const chat = new ChatBubbleMessage(1, 1, 42, 'hello', 'hello', 'Frank', { x: 100, y: 100 });
+
+        renderBubble(chat);
+
+        expect(chat.top).toBe(200);
+        height.mockRestore();
     });
 });

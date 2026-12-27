@@ -54,7 +54,7 @@ const useFurnitureFriendFurniWidgetState = () => {
 
         setObjectId(parser.furniId);
         setPartnerConfirmed(false);
-        setStage(parser.start ? 1 : 2);
+        setStage(1);
     });
 
     useMessageEvent<LoveLockFurniFinishedEvent>(LoveLockFurniFinishedEvent, () => onClose());

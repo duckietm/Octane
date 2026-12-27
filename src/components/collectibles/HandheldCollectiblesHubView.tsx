@@ -45,6 +45,7 @@ export const HandheldCollectiblesHubView: FC<HandheldCollectiblesHubViewProps> =
                 aria-label={`${silver} ${localizeWithFallback('octane.handheld.collectibles.silver', 'Silver')}`}
                 className="octane-handheld-collectibles__coin"
                 data-testid="collectibles-silver"
+                role="img"
             >
                 <span>{silver}</span>
                 <img alt="" draggable={false} src={silverIcon} />
@@ -53,6 +54,7 @@ export const HandheldCollectiblesHubView: FC<HandheldCollectiblesHubViewProps> =
                 aria-label={`${emeralds} ${localizeWithFallback('octane.handheld.collectibles.emeralds', 'Emeralds')}`}
                 className="octane-handheld-collectibles__coin"
                 data-testid="collectibles-emeralds"
+                role="img"
             >
                 <span>{emeralds}</span>
                 <img alt="" draggable={false} src={emeraldIcon} />

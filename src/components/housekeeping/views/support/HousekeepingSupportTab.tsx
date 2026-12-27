@@ -41,7 +41,7 @@ const TicketCard: FC<{ ticket: IssueMessageData; group: TicketGroup; onOpenUser:
                         </BaseButton>
                     )}
                 </div>
-                {ticket.message && <p className="m-0 whitespace-pre-wrap break-words rounded bg-zinc-50 px-1.5 py-1 text-zinc-800">{ticket.message}</p>}
+                {ticket.message && <p className="m-0 whitespace-pre-wrap wrap-break-word rounded bg-zinc-50 px-1.5 py-1 text-zinc-800">{ticket.message}</p>}
                 {group === 'mine' && ticket.reportedUserId > 0 && <HousekeepingTicketEscalationView ticket={ticket} />}
                 {group === 'mine' && ticket.reporterUserId > 0 && <HousekeepingTicketReplyView ticket={ticket} />}
                 <div className="flex flex-wrap items-center gap-1">

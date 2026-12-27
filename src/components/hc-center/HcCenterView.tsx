@@ -7,10 +7,11 @@ import {
     RemoveLinkEventTracker,
     ScrGetKickbackInfoMessageComposer,
     type ScrKickbackData,
-    ScrSendKickbackInfoMessageEvent
+    ScrSendKickbackInfoMessageEvent,
+    UserSubscriptionComposer
 } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
-import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SanitizeHtml, SendMessageComposer } from '../../api';
+import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SendMessageComposer } from '../../api';
 import benefitsBg from '../../assets/images/hc-center/benefits.png';
 import clockIcon from '../../assets/images/hc-center/clock.png';
 import hcLogo from '../../assets/images/hc-center/hc_logo.gif';
@@ -28,6 +29,7 @@ import {
 } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Popover, PopoverContent, PopoverTrigger } from '../../common/FloatingPopover';
+import { HtmlContent } from '../../common/HtmlContent';
 import { useInventoryBadges, useMessageEvent, usePurse, useSessionInfo } from '../../hooks';
 import '../../css/hc-center/HcCenterView.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
@@ -45,12 +47,10 @@ export const HcCenterView: FC = () => {
     const { purse = null, clubStatus = null } = usePurse('purse', 'clubStatus');
     const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges('badgeCodes', 'activate', 'deactivate');
 
+    /** ClubCenterView.dataReceived: the time left comes from the minutes, so it reads hours and minutes near the end; 0 is not known. */
     const getClubText = () => {
         if (purse.clubDays <= 0) return LocalizeText('purse.clubdays.zero.amount.text');
-
-        if (purse.minutesUntilExpiration > -1 && purse.minutesUntilExpiration < 60 * 24) {
-            return FriendlyTime.shortFormat(purse.minutesUntilExpiration * 60);
-        }
+        if (purse.minutesUntilExpiration > 0) return FriendlyTime.shortFormat(purse.minutesUntilExpiration * 60);
 
         return FriendlyTime.shortFormat((purse.clubPeriods * 31 + purse.clubDays) * 86400);
     };
@@ -130,10 +130,10 @@ export const HcCenterView: FC = () => {
         return () => deactivate(id);
     }, [isVisible, activate, deactivate]);
 
-    // The gift count and the payday figures change while the window is closed, so ask again on every opening.
     useEffect(() => {
         if (!isVisible) return;
 
+        SendMessageComposer(new UserSubscriptionComposer('habbo_club'));
         SendMessageComposer(new GetClubGiftInfo());
         SendMessageComposer(new ScrGetKickbackInfoMessageComposer());
     }, [isVisible]);
@@ -166,22 +166,20 @@ export const HcCenterView: FC = () => {
         return (
             <HandheldHcCenterView
                 badgeCode={badgeCode}
-                benefitsInfoHtml={hcCenter['benefits.info'] ? SanitizeHtml(LocalizeText('hccenter.general.info')) : null}
+                benefitsInfoHtml={hcCenter['benefits.info'] ? LocalizeText('hccenter.general.info') : null}
                 clubActive={clubStatus === ClubStatus.ACTIVE}
                 gifts={
                     hcCenter['gift.info']
                         ? {
                               canRedeem: canRedeemGifts,
-                              infoHtml: SanitizeHtml(
-                                  canRedeemGifts
-                                      ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
-                                      : LocalizeText('hccenter.gift.info')
-                              )
+                              infoHtml: canRedeemGifts
+                                  ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
+                                  : LocalizeText('hccenter.gift.info')
                           }
                         : null
                 }
                 payday={hcCenter['payday.info'] ? { time: getHcPaydayTime(), amount: paydayAmount } : null}
-                statusInfoHtml={SanitizeHtml(getInfoText())}
+                statusInfoHtml={getInfoText()}
                 statusTitle={LocalizeText(`hccenter.status.${clubStatus}`)}
                 userFigure={userFigure}
                 onBenefitsInfo={() => CreateLinkEvent(`habbopages/${hcCenter['benefits.habbopage']}`)}
@@ -225,7 +223,7 @@ export const HcCenterView: FC = () => {
                             <Text bold className="octane-hc-center__status-title">
                                 {LocalizeText(`hccenter.status.${clubStatus}`)}
                             </Text>
-                            <Text className="octane-hc-center__status-info" dangerouslySetInnerHTML={{ __html: SanitizeHtml(getInfoText()) }} />
+                            <HtmlContent html={getInfoText()} policy="text" render={<Text className="octane-hc-center__status-info" />} />
                         </Column>
                     </Flex>
                     {GetConfigurationRecord('hc.center')['payday.info'] && (
@@ -298,16 +296,14 @@ export const HcCenterView: FC = () => {
                                 <Text bold variant="white" className="octane-hc-center__title">
                                     {LocalizeText('hccenter.gift.title')}
                                 </Text>
-                                <Text
-                                    variant="white"
-                                    className="octane-hc-center__info"
-                                    dangerouslySetInnerHTML={{
-                                        __html: SanitizeHtml(
-                                            canRedeemGifts
-                                                ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
-                                                : LocalizeText('hccenter.gift.info')
-                                        )
-                                    }}
+                                <HtmlContent
+                                    html={
+                                        canRedeemGifts
+                                            ? LocalizeText('hccenter.unclaimedgifts', ['unclaimedgifts'], [unclaimedGifts.toString()])
+                                            : LocalizeText('hccenter.gift.info')
+                                    }
+                                    policy="text"
+                                    render={<Text variant="white" className="octane-hc-center__info" />}
                                 />
                             </Column>
                             <Button
@@ -321,17 +317,14 @@ export const HcCenterView: FC = () => {
                     )}
                     {GetConfigurationRecord('hc.center')['benefits.info'] && (
                         <Column
-                            className="rounded p-3 bg-no-repeat bg-right-top border border-card-grid-item-border"
+                            className="rounded p-3 bg-no-repeat bg-top-right border border-card-grid-item-border"
                             gap={1}
                             style={{ backgroundImage: `url(${benefitsBg})` }}
                         >
                             <Text bold variant={null} className="octane-hc-center__title octane-hc-center__title--blue">
                                 {LocalizeText('hccenter.general.title')}
                             </Text>
-                            <Text
-                                className="octane-hc-center__info"
-                                dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('hccenter.general.info')) }}
-                            />
+                            <HtmlContent html={LocalizeText('hccenter.general.info')} policy="text" render={<Text className="octane-hc-center__info" />} />
                             <BaseButton
                                 type="button"
                                 className="octane-hc-center__link octane-hc-center__link--blue cursor-pointer mt-1"

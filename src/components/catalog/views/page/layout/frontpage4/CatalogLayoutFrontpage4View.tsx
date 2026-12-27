@@ -57,8 +57,8 @@ export const CatalogLayoutFrontpage4View: FC<CatalogLayoutProps> = (props) => {
             <div className="octane-catalog-air-frontpage">
                 {!!firstItem && <FeaturedItem className="octane-catalog-air-frontpage__first" item={firstItem} onSelect={selectItem} />}
                 <div className="octane-catalog-air-frontpage__list">
-                    {otherItems.map((item, index) => (
-                        <FeaturedItem key={`${item.itemName}-${index}`} className="octane-catalog-air-frontpage__item" item={item} onSelect={selectItem} />
+                    {otherItems.map((item) => (
+                        <FeaturedItem key={item.position} className="octane-catalog-air-frontpage__item" item={item} onSelect={selectItem} />
                     ))}
                 </div>
                 <div className="octane-catalog-air-frontpage__voucher">

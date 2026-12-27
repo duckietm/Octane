@@ -631,6 +631,7 @@ export const CatalogAdminManagerView: FC = () => {
 
                                                         return (
                                                             <Hint
+                                                                // biome-ignore lint/suspicious/noArrayIndexKey: a bundle can list the same furni more than once.
                                                                 key={`${product.productType}-${product.productClassId}-${productIndex}`}
                                                                 content={localizeWithFallback(
                                                                     'octane.catalog.edit_furni_product_label',
@@ -772,6 +773,7 @@ export const CatalogAdminManagerView: FC = () => {
                     </Hint>
                 </div>
                 <div className="octane-catalog-admin-tree" role="tree" aria-label={localizeWithFallback('octane.catalog.catalog_pages', 'Catalog pages')}>
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the place where a page dragged out of the tree is dropped; it is no control by itself */}
                     <div
                         className={`octane-catalog-admin-root-drop ${rootDropActive ? 'is-active' : ''}`}
                         onDragLeave={() => setRootDropActive(false)}

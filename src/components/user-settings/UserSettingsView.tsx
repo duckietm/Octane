@@ -44,6 +44,7 @@ import { useFriendOnlineNotificationStore } from '../../hooks/friends/friendOnli
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useUserDataSnapshot } from '../../hooks/session/useSessionSnapshots';
 import { useWiredUIKeyboardLayout } from '../../hooks/wired/useWiredUIKeyboardLayout';
+import { useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { WIRED_UI_WARNING_IGNORED_FLAG } from '../../hooks/wired/wiredUIStore';
 import { WiredUIIgnoreWarningsView } from '../room/widgets/wired-ui/WiredUISafetyWarningView';
 import { AirSettingsVolumeRow } from './AirSettingsVolumeRow';
@@ -137,6 +138,8 @@ export const UserSettingsView: FC = () => {
     const { updateWiredWhisperDisabled } = useWiredToolsActions();
     const { uiFlags } = useUserDataSnapshot();
     const [confirmsIgnoreWarnings, setConfirmsIgnoreWarnings] = useState(false);
+    /** AIR OtherSettingsView: while a wired camera controls the view the camera choice has no effect, so it is greyed out. */
+    const cameraControlled = useWiredCinematicStore((state) => state.controlled);
     const isHandheld = useIsHandheld();
 
     const closeView = useCallback(() => {
@@ -615,10 +618,11 @@ export const UserSettingsView: FC = () => {
                                 <option value={2}>{localizeWithFallback('memenu.settings.other.friend.online.notification.2', 'Nobody')}</option>
                             </Select>
                         </label>
-                        <label className="air-settings-check-row">
+                        <label className={cameraControlled ? 'air-settings-check-row is-disabled' : 'air-settings-check-row'}>
                             <Checkbox
                                 checked={userSettings.cameraFollow}
                                 className="air-settings-checkbox"
+                                disabled={cameraControlled}
                                 onCheckedChange={(nextChecked) => processAction('camera_follow', nextChecked)}
                             />
                             <span>{localizeWithFallback('memenu.settings.other.disable.room.camera.follow', "Don't focus on own avatar")}</span>

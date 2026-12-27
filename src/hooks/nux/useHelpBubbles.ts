@@ -21,7 +21,12 @@ export const useHelpBubbles = () => {
                 if (link.action === 'add') {
                     const items = link.items.map((item) => ({ ...item, text: localizeWithFallback(item.text, item.text) }));
 
-                    setQueue((current) => [...current, ...items]);
+                    setQueue((current) => [
+                        ...current,
+                        ...items.filter(
+                            (item) => item.local || !current.some((queued) => !queued.local && queued.name === item.name && queued.text === item.text)
+                        )
+                    ]);
                     return;
                 }
 

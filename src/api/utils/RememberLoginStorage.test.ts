@@ -48,14 +48,14 @@ describe('remembered login storage', () => {
 
         expect(stored()).toEqual({ cookie: true, expiresAt: 4102444800, username: 'alice' });
         expect(isRememberedLogin(GetRememberLogin())).toBe(true);
-        expect(rememberRequestBody(GetRememberLogin()!)).toEqual({ rememberCookie: true });
+        expect(rememberRequestBody(GetRememberLogin())).toEqual({ rememberCookie: true });
     });
 
     it('in cookie mode keeps a token a server without cookie support sent back', () => {
         StoreRememberLoginFromPayload({ rememberToken: 'remember-1', rememberExpiresAt: 4102444800 }, 'alice', true);
 
         expect(stored()).toEqual({ token: 'remember-1', expiresAt: 4102444800, username: 'alice' });
-        expect(rememberRequestBody(GetRememberLogin()!)).toEqual({ rememberToken: 'remember-1' });
+        expect(rememberRequestBody(GetRememberLogin())).toEqual({ rememberToken: 'remember-1' });
     });
 
     it('a cookie entry never holds a token, whatever it is given', () => {

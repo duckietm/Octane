@@ -69,6 +69,7 @@ const stickie = () => ({
     text: 'Party at 8',
     type: 'post_it',
     canModify: true,
+    canWrite: true,
     updateColor: vi.fn(),
     updateText: vi.fn(),
     trash: vi.fn(),
@@ -122,8 +123,22 @@ describe('small furni dialogs on a phone', () => {
         expect(hook.onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('lets nobody but the owner change a note', () => {
-        h.hooks.useFurnitureStickieWidget = { ...stickie(), canModify: false };
+    it('lets a player with rights write, without the colours and the delete of the owner', () => {
+        const hook = { ...stickie(), canModify: false };
+        h.hooks.useFurnitureStickieWidget = hook;
+        goHandheld();
+
+        render(<FurnitureStickieView />);
+
+        expect(screen.queryByRole('button', { name: '#FFFF33' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Party at 8' }));
+        fireEvent.blur(screen.getByRole('textbox'));
+        expect(hook.updateText).toHaveBeenCalledWith('Party at 8');
+    });
+
+    it('lets nobody without rights change a note', () => {
+        h.hooks.useFurnitureStickieWidget = { ...stickie(), canModify: false, canWrite: false };
         goHandheld();
 
         render(<FurnitureStickieView />);

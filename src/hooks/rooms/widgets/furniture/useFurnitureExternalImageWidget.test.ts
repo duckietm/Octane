@@ -18,7 +18,11 @@ describe('parsePhotoData', () => {
 
 describe('getPhotoCreator', () => {
     it('uses the official creator fields when the photo names its creator', () => {
-        expect(getPhotoCreator({ n: 'Alice', s: 7, w: 'https://cdn/9_1.png' })).toEqual({ id: 7, name: 'Alice' });
+        expect(getPhotoCreator({ n: 'Alice', s: 7, w: 'https://cdn/a1b2c3.png' })).toEqual({ id: 7, name: 'Alice' });
+    });
+
+    it('reads the photographer our server names, whose id is in the file name', () => {
+        expect(getPhotoCreator({ n: 'Bob', s: 300, w: 'https://cdn/camera/12_1700000000.png' }, 13, 'Carol')).toEqual({ id: 12, name: 'Bob' });
     });
 
     it('takes the creator id from our file name, not the room id in s', () => {

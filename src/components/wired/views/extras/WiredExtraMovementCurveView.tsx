@@ -1,5 +1,6 @@
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
@@ -244,7 +245,7 @@ export const WiredExtraMovementCurveView: FC = () => {
                                 <Radio checked={fromVariable} onCheckedChange={() => setFromVariable(true)} />
                                 <Text>{LocalizeText('wiredfurni.params.variables.reference_value.from_variable')}</Text>
                                 <div className="octane-wired__give-var-targets">
-                                    {TARGETS.map((button) => (
+                                    {visibleWiredTargets(TARGETS, target).map((button) => (
                                         <BaseButton
                                             key={button.key}
                                             className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${target === button.key ? 'is-active' : ''}`}

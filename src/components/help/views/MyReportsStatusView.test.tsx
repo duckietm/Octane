@@ -44,4 +44,16 @@ describe('MyReportsStatusView', () => {
         expect(screen.getByText('No action taken')).toBeTruthy();
         expect(screen.getByText('Appeal')).toBeTruthy();
     });
+
+    it('tells how an appeal ended', () => {
+        const report = { creationTime: 0, closeTime: 5, sanctioned: false, reportedAccountName: 'tester', userMessage: 'Test 1' };
+        render(<MyReportsStatusView />);
+        act(() => handler({ getParser: () => ({ reports: [1, 2, 3].map((appealStatus) => ({ ...report, id: appealStatus, appealStatus })) }) }));
+
+        expect(screen.getByText('Appealed')).toBeTruthy();
+        expect(screen.getAllByText('Decided')).toHaveLength(2);
+        expect(screen.getByText('Appeal granted, action taken')).toBeTruthy();
+        expect(screen.getByText('Appeal rejected, no action taken')).toBeTruthy();
+        expect(screen.queryByText('Appeal')).toBeNull();
+    });
 });

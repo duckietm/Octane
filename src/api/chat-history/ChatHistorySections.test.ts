@@ -32,16 +32,16 @@ describe('buildChatHistorySections', () => {
             ['Lobby', 1, '10:00', 2],
             ['Pool', 2, '10:05', 1]
         ]);
-        expect(sections[0].rows.map((row) => row.index)).toEqual([1, 2]);
+        expect(sections[0].rows.map((row) => row.key)).toEqual([`${history[1].id}`, `${history[2].id}`]);
         expect(sections[1].rows[0].entry.message).toBe('splash');
     });
 
     it('shows a time once per minute, counting the room entry', () => {
         const sections = buildChatHistorySections([
             entry(ChatEntryType.TYPE_ROOM_INFO, 'Lobby', '10:00'),
-            entry(ChatEntryType.TYPE_CHAT, 'ann', '10:00', 'a'),
-            entry(ChatEntryType.TYPE_CHAT, 'ann', '10:01', 'b'),
-            entry(ChatEntryType.TYPE_CHAT, 'ann', '10:01', 'c')
+            entry(ChatEntryType.TYPE_CHAT, 'ann', '10:00:31', 'a'),
+            entry(ChatEntryType.TYPE_CHAT, 'ann', '10:01:02', 'b'),
+            entry(ChatEntryType.TYPE_CHAT, 'ann', '10:01:40', 'c')
         ]);
 
         expect(sections[0].rows.map((row) => row.showTime)).toEqual([false, true, false]);

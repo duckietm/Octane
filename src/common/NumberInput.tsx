@@ -87,6 +87,7 @@ const NumberSteppers = ({ input, onEnter, onLeave }: { input: HTMLInputElement; 
     if (!rect) return null;
 
     return createPortal(
+        // biome-ignore lint/a11y/noStaticElementInteractions: the frame of the two stepper buttons: it keeps the caret in the field while one is pressed and tells the field the pointer is over them
         <span
             className="octane-number-steppers"
             style={{ top: rect.top, left: rect.left, width: STEPPER_WIDTH, height: rect.height }}

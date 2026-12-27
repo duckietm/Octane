@@ -54,6 +54,7 @@ const useFurniturePlaylistEditorWidgetState = () => {
             // show the editor
             setObjectId(event.objectId);
             setCategory(event.category);
+            setCurrentPlayingIndex(GetSoundManager().musicController?.getRoomItemPlaylist()?.playPosition ?? -1);
 
             GetSoundManager().musicController?.requestUserSongDisks();
             GetSoundManager().musicController?.getRoomItemPlaylist()?.requestPlayList();

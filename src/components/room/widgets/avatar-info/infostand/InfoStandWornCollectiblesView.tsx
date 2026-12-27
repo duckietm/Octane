@@ -162,7 +162,7 @@ export const InfoStandWornCollectiblesView: FC<InfoStandWornCollectiblesViewProp
     return (
         <NativeTextTree>
             <div className="octane-infostand__rule" />
-            <div className="octane-infostand__collectibles" aria-label={localizeWithFallback('infostand.collectibles.title', 'Collectibles')}>
+            <section className="octane-infostand__collectibles" aria-label={localizeWithFallback('infostand.collectibles.title', 'Collectibles')}>
                 {(['nft', 'ltd'] as CardKind[])
                     .filter((kind) => groups[kind].length > 0)
                     .map((kind) => (
@@ -184,7 +184,7 @@ export const InfoStandWornCollectiblesView: FC<InfoStandWornCollectiblesViewProp
                             {kind === 'nft' ? 'NFT' : `LTD ${groups.ltd.length}`}
                         </BaseButton>
                     ))}
-            </div>
+            </section>
             {card && createPortal(card, document.body)}
         </NativeTextTree>
     );

@@ -108,7 +108,7 @@ export const HousekeepingUserNotesView: FC<{ user: IHousekeepingUser }> = ({ use
 
                         return (
                             <div key={noteId} className="flex flex-col gap-0.5 rounded border border-amber-200 bg-amber-50/40 p-1.5 text-[11px]">
-                                <div className="whitespace-pre-wrap break-words text-zinc-800">{cell(row, 'note')}</div>
+                                <div className="whitespace-pre-wrap wrap-break-word text-zinc-800">{cell(row, 'note')}</div>
                                 <div className="flex items-center gap-1.5 text-[10px] text-zinc-500">
                                     <span className="font-semibold">{cell(row, 'staff') || '-'}</span>
                                     <span>{formatHousekeepingDateTime((parseInt(cell(row, 'time'), 10) || 0) * 1000)}</span>

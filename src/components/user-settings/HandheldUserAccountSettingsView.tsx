@@ -157,6 +157,7 @@ export const HandheldUserAccountSettingsView: FC<HandheldUserAccountSettingsView
             >
                 <div className="octane-handheld-page__layout is-single">
                     <div className="octane-handheld-page__detail" data-testid={form ? `account-page-${form.section}` : 'account-page-menu'}>
+                        {/* biome-ignore lint/a11y/noStaticElementInteractions: the fields inside take the keys; the frame only hears their enter key, to send the form */}
                         <div
                             className="octane-handheld-page__scroll"
                             onKeyDown={

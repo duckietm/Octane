@@ -275,6 +275,7 @@ const SeasonalRareTeaserView: FC<{ highestDay: number; imageHost: string; handhe
                 <div className="octane-handheld-rx-seasonal__rares">
                     {locked.map((isLocked, index) => (
                         <BaseButton
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the teaser slots are positions shared with the images and pages lists
                             key={index}
                             aria-label={isLocked ? lockedLabel : (pages[index] ?? '')}
                             className="octane-handheld-rx-seasonal__rare"
@@ -310,6 +311,7 @@ const SeasonalRareTeaserView: FC<{ highestDay: number; imageHost: string; handhe
                 <div className="octane-seasonal-teaser-rares">
                     {locked.map((isLocked, index) => (
                         <BaseButton
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the teaser slots are positions shared with the images and pages lists
                             key={index}
                             type="button"
                             className={`octane-seasonal-teaser-rare${isLocked ? ' octane-seasonal-teaser-rare-locked' : ''}`}
@@ -447,6 +449,7 @@ export const SeasonalCalendarView: FC = () => {
                             <div className="octane-seasonal-strip" style={{ transform: `translateX(-${currentOffset * SEASONAL_ENTITY_SPACING}px)` }}>
                                 {Array.from({ length: backgroundCount }, (_, index) => (
                                     <img
+                                        // biome-ignore lint/suspicious/noArrayIndexKey: the strip tiles are background_1..n, numbered by position
                                         key={`background-${index}`}
                                         className="octane-seasonal-background"
                                         style={{ left: `${index * SEASONAL_BACKGROUND_WIDTH}px` }}

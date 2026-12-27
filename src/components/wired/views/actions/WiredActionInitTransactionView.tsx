@@ -1,14 +1,16 @@
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
-import { localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { localizeWithFallback, WiredFurniType } from '../../../../api';
 import { Text } from '../../../../common';
 import { Checkbox } from '../../../../common/Checkbox';
 import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
+import { useWiredDualPicks } from '../../../../hooks/wired/useWiredDualPicks';
+import { useWiredReferenceHolder } from '../../../../hooks/wired/useWiredReferenceHolder';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, type WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
-import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
+import { readWiredValueTarget, variableTokenFromId, WIRED_VALUE_TARGET_FURNI, WiredValueOrVariableField } from '../WiredValueOrVariableField';
 import { toWiredVariableIdOnTarget } from '../WiredVariableIds';
 import { getCustomVariableItemId } from '../WiredVariablePickerData';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -23,10 +25,8 @@ export const TRANSACTION_TIMEOUT_MAX = 3600;
 export const TRANSACTION_TIMEOUT_DEFAULT = 300;
 
 const GLOBAL_TARGET = -10;
-const CONTEXT_TARGET = -20;
 const SOURCE_SELECTED = 100;
 const SOURCE_SECONDARY_SELECTED = 101;
-const REFERENCE_SOURCE = 200;
 const MODES = [TRANSACTION_MODE_NORMAL, TRANSACTION_MODE_MULTIPLIER, TRANSACTION_MODE_AUTO];
 const MODE_LABELS = ['Normal', 'Multiplier', 'Auto multiplier'];
 
@@ -41,17 +41,16 @@ const CONTRACT_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
     'furni'
 );
 
-type SelectionMode = 'chests' | 'contracts';
-
 const clampTimeout = (value: number) =>
     Math.min(TRANSACTION_TIMEOUT_MAX, Math.max(TRANSACTION_TIMEOUT_MIN, Number.isFinite(value) ? Math.round(value) : TRANSACTION_TIMEOUT_DEFAULT));
 
 /**
  * The official Initiate Transaction (47, AIR `chests/class_4135`): the transaction mode (normal, multiplier, auto
- * multiplier), the multiplier as a value or a room/context variable (1..500, the auto limit in mode 2, unused in
+ * multiplier), the multiplier as a value or a variable (1..500, the auto limit in mode 2, unused in
  * mode 0) and the timeout (30..3600 s, 300 by default). Ints `[mode, multiplier, from a variable, target, timeout on,
  * timeout seconds]`, the variable as the definition's variable id; furni slot 0 the chests (first picks), slot 1
- * the contracts (second picks), user slot 0 the trading users.
+ * the contracts (second picks), user slot 0 the trading users, furni slot 2 and user slot 1 the holder the multiplier's
+ * variable is read on.
  */
 export const WiredActionInitTransactionView: FC = () => {
     const {
@@ -76,40 +75,12 @@ export const WiredActionInitTransactionView: FC = () => {
     const [chestSource, setChestSource] = useState(SOURCE_SELECTED);
     const [contractSource, setContractSource] = useState(SOURCE_SECONDARY_SELECTED);
     const [userSource, setUserSource] = useState(0);
-    const [chestIds, setChestIds] = useState<number[]>([]);
-    const [contractIds, setContractIds] = useState<number[]>([]);
-    const [selectionMode, setSelectionMode] = useState<SelectionMode>('chests');
-    const highlightedIds = useRef<number[]>([]);
-
-    const syncHighlights = useCallback((nextChestIds: number[], nextContractIds: number[]) => {
-        if (highlightedIds.current.length) {
-            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlightedIds.current);
-            WiredSelectionVisualizer.clearSecondarySelectionShaderFromFurni(highlightedIds.current);
-        }
-
-        const contractSet = new Set(nextContractIds);
-        const chestOnlyIds = nextChestIds.filter((id) => !contractSet.has(id));
-
-        if (chestOnlyIds.length) WiredSelectionVisualizer.applySelectionShaderToFurni(chestOnlyIds);
-        if (nextContractIds.length) WiredSelectionVisualizer.applySecondarySelectionShaderToFurni(nextContractIds);
-
-        highlightedIds.current = Array.from(new Set([...nextChestIds, ...nextContractIds]));
-    }, []);
-
-    const switchSelection = useCallback(
-        (next: SelectionMode) => {
-            if (next === 'chests' && chestSource !== SOURCE_SELECTED) return;
-            if (next === 'contracts' && contractSource !== SOURCE_SECONDARY_SELECTED) return;
-
-            const nextChestIds = selectionMode === 'chests' ? [...furniIds] : [...chestIds];
-            const nextContractIds = selectionMode === 'contracts' ? [...furniIds] : [...contractIds];
-
-            setChestIds(nextChestIds);
-            setContractIds(nextContractIds);
-            setSelectionMode(next);
-            setFurniIds([...(next === 'chests' ? nextChestIds : nextContractIds)]);
-        },
-        [selectionMode, furniIds, chestSource, contractSource, chestIds, contractIds, setFurniIds]
+    const reference = useWiredReferenceHolder(trigger, 2, 1);
+    const referencePicks = target === WIRED_VALUE_TARGET_FURNI ? reference.furniSource : -1;
+    const picks = useWiredDualPicks(
+        { trigger, furniIds, setFurniIds, setFurniIds2, setAllowsFurni },
+        [chestSource, referencePicks].includes(SOURCE_SELECTED),
+        [contractSource, referencePicks].includes(SOURCE_SECONDARY_SELECTED)
     );
 
     useEffect(() => {
@@ -117,86 +88,31 @@ export const WiredActionInitTransactionView: FC = () => {
 
         const data = trigger.intData ?? [];
         const slots = trigger.furniSourceTypes ?? [];
-        const nextChestIds = [...(trigger.selectedItems ?? [])];
-        const nextContractIds = [...(trigger.selectedItems2 ?? [])];
 
         setMode(MODES.includes(data[0]) ? data[0] : TRANSACTION_MODE_NORMAL);
         // AIR onEditStart: a variable multiplier shows the value 1 next to it.
         setIsVariable(data[2] === 1);
         setMultiplier(String(data[2] === 1 ? 1 : Math.min(TRANSACTION_MULTIPLIER_MAX, Math.max(TRANSACTION_MULTIPLIER_MIN, data[1] ?? 1))));
-        setTarget(data[3] === CONTEXT_TARGET ? CONTEXT_TARGET : GLOBAL_TARGET);
+        setTarget(readWiredValueTarget(data[3], GLOBAL_TARGET));
         setToken(data[2] === 1 ? variableTokenFromId(trigger.variableIds?.[0] ?? '') : '');
         setTimeoutEnabled(data[4] === 1);
         setTimeoutSeconds(String(data.length > 5 ? clampTimeout(data[5]) : TRANSACTION_TIMEOUT_DEFAULT));
         setChestSource(slots.length >= 1 ? slots[0] : SOURCE_SELECTED);
         setContractSource(slots.length >= 2 ? (slots[1] === SOURCE_SELECTED ? SOURCE_SECONDARY_SELECTED : slots[1]) : SOURCE_SECONDARY_SELECTED);
         setUserSource(trigger.userSourceTypes?.[0] ?? 0);
-        setChestIds(nextChestIds);
-        setContractIds(nextContractIds);
-        setSelectionMode('chests');
-        setFurniIds([...nextChestIds]);
-    }, [trigger, setFurniIds]);
-
-    useEffect(() => {
-        if (selectionMode === 'chests') setChestIds(furniIds);
-        else setContractIds(furniIds);
-    }, [furniIds, selectionMode]);
-
-    useEffect(() => {
-        syncHighlights(chestIds, contractIds);
-    }, [chestIds, contractIds, syncHighlights]);
-
-    useEffect(() => {
-        const canEditChests = chestSource === SOURCE_SELECTED;
-        const canEditContracts = contractSource === SOURCE_SECONDARY_SELECTED;
-
-        if (selectionMode === 'chests' && !canEditChests && canEditContracts) {
-            switchSelection('contracts');
-            return;
-        }
-
-        if (selectionMode === 'contracts' && !canEditContracts && canEditChests) {
-            switchSelection('chests');
-            return;
-        }
-
-        const canEditCurrent = selectionMode === 'chests' ? canEditChests : canEditContracts;
-
-        setAllowsFurni(canEditCurrent ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE);
-    }, [selectionMode, chestSource, contractSource, switchSelection, setAllowsFurni]);
-
-    useEffect(() => {
-        return () => {
-            if (!highlightedIds.current.length) return;
-
-            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlightedIds.current);
-            WiredSelectionVisualizer.clearSecondarySelectionShaderFromFurni(highlightedIds.current);
-            highlightedIds.current = [];
-        };
-    }, []);
+    }, [trigger]);
 
     const multiplierUsed = mode !== TRANSACTION_MODE_NORMAL;
 
     const save = () => {
-        const nextChestIds = selectionMode === 'chests' ? [...furniIds] : [...chestIds];
-        const nextContractIds = selectionMode === 'contracts' ? [...furniIds] : [...contractIds];
         const variableId = isVariable ? getCustomVariableItemId(token) : 0;
         const value = Math.min(TRANSACTION_MULTIPLIER_MAX, Math.max(TRANSACTION_MULTIPLIER_MIN, parseInt(multiplier, 10) || 1));
 
-        setChestIds(nextChestIds);
-        setContractIds(nextContractIds);
-
-        if (selectionMode === 'contracts') {
-            setSelectionMode('chests');
-            setFurniIds([...nextChestIds]);
-        }
-
         setIntParams([mode, value, variableId > 0 ? 1 : 0, target, timeoutEnabled ? 1 : 0, clampTimeout(parseInt(timeoutSeconds, 10))]);
         setStringParam('');
-        // The variable list's id (room:12 / ctx:12), as AIR sends it.
         setVariableIds(variableId > 0 ? [toWiredVariableIdOnTarget(target, token)] : []);
-        setSourceTypes({ furni: [chestSource, contractSource, REFERENCE_SOURCE], users: [userSource, REFERENCE_SOURCE] });
-        setFurniIds2(contractSource === SOURCE_SECONDARY_SELECTED ? nextContractIds.filter((id) => id > 0) : []);
+        setSourceTypes({ furni: [chestSource, contractSource, reference.furniSource], users: [userSource, reference.userSource] });
+        picks.commit();
     };
 
     const timeoutValue = parseInt(timeoutSeconds, 10);
@@ -227,24 +143,24 @@ export const WiredActionInitTransactionView: FC = () => {
                             options={FURNI_SOURCES}
                             value={chestSource}
                             selectionKind="primary"
-                            selectionActive={selectionMode === 'chests'}
-                            selectionCount={chestIds.length}
+                            selectionActive={picks.active === 'primary'}
+                            selectionCount={picks.primaryIds.length}
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[SOURCE_SELECTED]}
                             onChange={setChestSource}
-                            onSelectionActivate={() => switchSelection('chests')}
+                            onSelectionActivate={() => picks.activate('primary')}
                         />
                         <WiredFurniSelectionSourceRow
                             title="wiredfurni.params.sources.furni.title.contracts"
                             options={CONTRACT_SOURCES}
                             value={contractSource}
                             selectionKind="secondary"
-                            selectionActive={selectionMode === 'contracts'}
-                            selectionCount={contractIds.length}
+                            selectionActive={picks.active === 'secondary'}
+                            selectionCount={picks.secondaryIds.length}
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[SOURCE_SECONDARY_SELECTED]}
                             onChange={(value) => setContractSource(value === SOURCE_SELECTED ? SOURCE_SECONDARY_SELECTED : value)}
-                            onSelectionActivate={() => switchSelection('contracts')}
+                            onSelectionActivate={() => picks.activate('secondary')}
                         />
                     </div>
                 }
@@ -260,18 +176,18 @@ export const WiredActionInitTransactionView: FC = () => {
                 </div>
                 <div className="flex flex-col gap-1">
                     <Text bold>{multiplierTitle}</Text>
-                    {/* AIR class_4135: createValueOrVariableSection(0, global/context, multiplier_selection, 1, 500); the title
+                    {/* AIR class_4135: createValueOrVariableSection(0, mergedSourceOptions(0), multiplier_selection, 1, 500); the title
                         switches to multiplier_selection2 in auto mode and the section is disabled in normal mode. */}
                     <WiredValueOrVariableField
                         disabled={!multiplierUsed}
-                        holderSource={WIRED_FIXED_HOLDER_SOURCE}
+                        holderSource={{ ...reference, picks }}
+                        holderTitle="wiredfurni.params.sources.merged.title.variables_reference"
                         isVariable={isVariable}
                         label={multiplierTitle}
                         literal={multiplier}
                         max={TRANSACTION_MULTIPLIER_MAX}
                         min={TRANSACTION_MULTIPLIER_MIN}
                         target={target}
-                        targets={[GLOBAL_TARGET, CONTEXT_TARGET]}
                         token={token}
                         onIsVariableChange={setIsVariable}
                         onLiteralChange={setMultiplier}

@@ -22,10 +22,12 @@ export const MentionMessageView: FC<MentionMessageViewProps> = (props) => {
 
     const nodes = segmentMentionText(text, ownUsername, GetServerMentionAliases() ?? undefined).map((segment, index) =>
         segment.kind ? (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the segments of one message in reading order, and the same text can repeat
             <span key={index} className={segment.kind === 'self' ? 'mention-tag mention-tag--self' : 'mention-tag'}>
                 {segment.text}
             </span>
         ) : (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the segments of one message in reading order, and the same text can repeat
             <Fragment key={index}>{segment.text}</Fragment>
         )
     );

@@ -176,6 +176,7 @@ export const WiredLabelBubbleView: FC<WiredLabelBubbleViewProps> = (props) => {
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: the frame of the label: the text field inside takes the focus and brings the label forward by doing so, as a press on the frame does; the frame also notes the pointer over it and hears the field's escape key */}
             <div
                 ref={elementRef}
                 className={`octane-wired-label${shown ? '' : ' is-preview'}${interactive ? ' is-interactive' : ''}`}

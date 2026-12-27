@@ -2,6 +2,7 @@ import { type FC, type ReactNode, useMemo } from 'react';
 import { NotificationBubbleType } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useNotification, useTreasureHuntNotifications } from '../../hooks';
+import { MAX_VISIBLE_BUBBLES } from '../../hooks/notification/useNotification';
 import { GetAlertLayout } from './views/alert-layouts/GetAlertLayout';
 import { GetBubbleLayout } from './views/bubble-layouts/GetBubbleLayout';
 import { GetConfirmLayout } from './views/confirm-layouts/GetConfirmLayout';
@@ -45,7 +46,7 @@ export const NotificationCenterView: FC = () => {
             elements.push(element);
         }
 
-        return elements;
+        return elements.slice(0, MAX_VISIBLE_BUBBLES);
     }, [bubbleAlerts, closeBubbleAlert]);
 
     const getConfirms = useMemo(() => {

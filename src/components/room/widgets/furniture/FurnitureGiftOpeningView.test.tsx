@@ -17,6 +17,7 @@ const present = vi.hoisted(() => ({
     placedItemId: -1,
     placedItemType: null as string | null,
     placedInRoom: false,
+    isSpaces: false,
     openPresent: vi.fn(),
     onClose: vi.fn()
 }));
@@ -156,5 +157,22 @@ describe('gift contents put in the inventory', () => {
         fireEvent.click(place);
 
         expect(inventory.attemptItemPlacement).toHaveBeenCalledWith(group);
+    });
+});
+
+describe('gift with a floor, wallpaper or landscape', () => {
+    it('offers nothing to place: it is in the inventory', () => {
+        present.placedItemId = 9;
+        present.itemType = 'i';
+        present.isSpaces = true;
+
+        render(<FurnitureGiftOpeningView />);
+
+        expect(screen.getAllByRole('button')).toHaveLength(1);
+
+        cleanup();
+        present.placedItemId = -1;
+        present.itemType = null;
+        present.isSpaces = false;
     });
 });

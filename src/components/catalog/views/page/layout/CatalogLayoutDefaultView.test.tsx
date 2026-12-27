@@ -1,9 +1,12 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 import { DESKTOP_LAYOUT } from '../../../../../api/handheld/handheldLayout';
 import { useCatalogData, useCatalogDisplayPreferences, useCatalogUiState } from '../../../../../hooks';
 import { useHandheldStore } from '../../../../../state/handheldStore';
 import { CatalogLayoutDefaultView } from './CatalogLayoutDefaultView';
+
+type DisplayPreferences = ReturnType<typeof useCatalogDisplayPreferences>;
 
 vi.mock('../../../../../api', () => ({
     CatalogType: { NORMAL: 'NORMAL', BUILDER: 'BUILDERS_CLUB' },
@@ -48,22 +51,22 @@ const page = {
         getImage: () => '',
         getText: () => ''
     }
-};
+} as unknown as ICatalogPage;
 
 afterEach(cleanup);
 
 beforeEach(() => {
-    vi.mocked(useCatalogDisplayPreferences).mockReturnValue({ density: 'standard', showTilePrices: true } as any);
+    vi.mocked(useCatalogDisplayPreferences).mockReturnValue({ density: 'standard', showTilePrices: true } as unknown as DisplayPreferences);
     vi.mocked(useCatalogData).mockReturnValue({
         currentOffer: { product: { productType: 's' } },
         currentPage: page,
         roomPreviewer: null
-    } as any);
+    } as unknown as ReturnType<typeof useCatalogData>);
 });
 
 describe('default catalog layout', () => {
     it('lets the product preview fill the exact 360px AIR region', () => {
-        const view = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={page as any} />);
+        const view = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={page} />);
         const preview = view.container.querySelector<HTMLElement>('.octane-catalog-offer-preview');
 
         expect(preview).not.toBeNull();
@@ -73,7 +76,7 @@ describe('default catalog layout', () => {
     });
 
     it('keeps the AIR layout on the desktop and hands a phone its own grid and product panel', () => {
-        const desktop = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={page as any} />);
+        const desktop = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={page} />);
 
         expect(desktop.container.querySelector('.octane-catalog-default-layout')).not.toBeNull();
         expect(desktop.queryByTestId('handheld-layout')).toBeNull();
@@ -82,7 +85,7 @@ describe('default catalog layout', () => {
         useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } });
 
         try {
-            const phone = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={page as any} />);
+            const phone = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={page} />);
 
             expect(phone.getByTestId('handheld-layout')).toBeInTheDocument();
             expect(phone.container.querySelector('.octane-catalog-default-layout')).toBeNull();
@@ -96,16 +99,19 @@ describe('default catalog layout', () => {
             { pageId: 26, pageName: 'chests', localization: 'Chests', iconId: 1, isVisible: true, children: [] },
             { pageId: 27, pageName: 'bots', localization: 'Bots', iconId: 2, isVisible: true, children: [] }
         ];
-        const headingPage = { ...page, pageId: 25, offers: [] };
+        const headingPage: ICatalogPage = { ...page, pageId: 25, offers: [] };
 
         beforeEach(() => {
             admin.mode = false;
             activateNode.mockClear();
-            vi.mocked(useCatalogUiState).mockReturnValue({ currentType: 'NORMAL', activeNodes: [{ pageId: 25, isVisible: true, children }] } as any);
+            vi.mocked(useCatalogUiState).mockReturnValue({
+                currentType: 'NORMAL',
+                activeNodes: [{ pageId: 25, isVisible: true, children }]
+            } as unknown as ReturnType<typeof useCatalogUiState>);
         });
 
         it('lists its sub-pages instead of an empty grid and opens the one clicked', () => {
-            const view = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={headingPage as any} />);
+            const view = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={headingPage} />);
 
             expect(view.container.querySelector('.octane-catalog-default-layout')).toBeNull();
             expect(view.getAllByRole('listitem')).toHaveLength(2);
@@ -118,7 +124,7 @@ describe('default catalog layout', () => {
         it('keeps the grid for staff editing the catalogue', () => {
             admin.mode = true;
 
-            const view = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={headingPage as any} />);
+            const view = render(<CatalogLayoutDefaultView hideNavigation={() => undefined} page={headingPage} />);
 
             expect(view.container.querySelector('.octane-catalog-category-index')).toBeNull();
             expect(view.container.querySelector('.octane-catalog-default-layout')).not.toBeNull();

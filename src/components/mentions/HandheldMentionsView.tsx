@@ -36,6 +36,7 @@ const MentionCard: FC<MentionCardProps> = ({ mention, ownUsername, onOpen, onGot
     const removeLabel = LocalizeText('mentions.action.remove');
 
     return (
+        // biome-ignore lint/a11y/useSemanticElements: an item of the mentions list below, which is not a ul
         <div
             className="octane-handheld-mentions__card"
             data-expanded={expanded || undefined}
@@ -170,6 +171,7 @@ export const HandheldMentionsView: FC<HandheldMentionsViewProps> = ({
                             </BaseButton>
                         )}
                     </div>
+                    {/* biome-ignore lint/a11y/useSemanticElements: the list holds an empty state and the day groups between itself and its cards, which a ul cannot */}
                     <div aria-busy={isLoading} className="octane-handheld-mentions__list" data-testid="mentions-list" role="list">
                         {empty && (
                             <div className="octane-handheld-mentions__empty" data-empty={empty}>

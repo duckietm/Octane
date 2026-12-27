@@ -91,7 +91,10 @@ export const HandheldChatComposerView: FC<HandheldChatComposerViewProps> = (prop
                     </div>
                 )}
                 <div className="octane-handheld-composer__top">
-                    <div className="octane-handheld-composer__modes" role="group" aria-label={localizeWithFallback('octane.handheld.chat.mode', 'Chat mode')}>
+                    <fieldset
+                        className="octane-handheld-composer__modes min-w-auto"
+                        aria-label={localizeWithFallback('octane.handheld.chat.mode', 'Chat mode')}
+                    >
                         {MODES.map((entry) => (
                             <ToggleButton
                                 key={entry.mode}
@@ -106,7 +109,7 @@ export const HandheldChatComposerView: FC<HandheldChatComposerViewProps> = (prop
                                 <span>{localizeWithFallback(entry.key, entry.fallback)}</span>
                             </ToggleButton>
                         ))}
-                    </div>
+                    </fieldset>
                     {mode === 'whisper' && (
                         <BaseButton
                             type="button"

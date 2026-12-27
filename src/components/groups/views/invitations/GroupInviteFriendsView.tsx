@@ -112,7 +112,7 @@ export const GroupInviteFriendsView: FC = () => {
                         )}
                         <input
                             aria-label={GroupInvitationText.inviteFriendsSearch()}
-                            className="octane-groups-input octane-group-invite-friends__search min-h-[calc(1.5em+.5rem+2px)] pl-[30px] pr-2 py-1 text-[.7875rem] rounded-[.2rem] w-full"
+                            className="octane-groups-input octane-group-invite-friends__search min-h-[calc(1.5em+.5rem+2px)] pl-7.5 pr-2 py-1 text-[.7875rem] rounded-[.2rem] w-full"
                             placeholder={GroupInvitationText.inviteFriendsSearch()}
                             type="text"
                             value={query}

@@ -1,3 +1,4 @@
+export * from './useBadgeRequest';
 export * from './useBonusRareInfo';
 export * from './useCommunityGoalEarnedPrizes';
 export * from './useCommunityGoalHallOfFame';

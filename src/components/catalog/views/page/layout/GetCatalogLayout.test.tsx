@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 import { CatalogLayoutPetCustomizationView } from './CatalogLayoutPetCustomizationView';
 import { CatalogLayoutUnavailableView } from './CatalogLayoutUnavailableView';
 import { CatalogLayoutVipBuyView } from './CatalogLayoutVipBuyView';
@@ -11,7 +12,7 @@ const page = (layoutCode: string) =>
         layoutCode,
         offers: [],
         localization: { getImage: () => '', getText: () => '' }
-    }) as any;
+    }) as unknown as ICatalogPage;
 
 describe('catalog layout resolution', () => {
     it('renders a usable layout for the featured front page', () => {

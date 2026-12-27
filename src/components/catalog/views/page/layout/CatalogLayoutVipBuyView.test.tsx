@@ -1,8 +1,8 @@
 import { CreateLinkEvent } from '@octane/renderer';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { act } from 'react';
+import { act, type ButtonHTMLAttributes, type HTMLAttributes, type MouseEventHandler } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DispatchUiEvent, SendMessageComposer } from '../../../../../api';
+import { DispatchUiEvent, type ICatalogPage, SendMessageComposer } from '../../../../../api';
 import {
     useCatalogActions,
     useCatalogData,
@@ -52,30 +52,48 @@ vi.mock('../../../../../api', () => ({
 }));
 
 vi.mock('../../../../../common', () => ({
-    AutoGrid: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    Button: ({ children, classNames: _classNames, fullWidth: _fullWidth, variant: _variant, ...props }: any) => <button {...props}>{children}</button>,
-    Column: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    Flex: ({ alignItems: _alignItems, children, ...props }: any) => <div {...props}>{children}</div>,
-    Grid: ({ children, ...props }: any) => <div {...props}>{children}</div>,
+    AutoGrid: ({ children, ...props }: HTMLAttributes<HTMLDivElement>) => <div {...props}>{children}</div>,
+    Button: ({
+        children,
+        classNames: _classNames,
+        fullWidth: _fullWidth,
+        variant: _variant,
+        ...props
+    }: ButtonHTMLAttributes<HTMLButtonElement> & { classNames?: string[]; fullWidth?: boolean; variant?: string }) => <button {...props}>{children}</button>,
+    Column: ({ children, ...props }: HTMLAttributes<HTMLDivElement>) => <div {...props}>{children}</div>,
+    Flex: ({ alignItems: _alignItems, children, ...props }: HTMLAttributes<HTMLDivElement> & { alignItems?: string }) => <div {...props}>{children}</div>,
+    Grid: ({ children, ...props }: HTMLAttributes<HTMLDivElement>) => <div {...props}>{children}</div>,
     LayoutCurrencyIcon: () => <span />,
     LayoutLoadingSpinnerView: () => <span />,
-    OctaneCardContentView: ({ children, classNames = [], overflow: _overflow, ...props }: any) => (
+    OctaneCardContentView: ({
+        children,
+        classNames = [],
+        overflow: _overflow,
+        ...props
+    }: HTMLAttributes<HTMLDivElement> & { classNames?: string[]; overflow?: string }) => (
         <div className={classNames.join(' ')} {...props}>
             {children}
         </div>
     ),
-    OctaneCardHeaderView: ({ headerText, onCloseClick }: any) => (
+    OctaneCardHeaderView: ({ headerText, onCloseClick }: { headerText: string; onCloseClick: MouseEventHandler<HTMLButtonElement> }) => (
         <header>
             <span>{headerText}</span>
             <button aria-label="close" type="button" onClick={onCloseClick} />
         </header>
     ),
-    OctaneCardView: ({ children, classNames = [], frameStyle, isResizable: _isResizable, theme: _theme, ...props }: any) => (
+    OctaneCardView: ({
+        children,
+        classNames = [],
+        frameStyle,
+        isResizable: _isResizable,
+        theme: _theme,
+        ...props
+    }: HTMLAttributes<HTMLDivElement> & { classNames?: string[]; frameStyle?: string; isResizable?: boolean; theme?: string }) => (
         <div className={`${classNames.join(' ')} octane-card-frame-${frameStyle}`} {...props}>
             {children}
         </div>
     ),
-    Text: ({ children, ...props }: any) => <span {...props}>{children}</span>
+    Text: ({ children, ...props }: HTMLAttributes<HTMLSpanElement>) => <span {...props}>{children}</span>
 }));
 
 vi.mock('../../../../../events', () => ({
@@ -125,7 +143,7 @@ const makeOffer = (offerId: number, months: number, vip: boolean) => ({
 const renderLayout = (layoutCode: string) =>
     render(
         <CatalogLayoutVipBuyView
-            page={{ layoutCode, localization: { getImage: () => '', getText: () => '' }, offers: [], pageId: 50 } as any}
+            page={{ layoutCode, localization: { getImage: () => '', getText: () => '' }, offers: [], pageId: 50 } as unknown as ICatalogPage}
             hideNavigation={() => undefined}
         />
     );
@@ -137,25 +155,25 @@ beforeEach(() => {
     vi.mocked(useCatalogData).mockImplementation(
         () =>
             ({
-                currentPage: (screen.queryByTestId('unused') as any) ?? null
-            }) as any
+                currentPage: (screen.queryByTestId('unused') as unknown as ICatalogPage | null) ?? null
+            }) as unknown as ReturnType<typeof useCatalogData>
     );
-    vi.mocked(useClubOffers).mockReturnValue({ data: [makeOffer(1, 1, false), makeOffer(2, 2, true)] } as any);
-    vi.mocked(useCatalogActions).mockReturnValue({ resetPlacedOfferData: vi.fn() } as any);
-    vi.mocked(useGiftConfiguration).mockReturnValue({ data: { isEnabled: true } } as any);
-    vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([false] as any);
-    vi.mocked(useCatalogUiState).mockReturnValue({ giftReceiver: 'Gift Friend' } as any);
-    vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), simpleAlert: vi.fn() } as any);
+    vi.mocked(useClubOffers).mockReturnValue({ data: [makeOffer(1, 1, false), makeOffer(2, 2, true)] } as unknown as ReturnType<typeof useClubOffers>);
+    vi.mocked(useCatalogActions).mockReturnValue({ resetPlacedOfferData: vi.fn() } as unknown as ReturnType<typeof useCatalogActions>);
+    vi.mocked(useGiftConfiguration).mockReturnValue({ data: { isEnabled: true } } as unknown as ReturnType<typeof useGiftConfiguration>);
+    vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([false] as unknown as ReturnType<typeof useCatalogSkipPurchaseConfirmation>);
+    vi.mocked(useCatalogUiState).mockReturnValue({ giftReceiver: 'Gift Friend' } as unknown as ReturnType<typeof useCatalogUiState>);
+    vi.mocked(useNotificationActions).mockReturnValue({ showConfirm: vi.fn(), simpleAlert: vi.fn() } as unknown as ReturnType<typeof useNotificationActions>);
     vi.mocked(usePurse).mockReturnValue({
         getCurrencyAmount: () => 1000,
         purse: { clubDays: 0, clubPeriods: 0, isVip: false }
-    } as any);
+    } as unknown as ReturnType<typeof usePurse>);
 });
 
 const setCurrentPage = (layoutCode: string) => {
     vi.mocked(useCatalogData).mockReturnValue({
         currentPage: { layoutCode, localization: { getImage: () => '', getText: () => '' }, offers: [], pageId: 50 }
-    } as any);
+    } as unknown as ReturnType<typeof useCatalogData>);
 };
 
 describe('club purchase layout', () => {
@@ -231,7 +249,7 @@ describe('club purchase layout', () => {
 
     it('renders safely while membership data is unavailable', () => {
         setCurrentPage('club_buy');
-        vi.mocked(usePurse).mockReturnValue({ getCurrencyAmount: () => 0, purse: null } as any);
+        vi.mocked(usePurse).mockReturnValue({ getCurrencyAmount: () => 0, purse: null } as unknown as ReturnType<typeof usePurse>);
 
         expect(() => renderLayout('club_buy')).not.toThrow();
         expect(screen.getByText('catalog.club.buy.header.none')).toBeInTheDocument();
@@ -248,7 +266,7 @@ describe('club purchase layout', () => {
 
     it('submits an offer from its own buy button once', async () => {
         setCurrentPage('club_buy');
-        vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as any);
+        vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as unknown as ReturnType<typeof useCatalogSkipPurchaseConfirmation>);
         renderLayout('club_buy');
 
         const buyButton = (await screen.findAllByRole('button', { name: 'catalog.club.button.buy' }))[0];
@@ -262,9 +280,9 @@ describe('club purchase layout', () => {
 
     it('ends the purchase and tells the player when the server refuses it for balance', async () => {
         setCurrentPage('club_buy');
-        vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as any);
+        vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as unknown as ReturnType<typeof useCatalogSkipPurchaseConfirmation>);
         const showConfirm = vi.fn();
-        vi.mocked(useNotificationActions).mockReturnValue({ showConfirm, simpleAlert: vi.fn() } as any);
+        vi.mocked(useNotificationActions).mockReturnValue({ showConfirm, simpleAlert: vi.fn() } as unknown as ReturnType<typeof useNotificationActions>);
         renderLayout('club_buy');
 
         const buyButton = (await screen.findAllByRole('button', { name: 'catalog.club.button.buy' }))[0];
@@ -286,7 +304,7 @@ describe('club purchase layout', () => {
 
         try {
             setCurrentPage('club_buy');
-            vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as any);
+            vi.mocked(useCatalogSkipPurchaseConfirmation).mockReturnValue([true] as unknown as ReturnType<typeof useCatalogSkipPurchaseConfirmation>);
             renderLayout('club_buy');
 
             fireEvent.click(screen.getAllByRole('button', { name: 'catalog.club.button.buy' })[0]);
@@ -304,7 +322,7 @@ describe('club purchase layout', () => {
 
     it('turns the purchase confirmation into gifting before opening the customizer', () => {
         setCurrentPage('vip_buy');
-        vi.mocked(useClubOffers).mockReturnValue({ data: [{ ...makeOffer(2, 2, true), giftable: true }] } as any);
+        vi.mocked(useClubOffers).mockReturnValue({ data: [{ ...makeOffer(2, 2, true), giftable: true }] } as unknown as ReturnType<typeof useClubOffers>);
         renderLayout('vip_buy');
 
         fireEvent.click(screen.getByRole('button', { name: 'catalog.purchase_confirmation.gift' }));

@@ -1,6 +1,6 @@
 import { GetAvatarRenderManager, GetSessionDataManager, HabboClubLevelEnum, RoomControllerLevel } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
-import { GetClubMemberLevel, GetRoomSession, LocalizeText, MannequinUtilities } from '../../../../api';
+import { CreateLinkEvent, GetClubMemberLevel, GetRoomSession, LocalizeText, MannequinUtilities } from '../../../../api';
 import {
     Button,
     Column,
@@ -110,6 +110,28 @@ export const FurnitureMannequinView: FC = () => {
 
     const isHandheld = useIsHandheld();
 
+    /** AIR's `wear_button`: who dresses the mannequin hears why its outfit is not for them, like any visitor. */
+    const wear = () => {
+        if (GetClubMemberLevel() < clubLevel) {
+            setMode(MODE_NO_CLUB);
+
+            return;
+        }
+
+        if (GetSessionDataManager().gender.toLowerCase() !== gender?.toLowerCase()) {
+            setMode(MODE_WRONG_GENDER);
+
+            return;
+        }
+
+        wearFigure();
+    };
+
+    const openClub = () => {
+        CreateLinkEvent('habboUI/open/hccenter');
+        onClose();
+    };
+
     if (objectId === -1) return null;
 
     if (isHandheld)
@@ -126,7 +148,8 @@ export const FurnitureMannequinView: FC = () => {
                 onSave={saveFigure}
                 onSaveName={saveName}
                 onStyle={() => setMode(MODE_UPDATE)}
-                onWear={wearFigure}
+                onClub={openClub}
+                onWear={wear}
             />
         );
 
@@ -153,16 +176,18 @@ export const FurnitureMannequinView: FC = () => {
                                     <OctaneInput
                                         className="octane-mannequin__name-input"
                                         maxLength={MANNEQUIN_NAME_MAX_LENGTH}
+                                        placeholder={LocalizeText('mannequin.widget.set_name_hint')}
                                         type="text"
-                                        value={name}
+                                        value={name ?? ''}
                                         onBlur={saveName}
                                         onChange={(event) => setName(event.target.value)}
+                                        onKeyDown={(event) => event.key === 'Enter' && saveName()}
                                     />
                                     <div className="flex flex-col gap-1">
                                         <Button variant="success" onClick={() => setMode(MODE_UPDATE)}>
                                             {LocalizeText('mannequin.widget.style')}
                                         </Button>
-                                        <Button variant="success" onClick={wearFigure}>
+                                        <Button variant="success" onClick={wear}>
                                             {LocalizeText('mannequin.widget.wear')}
                                         </Button>
                                     </div>
@@ -203,14 +228,17 @@ export const FurnitureMannequinView: FC = () => {
                                         </Text>
                                         <Text className="octane-mannequin__text">{LocalizeText('mannequin.widget.weartext')}</Text>
                                     </div>
-                                    <Button variant="success" onClick={wearFigure}>
+                                    <Button variant="success" onClick={wear}>
                                         {LocalizeText('mannequin.widget.wear')}
                                     </Button>
                                 </>
                             )}
                             {mode === MODE_NO_CLUB && (
-                                <div className="flex justify-center items-center grow!">
+                                <div className="flex flex-col justify-center items-center gap-2 grow!">
                                     <Text className="octane-mannequin__notice">{LocalizeText('mannequin.widget.clubnotification')}</Text>
+                                    <Button variant="success" onClick={openClub}>
+                                        {LocalizeText('mannequin.widget.getclub')}
+                                    </Button>
                                 </div>
                             )}
                             {mode === MODE_WRONG_GENDER && <Text className="octane-mannequin__text">{LocalizeText('mannequin.widget.wronggender')}</Text>}

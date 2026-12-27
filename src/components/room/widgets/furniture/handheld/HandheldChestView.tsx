@@ -14,6 +14,8 @@ export interface HandheldChestTile {
     quantity: number;
     /** Limited edition number, 0 for none. */
     uniqueNumber: number;
+    /** The level of a furni with a rarity, null for every other furni. */
+    rarityLevel: number | null;
 }
 
 /** A check row of the chest: the box and its text in one 44 px row. */
@@ -69,19 +71,17 @@ export interface HandheldChestViewProps {
     onWithdraw: () => void;
     /** Locking: lock and auto-lock rows and the info card; null when the layout hides them. */
     locking: { lock: HandheldChestCheck; autoLock: HandheldChestCheck; infoLabel: string; onInfo: () => void } | null;
-    /** Capacity: the field, its maximum, the upgrade button and the space used; null when the layout hides it. */
+    /** Capacity: the field (a wired chest only), its maximum and the upgrade button; null when the layout hides it. */
     capacity: {
-        label: string;
-        value: string;
-        disabled: boolean;
-        onChange: (value: string) => void;
-        onCommit: () => void;
+        input: { label: string; value: string; disabled: boolean; onChange: (value: string) => void; onCommit: () => void } | null;
         maxLabel: string;
         upgradeLabel: string;
-        upgradeDisabled: boolean;
+        /** Why the chest cannot be upgraded; empty when it can. */
+        upgradeBlocked: string;
         onUpgrade: () => void;
-        usedLabel: string;
     } | null;
+    /** The space used, or null when the layout does not show it. */
+    usedLabel: string | null;
     /** The footer buttons: withdraw all, deposit and logs, in the desktop's order. */
     footer: { key: string; label: string; disabled: boolean; onClick: () => void }[];
     /** A frame of the desktop shown as a page of the sheet (settings, notifications, upgrade), or none. */
@@ -132,6 +132,7 @@ export const HandheldChestView: FC<HandheldChestViewProps> = (props) => {
         onWithdraw,
         locking,
         capacity,
+        usedLabel,
         footer,
         page,
         confirms
@@ -212,6 +213,7 @@ export const HandheldChestView: FC<HandheldChestViewProps> = (props) => {
                                         >
                                             <img alt="" draggable={false} src={tile.imageUrl} />
                                             {tile.quantity > 1 && <span className="octane-handheld-fd-chest__qty">{tile.quantity}</span>}
+                                            {tile.rarityLevel !== null && <span className="octane-handheld-fd-chest__rarity">{tile.rarityLevel}</span>}
                                             {tile.uniqueNumber > 0 && <span className="octane-handheld-fd-chest__ltd">{tile.uniqueNumber}</span>}
                                         </ToggleButton>
                                     ))}
@@ -249,34 +251,41 @@ export const HandheldChestView: FC<HandheldChestViewProps> = (props) => {
                             </HandheldFurniButton>
                         </HandheldFurniSection>
                     )}
-                    {capacity && (
+                    {(capacity || usedLabel) && (
                         <HandheldFurniSection className="octane-handheld-fd-chest__capacity">
-                            <div className="octane-handheld-fd-chest__capacity-row">
-                                <label className="octane-handheld-fd-chest__capacity-field">
-                                    <span className="octane-handheld-fd__caption">{capacity.label}</span>
-                                    <input
-                                        className="octane-handheld-fd__field is-amount"
-                                        disabled={capacity.disabled}
-                                        enterKeyHint="done"
-                                        inputMode="numeric"
-                                        type="text"
-                                        value={capacity.value}
-                                        onBlur={capacity.onCommit}
-                                        onChange={(event) => capacity.onChange(event.target.value)}
-                                        onKeyDown={(event) => event.key === 'Enter' && capacity.onCommit()}
-                                    />
-                                </label>
-                                <HandheldFurniButton
-                                    aria-label={capacity.upgradeLabel}
-                                    className="is-square"
-                                    disabled={capacity.upgradeDisabled}
-                                    onClick={capacity.onUpgrade}
-                                >
-                                    +
-                                </HandheldFurniButton>
-                            </div>
-                            <span className="octane-handheld-fd__hint">{capacity.maxLabel}</span>
-                            <span className="octane-handheld-fd__hint">{capacity.usedLabel}</span>
+                            {capacity && (
+                                <div className="octane-handheld-fd-chest__capacity-row">
+                                    {capacity.input ? (
+                                        <label className="octane-handheld-fd-chest__capacity-field">
+                                            <span className="octane-handheld-fd__caption">{capacity.input.label}</span>
+                                            <input
+                                                className="octane-handheld-fd__field is-amount"
+                                                disabled={capacity.input.disabled}
+                                                enterKeyHint="done"
+                                                inputMode="numeric"
+                                                type="text"
+                                                value={capacity.input.value}
+                                                onBlur={capacity.input.onCommit}
+                                                onChange={(event) => capacity.input?.onChange(event.target.value)}
+                                                onKeyDown={(event) => event.key === 'Enter' && capacity.input?.onCommit()}
+                                            />
+                                        </label>
+                                    ) : (
+                                        <span className="octane-handheld-fd-chest__capacity-field">{capacity.maxLabel}</span>
+                                    )}
+                                    <HandheldFurniButton
+                                        aria-label={capacity.upgradeLabel}
+                                        className="is-square"
+                                        disabled={!!capacity.upgradeBlocked}
+                                        onClick={capacity.onUpgrade}
+                                    >
+                                        +
+                                    </HandheldFurniButton>
+                                </div>
+                            )}
+                            {capacity?.input && <span className="octane-handheld-fd__hint">{capacity.maxLabel}</span>}
+                            {usedLabel && <span className="octane-handheld-fd__hint">{usedLabel}</span>}
+                            {capacity?.upgradeBlocked && <span className="octane-handheld-fd__hint">{capacity.upgradeBlocked}</span>}
                         </HandheldFurniSection>
                     )}
                 </div>

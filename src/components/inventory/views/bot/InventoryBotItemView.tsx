@@ -39,6 +39,7 @@ export const InventoryBotItemView: FC<
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a bot cell the pointer picks up: a press selects it, a double click or a drag out of the cell places the bot in the room */}
             <div
                 onDoubleClick={onMouseEvent}
                 onMouseDown={onMouseEvent}

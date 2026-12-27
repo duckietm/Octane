@@ -36,6 +36,7 @@ const PrefixPreview: FC<{ text: string; color: string; icon: string; effect?: st
                     {'{'}
                     {hasMultiColor
                         ? [...text].map((char, i) => (
+                              // biome-ignore lint/suspicious/noArrayIndexKey: the characters of one prefix, in order, and a character can repeat
                               <span key={i} style={{ ...fontStyle, color: colors[i] || colors[colors.length - 1], ...getPrefixEffectStyle(effect, colors[i]) }}>
                                   {char}
                               </span>

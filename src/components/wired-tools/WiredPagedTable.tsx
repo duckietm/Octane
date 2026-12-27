@@ -98,6 +98,7 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
         <Hint content={label}>
             <BaseButton aria-label={label} className="octane-wired-table__page-button" disabled={disabled} type="button" onClick={onClick}>
                 {arrows.map((direction, index) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: a paging button draws one or two arrows, and the double one repeats the same direction.
                     <i key={index} aria-hidden className={`octane-wired-table__arrow ${direction}`} />
                 ))}
             </BaseButton>

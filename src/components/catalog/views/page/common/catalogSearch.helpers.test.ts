@@ -1,4 +1,5 @@
 /* @vitest-environment jsdom */
+import type { IFurnitureData, NodeData } from '@octane/renderer';
 import { describe, expect, it } from 'vitest';
 import { CatalogNode, CatalogType, FurnitureOffer, type ICatalogNode } from '../../../../../api';
 import {
@@ -27,11 +28,11 @@ const furniture = (overrides: Record<string, unknown> = {}) =>
         availableForBuildersClub: true,
         excludeDynamic: false,
         ...overrides
-    }) as any;
+    }) as unknown as IFurnitureData;
 
 const node = (pageId: number, pageName: string, parent: ICatalogNode, visible = true, localization = pageName) => {
     const created = new CatalogNode(
-        { visible, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization, children: [], offerIds: [] } as any,
+        { visible, icon: 0, pageId, parentId: parent?.pageId ?? -1, pageName, localization, children: [], offerIds: [] } as unknown as NodeData,
         parent ? parent.depth + 1 : 0,
         parent
     );
@@ -41,7 +42,7 @@ const node = (pageId: number, pageName: string, parent: ICatalogNode, visible = 
     return created;
 };
 
-const nameOnly = (item: any) => [item.name];
+const nameOnly = (item: IFurnitureData) => [item.name];
 
 /** Every offer id sold on page 7, except the ones given. */
 const soldOnPage =
@@ -85,7 +86,7 @@ describe('findCatalogSearchMatches (AIR HabboCatalog.performSearch)', () => {
 
     it('also matches the product data name handed in as a search term', () => {
         const source = [furniture({ name: 'Old name' })];
-        const terms = (item: any) => [item.name, 'Throne'];
+        const terms = (item: IFurnitureData) => [item.name, 'Throne'];
 
         expect(findCatalogSearchMatches(source, 'thro', CatalogType.NORMAL, soldOnPage(page), terms).offers).toHaveLength(1);
     });

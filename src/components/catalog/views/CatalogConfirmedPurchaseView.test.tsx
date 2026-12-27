@@ -1,6 +1,11 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, render } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { IPurchasableOffer } from '../../../api';
+import type { CatalogPurchaseConfirmView } from './CatalogPurchaseConfirmView';
+
+type ConfirmDialogProps = ComponentProps<typeof CatalogPurchaseConfirmView>;
 
 const state = vi.hoisted(() => ({
     credits: 100,
@@ -10,7 +15,7 @@ const state = vi.hoisted(() => ({
     simpleAlert: vi.fn(),
     showConfirm: vi.fn(),
     showSingleBubble: vi.fn(),
-    dialog: null as any
+    dialog: null as ConfirmDialogProps | null
 }));
 
 vi.mock('@octane/renderer', () => ({
@@ -40,7 +45,7 @@ vi.mock('../../../hooks', () => ({
     useUiEvent: (type: string, handler: (event: unknown) => void) => state.ui.set(type, handler)
 }));
 vi.mock('./CatalogPurchaseConfirmView', () => ({
-    CatalogPurchaseConfirmView: (props: any) => {
+    CatalogPurchaseConfirmView: (props: ConfirmDialogProps) => {
         state.dialog = props;
 
         return null;
@@ -49,7 +54,7 @@ vi.mock('./CatalogPurchaseConfirmView', () => ({
 
 import { CatalogConfirmedPurchaseView } from './CatalogConfirmedPurchaseView';
 
-const offer = { offerId: 4, priceInCredits: 5, priceInActivityPoints: 0, activityPointType: 0, bundlePurchaseAllowed: false } as any;
+const offer = { offerId: 4, priceInCredits: 5, priceInActivityPoints: 0, activityPointType: 0, bundlePurchaseAllowed: false } as unknown as IPurchasableOffer;
 
 const start = (props: Record<string, unknown> = {}) => {
     const onSend = vi.fn();

@@ -66,6 +66,7 @@ vi.mock('../../hooks', async (orig) => ({
     ...(await orig<Record<string, unknown>>()),
     isGuardiansEnabled: () => state.guardians,
     useHelp: () => state.help,
+    useNotificationActions: () => ({ simpleAlert: vi.fn() }),
     useChatHistory: () => ({ chatHistory: state.chatHistory, messengerHistory: [] }),
     useFriendsState: () => ({ friends: [] }),
     useMessenger: () => ({ messageThreads: [] }),
@@ -253,6 +254,7 @@ describe('the phone report flow', () => {
         const setActiveReport = vi.fn();
 
         state.help = {
+            sendReport: (composer: { name: string; args: unknown[] }) => state.sent.push({ name: composer.name, args: composer.args }),
             activeReport: {
                 ...blank,
                 reportType: 1,
@@ -271,6 +273,7 @@ describe('the phone report flow', () => {
 
         expect(state.sent).toEqual([{ name: 'CallForHelp', args: ['He is mean to me all day', 22, 8, 5, [8, 'go away']] }]);
         expect(setActiveReport).toHaveBeenCalledWith(null);
+        expect(state.links).toEqual(['help/hide']);
     });
 });
 

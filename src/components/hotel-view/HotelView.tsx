@@ -10,6 +10,7 @@ import {
 import { type CSSProperties, type FC, type FormEvent, type PointerEvent, useEffect, useRef, useState } from 'react';
 import { GetConfigurationValue, GetOptionalConfigurationValue, localizeWithFallback, OpenUrl, SendMessageComposer } from '../../api';
 import { getDayNightMomentSlot } from '../../api/hotel-view/DayNightScene';
+import { getCountdownSecondsRemaining, getDefaultCountdownEnd, parseEditableCountdown, toEditableCountdown } from '../../api/hotel-view/HotelViewCountdown';
 import { LayoutAvatarImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { Checkbox } from '../../common/Checkbox';
@@ -28,6 +29,7 @@ import { HotelViewChristmasView } from './HotelViewChristmasView';
 import { useHotelDayNightMomentStore } from './hotelDayNightMomentStore';
 import { HotelViewDragonAdoptionButton } from './widgets/HotelViewDragonAdoptionButton';
 import { HotelViewLiveSlotView } from './widgets/HotelViewLiveSlotView';
+import { HotelViewRequestBadgeWidget } from './widgets/HotelViewRequestBadgeWidget';
 
 interface HotelViewLandingData {
     canEdit: boolean;
@@ -48,6 +50,7 @@ interface HotelViewSlotConfig {
     useServerGoal?: boolean;
     useServerQuest?: boolean;
     badgeCode?: string;
+    badgeRequestCode?: string;
     goalCode?: string;
     userVote?: number;
     voteOptions?: Array<{ id: number; label: string; badgeCode?: string; furniId?: number; currencyType?: number; currencyAmount?: number }>;
@@ -430,6 +433,22 @@ const SLOT_WIDGET_TYPES: Array<{ value: IHotelViewLandingSlot['type']; label: st
         link: 'help/show'
     },
     {
+        value: 'requestbadge',
+        get label() {
+            return localizeWithFallback('octane.hotel_view.request_badge', 'Request badge');
+        },
+        get title() {
+            return localizeWithFallback('octane.hotel_view.free_badge', 'Free badge');
+        },
+        get body() {
+            return localizeWithFallback('octane.hotel_view.claim_this_badge_for_your_collection', 'Claim this badge for your collection.');
+        },
+        get buttonText() {
+            return localizeWithFallback('octane.hotel_view.claim_badge', 'Claim badge');
+        },
+        link: ''
+    },
+    {
         value: 'promoarticle',
         get label() {
             return localizeWithFallback('octane.hotel_view.news_articles_live', 'News articles (live)');
@@ -503,47 +522,7 @@ const withoutUserVote = (configJson: string) => {
     return serializeSlotConfig(config);
 };
 
-const toDateTimeLocalValue = (value: string | undefined) => {
-    if (!value) return '';
-
-    const date = new Date(value);
-
-    if (!Number.isFinite(date.getTime())) return value.slice(0, 16);
-
-    const offsetDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-
-    return offsetDate.toISOString().slice(0, 16);
-};
-
-const toEditableCountdownValue = (value: string | undefined) => {
-    const localValue = toDateTimeLocalValue(value);
-
-    return localValue ? `${localValue.slice(8, 10)}/${localValue.slice(5, 7)}/${localValue.slice(0, 4)} ${localValue.slice(11, 16)}` : '';
-};
-
-const parseEditableCountdownValue = (value: string) => {
-    const match = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/);
-
-    if (!match) return null;
-
-    const [, day, month, year, hour, minute] = match;
-    const date = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute));
-
-    if (
-        date.getFullYear() !== Number(year) ||
-        date.getMonth() !== Number(month) - 1 ||
-        date.getDate() !== Number(day) ||
-        date.getHours() !== Number(hour) ||
-        date.getMinutes() !== Number(minute)
-    )
-        return null;
-
-    return `${year}-${month}-${day}T${hour}:${minute}`;
-};
-
 const getDefaultConfig = (type: IHotelViewLandingSlot['type']): HotelViewSlotConfig => {
-    const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 16);
-
     switch (type) {
         case 'communitygoal':
             return {
@@ -560,7 +539,7 @@ const getDefaultConfig = (type: IHotelViewLandingSlot['type']): HotelViewSlotCon
             return { badgeCode: 'ConcurrentUsersReward' };
         case 'expiringcatalogpage':
         case 'expiringcatalogpagesmall':
-            return { endsAt: tomorrow() };
+            return { endsAt: getDefaultCountdownEnd() };
         case 'dailyquest':
             return {
                 useServerQuest: true,
@@ -574,12 +553,6 @@ const getDefaultConfig = (type: IHotelViewLandingSlot['type']): HotelViewSlotCon
         default:
             return {};
     }
-};
-
-const getSecondsRemaining = (endsAt: string | undefined, now: number) => {
-    const timestamp = endsAt ? Date.parse(endsAt) : Number.NaN;
-
-    return Number.isFinite(timestamp) ? Math.max(0, Math.ceil((timestamp - now) / 1000)) : null;
 };
 
 const formatCountdown = (seconds: number) => {
@@ -752,7 +725,7 @@ export const HotelView: FC = () => {
 
         const isCountdown =
             editingSlot.type === 'nextlimitedrarecountdown' || editingSlot.type === 'expiringcatalogpage' || editingSlot.type === 'expiringcatalogpagesmall';
-        const endsAt = isCountdown && countdownInput ? parseEditableCountdownValue(countdownInput) : null;
+        const endsAt = isCountdown && countdownInput ? parseEditableCountdown(countdownInput) : null;
 
         if (isCountdown && countdownInput && !endsAt) return;
 
@@ -968,7 +941,7 @@ export const HotelView: FC = () => {
 
     const openSlotEditor = (slot: IHotelViewLandingSlot) => {
         setEditingSlot(slot);
-        setCountdownInput(toEditableCountdownValue(parseSlotConfig(slot.configJson).endsAt));
+        setCountdownInput(toEditableCountdown(parseSlotConfig(slot.configJson).endsAt));
     };
 
     const closeSlotEditor = () => {
@@ -980,7 +953,7 @@ export const HotelView: FC = () => {
     const renderSlotContent = (slot: IHotelViewLandingSlot) => {
         const config = parseSlotConfig(slot.configJson);
         const isCountdown = slot.type === 'nextlimitedrarecountdown' || slot.type === 'expiringcatalogpage' || slot.type === 'expiringcatalogpagesmall';
-        const seconds = isCountdown ? getSecondsRemaining(config.endsAt, now) : null;
+        const seconds = isCountdown ? getCountdownSecondsRemaining(config.endsAt, now) : null;
         const isLtdPending = slot.type === 'nextlimitedrarecountdown' && seconds !== null && seconds > 0;
         const isExpired = (slot.type === 'expiringcatalogpage' || slot.type === 'expiringcatalogpagesmall') && seconds === 0;
         const voteOptions = config.voteOptions || [];
@@ -997,7 +970,7 @@ export const HotelView: FC = () => {
                     </div>
                 )}
                 {slot.type === 'communitygoal' && (
-                    <div className="hotelview-progress hotelview-community-progress" aria-label={`${voteTotal} votes`}>
+                    <div className="hotelview-progress hotelview-community-progress" aria-label={`${voteTotal} votes`} role="img">
                         {voteOptions.slice(0, 2).map((option, index) => (
                             <span
                                 key={option.id}
@@ -1048,7 +1021,10 @@ export const HotelView: FC = () => {
                     </div>
                 ) : (
                     <>
-                        {slot.buttonText && (
+                        {slot.type === 'requestbadge' && (
+                            <HotelViewRequestBadgeWidget requestCode={config.badgeRequestCode?.trim() ?? ''} buttonText={slot.buttonText} />
+                        )}
+                        {slot.type !== 'requestbadge' && slot.buttonText && (
                             <BaseButton type="button" disabled={isLtdPending || isExpired} onClick={() => handleSlotClick(getCatalogLink(slot))}>
                                 {isLtdPending ? localizeWithFallback('octane.hotel_view.coming_soon', 'Coming soon') : slot.buttonText}
                             </BaseButton>
@@ -1242,6 +1218,17 @@ export const HotelView: FC = () => {
                             value={parseSlotConfig(editingSlot.configJson).badgeCode || ''}
                             placeholder="ConcurrentUsersReward"
                             onChange={(event) => updateEditingConfig((config) => ({ ...config, badgeCode: event.target.value }))}
+                        />
+                    </label>
+                )}
+                {editingSlot.type === 'requestbadge' && (
+                    <label>
+                        {localizeWithFallback('octane.hotel_view.badge_request_code', 'Badge request code')}
+                        <input
+                            value={parseSlotConfig(editingSlot.configJson).badgeRequestCode || ''}
+                            placeholder="summer_2026"
+                            maxLength={32}
+                            onChange={(event) => updateEditingConfig((config) => ({ ...config, badgeRequestCode: event.target.value }))}
                         />
                     </label>
                 )}
@@ -1944,7 +1931,7 @@ export const HotelView: FC = () => {
                                         ))}
                                 </main>
                                 {scene.hallOfFameEnabled && scene.hallOfFameUsers.length > 0 && (
-                                    <div
+                                    <section
                                         className="hotelview-hall-of-fame"
                                         style={getScenePositionStyle('hallOfFame')}
                                         aria-label={localizeWithFallback('octane.hotel_view.hall_of_fame', 'Hall of Fame')}
@@ -1987,7 +1974,7 @@ export const HotelView: FC = () => {
                                                 </BaseButton>
                                             </Hint>
                                         )}
-                                    </div>
+                                    </section>
                                 )}
                                 {editingSlot && renderSlotEditor('hotelview-editor')}
                                 {editingScene && renderSceneEditor('hotelview-editor hotelview-scene-editor')}

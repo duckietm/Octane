@@ -204,7 +204,7 @@ export const RegistrationAvatarWardrobe: FC<RegistrationAvatarWardrobeProps> = (
 
                 <div className="registration-wardrobe-main">
                     <div className="avatar-preview-panel registration-wardrobe-preview">
-                        <div className="avatar-preview" aria-label={t('nitro.login.register.avatar.preview', 'Your Habbo preview')}>
+                        <div className="avatar-preview" aria-label={t('nitro.login.register.avatar.preview', 'Your Habbo preview')} role="img">
                             <LayoutAvatarImageView direction={direction} figure={figure} gender={gender} scale={1.7} />
                             <div className="registration-avatar-shadow" />
                         </div>

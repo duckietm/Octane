@@ -183,7 +183,7 @@ export const HousekeepingBansTab: FC = () => {
                                         )}
                                     </div>
                                 </div>
-                                <div className="break-words text-zinc-700">{cell(row, 'reason') || '-'}</div>
+                                <div className="wrap-break-word text-zinc-700">{cell(row, 'reason') || '-'}</div>
                                 <div className="flex flex-wrap gap-2 text-[10px] text-zinc-500">
                                     <span>
                                         {LocalizeText('housekeeping.list.column.staff')}: {cell(row, 'staff') || '-'}

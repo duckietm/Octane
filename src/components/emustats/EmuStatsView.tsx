@@ -128,12 +128,15 @@ const MemoryChart: FC<{ history: EmuStatsMemoryPoint[] }> = ({ history }) => {
                 <div className="octane-emustats__chart-shell">
                     <div className="octane-emustats__chart-axis">
                         {chart.gridValues.map((value, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the four ticks of the memory axis, whose rounded values can repeat
                             <span key={`${value}-${index}`}>{value} MB</span>
                         ))}
                         <span>0 MB</span>
                     </div>
                     <div className="octane-emustats__chart-canvas">
                         <svg
+                            aria-label={localizeWithFallback('octane.emustats.realtime_memory_usage', 'Realtime Memory Usage')}
+                            role="img"
                             viewBox="0 0 100 100"
                             preserveAspectRatio="none"
                             className="octane-emustats__chart"

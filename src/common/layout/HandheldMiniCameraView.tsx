@@ -38,6 +38,7 @@ export const HandheldMiniCameraView: FC<HandheldMiniCameraViewProps> = ({ viewfi
                     <div aria-hidden="true" className="octane-handheld-camera__shade is-top" />
                     <div aria-hidden="true" className="octane-handheld-camera__shade is-left" />
                     <div className="octane-handheld-camera__frame">
+                        {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas takes no focus without a tabindex; the rule counts the tag as focusable */}
                         <canvas ref={viewfinderRef} aria-hidden="true" className="octane-handheld-camera__place" height={110} width={110} />
                         <span aria-hidden="true" className="octane-handheld-camera__corners" />
                     </div>

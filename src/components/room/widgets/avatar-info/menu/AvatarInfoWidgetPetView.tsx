@@ -71,7 +71,7 @@ export const AvatarInfoWidgetPetView: FC<AvatarInfoWidgetPetViewProps> = (props)
                 case 'treat':
                     SendMessageComposer(new PetRespectComposer(avatarInfo.id));
                     break;
-                case 'pass_handitem':
+                case 'pass_hand_item':
                     SendMessageComposer(new RoomUnitGiveHandItemPetComposer(avatarInfo.id));
                     break;
                 case 'pick_up':

@@ -4,7 +4,13 @@ vi.mock('../../api', () => ({
     localizeWithFallback: (key: string, _fallback: string, params?: string[], values?: string[]) => (params ? `${key}:${values.join('/')}` : key)
 }));
 
-import { chestTransactionMethodText, lastChestLogPage, summarizeChestTransaction } from './WiredChestTransactions.helpers';
+import {
+    chestLogFilterOptions,
+    chestTransactionMethodText,
+    lastChestLogPage,
+    missingTransactionFurni,
+    summarizeChestTransaction
+} from './WiredChestTransactions.helpers';
 
 describe('chest transaction log helpers (AIR TransactionTableObject)', () => {
     it('summarises one side of a transaction as AIR does', () => {
@@ -16,6 +22,20 @@ describe('chest transaction log helpers (AIR TransactionTableObject)', () => {
 
     it('names the method from the hotel texts', () => {
         expect(chestTransactionMethodText(4)).toBe('wired_transactions.type.4');
+    });
+
+    it('labels the filters with plain names, not with the amount texts', () => {
+        expect(chestLogFilterOptions().map((option) => option.label)).toEqual([
+            'inventory.furni.filter.main.all',
+            'wiredcontracts.element.type.0',
+            'wiredcontracts.element.type.1'
+        ]);
+    });
+
+    it('counts the furni a side does not name, and none on a complete side', () => {
+        expect(missingTransactionFurni(true, 5, [{ quantity: 2 }, { quantity: 1 }])).toBe(2);
+        expect(missingTransactionFurni(true, 3, [{ quantity: 3 }])).toBe(0);
+        expect(missingTransactionFurni(false, 5, [])).toBe(0);
     });
 
     it('works out the last page from the total', () => {

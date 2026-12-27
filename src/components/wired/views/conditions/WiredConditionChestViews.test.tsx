@@ -12,11 +12,11 @@ const mocks = vi.hoisted(() => ({
     setAllowsFurni: vi.fn(),
     field: null as null | Record<string, unknown>,
     rows: [] as string[],
-    selector: null as null | Record<string, unknown>,
-    requiresFurni: [] as number[]
+    row: null as null | Record<string, unknown>
 }));
 
 let trigger: Record<string, unknown> | null = null;
+const noPicks: number[] = [];
 
 vi.mock('../../../../api', () => ({
     LocalizeText: (key: string) => key,
@@ -26,14 +26,16 @@ vi.mock('../../../../api', () => ({
         applySelectionShaderToFurni: vi.fn(),
         applySecondarySelectionShaderToFurni: vi.fn(),
         clearSelectionShaderFromFurni: vi.fn(),
-        clearSecondarySelectionShaderFromFurni: vi.fn()
+        clearSecondarySelectionShaderFromFurni: vi.fn(),
+        setEditingPickList: vi.fn(),
+        showPickLists: vi.fn(() => [])
     }
 }));
 
 vi.mock('../../../../hooks', () => ({
     useWired: () => ({
         trigger,
-        furniIds: (trigger?.selectedItems as number[]) ?? [],
+        furniIds: (trigger?.selectedItems as number[]) ?? noPicks,
         setFurniIds: mocks.setFurniIds,
         setFurniIds2: mocks.setFurniIds2,
         setIntParams: mocks.setIntParams,
@@ -50,23 +52,20 @@ vi.mock('../../../../common', () => ({
 
 vi.mock('../WiredSourcesSelector', () => ({
     FURNI_SOURCES: [{ value: 100, label: 'wiredfurni.params.sources.furni.100' }],
-    sortWiredSourceOptions: (options: unknown[]) => options,
-    WiredSourcesSelector: (props: Record<string, unknown>) => {
-        mocks.selector = props;
-
-        return <div data-testid="sources-selector">{String(props.furniTitle)}</div>;
-    }
+    sortWiredSourceOptions: (options: unknown[]) => options
 }));
 
 vi.mock('../WiredFurniSelectionSourceRow', () => ({
-    WiredFurniSelectionSourceRow: (props: { title: string }) => {
+    WiredFurniSelectionSourceRow: (props: { title: string } & Record<string, unknown>) => {
         mocks.rows.push(props.title);
+        mocks.row = props;
 
         return <div data-testid="source-row">{props.title}</div>;
     }
 }));
 
 vi.mock('../WiredValueOrVariableField', () => ({
+    WIRED_VALUE_TARGET_FURNI: 0,
     WIRED_VALUE_TARGET_GLOBAL: -10,
     normalizeWiredValueTarget: (value: number) => ([0, 1, -10, -20].includes(value) ? value : 0),
     variableTokenFromId: (text: string) => (parseInt(text, 10) > 0 ? `custom:${parseInt(text, 10)}` : ''),
@@ -82,14 +81,14 @@ vi.mock('./WiredConditionBaseView', () => ({
         children,
         save,
         footer,
+        selectionPreview,
         requiresFurni
-    }: PropsWithChildren<{ save: () => void; footer?: ReactNode; requiresFurni?: number }>) => {
-        mocks.requiresFurni.push(requiresFurni ?? 0);
-
+    }: PropsWithChildren<{ save: () => void; footer?: ReactNode; selectionPreview?: ReactNode; requiresFurni?: number }>) => {
         return (
             <div data-requires-furni={requiresFurni}>
                 {children}
                 {footer}
+                {selectionPreview}
                 <button type="button" onClick={save}>
                     Save
                 </button>
@@ -112,8 +111,7 @@ describe('chest conditions (AIR ChestHasAmount)', () => {
         });
         mocks.rows = [];
         mocks.field = null;
-        mocks.selector = null;
-        mocks.requiresFurni = [];
+        mocks.row = null;
     });
 
     afterEach(cleanup);
@@ -165,30 +163,42 @@ describe('chest conditions (AIR ChestHasAmount)', () => {
         trigger = { intData: [5, 0, -10, 1], stringData: '', variableIds: [], selectedItems: [3] };
         render(<WiredConditionChestHasItemsView />);
 
-        expect(screen.getByTestId('sources-selector')).toHaveTextContent('wiredfurni.params.sources.furni.title.chests');
-        expect(mocks.selector.showFurni).toBe(true);
+        expect(screen.getByTestId('source-row')).toHaveTextContent('wiredfurni.params.sources.furni.title.chests');
         // A box saved before the slot has no source: the picks.
-        expect(mocks.selector.furniSource).toBe(100);
-        expect(mocks.requiresFurni.at(-1)).toBe(1);
+        expect(mocks.row.value).toBe(100);
+        expect(mocks.setAllowsFurni).toHaveBeenLastCalledWith(1);
         save();
-        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [100], users: [] });
-        expect(mocks.setFurniIds).not.toHaveBeenCalled();
+        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [100, 0], users: [0] });
+        expect(mocks.setFurniIds).toHaveBeenLastCalledWith([3]);
 
         // A selector: no picking, and the picks are dropped on save.
-        act(() => (mocks.selector.onChangeFurni as (value: number) => void)(200));
-        expect(mocks.requiresFurni.at(-1)).toBe(0);
+        act(() => (mocks.row.onChange as (value: number) => void)(200));
+        expect(mocks.setAllowsFurni).toHaveBeenLastCalledWith(0);
         save();
-        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [200], users: [] });
+        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [200, 0], users: [0] });
         expect(mocks.setFurniIds).toHaveBeenLastCalledWith([]);
     });
 
-    it('chest has items: a stored source reopens as saved', () => {
-        trigger = { intData: [5, 0, -10, 1], stringData: '', variableIds: [], furniSourceTypes: [0] };
+    it('chest has items: the stored sources reopen as saved, the variable reference with its second picks', () => {
+        trigger = {
+            intData: [5, 1, 0, 1],
+            stringData: '',
+            variableIds: ['7'],
+            selectedItems2: [8],
+            furniSourceTypes: [0, 101],
+            userSourceTypes: [200]
+        };
         render(<WiredConditionChestHasItemsView />);
 
-        expect(mocks.selector.furniSource).toBe(0);
+        expect(mocks.row.value).toBe(0);
+        expect(field().holderTitle).toBe('wiredfurni.params.sources.merged.title.variables_reference');
+        expect(field().holderSource).toMatchObject({ furniSource: 101, userSource: 200 });
+        expect(mocks.setAllowsFurni).toHaveBeenLastCalledWith(1);
+        expect(mocks.setFurniIds).toHaveBeenLastCalledWith([8]);
+
+        act(() => (field().holderSource as unknown as Record<string, (value: number) => void>).onUserSourceChange(201));
         save();
-        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [0], users: [] });
+        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [0, 101], users: [201] });
     });
 
     it('chest has item types: the item types are the first picks, the chests the second, the same ints', () => {
@@ -199,7 +209,7 @@ describe('chest conditions (AIR ChestHasAmount)', () => {
         expect(screen.getByTestId('value-field')).toHaveTextContent('wiredfurni.params.chest_compare_amount');
         save();
         expect(mocks.setIntParams).toHaveBeenLastCalledWith([2, 0, -10, 1]);
-        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [100, 101], users: [] });
+        expect(mocks.setSourceTypes).toHaveBeenLastCalledWith({ furni: [100, 101, 0], users: [0] });
         expect(mocks.setFurniIds2).toHaveBeenLastCalledWith([9]);
         expect(mocks.setVariableIds).toHaveBeenLastCalledWith([]);
     });

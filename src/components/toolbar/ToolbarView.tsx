@@ -16,7 +16,7 @@ import {
     Wait,
     YouTubeRoomSettingsEvent
 } from '@octane/renderer';
-import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { AnimatePresence, motion, type Variants } from 'motion/react';
 import { type CSSProperties, type FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
     GetConfigurationValue,
@@ -54,6 +54,7 @@ import {
     useMessenger,
     useOctaneEvent,
     useOpenIssueCount,
+    usePerkAllowed,
     useRewardTracks,
     useSessionInfo,
     useSoundboard,
@@ -119,6 +120,7 @@ const highlightToolbarIcon = (name: string) => {
 
 export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
     const { isInRoom } = props;
+    const cameraAllowed = usePerkAllowed(PerkEnum.CAMERA);
     const isSpectator = !!useActiveRoomSessionSnapshot()?.isSpectator;
     const [isMeExpanded, setMeExpanded] = useState(false);
     const [isProgressionExpanded, setProgressionExpanded] = useState(false);
@@ -128,13 +130,13 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
         if (isMeExpanded || isProgressionExpanded) CreateLinkEvent('room-tools/collapse');
     }, [isMeExpanded, isProgressionExpanded]);
 
-    // Official ToolbarView.linkReceived: toolbar/memenu toggles the Me menu.
+    // Official ToolbarView.linkReceived: toolbar/memenu toggles the Me menu; /open and /close are the tour's.
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
             linkReceived: (url: string) => {
                 const parts = url.split('/');
 
-                if (parts[1] === 'memenu') setMeExpanded((value) => !value);
+                if (parts[1] === 'memenu') setMeExpanded((value) => (parts[2] === 'open' ? true : parts[2] === 'close' ? false : !value));
 
                 // toolbar/highlight/<catalog|navigator|memenu>: the official hint on that icon.
                 if (parts[1] === 'highlight') highlightToolbarIcon(parts[2]);
@@ -456,7 +458,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
         addExtra(!isInRoom && storiesEnabled, 'stories', 'stories', 'Stories', () => CreateLinkEvent('stories/toggle'));
         addExtra(buildersClubEnabled, 'builders_club', 'buildersclub', 'Builders Club', () => CreateLinkEvent('catalog/toggle/builder'));
         addExtra(isInRoom && showToolbarButton, 'wired', 'wired-tools', 'Wired tools', openMonitor);
-        addExtra(isInRoom, 'camera', 'camera', 'Camera', () => CreateLinkEvent('camera/toggle'));
+        addExtra(isInRoom && cameraAllowed, 'camera', 'camera', 'Camera', () => CreateLinkEvent('camera/toggle'));
         addExtra(fortuneWheelEnabled, 'fortune_wheel', 'fortune-wheel', 'Fortune wheel', () => CreateLinkEvent('fortune-wheel/toggle'));
         addExtra(isInRoom && youtubeEnabled, 'youtube', 'youtube', 'YouTube', openYouTubePlayer);
         addExtra(isInRoom && soundboardEnabled, 'soundboard', 'soundboard', 'Soundboard', () => CreateLinkEvent('soundboard/toggle'));
@@ -655,7 +657,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                             <ToolbarItemView icon="wired-tools" onClick={openMonitor} className="tb-icon" />
                         </motion.div>
                     )}
-                    {isInRoom && (
+                    {isInRoom && cameraAllowed && (
                         <motion.div variants={itemVariants} className="tb-slot tb-slot-tall">
                             <ToolbarItemView icon="camera" onClick={() => CreateLinkEvent('camera/toggle')} className="tb-icon" />
                         </motion.div>
@@ -898,7 +900,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
                         <ToolbarItemView icon="buildersclub" onClick={() => CreateLinkEvent('catalog/toggle/builder')} className="tb-icon" />
                     </motion.div>
                 )}
-                {isInRoom && (
+                {isInRoom && cameraAllowed && (
                     <motion.div variants={itemVariants}>
                         <ToolbarItemView icon="camera" onClick={() => CreateLinkEvent('camera/toggle')} className="tb-icon" />
                     </motion.div>

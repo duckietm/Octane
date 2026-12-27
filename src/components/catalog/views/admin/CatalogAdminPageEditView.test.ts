@@ -5,13 +5,13 @@ import { createCatalogAdminPageDetailsFromSnapshot } from './CatalogAdminPageSta
 
 describe('catalog admin page form state', () => {
     it('uses the selected catalog node name while page details are loading', () => {
-        const resolveDisplayName = (PageEditor as any).resolveCatalogAdminPageDisplayName;
+        const resolveDisplayName = PageEditor.resolveCatalogAdminPageDisplayName;
 
         expect(resolveDisplayName('', '', 'Front Page (12)', 'front_page', 'Untitled page')).toBe('Front Page');
     });
 
     it('explains each blocking state instead of silently disabling save', () => {
-        const resolveInteraction = (PageEditor as any).resolveCatalogAdminPageInteraction;
+        const resolveInteraction = PageEditor.resolveCatalogAdminPageInteraction;
 
         expect(resolveInteraction(false, false, false, false, null)).toMatchObject({
             canSave: false,
@@ -78,7 +78,7 @@ describe('catalog admin page form state', () => {
     });
 
     it('uses the authoritative database values returned for the selected page', () => {
-        const createFormState = (PageEditor as any).createCatalogAdminPageFormState;
+        const createFormState = PageEditor.createCatalogAdminPageFormState;
         const state = createFormState({
             pageId: 42,
             caption: 'Guild shop',
@@ -132,8 +132,8 @@ describe('catalog admin page form state', () => {
     });
 
     it('preserves legacy negative page ordering when editing existing data', () => {
-        const createFormState = (PageEditor as any).createCatalogAdminPageFormState;
-        const validate = (PageEditor as any).validateCatalogAdminPageForm;
+        const createFormState = PageEditor.createCatalogAdminPageFormState;
+        const validate = PageEditor.validateCatalogAdminPageForm;
         const state = createFormState({
             pageId: 42,
             caption: 'Legacy page',
@@ -165,7 +165,7 @@ describe('catalog admin page form state', () => {
     });
 
     it('creates a new-page form without writing a placeholder page first', () => {
-        const createNewFormState = (PageEditor as any).createCatalogAdminNewPageFormState;
+        const createNewFormState = PageEditor.createCatalogAdminNewPageFormState;
 
         expect(createNewFormState(7, 'NORMAL', 12)).toMatchObject({
             pageId: undefined,
@@ -183,8 +183,8 @@ describe('catalog admin page form state', () => {
     });
 
     it('validates required page fields and included page ids', () => {
-        const validate = (PageEditor as any).validateCatalogAdminPageForm;
-        const valid = (PageEditor as any).createCatalogAdminNewPageFormState(7, 'NORMAL');
+        const validate = PageEditor.validateCatalogAdminPageForm;
+        const valid = PageEditor.createCatalogAdminNewPageFormState(7, 'NORMAL');
 
         expect(validate({ ...valid, caption: 'New page', includes: '1;2,3' })).toBeNull();
         expect(validate(valid)).toMatch(/caption/i);

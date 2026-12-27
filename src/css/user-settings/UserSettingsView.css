@@ -347,6 +347,15 @@
     cursor: pointer;
 }
 
+/* A wired camera controls the view: the camera choice waits until it lets go. */
+.air-settings-check-row.is-disabled {
+    cursor: not-allowed;
+}
+
+.air-settings-check-row.is-disabled > span {
+    opacity: 0.55;
+}
+
 .air-settings-check-row > span {
     display: block;
     min-width: 0;

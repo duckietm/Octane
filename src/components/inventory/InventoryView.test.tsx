@@ -31,8 +31,8 @@ describe('InventoryView', () => {
     it('closing the inventory during a wired trade cancels the trade, as AIR closingInventoryView does', () => {
         const cancel = vi.fn();
         const stopTrading = vi.fn();
-        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: false, stopTrading } as any);
-        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: true, cancel } as any);
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: false, stopTrading } as unknown as ReturnType<typeof useInventoryTrade>);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: true, cancel } as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryView />);
 
@@ -46,8 +46,8 @@ describe('InventoryView', () => {
     it('closing during a user trade stops that trade only', () => {
         const cancel = vi.fn();
         const stopTrading = vi.fn();
-        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as any);
-        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel } as any);
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as unknown as ReturnType<typeof useInventoryTrade>);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel } as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryView />);
         fireEvent.click(document.querySelector('.octane-card-close-button'));
@@ -58,8 +58,8 @@ describe('InventoryView', () => {
 
     it('minimises a user trade while another tab is open and brings it back on continue', () => {
         const stopTrading = vi.fn();
-        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as any);
-        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as any);
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as unknown as ReturnType<typeof useInventoryTrade>);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryView />);
 
@@ -83,8 +83,8 @@ describe('InventoryView', () => {
 
     it('cancelling from the minimised bar stops the trade', () => {
         const stopTrading = vi.fn();
-        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as any);
-        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as any);
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as unknown as ReturnType<typeof useInventoryTrade>);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryView />);
 
@@ -98,8 +98,8 @@ describe('InventoryView', () => {
 
     it('the toolbar button ends a trade and closes the inventory, also before the server answers', () => {
         const stopTrading = vi.fn();
-        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as any);
-        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as any);
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: true, stopTrading } as unknown as ReturnType<typeof useInventoryTrade>);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryView />);
 
@@ -112,8 +112,8 @@ describe('InventoryView', () => {
     });
 
     it('keeps the search of a tab while another tab is open', () => {
-        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: false, stopTrading: vi.fn() } as any);
-        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as any);
+        vi.mocked(useInventoryTrade).mockReturnValue({ isTrading: false, stopTrading: vi.fn() } as unknown as ReturnType<typeof useInventoryTrade>);
+        vi.mocked(useWiredTrading).mockReturnValue({ isOpen: false, cancel: vi.fn() } as unknown as ReturnType<typeof useWiredTrading>);
 
         render(<InventoryView />);
 

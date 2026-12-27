@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 
 const links = vi.hoisted(() => [] as string[]);
 
@@ -19,7 +20,7 @@ describe('guild_frontpage page (AIR layout_guild_frontpage_xml)', () => {
                 getImage: (index: number) => (index === 1 ? 'https://cdn.example/guild.png' : null)
             }
         };
-        const { container } = render(<CatalogLayouGuildFrontpageView page={page as any} hideNavigation={() => undefined} />);
+        const { container } = render(<CatalogLayouGuildFrontpageView page={page as unknown as ICatalogPage} hideNavigation={() => undefined} />);
 
         expect(container.querySelector('.octane-catalog-air-info__guild-title')).toHaveTextContent('Groups');
         expect(container.querySelector('.octane-catalog-air-info__guild-text')).toHaveTextContent('Make your own group');

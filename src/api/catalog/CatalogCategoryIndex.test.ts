@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { catalogCategoryChildren, findActiveCatalogNode, isCatalogHeadingPage } from './CatalogCategoryIndex';
+import type { ICatalogNode } from './ICatalogNode';
 
-const node = (pageId: number, children: any[] = [], isVisible = true) => ({ pageId, children, isVisible }) as any;
+const node = (pageId: number, children: ICatalogNode[] = [], isVisible = true) => ({ pageId, children, isVisible }) as unknown as ICatalogNode;
 
 describe('catalogue heading pages', () => {
     it('lists the visible sub-pages only', () => {

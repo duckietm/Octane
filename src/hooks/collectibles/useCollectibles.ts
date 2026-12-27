@@ -334,7 +334,11 @@ const useCollectiblesStore = () => {
     useMessageEvent<CollectibleMintResultEvent>(CollectibleMintResultEvent, (event) => {
         setMintPending(false);
 
-        if (event.getParser().result !== 1) notify(localizeWithFallback('shop.minting.failed', 'Collecting failed'));
+        notify(
+            event.getParser().result === 1
+                ? localizeWithFallback('shop.minting.success', 'Collected successfully')
+                : localizeWithFallback('shop.minting.failed', 'Collecting failed')
+        );
     });
 
     useMessageEvent<NftEmeraldConvertResultEvent>(NftEmeraldConvertResultEvent, (event) => {
@@ -378,8 +382,9 @@ const useCollectiblesStore = () => {
             SendMessageComposer(
                 bonus ? new ClaimCollectionBonusComposer(collectionId, activeWallet) : new ClaimCollectionRewardComposer(collectionId, activeWallet)
             );
+            notify(localizeWithFallback('collectibles.claiming.wait', 'Please wait while we process your reward'));
         },
-        [activeWallet]
+        [activeWallet, notify]
     );
 
     const purchase = useCallback(

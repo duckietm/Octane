@@ -6,16 +6,17 @@ import {
     DailyTaskUpdatedMessageEvent,
     GetDailyTasksMessageComposer
 } from '@octane/renderer';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import { localizeWithFallback, NotificationBubbleType, SendMessageComposer, sortDailyTasks } from '../../api';
+import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
+import dailyTasksIcon from '../../assets/images/toolbar/icons/me-menu/daily-tasks.png';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 
 /** The official controller throttles list requests to one every ten seconds. */
 export const DAILY_TASKS_REQUEST_TIMEOUT_MS = 10000;
 
-const DAILY_TASKS_ICON = 'icon_daily_tasks_png';
 const DAILY_TASKS_LINK = 'dailytasks/open';
 
 /** DailyTasksController: the tasks of the day, their status updates and the unseen (claimable) count. */
@@ -34,13 +35,25 @@ const useDailyTasksState = () => {
         SendMessageComposer(new GetDailyTasksMessageComposer());
     }, []);
 
+    /** The next player in this tab starts with their own tasks; the server may have sent those before their id was known. */
+    useEffect(
+        () =>
+            onSessionReset((reason) => {
+                lastRequestRef.current = 0;
+                setTasks([]);
+
+                if (reason === 'user-changed') requestTasks(true);
+            }),
+        [requestTasks]
+    );
+
     const claimTask = useCallback((taskId: number) => SendMessageComposer(new ClaimDailyTaskMessageComposer(taskId)), []);
 
     const notify = useCallback(
         (key: string, fallback: string) => {
             if (!showSingleBubble) return;
 
-            showSingleBubble(localizeWithFallback(key, fallback), NotificationBubbleType.INFO, DAILY_TASKS_ICON, DAILY_TASKS_LINK);
+            showSingleBubble(localizeWithFallback(key, fallback), NotificationBubbleType.INFO, dailyTasksIcon, DAILY_TASKS_LINK);
         },
         [showSingleBubble]
     );
@@ -96,7 +109,7 @@ const useDailyTasksState = () => {
 
     const unseenCount = useMemo(() => tasks.filter((task) => task.status === DailyTaskData.STATUS_COMPLETED).length, [tasks]);
 
-    const unclaimedTasks = useMemo(() => tasks.filter((task) => task.isExpired), [tasks]);
+    const unclaimedTasks = useMemo(() => tasks.filter((task) => task.isExpired && task.status !== DailyTaskData.STATUS_CLAIMED), [tasks]);
 
     const activeTasks = useMemo(() => tasks.filter((task) => !task.isExpired), [tasks]);
 

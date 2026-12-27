@@ -32,7 +32,7 @@ vi.mock('../../engine', () => ({
     }
 }));
 
-import { LoveLockFurniStartEvent } from '@octane/renderer';
+import { LoveLockFurniFriendConfirmedEvent, LoveLockFurniStartEvent } from '@octane/renderer';
 import { useFurnitureFriendFurniWidget } from './useFurnitureFriendFurniWidget';
 
 describe('useFurnitureFriendFurniWidget', () => {
@@ -55,5 +55,15 @@ describe('useFurnitureFriendFurniWidget', () => {
         act(() => mocks.removed.handler?.({ id: 42, category: 10 }));
         expect(result.current.objectId).toBe(-1);
         expect(result.current.stage).toBe(0);
+    });
+
+    it('tells the second player only once the other really confirmed', () => {
+        const { result } = renderHook(() => useFurnitureFriendFurniWidget());
+
+        act(() => mocks.messageHandlers.get(LoveLockFurniStartEvent)?.({ getParser: () => ({ furniId: 42, start: false }) }));
+        expect(result.current.stage).toBe(1);
+
+        act(() => mocks.messageHandlers.get(LoveLockFurniFriendConfirmedEvent)?.({}));
+        expect(result.current.stage).toBe(2);
     });
 });

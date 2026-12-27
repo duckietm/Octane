@@ -27,6 +27,7 @@ vi.mock('@octane/renderer', () => ({
 }));
 
 vi.mock('../../api', () => ({
+    GetRenamedSwitch: () => true,
     DispatchUiEvent: vi.fn(),
     GetConfigurationValue: (key: string, fallback: unknown) => (mocks.config.has(key) ? mocks.config.get(key) : fallback),
     GetRoomSession: () => null,
@@ -36,9 +37,7 @@ vi.mock('../../api', () => ({
 }));
 
 vi.mock('../../events', () => ({
-    GuideToolEvent: class {
-        static TOGGLE_GUIDE_TOOL = 'toggle';
-    }
+    GuideToolEvent: { TOGGLE_GUIDE_TOOL: 'toggle' }
 }));
 
 vi.mock('../../hooks', () => ({

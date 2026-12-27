@@ -165,6 +165,7 @@ export const ChatInputHabbiconSelectorView: FC = () => {
                                                         </BaseButton>
                                                     </Hint>
                                                 ) : (
+                                                    // biome-ignore lint/suspicious/noArrayIndexKey: the empty cells are the grid positions that fill the last row
                                                     <div className="habbicon-selector-item empty" key={`empty-${section.id}-${index}`} />
                                                 )
                                             )}

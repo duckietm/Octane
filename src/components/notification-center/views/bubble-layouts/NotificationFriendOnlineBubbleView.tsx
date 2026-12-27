@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { type FC, useEffect, useLayoutEffect, useRef } from 'react';
 import { type NotificationBubbleItem, OpenMessengerChat } from '../../../../api';
 import friendOnlineCircle from '../../../../assets/images/notifications/friendonline/friendonline_circle.png';

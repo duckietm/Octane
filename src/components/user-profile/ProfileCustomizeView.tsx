@@ -655,9 +655,8 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                                 {localizeWithFallback('extendedprofile.customize.style.to', 'Colour 2')}
                                             </label>
                                         </div>
-                                        <div
-                                            className="octane-profile-customize__style-row"
-                                            role="group"
+                                        <fieldset
+                                            className="octane-profile-customize__style-row min-w-auto"
                                             aria-label={localizeWithFallback('extendedprofile.customize.style.angle', 'Direction')}
                                         >
                                             {PROFILE_BACKGROUND_ANGLES.map((angle) => (
@@ -671,11 +670,10 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                                     {ANGLE_ARROWS[angle]}
                                                 </ToggleButton>
                                             ))}
-                                        </div>
+                                        </fieldset>
                                         {patterns.length > 0 && (
-                                            <div
-                                                className="octane-profile-customize__style-patterns"
-                                                role="group"
+                                            <fieldset
+                                                className="octane-profile-customize__style-patterns min-w-auto"
                                                 aria-label={localizeWithFallback('extendedprofile.customize.style.pattern', 'Pattern')}
                                             >
                                                 {[0, ...patterns].map((id) => (
@@ -691,7 +689,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                                         onClick={() => setStyleDraft((draft) => ({ ...draft, pattern: id }))}
                                                     />
                                                 ))}
-                                            </div>
+                                            </fieldset>
                                         )}
                                         <div className="octane-profile-customize__style-row">
                                             <Button variant="success" disabled={busy || styleActive} onClick={() => void applyStyle(styleDraft)}>
@@ -734,7 +732,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
 
                 return (
                     <>
-                        <div className="octane-profile-customize__segments" role="group" aria-label={label('avatar')}>
+                        <fieldset className="octane-profile-customize__segments min-w-auto" aria-label={label('avatar')}>
                             {AVATAR_PARTS.map((part) => (
                                 <ToggleButton
                                     key={part}
@@ -745,7 +743,7 @@ export const ProfileCustomizeView: FC<ProfileCustomizeViewProps> = ({ userProfil
                                     {localizeWithFallback(AVATAR_PART_LABELS[part][0], AVATAR_PART_LABELS[part][1])}
                                 </ToggleButton>
                             ))}
-                        </div>
+                        </fieldset>
                         <Grid gap={1} columnCount={7} fullHeight={false} className="octane-profile-customize__grid">
                             {ids[avatarPart].map((id) => {
                                 const state = profileOptionState(options, avatarPart, id);

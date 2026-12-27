@@ -314,6 +314,20 @@ describe('ChatInputView on a phone (the composer)', () => {
 });
 
 describe('ChatInputView on desktop', () => {
+    it('puts the cursor behind the name after "Whisper" in the avatar menu', async () => {
+        render(<ChatInputView />);
+        act(() => mocks.uiEvent({ chatMode: 'whisper', userName: 'Bob' }));
+        await act(async () => {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+        });
+
+        const input = document.querySelector<HTMLInputElement>('.swf-chat-input-field');
+
+        expect(input.value).toBe(':whisper Bob ');
+        expect(document.activeElement).toBe(input);
+        expect(input.selectionStart).toBe(input.value.length);
+    });
+
     it('keeps the desktop field, without the composer or its store', () => {
         render(<ChatInputView />);
 

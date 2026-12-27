@@ -129,6 +129,24 @@
     max-width: 104px;
 }
 
+/* Under the name; the finger area reaches past the text. */
+:root[data-handheld] .octane-handheld-looks__change-name {
+    position: absolute;
+    top: 26px;
+    left: 0;
+    z-index: 2;
+    max-width: 36%;
+    min-height: var(--hh-touch);
+    padding: 0 var(--hh-space-3) var(--hh-space-3);
+    border: 0;
+    background: transparent;
+    color: var(--hh-air-blue-header);
+    font-size: var(--hh-size-s);
+    line-height: 16px;
+    text-align: left;
+    text-decoration: underline;
+}
+
 :root[data-handheld] .octane-handheld-looks__preview {
     position: relative;
     flex: 0 0 150px;

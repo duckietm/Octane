@@ -19,6 +19,7 @@ export const TalentView: FC = () => {
         isTourTask,
         runTaskAction,
         takeTour,
+        declineTour,
         levelUp,
         closeLevelUp,
         citizenshipPopup,
@@ -34,7 +35,9 @@ export const TalentView: FC = () => {
             {track && selectedTask && !isTourTask(selectedTask) && (
                 <TalentTaskDialogView task={selectedTask} trackName={track.name} onAction={runTaskAction} onClose={() => selectTask(null)} />
             )}
-            {track && selectedTask && isTourTask(selectedTask) && <TalentTourDialogView onClose={() => selectTask(null)} onTakeTour={takeTour} />}
+            {track && selectedTask && isTourTask(selectedTask) && (
+                <TalentTourDialogView onClose={() => selectTask(null)} onDecline={declineTour} onTakeTour={takeTour} />
+            )}
             {levelUp && <TalentLevelUpView levelUp={levelUp} onClose={closeLevelUp} onOpenTrack={openTrack} />}
             {citizenshipPopup && <CitizenshipPopupView onClose={closeCitizenshipPopup} onOpenTrack={openTrack} />}
             {promoLevels && isTalentPromoVisible(promotedTrack, promoLevels.level, promoLevels.maxLevel) && (

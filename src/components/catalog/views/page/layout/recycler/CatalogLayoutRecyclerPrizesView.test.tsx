@@ -25,6 +25,7 @@ vi.mock('../../../../../../common', async (importOriginal) => ({
 }));
 
 import { RecyclerPrizesMessageEvent } from '@octane/renderer';
+import type { ICatalogPage } from '../../../../../../api';
 import { CatalogLayoutRecyclerPrizesView } from './CatalogLayoutRecyclerPrizesView';
 
 const prize = (name: string, productClassId: number) => ({ name, productClassId, productType: 's', count: 1 });
@@ -35,7 +36,7 @@ describe('recycler prizes page (AIR layout_recycler_prizes_xml)', () => {
     beforeEach(() => state.handlers.clear());
 
     it('lists the levels with AIR odds and previews the chosen prize', () => {
-        const page = { localization: { getImage: (index: number) => (index === 1 ? 'teaser.png' : null), getText: () => '' } } as any;
+        const page = { localization: { getImage: (index: number) => (index === 1 ? 'teaser.png' : null), getText: () => '' } } as unknown as ICatalogPage;
         const { container } = render(<CatalogLayoutRecyclerPrizesView page={page} hideNavigation={() => undefined} />);
 
         act(() =>
@@ -69,7 +70,7 @@ describe('recycler prizes page (AIR layout_recycler_prizes_xml)', () => {
     });
 
     it('shows a chat style prize as its bubble, named from the chat_bubble_<id> product data', () => {
-        const { container } = render(<CatalogLayoutRecyclerPrizesView page={null as any} hideNavigation={() => undefined} />);
+        const { container } = render(<CatalogLayoutRecyclerPrizesView page={null} hideNavigation={() => undefined} />);
 
         act(() =>
             state.handlers.get(RecyclerPrizesMessageEvent)?.({

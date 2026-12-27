@@ -85,8 +85,8 @@ export function rasterizePolygonRows(edges: Map<number, RasterEdgePoint>[], step
         }
         if (intersections.length < 2) continue;
         intersections.sort((edge, intersection) => edge.x - intersection.x);
-        const left = intersections[0]!,
-            right = intersections.at(-1)!,
+        const left = intersections[0],
+            right = intersections.at(-1),
             firstX = Math.max(0, Math.ceil(left.x)),
             lastX = Math.min(grid.width - 1, Math.ceil(right.x) - 1);
         if (firstX > lastX) continue;
@@ -94,7 +94,8 @@ export function rasterizePolygonRows(edges: Map<number, RasterEdgePoint>[], step
             index = row * grid.width + firstX;
         for (let edge = firstX; edge <= lastX; edge++, index++) {
             const intersection = -Math.abs(distance);
-            Math.abs(intersection) <= Math.abs(grid.values[index]!) && (grid.values[index]! = intersection), (distance = float32(distance + step));
+            if (Math.abs(intersection) <= Math.abs(grid.values[index])) grid.values[index] = intersection;
+            distance = float32(distance + step);
         }
     }
 }
@@ -106,14 +107,14 @@ export function rasterizeEndpoint(point: RasterPoint, cutoff: number, grid: Rast
     if (firstX > lastX || firstY > lastY) return;
     let xOffsets = new Float32Array(lastX - firstX + 1),
         dx = float32(firstX * grid.stepX - point.x);
-    for (let row = 0; row < xOffsets.length; row++) (xOffsets[row]! = dx), (dx = float32(dx + grid.stepX));
+    for (let row = 0; row < xOffsets.length; row++) (xOffsets[row] = dx), (dx = float32(dx + grid.stepX));
     let dy = float32(firstY * grid.stepY - point.y);
     for (let row = firstY; row <= lastY; row++) {
         let index = row * grid.width + firstX;
         for (let column = firstX; column <= lastX; column++, index++) {
-            const xOffset = xOffsets[column - firstX]!,
+            const xOffset = xOffsets[column - firstX],
                 distanceSquared = float32(xOffset * xOffset + dy * dy);
-            grid.values[index]! * grid.values[index]! >= distanceSquared && (grid.values[index]! = -float32(Math.sqrt(distanceSquared)));
+            if (grid.values[index] * grid.values[index] >= distanceSquared) grid.values[index] = -float32(Math.sqrt(distanceSquared));
         }
         dy = float32(dy + grid.stepY);
     }
@@ -136,7 +137,8 @@ export function rasterizeAxisLine(line: RasterLine, cutoff: number, normalX: num
                     w = m * grid.width + b;
                 for (let I = b; I <= l; I++, w++) {
                     const C = -Math.abs(v);
-                    Math.abs(C) <= Math.abs(grid.values[w]!) && (grid.values[w]! = C), (v = float32(v - grid.stepX));
+                    if (Math.abs(C) <= Math.abs(grid.values[w])) grid.values[w] = C;
+                    v = float32(v - grid.stepX);
                 }
             }
         } else {
@@ -144,7 +146,7 @@ export function rasterizeAxisLine(line: RasterLine, cutoff: number, normalX: num
             for (let m = _; m <= h; m++) {
                 let v = -Math.abs(p),
                     w = m * grid.width + b;
-                for (let I = b; I <= l; I++, w++) Math.abs(v) <= Math.abs(grid.values[w]!) && (grid.values[w]! = v);
+                for (let I = b; I <= l; I++, w++) if (Math.abs(v) <= Math.abs(grid.values[w])) grid.values[w] = v;
                 p = float32(p - grid.stepY);
             }
         }
@@ -155,8 +157,10 @@ export function applyWindingSigns(lines: RasterLine[], grid: RasterGrid) {
     for (let row = 0; row < grid.height; row++) {
         let winding = 0,
             index = row * grid.width;
-        for (let column = 0; column < grid.width; column++, index++)
-            (winding = (winding + windings[index]!) & 255), winding !== 0 && (grid.values[index]! = -grid.values[index]!);
+        for (let column = 0; column < grid.width; column++, index++) {
+            winding = (winding + windings[index]) & 255;
+            if (winding !== 0) grid.values[index] = -grid.values[index];
+        }
     }
 }
 export function rasterizeWindingLine(line: RasterLine, windings: Int8Array, grid: RasterGrid) {
@@ -170,7 +174,8 @@ export function rasterizeWindingLine(line: RasterLine, windings: Int8Array, grid
     let f = o > s,
         l = (f ? s : o) >= 0 ? (f ? d : c) + 1 : 0,
         _ = f ? c : d;
-    if (((_ = Math.min(grid.height - 1, _)), l > _)) return;
+    _ = Math.min(grid.height - 1, _);
+    if (l > _) return;
     let h = float32(i - t),
         p = float32(1 / (o - s)),
         m = float32((l - s) * p),
@@ -180,13 +185,15 @@ export function rasterizeWindingLine(line: RasterLine, windings: Int8Array, grid
         C = l * grid.width;
     for (let W = l; W <= _; W++, C += grid.width) {
         const R = Math.trunc(w);
-        R >= 0 && R < grid.width && (windings[C + R]! += I), (w = float32(w + v));
+        if (R >= 0 && R < grid.width) windings[C + R] += I;
+        w = float32(w + v);
     }
 }
 export function biasScanY(value: number) {
     let integer = Math.trunc(value),
         difference = integer - value;
-    return (difference < 0 && (difference = -integer - value), float32(difference) <= scanlineEpsilon ? float32(value - scanlineBias) : value);
+    if (difference < 0) difference = -integer - value;
+    return float32(difference) <= scanlineEpsilon ? float32(value - scanlineBias) : value;
 }
 export function validate(lines: RasterLine[], setup: DistanceSetup) {
     if (

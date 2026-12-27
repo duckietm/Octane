@@ -15,7 +15,7 @@ let picks: number[] = [];
 let baseProps: { save: () => void; validate?: () => boolean } | null = null;
 const variable = (itemId: number, name: string) => ({ itemId, name, availability: 0, hasValue: true, isReadOnly: false, variableType: 0 });
 const tools = {
-    userVariableDefinitions: [],
+    userVariableDefinitions: [variable(5, 'score')],
     furniVariableDefinitions: [],
     roomVariableDefinitions: [variable(8, 'round')],
     contextVariableDefinitions: [variable(10, 'combo')]
@@ -30,7 +30,9 @@ vi.mock('../../../../api', () => ({
         applySelectionShaderToFurni: vi.fn(),
         applySecondarySelectionShaderToFurni: vi.fn(),
         clearSelectionShaderFromFurni: vi.fn(),
-        clearSecondarySelectionShaderFromFurni: vi.fn()
+        clearSecondarySelectionShaderFromFurni: vi.fn(),
+        setEditingPickList: vi.fn(),
+        showPickLists: vi.fn(() => [])
     }
 }));
 vi.mock('../../../../hooks', () => ({
@@ -139,6 +141,24 @@ describe('transaction wired actions', () => {
 
         fireEvent.click(screen.getByRole('radio', { name: 'Normal' }));
         expect(screen.getByRole('textbox', { name: 'Select multiplier:' })).toBeDisabled();
+    });
+
+    it('initiate: a user variable and the source it is read on survive a save', () => {
+        trigger = {
+            intData: [1, 1, 1, 1, 0, 300],
+            stringData: '',
+            variableIds: ['user:5'],
+            furniSourceTypes: [200, 201, 0],
+            userSourceTypes: [0, 201]
+        };
+        render(<WiredActionInitTransactionView />);
+
+        expect(screen.getByRole('textbox', { name: 'Select multiplier:' })).toHaveValue('score');
+        baseProps.save();
+
+        expect(setIntParams).toHaveBeenCalledWith([1, 1, 1, 1, 0, 300]);
+        expect(setVariableIds).toHaveBeenCalledWith(['user:5']);
+        expect(setSourceTypes).toHaveBeenCalledWith({ furni: [200, 201, 0], users: [0, 201] });
     });
 
     it('initiate: the multiplier stays within 1..500 and the timeout within 30..3600', () => {

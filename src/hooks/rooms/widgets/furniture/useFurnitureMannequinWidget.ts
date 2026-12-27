@@ -54,7 +54,13 @@ const useFurnitureMannequinWidgetState = () => {
         // Every blur used to send the name, also unchanged or one the emulator throws away (under 3 or over 15).
         const savable = getSavableMannequinName(name);
 
-        if (savable === null || savable === savedName) return;
+        if (savable === null) {
+            setName(savedName);
+
+            return;
+        }
+
+        if (savable === savedName) return;
 
         SendMessageComposer(new FurnitureMannequinSaveNameComposer(objectId, savable));
         setSavedName(savable);

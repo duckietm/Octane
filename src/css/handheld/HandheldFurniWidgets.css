@@ -285,6 +285,57 @@
     stroke-width: 1.6;
 }
 
+/* ---------------------------------------------------------------- effects of the own avatar */
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effects__list {
+    gap: var(--hh-space-2);
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effects__none {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    color: var(--hh-on-dark-muted);
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effect {
+    height: auto;
+    min-height: 60px;
+    padding: var(--hh-space-2);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-well);
+    color: var(--hh-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effect[data-pressed] {
+    background: var(--hh-well-pressed);
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effect:focus-visible {
+    outline: var(--hh-focus-on-dark);
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effect__hilite {
+    visibility: visible;
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effect__name {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+    line-height: 17px;
+}
+
+:root[data-handheld] .octane-handheld-fw .octane-avatar-effect__activate {
+    min-height: var(--hh-touch);
+    border-radius: var(--hh-radius-m);
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-m);
+}
+
 /* ---------------------------------------------------------------- presets, swatches, colour field */
 
 :root[data-handheld] .octane-handheld-fw__pills {
@@ -900,6 +951,21 @@
     font-family: var(--hh-font-bold);
     font-size: var(--hh-size-m);
     font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:root[data-handheld] .octane-handheld-fw-playlist__creator {
+    overflow: hidden;
+    color: var(--hh-air-text-muted);
+    font-size: var(--hh-size-s);
     text-overflow: ellipsis;
     white-space: nowrap;
 }

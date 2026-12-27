@@ -119,6 +119,7 @@ export const HOUSEKEEPING_INPUT_CLASS =
 
 export const HousekeepingField: FC<PropsWithChildren<{ label: string; hint?: string; className?: string }>> = ({ label, hint, className = '', children }) => (
     <NativeTextTree>
+        {/* biome-ignore lint/a11y/noLabelWithoutControl: the field is the child the caller passes in */}
         <label className={`flex min-w-0 flex-col gap-0.5 ${className}`}>
             <span className="flex items-baseline gap-1 text-[11px] font-bold text-black">
                 {label}

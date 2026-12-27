@@ -22,6 +22,7 @@ export const FurnitureStackHeightView: FC = () => {
         objectId = -1,
         height = 0,
         maxHeight = 80,
+        sliderMax = 10,
         isWalkHeightHelper = false,
         isWalkTile = false,
         multiWalk = false,
@@ -60,6 +61,7 @@ export const FurnitureStackHeightView: FC = () => {
                 isWalkTile={isWalkTile}
                 maxHeight={maxHeight}
                 multiWalk={multiWalk}
+                sliderMax={sliderMax}
                 text={LocalizeText(textKey)}
                 title={LocalizeText(titleKey)}
                 onAboveStack={() => SendMessageComposer(new FurnitureStackHeightComposer(objectId, -100))}
@@ -106,11 +108,11 @@ export const FurnitureStackHeightView: FC = () => {
                         </div>
                         <Slider
                             className="grow"
-                            max={maxHeight}
+                            max={sliderMax}
                             min={0}
-                            renderThumbContent={(state) => state.valueNow}
+                            renderThumbContent={() => height}
                             step={0.01}
-                            value={height}
+                            value={Math.min(height, sliderMax)}
                             onChange={(event) => updateHeight(event)}
                         />
                         <NumberInput

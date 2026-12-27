@@ -7,8 +7,11 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
-import { WiredSourcesSelector } from '../WiredSourcesSelector';
-import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
+import { useWiredDualPicks } from '../../../../hooks/wired/useWiredDualPicks';
+import { useWiredReferenceHolder } from '../../../../hooks/wired/useWiredReferenceHolder';
+import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { FURNI_SOURCES, WiredSourcesSelector } from '../WiredSourcesSelector';
+import { readWiredValueTarget, variableTokenFromId, WIRED_VALUE_TARGET_FURNI, WiredValueOrVariableField } from '../WiredValueOrVariableField';
 import { toWiredVariableIdOnTarget } from '../WiredVariableIds';
 import { getCustomVariableItemId } from '../WiredVariablePickerData';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -18,7 +21,8 @@ export const CHEST_REWARD_MODE_EVERYTHING = 1;
 export const CHEST_POPUP_MAX_LENGTH = 200;
 export const CHEST_POPUP_MAX_LINES = 3;
 const GLOBAL_TARGET = -10;
-const CONTEXT_TARGET = -20;
+const SOURCE_SELECTED = 100;
+const SOURCE_SECONDARY_SELECTED = 101;
 
 export const normalizeChestPopup = (text: string) =>
     (text ?? '').replace(/\r/g, '').split('\n').slice(0, CHEST_POPUP_MAX_LINES).join('\n').slice(0, CHEST_POPUP_MAX_LENGTH);
@@ -38,19 +42,23 @@ interface ChestRewardExtra {
 
 /**
  * The official chest reward editor (`?_-b1s?`) both chest boxes share: rewarding mode, the amount
- * (a value or a global/context variable), the reward popup and a box-specific sixth setting.
+ * (a value or a variable on a furni, user, room or context), the reward popup and a box-specific sixth setting.
  * Ints `[mode, amount, from a variable, target, show popup by default, extra]`, the popup text as the
- * string, the variable id as the definition's variable id; furni slot 0 the chests, user slot 0 the
- * rewarded users.
+ * string, the variable id as the definition's variable id; furni slot 0 the chests (first picks), user slot 0 the
+ * rewarded users, furni slot 1 and user slot 1 the holder the amount's variable is read on.
  */
 export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = ({ extra }) => {
     const {
         trigger = null,
+        furniIds = [],
+        setFurniIds,
+        setFurniIds2,
+        setAllowsFurni,
         setIntParams = null,
         setStringParam = null,
         setSourceTypes = null,
         setVariableIds = null
-    } = useWired('trigger', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
+    } = useWired('trigger', 'furniIds', 'setFurniIds', 'setFurniIds2', 'setAllowsFurni', 'setIntParams', 'setStringParam', 'setSourceTypes', 'setVariableIds');
     const [mode, setMode] = useState(CHEST_REWARD_MODE_AMOUNT);
     const [amount, setAmount] = useState('1');
     const [isVariable, setIsVariable] = useState(false);
@@ -59,8 +67,16 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
     const [showByDefault, setShowByDefault] = useState(false);
     const [popupText, setPopupText] = useState('');
     const [extraValue, setExtraValue] = useState(extra.defaultValue);
+    const [chestSource, setChestSource] = useState(SOURCE_SELECTED);
     const [userSource, setUserSource] = useState(0);
     const [amountValid, setAmountValid] = useState(true);
+    const reference = useWiredReferenceHolder(trigger, 1, 1);
+    const referencePicks = target === WIRED_VALUE_TARGET_FURNI ? reference.furniSource : -1;
+    const picks = useWiredDualPicks(
+        { trigger, furniIds, setFurniIds, setFurniIds2, setAllowsFurni },
+        [chestSource, referencePicks].includes(SOURCE_SELECTED),
+        referencePicks === SOURCE_SECONDARY_SELECTED
+    );
 
     useEffect(() => {
         if (!trigger) return;
@@ -70,11 +86,12 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
         setMode(data[0] === CHEST_REWARD_MODE_EVERYTHING ? CHEST_REWARD_MODE_EVERYTHING : CHEST_REWARD_MODE_AMOUNT);
         setAmount(String(Math.max(1, data[1] ?? 1)));
         setIsVariable(data[2] === 1);
-        setTarget(data[3] === CONTEXT_TARGET ? CONTEXT_TARGET : GLOBAL_TARGET);
+        setTarget(readWiredValueTarget(data[3], GLOBAL_TARGET));
         setShowByDefault(data[4] === 1);
         setExtraValue(extra.options.some((option) => option.value === data[5]) ? data[5] : extra.defaultValue);
         setToken(variableTokenFromId(trigger.variableIds?.[0] ?? ''));
         setPopupText(normalizeChestPopup(trigger.stringData ?? ''));
+        setChestSource(trigger.furniSourceTypes?.[0] ?? SOURCE_SELECTED);
         setUserSource(trigger.userSourceTypes?.[0] ?? 0);
     }, [trigger, extra]);
 
@@ -83,9 +100,9 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
 
         setIntParams([mode, Math.max(1, parseInt(amount, 10) || 1), isVariable ? 1 : 0, target, showByDefault ? 1 : 0, extraValue]);
         setStringParam(normalizeChestPopup(popupText));
-        // The variable list's id (room:12 / ctx:12), as AIR sends it.
         setVariableIds(variableId > 0 ? [toWiredVariableIdOnTarget(target, token)] : []);
-        setSourceTypes({ furni: [100], users: [userSource] });
+        setSourceTypes({ furni: [chestSource, reference.furniSource], users: [userSource, reference.userSource] });
+        picks.commit();
     };
 
     const validate = () => mode === CHEST_REWARD_MODE_EVERYTHING || (amountValid && (!isVariable || getCustomVariableItemId(token) > 0));
@@ -99,6 +116,20 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
                 save={save}
                 validate={validate}
                 footerCollapsible={false}
+                selectionPreview={
+                    <WiredFurniSelectionSourceRow
+                        title="wiredfurni.params.sources.furni.title.chests"
+                        options={FURNI_SOURCES}
+                        value={chestSource}
+                        selectionKind="primary"
+                        selectionActive={picks.active === 'primary'}
+                        selectionCount={picks.primaryIds.length}
+                        selectionLimit={trigger?.maximumItemSelectionCount ?? 0}
+                        selectionEnabledValues={[SOURCE_SELECTED]}
+                        onChange={setChestSource}
+                        onSelectionActivate={() => picks.activate('primary')}
+                    />
+                }
                 footer={
                     <WiredSourcesSelector
                         showUsers={true}
@@ -127,16 +158,16 @@ export const WiredActionChestRewardBaseView: FC<{ extra: ChestRewardExtra }> = (
                 <div className="flex flex-col gap-1">
                     <Text bold>{localizeWithFallback('wiredfurni.params.amount_to_give', 'Amount to give:')}</Text>
                     {/* AIR ?_-b1s?: createValueOrVariableSection(0, mergedSourceOptions(0), amount_to_give, 1, int max), disabled
-                        when the box gives everything (onModeChange). The server reads the variable on a room or context holder. */}
+                        when the box gives everything (onModeChange); its holder is the merged "Variable reference" slot. */}
                     <WiredValueOrVariableField
                         disabled={mode === CHEST_REWARD_MODE_EVERYTHING}
-                        holderSource={WIRED_FIXED_HOLDER_SOURCE}
+                        holderSource={{ ...reference, picks }}
+                        holderTitle="wiredfurni.params.sources.merged.title.variables_reference"
                         isVariable={isVariable}
                         label={localizeWithFallback('wiredfurni.params.amount_to_give', 'Amount to give:')}
                         literal={amount}
                         min={1}
                         target={target}
-                        targets={[GLOBAL_TARGET, CONTEXT_TARGET]}
                         token={token}
                         onIsVariableChange={setIsVariable}
                         onLiteralChange={setAmount}

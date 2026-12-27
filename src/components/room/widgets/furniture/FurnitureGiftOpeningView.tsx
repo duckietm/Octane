@@ -1,7 +1,7 @@
-import { CreateLinkEvent, GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
+import { CreateLinkEvent, GetExtendedProfileByNameMessageComposer, GetRoomEngine, RoomObjectCategory, RoomObjectOperationType } from '@octane/renderer';
 import type { FC } from 'react';
-import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
-import { isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
+import { attemptItemPlacement, CatalogPageName, LocalizeText, localizeWithFallback, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { getPresentOpenedMessage, isAccountRewardPresent } from '../../../../api/inventory/PresentCurrency';
 import {
     Button,
     Column,
@@ -34,6 +34,7 @@ export const FurnitureGiftOpeningView: FC = () => {
         placedItemType = null,
         placedInRoom = false,
         imageUrl = null,
+        isSpaces = false,
         openPresent = null,
         onClose = null
     } = useFurniturePresentWidget();
@@ -66,16 +67,19 @@ export const FurnitureGiftOpeningView: FC = () => {
         CreateLinkEvent(`catalog/open/${CatalogPageName.GIFT_SHOP}`);
     };
 
+    /** AIR: the sender's picture and name open the profile, asked for by name. */
+    const openSenderProfile = senderName ? () => SendMessageComposer(new GetExtendedProfileByNameMessageComposer(senderName)) : null;
+    const opened = getPresentOpenedMessage(itemType, text, isSpaces);
     const title = LocalizeText(senderName ? 'widget.furni.present.window.title_from' : 'widget.furni.present.window.title', ['name'], [senderName]);
 
-    // Club days and currency went straight to the account: nothing to place or to keep in the inventory.
-    const accountReward = isAccountRewardPresent(itemType);
+    /** Club days and currency went straight to the account, a floor or wallpaper to the inventory: nothing to place. */
+    const nothingToPlace = isAccountRewardPresent(itemType) || isSpaces;
     const currencyIcon = itemType === ProductTypeEnum.CURRENCY ? <LayoutCurrencyIcon className="octane-gift-currency-icon" type={classId} /> : null;
 
     if (isHandheld) {
         return (
             <HandheldGiftOpeningView
-                accountReward={accountReward}
+                nothingToPlace={nothingToPlace}
                 icon={currencyIcon}
                 imageUrl={imageUrl}
                 isOwnerOfFurniture={isOwnerOfFurniture}
@@ -83,7 +87,8 @@ export const FurnitureGiftOpeningView: FC = () => {
                 placedInRoom={placedInRoom}
                 senderFigure={senderFigure}
                 senderName={senderName}
-                text={text}
+                openedMessage={opened.message}
+                text={placedItemId > -1 ? opened.name : text}
                 title={title}
                 trustedSender={trustedSender}
                 onClose={onClose}
@@ -91,6 +96,7 @@ export const FurnitureGiftOpeningView: FC = () => {
                 onKeepInInventory={putInInventory}
                 onOpen={openPresent}
                 onPlace={() => place(placedItemId)}
+                onSender={openSenderProfile}
             />
         );
     }
@@ -127,7 +133,7 @@ export const FurnitureGiftOpeningView: FC = () => {
                                 </span>
                             </div>
                             <div className="flex justify-center items-center overflow-auto">
-                                <LayoutGiftTagView figure={senderFigure} message={text} userName={senderName} />
+                                <LayoutGiftTagView figure={senderFigure} message={text} userName={senderName} onSenderClick={openSenderProfile} />
                             </div>
                             {isOwnerOfFurniture && (
                                 <div className="flex gap-1">
@@ -151,14 +157,16 @@ export const FurnitureGiftOpeningView: FC = () => {
                             <Column grow>
                                 <Column center gap={1}>
                                     <Text wrap className="octane-furni-gift-opening__message">
-                                        {LocalizeText('widget.furni.present.message_opened')}
+                                        {opened.message}
                                     </Text>
-                                    <Text bold className="octane-furni-gift-opening__name">
-                                        {text}
-                                    </Text>
+                                    {opened.name && (
+                                        <Text bold className="octane-furni-gift-opening__name">
+                                            {opened.name}
+                                        </Text>
+                                    )}
                                 </Column>
                                 <Column grow gap={1}>
-                                    {!accountReward && (
+                                    {!nothingToPlace && (
                                         <div className="flex gap-1">
                                             {placedInRoom && (
                                                 <Button fullWidth onClick={putInInventory}>

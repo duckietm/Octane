@@ -1,9 +1,12 @@
 import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@octane/renderer';
 import { type CSSProperties, type FC, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type ChatBubbleMessage, GetConfigurationValue, GetServerMentionAliases, localizeWithFallback } from '../../../../api';
+import { ChatMessageTypeEnum } from '../../../../api/room/widgets/ChatMessageTypeEnum';
+import { isAnonymousChatStyle, isSystemChatStyle } from '../../../../api/room/widgets/ChatStyleTraits';
 import { isNotificationChatStyle } from '../../../../api/room/widgets/NotificationChatStyles';
 import { getSpeechIndicatorColor } from '../../../../api/wired/WiredSpeechVisibility';
 import { UserIdentityView } from '../../../../common';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
 import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, type ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
@@ -27,6 +30,8 @@ interface ChatWidgetMessageViewProps {
     showPointer?: boolean;
     /** 'history' draws the same bubble in the chat history list: in the flow, not placed over the room. */
     layout?: 'room' | 'history';
+    /** What a click does in the history; over the room it selects the speaker. */
+    onSelect?: () => void;
 }
 
 const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
@@ -34,11 +39,16 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     makeRoom = null,
     bubbleWidth = RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL,
     showPointer = true,
-    layout = 'room'
+    layout = 'room',
+    onSelect = null
 }) => {
     const inHistory = layout === 'history';
     const isNotice = isNotificationChatStyle(chat.styleId);
     const hideUsername = chat.hideUsername || isNotice;
+    const isAnonymous = isAnonymousChatStyle(chat.styleId);
+    /* AIR: whatever is not said or shouted is in italics and faded, name included. */
+    const isAside = !isAnonymous && chat.type !== ChatMessageTypeEnum.CHAT_DEFAULT && chat.type !== ChatMessageTypeEnum.CHAT_SHOUT;
+    const isClipped = !isSystemChatStyle(chat.styleId) && !chat.showTranslation;
     const [isVisible, setIsVisible] = useState(false);
     const [chatTextSize, setChatTextSize] = useState<ChatTextSize>(() => chat?.textSize ?? getStoredChatTextSize());
     const elementRef = useRef<HTMLDivElement>(null);
@@ -98,11 +108,12 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
         chat.visualOffsetTop = visualOffsets.top;
         chat.visualOffsetBottom = visualOffsets.bottom;
         chat.elementRef = element;
+        chat.pointerRef = element.querySelector<HTMLElement>('.pointer');
 
         // Positions are written after every bubble of this commit has measured itself (placeLater), so a crowd
         // speaking at once costs one layout, not one per bubble.
         if (!chat.left && !chat.top) {
-            chat.placeLater(chat.location.x - width / 2, element.parentElement.offsetHeight - height);
+            chat.placeLater(chat.location.x - width / 2, element.parentElement.offsetHeight);
         } else if (previousWidth && previousWidth !== width) {
             chat.placeLater(chat.left + (previousWidth - width) / 2, chat.top);
         }
@@ -178,26 +189,31 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
     useEffect(() => {
         return () => {
             chat.elementRef = null;
+            chat.pointerRef = null;
         };
     }, [chat]);
 
     const speechIndicatorColor = getSpeechIndicatorColor(chat.speechIndicatorColor);
-    const messageClassName = `message [overflow-wrap:anywhere] break-words${chat.type === 1 && !isNotice ? ' italic text-[#595959]' : ''}${chat.type === 2 ? ' font-bold' : ''}`;
+    const messageClassName = `message wrap-break-word${chat.type === 2 ? ' font-bold' : ''}`;
 
     return (
+        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a click on a bubble selects its speaker in the room, the pointer's shortcut for a click on the avatar
         <div
             ref={elementRef}
             className={`bubble-container chat-text-size ${inHistory ? 'octane-chat-history-bubble relative' : 'newbubblehe absolute'} ${isVisible ? 'visible' : 'invisible'} w-max select-none pointer-events-auto`}
             style={{ '--chat-text-size': `${CHAT_TEXT_SIZE_PIXELS[chatTextSize]}px` } as CSSProperties}
             onClick={() => {
-                if (!inHistory && !isNotice) GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
+                if (isNotice) return;
+
+                if (inHistory) onSelect?.();
+                else GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
             }}
         >
             {chat.styleId === 0 && (
                 <div className="absolute -top-px left-px w-7.5 h-[calc(100%-0.5px)] rounded-[7px] z-1" style={{ backgroundColor: chat.color }} />
             )}
             <div
-                className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-6.5`}
+                className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''}${isAside ? ' is-aside' : ''}${isClipped ? ' is-clipped' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-6.5`}
             >
                 {speechIndicatorColor && (
                     // Wired speech visibility (AIR SpeechVisibilityIndicator): only some users see this message.
@@ -238,7 +254,14 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                                     username={chat.username}
                                 />
                             )}
-                            <span className={`${messageClassName} align-middle`} dangerouslySetInnerHTML={{ __html: formattedText }} onClick={onClickChat} />
+                            <HtmlContent
+                                html={formattedText}
+                                policy="formatted"
+                                render={
+                                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
+                                    <span className={`${messageClassName} align-middle`} onClick={onClickChat} />
+                                }
+                            />
                         </ChatNativeContent>
                     )}
                     {chat.showTranslation && !hideUsername && (
@@ -259,23 +282,24 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                         />
                     )}
                     {chat.showTranslation && (
+                        // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: the links in the message are the controls; the element only hands their clicks to the confirm
                         <div className="mt-0.5 flex flex-col gap-0.5" onClick={onClickChat}>
                             <div className="flex items-start gap-1 leading-[1.1]">
                                 <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                     {localizeWithFallback('octane.room.original', 'original:')}
                                 </span>
-                                <span className={messageClassName} dangerouslySetInnerHTML={{ __html: originalFormattedText }} />
+                                <HtmlContent html={originalFormattedText} policy="formatted" render={<span className={messageClassName} />} />
                             </div>
                             <div className="flex items-start gap-1 leading-[1.1]">
                                 <span className="inline-block min-w-13 font-bold" style={{ opacity: 0.75 }}>
                                     {localizeWithFallback('octane.room.translate', 'translate:')}
                                 </span>
-                                <span className={messageClassName} dangerouslySetInnerHTML={{ __html: translatedFormattedText }} />
+                                <HtmlContent html={translatedFormattedText} policy="formatted" render={<span className={messageClassName} />} />
                             </div>
                         </div>
                     )}
                 </div>
-                {showPointer && !isNotice && (
+                {showPointer && !isAnonymous && (
                     <div className="pointer absolute translate-x-[-50%] w-2.25 h-1.5 -bottom-1.25" style={{ left: 'var(--chat-pointer-x, 50%)' }} />
                 )}
             </div>

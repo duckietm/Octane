@@ -24,9 +24,9 @@ export const FriendRequestWidgetView: FC = () => {
 
     return (
         <>
-            {displayedRequests.map((request, index) => (
+            {displayedRequests.map((request) => (
                 <FriendRequestDialogView
-                    key={index}
+                    key={request.request.requesterUserId}
                     hideFriendRequest={hideFriendRequest}
                     request={request.request}
                     requestResponse={respond}

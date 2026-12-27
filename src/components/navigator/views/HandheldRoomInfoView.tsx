@@ -186,14 +186,14 @@ export const HandheldRoomInfoView: FC<HandheldRoomInfoViewProps> = (props) => {
                                 </BaseButton>
                             )}
                             {tools.length > 0 && (
-                                <div className="octane-handheld-rs__card octane-handheld-rs__tools" role="group">
+                                <fieldset className="octane-handheld-rs__card octane-handheld-rs__tools min-w-auto">
                                     {tools.map((tool) => (
                                         <BaseButton key={tool.id} className="octane-handheld-rs__tool" data-action={tool.id} onClick={tool.onClick}>
                                             <span className="octane-handheld-rs__tool-label">{tool.label}</span>
                                             <HandheldRsChevron />
                                         </BaseButton>
                                     ))}
-                                </div>
+                                </fieldset>
                             )}
                             <BaseButton className="octane-handheld-rs__report" onClick={() => onAction('report_room')}>
                                 {LocalizeText('help.emergency.main.report.room')}

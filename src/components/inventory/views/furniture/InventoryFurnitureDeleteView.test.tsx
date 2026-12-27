@@ -1,24 +1,25 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { DeleteItemConfirmEvent } from '../../../../events';
 
 const showConfirm = vi.fn();
 const sent = vi.fn();
-let openDelete: (event: any) => void = () => {};
+let openDelete: (event: DeleteItemConfirmEvent) => void = () => {};
 
 vi.mock('../../../../hooks', () => ({
     useNotificationActions: () => ({ showConfirm }),
-    useUiEvent: (_type: string, handler: (event: any) => void) => {
+    useUiEvent: (_type: string, handler: (event: DeleteItemConfirmEvent) => void) => {
         openDelete = handler;
     }
 }));
 vi.mock('../../../../api', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../../../api')>()),
     LocalizeText: (key: string) => key,
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     SendMessageComposer: (composer: unknown) => sent(composer)
 }));
 vi.mock('../../../../common', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../../../common')>()),
     LayoutFurniImageView: () => null
 }));
 
@@ -32,7 +33,7 @@ afterEach(() => {
 
 const open = () => {
     render(<InventoryFurnitureDeleteView />);
-    act(() => openDelete({ item: { id: 7, type: 1, isWallItem: false, extra: 0 }, amount: 5 }));
+    act(() => openDelete({ item: { id: 7, type: 1, isWallItem: false, extra: 0 }, amount: 5 } as unknown as DeleteItemConfirmEvent));
 };
 
 describe('InventoryFurnitureDeleteView', () => {
@@ -55,7 +56,7 @@ describe('InventoryFurnitureDeleteView', () => {
         const cancel = showConfirm.mock.calls[0][2];
         act(() => cancel());
 
-        act(() => openDelete({ item: { id: 7, type: 1, isWallItem: false, extra: 0 }, amount: 5 }));
+        act(() => openDelete({ item: { id: 7, type: 1, isWallItem: false, extra: 0 }, amount: 5 } as unknown as DeleteItemConfirmEvent));
         fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
         expect(showConfirm).toHaveBeenCalledTimes(2);

@@ -210,6 +210,11 @@
 
 .octane-badge-leaderboard__row {
     display: grid;
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    text-align: start;
+    cursor: pointer;
     grid-template-columns: 34px 54px minmax(0, 1fr) 56px 28px;
     align-items: center;
     gap: 6px;
@@ -218,6 +223,11 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
+}
+
+.octane-badge-leaderboard__row:focus-visible {
+    outline: 2px solid #4d6788;
+    outline-offset: -2px;
 }
 
 .octane-badge-leaderboard__row.is-even {

@@ -12,6 +12,7 @@ export const highlightBuilderValues = (text: string, values: string[]): ReactNod
     // biome-ignore lint/suspicious/noControlCharactersInRegex: \u0001 is the separator the hotel wraps its numbers in.
     text.split(/\u0001(\d+)\u0001/).map((part, index) =>
         index % 2 ? (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the pieces of one header line in reading order, and a value can repeat.
             <span key={index} className="octane-catalog-builder-header-value">
                 {values[Number(part)]}
             </span>

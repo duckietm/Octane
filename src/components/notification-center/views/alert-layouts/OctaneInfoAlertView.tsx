@@ -66,6 +66,7 @@ export const OctaneInfoAlertView: FC<OctaneInfoAlertViewProps> = (props) => {
                     </div>
                     <Column fullWidth gap={2} overflow="auto" className="octane-info-body">
                         {sections.map((section, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the sections are the blocks of one text in order, and two can share a title and a kind
                             <div key={index} className={`octane-info-section octane-info-section-${section.kind}`}>
                                 <div className="octane-info-section-header">
                                     <span className="octane-info-section-icon">{sectionIcon[section.kind]}</span>
@@ -75,6 +76,7 @@ export const OctaneInfoAlertView: FC<OctaneInfoAlertViewProps> = (props) => {
                                     {section.kind === 'credits' ? (
                                         <ul className="octane-info-credits-list">
                                             {section.lines.map((line, i) => (
+                                                // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one text block, and a line can repeat
                                                 <li key={i}>
                                                     <span className="octane-info-credit-star">★</span>
                                                     <span>{line}</span>
@@ -86,6 +88,7 @@ export const OctaneInfoAlertView: FC<OctaneInfoAlertViewProps> = (props) => {
                                             {section.lines.map((line, i) => {
                                                 const { label, value } = splitLabel(line);
                                                 return (
+                                                    // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one text block, and a line can repeat
                                                     <li key={i}>
                                                         {label && <span className="octane-info-stat-label">{label}</span>}
                                                         <span className="octane-info-stat-value">{value}</span>

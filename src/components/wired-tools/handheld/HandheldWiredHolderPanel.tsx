@@ -73,6 +73,7 @@ export const HandheldWiredHolderPanel: FC<WiredVariableHolderPanelViewProps> = (
                     <div className="octane-handheld-wired__preview">{preview}</div>
                     <div className="octane-handheld-wired__holder-text">
                         {infoLines.map((line, index) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the lines of the holder's description in reading order, and two can read the same
                             <div key={`${line}-${index}`} className="octane-handheld-wired__line">
                                 {line}
                             </div>

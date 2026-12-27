@@ -1,5 +1,5 @@
 import { type FC, useState } from 'react';
-import { LocalizeText, ReportState, ReportType } from '../../../api';
+import { LocalizeText, ReportState } from '../../../api';
 import { isSendableReportMessage, REPORT_MESSAGE_MAX_LENGTH, REPORT_MESSAGE_MIN_LENGTH } from '../../../api/help/ReportMessage';
 import { Button, Flex, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
@@ -7,11 +7,9 @@ import { useHelp } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldDescribeReportView } from './HandheldHelpReportSteps';
 
-/** The fewest characters a description of a report may have. */
-
 export const DescribeReportView: FC = () => {
-    const [message, setMessage] = useState('');
     const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
+    const [message, setMessage] = useState(activeReport?.message ?? '');
     const isHandheld = useIsHandheld();
 
     const submitMessage = () => {
@@ -26,20 +24,13 @@ export const DescribeReportView: FC = () => {
 
     const back = () => {
         setActiveReport((prevValue) => {
-            return { ...prevValue, currentStep: prevValue.currentStep - 1 };
+            return { ...prevValue, message, currentStep: prevValue.currentStep - 1 };
         });
     };
 
     if (isHandheld) {
         return (
-            <HandheldDescribeReportView
-                backDisabled={!(activeReport.reportType === ReportType.BULLY || activeReport.reportType === ReportType.EMERGENCY)}
-                message={message}
-                minimum={REPORT_MESSAGE_MIN_LENGTH}
-                onBack={back}
-                onMessage={setMessage}
-                onSubmit={submitMessage}
-            />
+            <HandheldDescribeReportView message={message} minimum={REPORT_MESSAGE_MIN_LENGTH} onBack={back} onMessage={setMessage} onSubmit={submitMessage} />
         );
     }
 
@@ -56,11 +47,7 @@ export const DescribeReportView: FC = () => {
                 onChange={(event) => setMessage(event.target.value)}
             />
             <Flex gap={2} justifyContent="between">
-                <Button
-                    disabled={!(activeReport.reportType === ReportType.BULLY || activeReport.reportType === ReportType.EMERGENCY)}
-                    variant="secondary"
-                    onClick={back}
-                >
+                <Button variant="secondary" onClick={back}>
                     {LocalizeText('generic.back')}
                 </Button>
                 <Button disabled={!isSendableReportMessage(message)} onClick={submitMessage}>

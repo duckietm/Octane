@@ -6,7 +6,7 @@ export class MessengerThreadChatGroup {
     private _chats: MessengerThreadChat[];
     private _type: number;
 
-    constructor(userId: number, type = MessengerGroupType.PRIVATE_CHAT) {
+    constructor(userId: number, type: number = MessengerGroupType.PRIVATE_CHAT) {
         this._userId = userId;
         this._chats = [];
         this._type = type;

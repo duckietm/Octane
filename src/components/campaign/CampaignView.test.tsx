@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({
     handlers: new Map<unknown, (event: unknown) => void>(),
     sent: [] as unknown[],
     link: null as { linkReceived: (url: string) => void } | null,
-    view: null as { openPackage: (id: number) => void; openedDays: number[]; receivedProducts: Map<number, unknown> } | null
+    view: null as { openPackage: (id: number) => void; currentDay: number; openedDays: number[]; receivedProducts: Map<number, unknown> } | null
 }));
 
 vi.mock('@octane/renderer', () => {
@@ -75,6 +75,27 @@ describe('CampaignView', () => {
 
         act(() => state.view?.openPackage(2));
         expect(state.sent).toHaveLength(2);
+    });
+
+    it('takes the day of now from a refused door and from a door that opened after midnight', () => {
+        state.sent.length = 0;
+        render(<CampaignView />);
+        const send = (type: unknown, parser: unknown) => act(() => state.handlers.get(type)?.({ getParser: () => parser }));
+        send(CampaignCalendarDataMessageEvent, { calendarData: calendar });
+        act(() => state.link?.linkReceived('openView/calendar'));
+
+        act(() => state.view?.openPackage(4));
+        send(CampaignCalendarDoorOpenedMessageEvent, { doorOpened: false });
+        expect(state.view?.openedDays).toEqual([]);
+
+        act(() => state.view?.openPackage(4));
+        expect(state.sent).toHaveLength(2);
+        send(CampaignCalendarDoorOpenedMessageEvent, { doorOpened: true, productName: 'teddy' });
+        expect(state.view?.currentDay).toBe(4);
+
+        send(CampaignCalendarDataMessageEvent, { calendarData: { ...calendar, campaignName: 'easter', currentDay: 1 } });
+        expect(state.view?.currentDay).toBe(1);
+        expect(state.view?.receivedProducts.size).toBe(0);
     });
 
     it('lets a door be opened again when the server never answered the last one', () => {

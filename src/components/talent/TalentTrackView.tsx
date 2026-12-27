@@ -14,7 +14,6 @@ import {
     LocalizeBadgeDescription,
     LocalizeBadgeName,
     localizeWithFallback,
-    SanitizeHtml,
     TALENT_STATE_ACHIEVED,
     TALENT_STATE_IN_PROGRESS,
     TALENT_STATE_LOCKED,
@@ -30,6 +29,7 @@ import lockedAchievement from '../../assets/images/talent/talent_locked_achievem
 import vipReward from '../../assets/images/talent/talent_vip_reward.png';
 import { AirModalDialog, LayoutAvatarImageView, LayoutBadgeImageView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
@@ -65,7 +65,7 @@ export const TALENT_BEGIN_INDEX = -1;
 // AIR formatted_text: the begin texts carry small HTML such as <br>.
 const FormattedText: FC<{ className: string; text: string }> = ({ className, text }) => (
     <NativeTextTree>
-        <div className={className} dangerouslySetInnerHTML={{ __html: SanitizeHtml(text) }} />
+        <HtmlContent html={text} policy="text" render={<div className={className} />} />
     </NativeTextTree>
 );
 
@@ -146,11 +146,13 @@ const TalentRewardView: FC<{ trackName: string; level: ITalentLevel }> = ({ trac
                 <div className="octane-talent-reward__list">
                     {level.products.map((product, index) =>
                         product.vipDays > 0 ? (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a level's products come in the server's order with no id, and a product code can repeat.
                             <div key={`vip-${index}`} className="octane-talent-reward__item is-vip">
                                 <img alt="" draggable={false} src={vipReward} />
                                 <span>{product.vipDays}</span>
                             </div>
                         ) : (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a level's products come in the server's order with no id, and a product code can repeat.
                             <div key={`product-${index}`} className="octane-talent-reward__item is-product">
                                 <TalentImageView productCode={product.productCode} src={getTalentProductImageUrl(library, product.productCode)} />
                             </div>

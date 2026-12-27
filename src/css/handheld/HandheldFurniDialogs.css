@@ -806,6 +806,18 @@
     min-height: 88px;
 }
 
+:root[data-handheld] .octane-handheld-fd-breed__babies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+}
+
+:root[data-handheld] .octane-handheld-fd-breed__babies > * {
+    flex: none;
+    background-repeat: no-repeat;
+}
+
 :root[data-handheld] .octane-handheld-fd-breed__baby {
     color: var(--hh-air-blue-header);
     font-family: var(--hh-font-bold);
@@ -1152,6 +1164,7 @@
 }
 
 :root[data-handheld] .octane-handheld-fd-chest__qty,
+:root[data-handheld] .octane-handheld-fd-chest__rarity,
 :root[data-handheld] .octane-handheld-fd-chest__ltd {
     position: absolute;
     right: 2px;
@@ -1175,6 +1188,11 @@
     left: 2px;
     background: var(--hh-air-count-yellow);
     color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-fd-chest__rarity {
+    top: auto;
+    bottom: 2px;
 }
 
 :root[data-handheld] .octane-handheld-fd-chest__chosen-picture {
@@ -1274,6 +1292,7 @@
 }
 
 :root[data-handheld] .octane-handheld-fd-chest__upgrade-picture {
+    position: relative;
     display: flex;
     flex: 0 0 72px;
     align-items: center;
@@ -1282,6 +1301,14 @@
     height: 72px;
     border-radius: var(--hh-radius-s);
     background: var(--hh-air-panel);
+}
+
+/* AIR wired_icon: the wired mark in the corner of the chest's picture. */
+:root[data-handheld] .octane-handheld-fd-chest__upgrade-icon {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 :root[data-handheld] .octane-handheld-fd-chest__upgrade-texts {
@@ -1324,7 +1351,8 @@
     flex-direction: column;
     gap: var(--hh-space-1);
     margin: 0;
-    padding-left: var(--hh-space-4);
+    padding: 0;
+    list-style: none;
     color: var(--hh-air-text);
     font-size: var(--hh-size-s);
     line-height: 17px;

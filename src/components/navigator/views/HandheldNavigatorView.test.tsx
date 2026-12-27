@@ -1,3 +1,4 @@
+import type { NavigatorSavedSearch, NavigatorSearchResultSet, NavigatorTopLevelContext, RoomDataParser } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -77,7 +78,7 @@ const room = (roomId: number, roomName: string, ownerName: string, userCount: nu
         tags: [],
         userCount,
         ...extra
-    }) as any;
+    }) as unknown as RoomDataParser;
 
 const searchResult = {
     code: 'official_view',
@@ -93,9 +94,9 @@ const searchResult = {
         },
         { code: 'popular', data: 'Popular rooms', action: 1, closed: false, mode: 0, rooms: [room(3, 'Rooftop', 'ann', 25, { doorMode: 1 })] }
     ]
-} as any;
+} as unknown as NavigatorSearchResultSet;
 
-const tabs = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'].map((code) => ({ code })) as any;
+const tabs = ['official_view', 'hotel_view', 'roomads_view', 'myworld_view'].map((code) => ({ code })) as unknown as NavigatorTopLevelContext[];
 
 const handlers = { onCreateRoom: vi.fn(), onPromoteRoom: vi.fn(), onRandomRoom: vi.fn() };
 
@@ -162,7 +163,7 @@ describe('HandheldNavigatorView', () => {
     });
 
     it('shows the saved searches as chips that open and forget them', () => {
-        const savedSearches = [{ id: 9, code: 'hotel_view', filter: 'tag:chat', localization: '' }] as any;
+        const savedSearches = [{ id: 9, code: 'hotel_view', filter: 'tag:chat', localization: '' }] as unknown as NavigatorSavedSearch[];
         const { container } = render(view({ savedSearches }));
 
         fireEvent.click(container.querySelector('.octane-handheld-nav__saved-open'));

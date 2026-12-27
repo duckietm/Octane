@@ -1,12 +1,12 @@
 import { FurniturePickupAllComposer, RoomObjectCategory } from '@octane/renderer';
 import { type FC, useMemo, useState } from 'react';
-import { chooserSelectionVisualizer, localizeWithFallback, type RoomObjectItem, SendMessageComposer } from '../../../../api';
+import { chooserSelectionVisualizer, localizeWithFallback, matchesChooserSearch, type RoomObjectItem, SendMessageComposer } from '../../../../api';
 import { IsBuildersClubFurniId, IsTemporaryFurniId } from '../../../../api/utils/FurniIdBand';
 import { Button, InfiniteScroll, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { Select } from '../../../../common/Select';
-import { useFurniPickupGuard } from '../../../../hooks';
+import { useFurniPickupGuard, useObjectDeselectedEvent, useObjectSelectedEvent } from '../../../../hooks';
 import { classNames, OctaneInput } from '../../../../layout';
 import '../../../../css/room/RoomWidgetsSweepAir.css';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../../../api/handheld/handheldWindowFit';
@@ -62,11 +62,9 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
     const ownerNames = useMemo(() => Array.from(new Set(items.map((item) => item.ownerName || 'Unknown'))).sort(), [items]);
 
     const filteredItems = useMemo(() => {
-        const value = searchValue.toLocaleLowerCase();
-
         return items
             .filter((item) => {
-                const matchesSearch = item.name?.toLocaleLowerCase().includes(value);
+                const matchesSearch = matchesChooserSearch(item.name, searchValue, !isUsers);
                 const matchesFilter =
                     selectedFilter === FILTER_ALL ||
                     (isUsers ? item.type === selectedFilter : OWNER_FILTER_PREFIX + (item.ownerName || 'Unknown') === selectedFilter);
@@ -102,8 +100,8 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
     };
 
     const choose = (item: RoomObjectItem) => {
-        setSelectedKey(chooserItemKey(item));
         selectItem?.(item);
+        setSelectedKey(chooserItemKey(item));
 
         if (pickallFurni) {
             toggleChecked(item);
@@ -112,6 +110,23 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
 
         highlight([chooserItemKey(item)]);
     };
+
+    /**
+     * AIR FurniChooserWidget: the glow ends when the room selects something else or nothing. The furni an owner
+     * ticked keep theirs until they are unticked, picked up or the list closes.
+     */
+    const dropSelection = () => {
+        if (pickallFurni || selectedKey === null) return;
+
+        chooserSelectionVisualizer.clearAll();
+        setSelectedKey(null);
+    };
+
+    useObjectSelectedEvent((event) => {
+        if (`${event.category}:${event.id}` !== selectedKey) dropSelection();
+    });
+
+    useObjectDeselectedEvent(dropSelection);
 
     const onClickPickAll = () => {
         // The pick-up packet carries floor furni ids only.
@@ -252,6 +267,9 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = (props) => {
                             <InfiniteScroll
                                 rows={filteredItems}
                                 rowRender={(row) => (
+                                    // biome-ignore lint/a11y/useKeyWithClickEvents: the row holds its own checkbox, so it cannot be a button; a click picks the user or furni, as a click on it in the room does
+                                    // biome-ignore lint/a11y/useFocusableInteractive: a row of the chooser, picked with the pointer; the checkbox in it is the part that takes focus
+                                    // biome-ignore lint/a11y/useSemanticElements: a row the scroller places one by one; a tr needs a table around it
                                     <div
                                         aria-selected={isRowSelected(row)}
                                         className={classNames('octane-chooser-row octane-chooser-item', isRowSelected(row) && 'is-selected')}

@@ -56,7 +56,12 @@ vi.mock('@octane/renderer', async () => {
         'GetRoomVisitsMessageComposer',
         'RoomVisitsEvent',
         'GetModeratorUserRecordsMessageComposer',
-        'ModeratorUserRecordsEvent'
+        'ModeratorUserRecordsEvent',
+        'ModToolSanctionComposer',
+        'ModToolPreferencesComposer',
+        'FollowFriendMessageComposer',
+        'ModerateThreadMessageComposer',
+        'ModerateMessageMessageComposer'
     ];
     const ModeratorActionMessageComposer = Object.assign(make('ModeratorActionMessageComposer'), {
         ACTION_ALERT: 1,
@@ -110,6 +115,7 @@ vi.mock('../../../hooks', async () => {
     const tracker = await vi.importActual<Record<string, unknown>>('../../../hooks/mod-tools/modWindowTrackerStore');
     const alerts = await vi.importActual<Record<string, unknown>>('../../../hooks/mod-tools/modAlertStore');
     const issues = await vi.importActual<Record<string, unknown>>('../../../hooks/mod-tools/issueManagerStore');
+    const place = await vi.importActual<Record<string, unknown>>('../../../hooks/mod-tools/useSavedHandlerPlace');
     const useSubscription = (set: Set<(event: unknown) => void>, handler: (event: unknown) => void) => {
         const ref = React.useRef(handler);
 
@@ -136,6 +142,7 @@ vi.mock('../../../hooks', async () => {
         ...tracker,
         ...alerts,
         ...issues,
+        ...place,
         useModTools: () => state.modTools,
         useIssueManager: () => context,
         useOpenIssueCount: () => 0,
@@ -157,7 +164,7 @@ vi.mock('../views/StartPanelView', () => ({ StartPanelView: () => <div data-test
 
 import * as renderer from '@octane/renderer';
 import { DESKTOP_LAYOUT } from '../../../api/handheld/handheldLayout';
-import { ISSUE_STATE_OPEN, ISSUE_STATE_PICKED, onIssueInfo, resetTrackedIssues } from '../../../hooks/mod-tools/issueManagerStore';
+import { ISSUE_STATE_OPEN, ISSUE_STATE_PICKED, onIssueInfo, resetTrackedIssues, useIssueManagerStore } from '../../../hooks/mod-tools/issueManagerStore';
 import { useModAlertStore } from '../../../hooks/mod-tools/modAlertStore';
 import { MOD_WINDOW_SIZE, useModWindowTrackerStore } from '../../../hooks/mod-tools/modWindowTrackerStore';
 import { useHandheldStore } from '../../../state/handheldStore';
@@ -477,7 +484,7 @@ describe('ModToolsView on a phone', () => {
 
         fireEvent.click(screen.getByTestId('mod-confirm-apply'));
 
-        expect(sentOf('ModBanMessageComposer').map((entry) => entry.args)).toEqual([[7, 'help.cfh.topic.104', 104, 3, false]]);
+        expect(sentOf('ModBanMessageComposer').map((entry) => entry.args)).toEqual([[7, 'help.cfh.topic.104', 104, 3, false, -1]]);
         expect(useModWindowTrackerStore.getState().get('modAction', 'target')).toBeNull();
     });
 
@@ -559,5 +566,63 @@ describe('ModToolsView on a phone', () => {
         expect(screen.getByTestId('mod-start')).toBeVisible();
         expect(page()).toHaveAttribute('data-page', 'roomTool:55');
         expect(within(page()).queryByRole('button', { name: /Back/ })).toBeNull();
+    });
+
+    /** A picked report with its handler open. */
+    const openHandler = (overrides: Record<string, unknown> = {}) => {
+        act(() => onIssueInfo(issue(31) as never, context));
+        act(() => onIssueInfo(issue(31, { state: ISSUE_STATE_PICKED, pickerUserId: MY_ID, pickerUserName: 'me', ...overrides }) as never, context));
+        act(() => context.openHandler([...useIssueManagerStore.getState().bundles.keys()].at(-1)));
+    };
+
+    it('asks what the default sanction is when a report opens and for every topic chosen', () => {
+        phone();
+        start();
+        openHandler();
+
+        expect(sentOf('ModToolSanctionComposer').map((entry) => entry.args)).toEqual([[31, -1, -1]]);
+        selectOption(within(page()).getByRole('combobox'), 'help.cfh.topic.106');
+        expect(sentOf('ModToolSanctionComposer').at(-1).args).toEqual([31, -1, 106]);
+    });
+
+    it('gives a sanction for the report it was opened from', () => {
+        phone();
+        start();
+        openHandler();
+        fireEvent.click(within(page()).getByTestId('mod-handler-part-reported'));
+        emit('ModeratorUserInfoEvent', userInfo(20, 'reported'));
+        fireEvent.click(within(page()).getByTestId('mod-user-modaction'));
+        selectOption(within(page()).getByRole('combobox', { name: 'CFH topic:' }), 'help.cfh.topic.104');
+
+        expect(sentOf('ModToolSanctionComposer').at(-1).args).toEqual([-1, 20, 104]);
+
+        fireEvent.click(within(page()).getByRole('radio', { name: 'Alert' }));
+        fireEvent.click(within(page()).getByTestId('mod-action-custom'));
+        expect(sentOf('ModAlertMessageComposer').map((entry) => entry.args)).toEqual([[20, 'help.cfh.topic.104', 104, 31]]);
+    });
+
+    it('lists the classified users with a visit button, and the names alone for who is no moderator', () => {
+        const classified = {
+            classifiedUsernameMap: new Map([[7, 'target']]),
+            classifiedUserTypeMap: new Map([[7, 'newbie']])
+        };
+
+        phone();
+        start();
+        emit('UserClassificationMessageEvent', classified);
+        expect(page()).toHaveTextContent('newbie');
+        fireEvent.click(within(page()).getByRole('button', { name: /visit/i }));
+        expect(sentOf('FollowFriendMessageComposer').map((entry) => entry.args)).toEqual([[7]]);
+
+        cleanup();
+        useModWindowTrackerStore.setState({ windows: [] });
+        state.modTools = { ...state.modTools, settings: null };
+        render(<ModToolsView />);
+        emit('UserClassificationMessageEvent', classified);
+        expect(page()).toHaveTextContent('target');
+        expect(page()).not.toHaveTextContent('newbie');
+        expect(within(page()).queryByRole('button', { name: /visit|target/i })).toBeNull();
+        fireEvent.click(screen.getAllByRole('button', { name: 'generic.close' })[0]);
+        expect(useModWindowTrackerStore.getState().windows).toHaveLength(0);
     });
 });

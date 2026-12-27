@@ -2,11 +2,20 @@ import {
     GetRoomAdPurchaseInfoComposer,
     GetUserEventCatsMessageComposer,
     PurchaseRoomAdMessageComposer,
+    RoomAdErrorEvent,
     RoomAdPurchaseInfoEvent,
     type RoomEntryData
 } from '@octane/renderer';
 import { type FC, useEffect, useId, useState } from 'react';
-import { GetRoomSession, LocalizeText, localizeWithFallback, NotificationAlertType, SendMessageComposer } from '../../../../../api';
+import {
+    GetRoomSession,
+    LocalizeText,
+    localizeWithFallback,
+    NotificationAlertType,
+    ROOM_EVENT_DESCRIPTION_MAX_LENGTH,
+    ROOM_EVENT_NAME_MAX_LENGTH,
+    SendMessageComposer
+} from '../../../../../api';
 import { Button } from '../../../../../common';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../../common/Select';
@@ -57,6 +66,21 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
         setAvailableRooms(rooms);
 
         if (!extended) setRoomId((rooms.find((room) => room.roomId === currentRoomId) ?? rooms[0])?.roomId ?? -1);
+    });
+
+    /** The event started with filtered texts: the buyer reads what became of them, as the page closes on the purchase. */
+    useMessageEvent<RoomAdErrorEvent>(RoomAdErrorEvent, (event) => {
+        const parser = event.getParser();
+
+        if (!parser || !isPurchasing) return;
+
+        simpleAlert?.(
+            `${localizeWithFallback('roomad.error.0.description', 'Forbidden words were filtered!')} "${parser.filteredText}"`,
+            NotificationAlertType.DEFAULT,
+            null,
+            null,
+            localizeWithFallback('roomad.error.title', 'Error')
+        );
     });
 
     useEffect(() => {
@@ -151,8 +175,8 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                         value={categoryId}
                         onChange={(event) => setCategoryId(parseInt(event.target.value, 10))}
                     >
-                        {categories?.map((cat, index) => (
-                            <option key={index} value={cat.id}>
+                        {categories?.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
                                 {localizeWithFallback(cat.name, cat.name)}
                             </option>
                         ))}
@@ -164,7 +188,7 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                 <div className="octane-catalog-air-roomads__name">
                     <OctaneInput
                         id={`${uid}-octane-roomad-name`}
-                        maxLength={64}
+                        maxLength={ROOM_EVENT_NAME_MAX_LENGTH}
                         readOnly={extended}
                         value={eventName}
                         onChange={(event) => setEventName(event.target.value)}
@@ -176,7 +200,7 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                 <textarea
                     id={`${uid}-octane-roomad-description`}
                     className="octane-catalog-air-roomads__description"
-                    maxLength={64}
+                    maxLength={ROOM_EVENT_DESCRIPTION_MAX_LENGTH}
                     readOnly={extended}
                     value={eventDesc}
                     onChange={(event) => setEventDesc(event.target.value)}
@@ -196,8 +220,8 @@ export const CatalogLayoutRoomAdsView: FC<CatalogLayoutProps> = (props) => {
                                 : localizeWithFallback('roomad.no.available.room', 'No rooms available')}
                         </option>
                         {extendedRoom && <option value={roomId}>{extendedRoomName}</option>}
-                        {availableRooms?.map((room, index) => (
-                            <option key={index} value={room.roomId}>
+                        {availableRooms?.map((room) => (
+                            <option key={room.roomId} value={room.roomId}>
                                 {room.roomName}
                             </option>
                         ))}

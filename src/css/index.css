@@ -1356,13 +1356,20 @@ body {
         font-size: 11px;
     }
 
-    .octane-chest__rules {
-        margin: 0;
-        padding-left: 18px;
-        list-style: disc;
+    /* AIR wired_icon: the wired mark in the corner of the chest's picture. */
+    .octane-chest__upgrade-icon {
+        position: absolute;
+        top: 0;
+        right: 0;
+        image-rendering: var(--octane-pixel-art, pixelated);
+    }
+
+    .octane-chest__upgrade-warning {
+        color: #c42f3d;
     }
 
     .octane-chest__upgrade-preview {
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1456,10 +1463,24 @@ body {
     outline: none;
 }
 
+/* The hotel's rules carry their own numbers and bold words. */
 .octane-chest__info-bubble .octane-chest__rules {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     margin: 0;
-    padding-left: 18px;
-    list-style: disc;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+}
+
+.octane-chest__info-bubble .octane-chest__info-text {
+    margin: 0 0 4px;
+    font-size: 12px;
+}
+
+.octane-chest__info-bubble b {
+    font-weight: 700;
 }
 
 .octane-chest__info-bubble .octane-chest__title {
@@ -1543,10 +1564,6 @@ body {
     border-radius: 4px;
     background: #fffbe6;
 }
-.octane-chest-log__incomplete {
-    color: #6b6659;
-    font-style: italic;
-}
 .octane-chest-log__detail {
     display: flex;
     flex-direction: column;
@@ -1555,25 +1572,48 @@ body {
     font-size: 12px;
     line-height: 17px;
 }
+/* AIR furni_template: 40 px tiles, the count in a small white box at the top right. */
 .octane-chest-log__items {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 2px;
 }
 .octane-chest-log__item {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 3px;
-    padding: 2px 4px;
-    border: 1px solid #b0b0a8;
-    border-radius: 3px;
-    background: #fff;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    border: 1px solid #a5a5a5;
+    border-radius: 4px;
+    background: #cbcbcb;
     font-variant-numeric: tabular-nums;
 }
+.octane-chest-log__item:hover {
+    background: #ececec;
+}
 .octane-chest-log__item img {
-    max-width: 28px;
-    max-height: 28px;
+    max-width: 36px;
+    max-height: 36px;
     object-fit: contain;
+}
+.octane-chest-log__item > span {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    padding: 0 2px;
+    border: 1px solid #2f6982;
+    background: #fff;
+    color: #2f6982;
+    font-size: 10px;
+    line-height: 12px;
+}
+.octane-chest-log__item.is-missing {
+    padding: 0 3px;
+    color: #666;
+    font-size: 16px;
 }
 
 /* AIR Ubuntu chest settings: bordered groups and 7px section spacing. */

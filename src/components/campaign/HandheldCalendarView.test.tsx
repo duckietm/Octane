@@ -45,6 +45,7 @@ const renderTwin = (overrides: Partial<HandheldCalendarViewProps> = {}) => {
             { day: 2, state: CalendarItemState.STATE_LOCKED_FUTURE, product: null }
         ],
         selectedDay: 1,
+        canOpen: true,
         isModerator: false,
         onDayClick: vi.fn(),
         onSelect: vi.fn(),
@@ -91,7 +92,7 @@ describe('HandheldCalendarView', () => {
     });
 
     it('only offers Open for a day that can be opened, and no force open for an opened day', () => {
-        renderTwin({ selectedDay: 0, isModerator: true });
+        renderTwin({ selectedDay: 0, canOpen: false, isModerator: true });
 
         expect((screen.getByTestId('calendar-open') as HTMLButtonElement).disabled).toBe(true);
         expect((screen.getByTestId('calendar-force-open') as HTMLButtonElement).disabled).toBe(true);
@@ -100,11 +101,12 @@ describe('HandheldCalendarView', () => {
 });
 
 describe('CalendarView on a phone', () => {
-    const renderCalendar = (openPackage = vi.fn()) =>
+    const renderCalendar = (openPackage = vi.fn(), dataReceivedAt: number = null) =>
         render(
             <CalendarView
                 campaignName="xmas"
                 currentDay={2}
+                dataReceivedAt={dataReceivedAt}
                 numDays={6}
                 missedDays={[1]}
                 openedDays={[0]}
@@ -131,6 +133,19 @@ describe('CalendarView on a phone', () => {
 
         fireEvent.click(screen.getByTestId('calendar-day-2'));
         expect(screen.getByText('campaign.calendar.info.expired')).toBeTruthy();
+        expect((screen.getByTestId('calendar-open') as HTMLButtonElement).disabled).toBe(true);
+    });
+
+    it('offers Open for the day after today, which may have come since the data was sent', () => {
+        const openPackage = vi.fn();
+
+        phone();
+        renderCalendar(openPackage, Date.now());
+        fireEvent.click(screen.getByRole('button', { name: 'next' }));
+        fireEvent.click(screen.getByTestId('calendar-open'));
+        expect(openPackage).toHaveBeenCalledWith(3, false);
+
+        fireEvent.click(screen.getByRole('button', { name: 'next' }));
         expect((screen.getByTestId('calendar-open') as HTMLButtonElement).disabled).toBe(true);
     });
 

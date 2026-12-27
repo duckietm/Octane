@@ -52,6 +52,7 @@ export const ChatInputMentionSelectorView: FC<ChatInputMentionSelectorViewProps>
 
                         return (
                             // mousedown, not click: the chat input must keep its focus while the pick is made.
+                            // biome-ignore lint/a11y/useFocusableInteractive: an option of a list the chat input drives: focus stays there and the list follows it, so the option takes none
                             <div
                                 key={suggestion.key}
                                 className={rowClass}

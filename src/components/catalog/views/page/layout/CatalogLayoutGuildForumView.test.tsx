@@ -1,7 +1,12 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ICatalogPage } from '../../../../../api';
 import { useCatalogData, useCatalogUiState, useUserGroups } from '../../../../../hooks';
 import { CatalogLayouGuildForumView } from './CatalogLayoutGuildForumView';
+
+type LayoutStubProps = { children?: ReactNode } & Record<string, unknown>;
+type CatalogUiState = ReturnType<typeof useCatalogUiState>;
 
 vi.mock('../../../../../api', () => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (key === 'image.library.url' ? 'https://cdn.example/c_images/' : fallback),
@@ -11,9 +16,9 @@ vi.mock('../../../../../api', () => ({
 }));
 
 vi.mock('../../../../../common', () => ({
-    Column: ({ alignItems: _alignItems, children, overflow: _overflow, size: _size, ...props }: any) => <div {...props}>{children}</div>,
-    Flex: ({ alignItems: _alignItems, children, gap: _gap, ...props }: any) => <div {...props}>{children}</div>,
-    Grid: ({ children, overflow: _overflow, ...props }: any) => <div {...props}>{children}</div>
+    Column: ({ alignItems: _alignItems, children, overflow: _overflow, size: _size, ...props }: LayoutStubProps) => <div {...props}>{children}</div>,
+    Flex: ({ alignItems: _alignItems, children, gap: _gap, ...props }: LayoutStubProps) => <div {...props}>{children}</div>,
+    Grid: ({ children, overflow: _overflow, ...props }: LayoutStubProps) => <div {...props}>{children}</div>
 }));
 
 vi.mock('../../../../../common/layout/LayoutImage', () => ({
@@ -51,17 +56,17 @@ const groups = [
 ];
 
 const selectGroup = (groupId: number | null) => {
-    vi.mocked(useCatalogUiState).mockReturnValue({ purchaseOptions: { extraData: groupId === null ? null : groupId.toString() } } as any);
+    vi.mocked(useCatalogUiState).mockReturnValue({ purchaseOptions: { extraData: groupId === null ? null : groupId.toString() } } as unknown as CatalogUiState);
 };
 
-const renderView = () => render(<CatalogLayouGuildForumView page={page as any} hideNavigation={() => undefined} />);
+const renderView = () => render(<CatalogLayouGuildForumView page={page as unknown as ICatalogPage} hideNavigation={() => undefined} />);
 
 afterEach(cleanup);
 
 beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: { offerId: 3 } } as any);
-    vi.mocked(useUserGroups).mockReturnValue({ data: groups } as any);
+    vi.mocked(useCatalogData).mockReturnValue({ currentOffer: { offerId: 3 } } as unknown as ReturnType<typeof useCatalogData>);
+    vi.mocked(useUserGroups).mockReturnValue({ data: groups } as unknown as ReturnType<typeof useUserGroups>);
     selectGroup(8);
 });
 
@@ -95,8 +100,8 @@ describe('guild forum page', () => {
     });
 
     it('keeps the group selector reachable before an article is picked', () => {
-        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: null } as any);
-        vi.mocked(useUserGroups).mockReturnValue({ data: [] } as any);
+        vi.mocked(useCatalogData).mockReturnValue({ currentOffer: null } as unknown as ReturnType<typeof useCatalogData>);
+        vi.mocked(useUserGroups).mockReturnValue({ data: [] } as unknown as ReturnType<typeof useUserGroups>);
         selectGroup(null);
         renderView();
 
@@ -106,7 +111,7 @@ describe('guild forum page', () => {
     });
 
     it('offers nothing to buy without a selectable guild', () => {
-        vi.mocked(useUserGroups).mockReturnValue({ data: [] } as any);
+        vi.mocked(useUserGroups).mockReturnValue({ data: [] } as unknown as ReturnType<typeof useUserGroups>);
         selectGroup(null);
         renderView();
 

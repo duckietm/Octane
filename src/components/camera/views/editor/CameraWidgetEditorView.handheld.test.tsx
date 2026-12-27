@@ -137,6 +137,22 @@ describe('the camera editor on a phone', () => {
         await waitFor(() => expect(picture$(container)).toBe('shot.png'));
     });
 
+    it('remembers the strength of an effect that was taken off', () => {
+        phone();
+        renderEditor();
+        const sepia = () => screen.getByRole('button', { name: 'camera.effect.name.dark_sepia' });
+
+        fireEvent.click(sepia());
+        fireEvent.change(screen.getByRole('slider', { name: 'camera.effect.name.dark_sepia' }), { target: { value: '80' } });
+        fireEvent.click(screen.getByText('camera.delete.button.text'));
+        fireEvent.click(sepia());
+        expect(screen.getByText('camera.effect.name.dark_sepia 80%')).toBeTruthy();
+
+        fireEvent.click(screen.getByText('Clear all'));
+        fireEvent.click(sepia());
+        expect(screen.getByText('camera.effect.name.dark_sepia 80%')).toBeTruthy();
+    });
+
     it('zooms, saves the picture and hands the checkout what the desktop does', async () => {
         phone('landscape');
         const { container, onCheckout } = renderEditor();

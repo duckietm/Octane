@@ -147,7 +147,7 @@ export const RareValuesView: FC = () => {
                                 placeholder={LocalizeText('generic.search')}
                                 value={searchValue}
                                 onChange={(event) => setSearchValue(event.target.value)}
-                                className="grow !border-0 !bg-transparent !p-0 !shadow-none focus:!ring-0 text-[12px] font-normal"
+                                className="grow border-0! bg-transparent! p-0! shadow-none! focus:ring-0! text-[12px] font-normal"
                             />
                         </Flex>
                         {loaded && (
@@ -164,7 +164,7 @@ export const RareValuesView: FC = () => {
                         )}
                         <div
                             ref={scrollRef}
-                            className="grow overflow-auto rounded border border-black/10 bg-gradient-to-b from-[#f6f8fb] to-[#eaf1f6] shadow-inner"
+                            className="grow overflow-auto rounded border border-black/10 bg-linear-to-b from-[#f6f8fb] to-[#eaf1f6] shadow-inner"
                         >
                             {!loaded && (
                                 <div className="p-6 text-center">
@@ -181,7 +181,7 @@ export const RareValuesView: FC = () => {
                                     key={row.spriteId}
                                     alignItems="center"
                                     gap={2}
-                                    className={`border-b border-black/[0.06] px-2 py-1.5 transition-colors hover:bg-[#cfe4f1] ${index % 2 ? 'bg-white/60' : 'bg-[#e9f1f7]'}`}
+                                    className={`border-b border-black/6 px-2 py-1.5 transition-colors hover:bg-[#cfe4f1] ${index % 2 ? 'bg-white/60' : 'bg-[#e9f1f7]'}`}
                                 >
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-black/10 bg-white shadow-sm">
                                         <LayoutImage imageUrl={row.iconUrl} className="h-9 w-9 bg-contain bg-center bg-no-repeat" />

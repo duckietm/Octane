@@ -8,7 +8,7 @@ import {
     PickIssuesMessageComposer,
     ReleaseIssuesMessageComposer
 } from '@octane/renderer';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { localizeWithFallback, PlaySound, SendMessageComposer, SoundNames } from '../../api';
 import { useMessageEvent } from '../events';
 import {
@@ -28,12 +28,15 @@ import { MOD_WINDOW_SIZE, useModWindowTrackerStore } from './modWindowTrackerSto
 
 /** Classic GI.update: the browser re-reads its lists every 15 seconds (`_rd13dc7dad9d4b9`). */
 const UPDATE_INTERVAL = 15000;
+/** The handler is not drawn lower than this (its frame's own minimum). */
+const HANDLER_MIN_HEIGHT = 390;
 
 /**
  * Classic ModerationMessageHandler / IssueManager wiring: issue messages feed the manager (and the init message's issue list), a failed pick retries or alerts, and the tick
  * keeps the browser rows current. The returned context is what the manager calls out to (sending picks and releases, opening handlers).
  */
 export const useIssueManager = (): IssueManagerContext => {
+    const handlesReportsRef = useRef(false);
     const context = useMemo<IssueManagerContext>(
         () => ({
             get userId() {
@@ -49,13 +52,16 @@ export const useIssueManager = (): IssueManagerContext => {
                     type: 'issueHandler',
                     key: `${bundleId}`,
                     ...MOD_WINDOW_SIZE.issueHandler,
+                    ...(preferences.height >= HANDLER_MIN_HEIGHT ? { height: preferences.height } : {}),
                     parent: null,
                     at: { x: preferences.x, y: preferences.y }
                 });
             },
             closeHandler: (bundleId) => useModWindowTrackerStore.getState().close('issueHandler', `${bundleId}`),
             refreshHandler: () => undefined,
-            notifyNewIssue: () => PlaySound(SoundNames.MODTOOLS_NEW_TICKET),
+            notifyNewIssue: () => {
+                if (handlesReportsRef.current) PlaySound(SoundNames.MODTOOLS_NEW_TICKET);
+            },
             isBrowserOpen: () => {
                 const entry = useModWindowTrackerStore.getState().get('issueBrowser', 'main');
 
@@ -66,6 +72,7 @@ export const useIssueManager = (): IssueManagerContext => {
     );
 
     useMessageEvent<ModeratorInitMessageEvent>(ModeratorInitMessageEvent, (event) => {
+        handlesReportsRef.current = !!event.getParser()?.data?.cfhPermission;
         resetTrackedIssues();
         for (const issue of event.getParser()?.data?.issues ?? []) onIssueInfo(issue, context);
     });

@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { IPurchasableOffer } from '../../../api';
 import { CatalogPurchaseConfirmView, nextRaffleDots } from './CatalogPurchaseConfirmView';
 
 vi.mock('../../../api', async () => {
@@ -30,7 +31,7 @@ const offer = {
     product: {
         getIconUrl: () => '/catalog/sedia.png'
     }
-} as any;
+} as unknown as IPurchasableOffer;
 
 describe('catalog purchase confirmation', () => {
     it('shows the exact product, quantity and total before buying', () => {
@@ -46,7 +47,11 @@ describe('catalog purchase confirmation', () => {
     });
 
     it('draws a habbicon by its id, since it has no icon file', () => {
-        const habbicon = { ...offer, localizationName: 'frank_frank', product: { productType: 'habbicon', productClassId: 77, getIconUrl: () => null } };
+        const habbicon = {
+            ...offer,
+            localizationName: 'frank_frank',
+            product: { productType: 'habbicon', productClassId: 77, getIconUrl: () => null }
+        } as unknown as IPurchasableOffer;
 
         render(<CatalogPurchaseConfirmView offer={habbicon} quantity={1} onCancel={() => undefined} onConfirm={() => undefined} />);
 
@@ -75,7 +80,7 @@ describe('catalog purchase confirmation', () => {
                 uniqueLimitedItemsLeft: 7,
                 uniqueLimitedItemSeriesSize: 100
             }
-        } as any;
+        } as unknown as IPurchasableOffer;
 
         render(<CatalogPurchaseConfirmView offer={limitedOffer} quantity={1} onCancel={() => undefined} onConfirm={() => undefined} />);
 
@@ -93,7 +98,7 @@ describe('catalog purchase confirmation', () => {
             const limitedOffer = {
                 ...offer,
                 product: { ...offer.product, isUniqueLimitedItem: true, uniqueLimitedItemsLeft: 3, uniqueLimitedItemSeriesSize: 10 }
-            } as any;
+            } as unknown as IPurchasableOffer;
 
             render(
                 <CatalogPurchaseConfirmView isRaffling isSubmitting offer={limitedOffer} quantity={1} onCancel={() => undefined} onConfirm={() => undefined} />

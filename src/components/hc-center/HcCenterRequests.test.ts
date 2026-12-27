@@ -7,7 +7,7 @@ const view = readFileSync(join(process.cwd(), 'src/components/hc-center/HcCenter
 describe('HC center requests', () => {
     it('asks for the gift and payday info each time the window opens', () => {
         expect(view).toContain(
-            'useEffect(() => { if (!isVisible) return; SendMessageComposer(new GetClubGiftInfo()); SendMessageComposer(new ScrGetKickbackInfoMessageComposer()); }, [isVisible]);'
+            "useEffect(() => { if (!isVisible) return; SendMessageComposer(new UserSubscriptionComposer('habbo_club')); SendMessageComposer(new GetClubGiftInfo()); SendMessageComposer(new ScrGetKickbackInfoMessageComposer()); }, [isVisible]);"
         );
     });
 });

@@ -24,6 +24,7 @@ import {
 } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+    GetConfigurationValue,
     getWiredChestLayout,
     getWiredChestMaxCapacity,
     getWiredChestOptions,
@@ -31,14 +32,15 @@ import {
     isStarterChest,
     LocalizeText,
     localizeWithFallback,
+    NotificationBubbleType,
     ProductImageUtility,
-    SanitizeHtml,
     SendMessageComposer,
     snapChestCapacityDraft,
     WIRED_CHEST_KIND_COINS,
     WIRED_CHEST_KIND_FURNI,
     type WiredChestKind
 } from '../../../../api';
+import furniEmptyScene from '../../../../assets/images/chest/classic_furni_chest_empty.png';
 import darkSceneHigh from '../../../../assets/images/chest/dark_coins_chest_balance_high.png';
 import darkSceneLow from '../../../../assets/images/chest/dark_coins_chest_balance_low.png';
 import darkSceneMedium from '../../../../assets/images/chest/dark_coins_chest_balance_medium.png';
@@ -47,11 +49,9 @@ import sceneHigh from '../../../../assets/images/chest/light_coins_chest_balance
 import sceneLow from '../../../../assets/images/chest/light_coins_chest_balance_low.png';
 import sceneMedium from '../../../../assets/images/chest/light_coins_chest_balance_medium.png';
 import sceneZero from '../../../../assets/images/chest/light_coins_chest_balance_zero.png';
-import furniEmptyScene from '../../../../assets/images/chest/variant_furni_chest_empty.png';
 import bellIcon from '../../../../assets/images/chest/wired_chests_bell_icon.png';
 import gearIcon from '../../../../assets/images/chest/wired_chests_gear_icon.png';
 import checkmarkIcon from '../../../../assets/images/reward-track/check.png';
-import wiredIcon from '../../../../assets/images/wiredtools/wired_menu.png';
 import {
     Column,
     Flex,
@@ -66,15 +66,17 @@ import {
 import { BaseButton } from '../../../../common/BaseButton';
 import { Checkbox } from '../../../../common/Checkbox';
 import { Popover, PopoverContent } from '../../../../common/FloatingPopover';
+import { HtmlContent } from '../../../../common/HtmlContent';
 import { Select } from '../../../../common/Select';
 import { Hint } from '../../../../common/Tooltip';
-import { useActiveRoomSessionSnapshot, useMessageEvent, usePurse, useUserDataSnapshot } from '../../../../hooks';
+import { useActiveRoomSessionSnapshot, useMessageEvent, useNotificationActions, usePurse, useUserDataSnapshot } from '../../../../hooks';
 import { useFurniWindowLifetime } from '../../../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
 import { useWiredToolsState } from '../../../../hooks/wired-tools/useWiredToolsState';
 import { WiredChestTransactionLogView } from '../../../wired-tools/WiredChestTransactionLogView';
 import { ChestButton } from './ChestButton';
+import { ChestInfoText } from './ChestInfoText';
 import { ChestAppearanceFields, ChestSelect, ChestSettingsSection } from './ChestSettingsFields';
-import { type ChestFurniGroup, groupStoredFurni } from './chestFurniGrouping';
+import { CHEST_SPECIAL_TYPE_RARITY, type ChestFurniGroup, groupStoredFurni } from './chestFurniGrouping';
 import { clampUpgradeQuantity } from './chestUpgradeQuantity';
 import { FurniChestGridItem } from './FurniChestGridItem';
 import { FurniChestSearchBar } from './FurniChestSearchBar';
@@ -83,19 +85,15 @@ import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import {
-    CAPACITY_INFO_RULES,
     COIN_MAX_CAPACITY,
-    COST_CREDITS,
-    COST_DIAMONDS,
     CREDITS,
+    chestUpgradeCost,
+    chestUpgradeResultText,
     configNumber,
     FURNI_MAX_CAPACITY,
     FURNI_SEARCH_THRESHOLD,
     groupLabel,
-    LOCK_INFO_RULES,
-    MAX_UPGRADES_PER_PURCHASE,
     NON_DIGITS,
-    plainText,
     readChestObject
 } from './FurnitureChest.helpers';
 import { HandheldChestCheckRow, type HandheldChestConfirm, type HandheldChestPage, HandheldChestView } from './handheld/HandheldChestView';
@@ -150,7 +148,8 @@ export const FurnitureChestView: FC = () => {
     const [confirmLock, setConfirmLock] = useState<null | boolean>(null);
     const [showLockInfo, setShowLockInfo] = useState(false);
     const lockInfoButtonRef = useRef<HTMLButtonElement>(null);
-    const [upgradeResult, setUpgradeResult] = useState('');
+    /** The upgrade asked for and not answered yet: Buy stays off, so one click buys once. */
+    const [upgradeBuying, setUpgradeBuying] = useState(false);
     const closeRef = useRef<(() => void) | null>(null);
     // The chest picked up or deleted while open, or the room left: the window held a chest that is gone.
     const closeFromLifetime = useCallback(() => closeRef.current?.(), []);
@@ -163,6 +162,7 @@ export const FurnitureChestView: FC = () => {
     /** The chest a ChestOpen (1595) was sent for; only its 988 / 44 answers open the window. */
     const openingIdRef = useRef(-1);
 
+    const { showSingleBubble } = useNotificationActions();
     const { getCurrencyAmount } = usePurse('getCurrencyAmount');
     const creditsWallet = getCurrencyAmount(-1);
     const diamondsWallet = getCurrencyAmount(5);
@@ -222,10 +222,20 @@ export const FurnitureChestView: FC = () => {
     const notifyModes = useMemo(
         () => [
             { value: 0, label: LocalizeText('wiredchests.notification_settings.notification_mode.when.0') },
-            { value: 1, label: LocalizeText('wiredchests.notification_settings.notification_mode.when.1') }
+            { value: 1, label: localizeWithFallback('wiredchests.notification_settings.notification_mode.when.1', 'Only when I am not in the room') }
         ],
         []
     );
+
+    const showFurniSearch = furniEntries.length >= FURNI_SEARCH_THRESHOLD;
+
+    const clearFurniSearch = () => {
+        setFurniSearchDraft('');
+        setFurniSearchQuery('');
+    };
+
+    /** AIR clears the search when its bar goes away, or it would keep hiding furni with nothing left to clear it with. */
+    if (!showFurniSearch && (furniSearchDraft || furniSearchQuery)) clearFurniSearch();
 
     const visibleFurniEntries = useMemo(() => {
         const q = furniSearchQuery.trim().toLowerCase();
@@ -236,12 +246,6 @@ export const FurnitureChestView: FC = () => {
             return terms.every((term) => label.includes(term));
         });
     }, [furniEntries, furniSearchQuery]);
-
-    const showFurniSearch = furniEntries.length >= FURNI_SEARCH_THRESHOLD;
-
-    useEffect(() => {
-        setFurniWithdrawAmount(1);
-    }, [selectedFurniKey]);
 
     const selectedGroup = furniEntries.find((f) => f.key === selectedFurniKey) ?? null;
 
@@ -284,8 +288,8 @@ export const FurnitureChestView: FC = () => {
 
         if (chestId !== itemId) {
             closeFrames();
-            setFurniSearchDraft('');
-            setFurniSearchQuery('');
+            clearFurniSearch();
+            setFurniWithdrawAmount(1);
         }
 
         setKind(chestKind);
@@ -351,19 +355,14 @@ export const FurnitureChestView: FC = () => {
 
     useMessageEvent<ChestUpgradeResultEvent>(ChestUpgradeResultEvent, (event) => {
         const p = event.getParser();
+
+        /** AIR onUpgradeChestResult: a notification says how it went, and the window closes either way. */
+        showSingleBubble(chestUpgradeResultText(p.successful, p.resultCode), NotificationBubbleType.INFO);
+
         if (p.chestId !== itemId) return;
 
-        if (p.successful) {
-            setUpgradeResult('');
-            setShowUpgrade(false);
-            return;
-        }
-
-        // Every refusal has its own reason text; an unknown code still says something rather than
-        // leaving the button looking like it was ignored.
-        setUpgradeResult(
-            LocalizeText('wiredchests.upgrade.result.error', ['reason'], [localizeWithFallback(`wiredchests.upgrade.result.error.${p.resultCode}`, '')])
-        );
+        setUpgradeBuying(false);
+        setShowUpgrade(false);
     });
 
     // ChestSettingsUpdated (2159) arrives only for a successful save and closes the matching frame; a refused save
@@ -476,13 +475,14 @@ export const FurnitureChestView: FC = () => {
     const upgradeStep = getWiredChestMaxCapacity(kind, false, 1, configNumber) - getWiredChestMaxCapacity(kind, false, 0, configNumber);
     const upgradesLeft =
         isStarter || upgradeStep <= 0 ? 0 : Math.max(0, Math.floor(((isFurni ? FURNI_MAX_CAPACITY : COIN_MAX_CAPACITY) - capacityMax) / upgradeStep));
-    const upgradeOptions = Array.from({ length: Math.min(upgradesLeft, MAX_UPGRADES_PER_PURCHASE) }, (_, index) => index + 1);
-    const upgradeQty = clampUpgradeQuantity(chosenUpgradeQty, upgradesLeft, MAX_UPGRADES_PER_PURCHASE);
+    const upgradeOptions = Array.from({ length: upgradesLeft }, (_, index) => index + 1);
+    const upgradeQty = clampUpgradeQuantity(chosenUpgradeQty, upgradesLeft);
 
+    const upgradeCost = chestUpgradeCost();
     /** The reason the buy button is off, in the official's own order: capacity first, then money. */
     const upgradeError = !upgradesLeft
         ? 'wiredchests.upgrade.error.reason.at_capacity'
-        : creditsWallet < COST_CREDITS * upgradeQty || diamondsWallet < COST_DIAMONDS * upgradeQty
+        : creditsWallet < upgradeCost.credits * upgradeQty || diamondsWallet < upgradeCost.diamonds * upgradeQty
           ? 'wiredchests.upgrade.error.reason.not_enough_currency'
           : '';
 
@@ -496,10 +496,51 @@ export const FurnitureChestView: FC = () => {
     const saveNotifications = () => {
         SendMessageComposer(new ChestSaveNotificationsComposer(itemId, notifyMode, notifyFull, notifyDonation, notifyWithdraw, notifyEmpty, notifyWired));
     };
+    const openUpgrade = () => {
+        setUpgradeQty(1);
+        setUpgradeBuying(false);
+        setShowUpgrade(true);
+    };
     const buyUpgrade = () => {
-        setUpgradeResult('');
+        setUpgradeBuying(true);
         SendMessageComposer(new ChestUpgradeCapacityComposer(itemId, upgradeQty));
     };
+
+    /** AIR asks only somebody else's chest: they cannot unlock it again. Unlocking always asks. */
+    const toggleLock = (locked: boolean) => {
+        if (locked && isOwner) saveOptions({ locked });
+        else setConfirmLock(locked);
+    };
+    /** Why the "+" is off, in AIR's order: a starter chest first, then somebody else's. */
+    const upgradeBlocked = isStarter
+        ? localizeWithFallback('wiredchests.upgrade.result.error.10', 'A starter chest cannot be upgraded.')
+        : !isOwner
+          ? localizeWithFallback('wiredchests.upgrade.error.reason.not_owner', 'You are not the owner of this chest.')
+          : '';
+    const usedCountText = localizeWithFallback('wiredchests.space_used2', 'Used capacity: %count%', ['count', 'total'], [String(used), String(storedCapacity)]);
+    const usedOfTotalText = localizeWithFallback(
+        'wiredchests.space_used',
+        'Used capacity: %count%/%total%',
+        ['count', 'total'],
+        [String(used), String(storedCapacity)]
+    );
+    const priceLabel = localizeWithFallback('catalog.purchase.confirmation.dialog.cost', 'Price:');
+    const wiredWarning = localizeWithFallback(
+        'wiredchests.big_fat_warning',
+        '<b>Warning: </b>Everyone with permission to edit <u><a href="event:wiredmenu/open/settings">Wired</a></u> can deposit into and withdraw from a Wired Chest.<br><br>This <b>cannot be undone!</b>'
+    );
+    const wiredUpgradeIcon = `${GetConfigurationValue<string>('image.library.url', '')}catalogue/icon_80.png`;
+    const lockedNotice = localizeWithFallback(
+        'wiredchests.locked.notice',
+        'This chest is locked. Until its owner unlocks it, wired cannot use it and only the owner can take anything out.'
+    );
+    const chestDescription = stuff.description || localizeWithFallback('wiredchests.description_placeholder', 'No description available. Suspicious!');
+    const lockConfirmText = confirmLock
+        ? localizeWithFallback('wiredchests.lock.confirm.desc', 'Lock this chest? It is not yours, so you cannot unlock it again.')
+        : localizeWithFallback(
+              'wiredchests.unlock.confirm.desc',
+              'Do NOT unlock this chest unless it is used with wired. Wired and players with rights can take things out of it.'
+          );
 
     if (isHandheld) {
         const upgradeQuantityLabel = LocalizeText('wiredchests.quantity');
@@ -512,7 +553,7 @@ export const FurnitureChestView: FC = () => {
                 actions: (
                     <>
                         <HandheldFurniButton onClick={() => setShowUpgrade(false)}>{LocalizeText('wiredchests.cancel')}</HandheldFurniButton>
-                        <HandheldFurniButton disabled={!!upgradeError} tone="primary" onClick={buyUpgrade}>
+                        <HandheldFurniButton disabled={!!upgradeError || upgradeBuying} tone="primary" onClick={buyUpgrade}>
                             {LocalizeText('wiredchests.upgrade.buy')}
                         </HandheldFurniButton>
                     </>
@@ -551,17 +592,26 @@ export const FurnitureChestView: FC = () => {
                             ))}
                         </Select>
                         <div className="octane-handheld-fd-chest__price">
-                            <strong>{COST_CREDITS * upgradeQty}</strong>
-                            <LayoutCurrencyIcon type={-1} />
-                            <strong>+ {COST_DIAMONDS * upgradeQty}</strong>
-                            <LayoutCurrencyIcon type={5} />
+                            <span>{priceLabel}</span>
+                            {upgradeCost.credits > 0 && (
+                                <>
+                                    <strong>{upgradeCost.credits * upgradeQty}</strong>
+                                    <LayoutCurrencyIcon type={-1} />
+                                </>
+                            )}
+                            {upgradeCost.credits > 0 && upgradeCost.diamonds > 0 && <strong>+</strong>}
+                            {upgradeCost.diamonds > 0 && (
+                                <>
+                                    <strong>{upgradeCost.diamonds * upgradeQty}</strong>
+                                    <LayoutCurrencyIcon type={5} />
+                                </>
+                            )}
                         </div>
                         {upgradeError && (
                             <p className="octane-handheld-fd__text is-error">
-                                {LocalizeText('wiredchests.upgrade.error', ['reason'], [localizeWithFallback(upgradeError, '')])}
+                                {localizeWithFallback('wiredchests.upgrade.error', '%reason%', ['reason'], [localizeWithFallback(upgradeError, '')])}
                             </p>
                         )}
-                        {upgradeResult && <p className="octane-handheld-fd__text is-error">{upgradeResult}</p>}
                     </HandheldFurniSection>
                 )
             });
@@ -681,7 +731,7 @@ export const FurnitureChestView: FC = () => {
                         <HandheldFurniSection caption={localizeWithFallback('wiredchests.settings.wired', 'Wired transactions')}>
                             <div className="octane-handheld-fd-chest__wired">
                                 <HandheldFurniButton disabled={wiredUpgradeDisabled} onClick={() => setConfirmWiredUpgrade(true)}>
-                                    <img alt="" draggable={false} src={wiredIcon} />
+                                    <img alt="" draggable={false} src={wiredUpgradeIcon} />
                                     {localizeWithFallback('wiredchests.settings.wired.upgrade', 'Upgrade to Wired Chest')}
                                 </HandheldFurniButton>
                                 {wiredUpgradeDisabled && <img alt="" className="octane-handheld-fd-chest__check-mark" draggable={false} src={checkmarkIcon} />}
@@ -705,21 +755,12 @@ export const FurnitureChestView: FC = () => {
                     </HandheldFurniButton>
                 ),
                 content: (
-                    <>
-                        <p className="octane-handheld-fd__text">{plainText(localizeWithFallback('wiredchests.lock_info.desc', ''))}</p>
-                        <ul className="octane-handheld-fd-chest__rules">
-                            {LOCK_INFO_RULES.map((key) => (
-                                <li key={key}>{plainText(localizeWithFallback(key, ''))}</li>
-                            ))}
-                        </ul>
-                        <span className="octane-handheld-fd__headline">{localizeWithFallback('wiredchests.capacity_info.title', 'About capacity')}</span>
-                        <p className="octane-handheld-fd__text">{plainText(localizeWithFallback('wiredchests.capacity_info.desc', ''))}</p>
-                        <ul className="octane-handheld-fd-chest__rules">
-                            {CAPACITY_INFO_RULES.map((key) => (
-                                <li key={key}>{plainText(localizeWithFallback(key, ''))}</li>
-                            ))}
-                        </ul>
-                    </>
+                    <ChestInfoText
+                        hideLockTitle
+                        rulesClassName="octane-handheld-fd-chest__rules"
+                        textClassName="octane-handheld-fd__text"
+                        titleClassName="octane-handheld-fd__headline"
+                    />
                 )
             });
         }
@@ -744,14 +785,15 @@ export const FurnitureChestView: FC = () => {
                                 {chestObject.typeId > 0 && (
                                     <LayoutFurniImageView productType={FurnitureType.FLOOR} productClassId={chestObject.typeId} direction={2} />
                                 )}
+                                <img alt="" className="octane-handheld-fd-chest__upgrade-icon" draggable={false} src={wiredUpgradeIcon} />
                             </div>
                             <span className="octane-handheld-fd__headline">{LocalizeText('wiredchests.upgrade.wired.info')}</span>
                         </div>
-                        <p
-                            className="octane-handheld-fd__text"
-                            dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('wiredchests.big_fat_warning')) }}
-                        />
-                        <span className="octane-handheld-fd__headline">{LocalizeText('wiredchests.upgrade.wired.cost')}</span>
+                        <HtmlContent html={wiredWarning} policy="links" render={<p className="octane-handheld-fd__text is-error" />} />
+                        <div className="octane-handheld-fd-chest__price">
+                            <span>{priceLabel}</span>
+                            <strong>{LocalizeText('wiredchests.upgrade.wired.cost')}</strong>
+                        </div>
                         {isStarter && (
                             <p className="octane-handheld-fd__text is-error">
                                 {LocalizeText(
@@ -785,11 +827,7 @@ export const FurnitureChestView: FC = () => {
                         </HandheldFurniButton>
                     </>
                 ),
-                content: (
-                    <p className="octane-handheld-fd__text">
-                        {localizeWithFallback(confirmLock ? 'wiredchests.lock.confirm.desc' : 'wiredchests.unlock.confirm.desc', '')}
-                    </p>
-                )
+                content: <p className="octane-handheld-fd__text">{lockConfirmText}</p>
             });
         }
 
@@ -821,24 +859,26 @@ export const FurnitureChestView: FC = () => {
                     capacity={
                         layout.showCapacityOptions
                             ? {
-                                  label: localizeWithFallback('wiredchests.capacity', 'Chest capacity:'),
-                                  value: capacityDraft ?? String(capacity),
-                                  disabled: !isOwner,
-                                  onChange: (value) => setCapacityDraft(snapChestCapacityDraft(value.replace(NON_DIGITS, ''), capacityMax)),
-                                  onCommit: commitCapacity,
+                                  input: layout.showCapacityInput
+                                      ? {
+                                            label: localizeWithFallback('wiredchests.capacity', 'Chest capacity:'),
+                                            value: capacityDraft ?? String(capacity),
+                                            disabled: !isOwner,
+                                            onChange: (value) => setCapacityDraft(snapChestCapacityDraft(value.replace(NON_DIGITS, ''), capacityMax)),
+                                            onCommit: commitCapacity
+                                        }
+                                      : null,
                                   maxLabel: LocalizeText('wiredchests.max_capacity', ['max_capacity'], [String(capacityMax)]),
-                                  upgradeLabel: isOwner
-                                      ? LocalizeText('wiredchests.upgrade_capacity')
-                                      : localizeWithFallback('wiredchests.upgrade.error.reason.not_owner', LocalizeText('wiredchests.upgrade_capacity')),
-                                  upgradeDisabled: !isOwner,
-                                  onUpgrade: () => setShowUpgrade(true),
-                                  usedLabel: LocalizeText('wiredchests.space_used2', ['count', 'total'], [String(used), String(storedCapacity)])
+                                  upgradeLabel: LocalizeText('wiredchests.upgrade_capacity'),
+                                  upgradeBlocked,
+                                  onUpgrade: openUpgrade
                               }
                             : null
                     }
+                    usedLabel={layout.showUsedCount ? usedCountText : layout.showUsedOfTotal ? usedOfTotalText : null}
                     coins={coins}
                     confirms={confirms}
-                    description={stuff.description || LocalizeText('wiredchests.description_placeholder')}
+                    description={chestDescription}
                     emptyPicture={furniEmptyScene}
                     emptyText={localizeWithFallback('wiredchests.furni_chest.no_items', 'No items stored')}
                     footer={[
@@ -851,11 +891,7 @@ export const FurnitureChestView: FC = () => {
                             : [])
                     ]}
                     isFurni={isFurni}
-                    lockedNotice={
-                        stuff.locked && !isOwner
-                            ? localizeWithFallback('wiredchests.locked.notice', 'This chest is locked. Nothing goes in or out by hand until it is unlocked.')
-                            : null
-                    }
+                    lockedNotice={stuff.locked && !isOwner ? lockedNotice : null}
                     locking={
                         layout.showLockingOptions
                             ? {
@@ -863,7 +899,7 @@ export const FurnitureChestView: FC = () => {
                                       label: localizeWithFallback('wiredchests.lock_chest', 'Lock this chest'),
                                       checked: stuff.locked,
                                       disabled: !rights.canToggleLock,
-                                      onChange: (next) => setConfirmLock(next)
+                                      onChange: toggleLock
                                   },
                                   autoLock: {
                                       label: localizeWithFallback('wiredchests.auto_lock_chest', 'Lock the chest automatically when the owner leaves the room'),
@@ -889,10 +925,7 @@ export const FurnitureChestView: FC = () => {
                                   draft: furniSearchDraft,
                                   onDraft: setFurniSearchDraft,
                                   onApply: setFurniSearchQuery,
-                                  onClear: () => {
-                                      setFurniSearchDraft('');
-                                      setFurniSearchQuery('');
-                                  }
+                                  onClear: clearFurniSearch
                               }
                             : null
                     }
@@ -923,7 +956,8 @@ export const FurnitureChestView: FC = () => {
                         label: groupLabel(f),
                         imageUrl: ProductImageUtility.getProductImageUrl(f.wallItem ? FurnitureType.WALL : FurnitureType.FLOOR, f.baseItemId, f.legacyPosterId),
                         quantity: f.quantity,
-                        uniqueNumber: f.sample?.stuffData?.uniqueNumber ?? 0
+                        uniqueNumber: f.sample?.stuffData?.uniqueNumber ?? 0,
+                        rarityLevel: f.specialType === CHEST_SPECIAL_TYPE_RARITY ? (f.sample?.stuffData?.rarityLevel ?? 0) : null
                     }))}
                     title={chestName}
                     withdrawAmount={isFurni ? furniWithdrawAmount : withdrawAmount}
@@ -952,9 +986,7 @@ export const FurnitureChestView: FC = () => {
                 <OctaneCardHeaderView headerText={chestName} onCloseClick={close} />
                 <OctaneCardContentView>
                     {stuff.locked && !isOwner && (
-                        <div className="mb-1 rounded border border-[#c08a5a] bg-[#f7e6cf] px-2 py-1 text-[11px] text-[#7a4a1c]">
-                            {localizeWithFallback('wiredchests.locked.notice', 'This chest is locked. Nothing goes in or out by hand until it is unlocked.')}
-                        </div>
+                        <div className="mb-1 rounded border border-[#c08a5a] bg-[#f7e6cf] px-2 py-1 text-[11px] text-[#7a4a1c]">{lockedNotice}</div>
                     )}
                     {/* ===== header box (chest_generic.xml container "header", 460x51) =====
                              grey band (layout_1 #dadada) + bottom splitter (#c0c0c0 @y50);
@@ -983,7 +1015,7 @@ export const FurnitureChestView: FC = () => {
                                 opacity: 0.6
                             }}
                         >
-                            {stuff.description || LocalizeText('wiredchests.description_placeholder')}
+                            {chestDescription}
                         </Text>
                         <div style={{ position: 'absolute', top: 7, right: 9, display: 'flex', gap: 5 }}>
                             {/* notification_settings_button 24x24, icon wired_chests_bell_icon 12x15; owner only (AIR var_774) */}
@@ -1027,10 +1059,7 @@ export const FurnitureChestView: FC = () => {
                                         draft={furniSearchDraft}
                                         onDraftChange={setFurniSearchDraft}
                                         onApply={setFurniSearchQuery}
-                                        onClear={() => {
-                                            setFurniSearchDraft('');
-                                            setFurniSearchQuery('');
-                                        }}
+                                        onClear={clearFurniSearch}
                                     />
                                 )}
                                 <div className="octane-chest__grid-scroll" style={showFurniSearch ? { height: 204 } : undefined}>
@@ -1156,11 +1185,7 @@ export const FurnitureChestView: FC = () => {
                         {layout.showLockingOptions && (
                             <div className="octane-chest__locking">
                                 <label className="octane-chest__option">
-                                    <Checkbox
-                                        checked={stuff.locked}
-                                        disabled={!rights.canToggleLock}
-                                        onCheckedChange={(nextChecked) => setConfirmLock(nextChecked)}
-                                    />
+                                    <Checkbox checked={stuff.locked} disabled={!rights.canToggleLock} onCheckedChange={toggleLock} />
                                     <Text small>{localizeWithFallback('wiredchests.lock_chest', 'Lock this chest')}</Text>
                                 </label>
                                 <label className="octane-chest__option">
@@ -1187,8 +1212,8 @@ export const FurnitureChestView: FC = () => {
                             </div>
                         )}
                         {layout.showCapacityOptions && (
-                            <>
-                                <Flex alignItems="center" justifyContent="between" className="octane-chest__footer-capacity">
+                            <Flex alignItems="center" justifyContent="between" className="octane-chest__footer-capacity">
+                                {layout.showCapacityInput && (
                                     <Flex alignItems="center" gap={1}>
                                         <Text small style={{ opacity: 0.6 }}>
                                             {localizeWithFallback('wiredchests.capacity', 'Chest capacity:')}
@@ -1206,28 +1231,32 @@ export const FurnitureChestView: FC = () => {
                                             }}
                                         />
                                     </Flex>
-                                    <Flex alignItems="center" gap={1}>
-                                        <Text small style={{ opacity: 0.6 }}>
-                                            {LocalizeText('wiredchests.max_capacity', ['max_capacity'], [String(capacityMax)])}
-                                        </Text>
-                                        <ChestButton
-                                            icon
-                                            disabled={!isOwner}
-                                            onClick={() => setShowUpgrade(true)}
-                                            title={
-                                                isOwner
-                                                    ? LocalizeText('wiredchests.upgrade_capacity')
-                                                    : localizeWithFallback('wiredchests.upgrade.error.reason.not_owner', '')
-                                            }
-                                        >
-                                            +
-                                        </ChestButton>
-                                    </Flex>
+                                )}
+                                {layout.showUsedCount && (
+                                    <Text small style={{ opacity: 0.6 }}>
+                                        {usedCountText}
+                                    </Text>
+                                )}
+                                <Flex alignItems="center" gap={1}>
+                                    <Text small style={{ opacity: 0.6 }}>
+                                        {LocalizeText('wiredchests.max_capacity', ['max_capacity'], [String(capacityMax)])}
+                                    </Text>
+                                    <ChestButton
+                                        icon
+                                        aria-label={LocalizeText('wiredchests.upgrade_capacity')}
+                                        disabled={!!upgradeBlocked}
+                                        onClick={openUpgrade}
+                                        title={upgradeBlocked || LocalizeText('wiredchests.upgrade_capacity')}
+                                    >
+                                        +
+                                    </ChestButton>
                                 </Flex>
-                                <Text small style={{ opacity: 0.6 }}>
-                                    {LocalizeText('wiredchests.space_used2', ['count', 'total'], [String(used), String(storedCapacity)])}
-                                </Text>
-                            </>
+                            </Flex>
+                        )}
+                        {layout.showUsedOfTotal && (
+                            <Text small style={{ opacity: 0.6 }}>
+                                {usedOfTotalText}
+                            </Text>
                         )}
                         <div className="octane-chest__footer-row">
                             <div className="octane-chest__footer-group">
@@ -1306,14 +1335,7 @@ export const FurnitureChestView: FC = () => {
                                 <Flex alignItems="center" gap={2}>
                                     <ChestButton wide disabled={wiredUpgradeDisabled} onClick={() => setConfirmWiredUpgrade(true)}>
                                         <span className="inline-flex items-center gap-1">
-                                            <img
-                                                src={wiredIcon}
-                                                width={16}
-                                                height={16}
-                                                alt=""
-                                                draggable={false}
-                                                style={{ imageRendering: PIXEL_ART_RENDERING }}
-                                            />
+                                            <img src={wiredUpgradeIcon} height={16} alt="" draggable={false} style={{ imageRendering: PIXEL_ART_RENDERING }} />
                                             {localizeWithFallback('wiredchests.settings.wired.upgrade', 'Upgrade to Wired Chest')}
                                         </span>
                                     </ChestButton>
@@ -1441,40 +1463,36 @@ export const FurnitureChestView: FC = () => {
                                 </Select>
                             </Flex>
                             <Flex alignItems="center" gap={1}>
-                                {COST_CREDITS > 0 && (
+                                <Text className="octane-chest__price-label">{priceLabel}</Text>
+                                {upgradeCost.credits > 0 && (
                                     <>
                                         <LayoutCurrencyIcon type={-1} />
                                         <Text bold className="octane-chest__price">
-                                            {COST_CREDITS * upgradeQty}
+                                            {upgradeCost.credits * upgradeQty}
                                         </Text>
                                     </>
                                 )}
-                                {COST_CREDITS > 0 && COST_DIAMONDS > 0 && (
+                                {upgradeCost.credits > 0 && upgradeCost.diamonds > 0 && (
                                     <Text bold className="octane-chest__price">
                                         +
                                     </Text>
                                 )}
-                                {COST_DIAMONDS > 0 && (
+                                {upgradeCost.diamonds > 0 && (
                                     <>
                                         <LayoutCurrencyIcon type={5} />
                                         <Text bold className="octane-chest__price">
-                                            {COST_DIAMONDS * upgradeQty}
+                                            {upgradeCost.diamonds * upgradeQty}
                                         </Text>
                                     </>
                                 )}
                             </Flex>
                             {upgradeError && (
                                 <Text small className="octane-chest__upgrade-error">
-                                    {LocalizeText('wiredchests.upgrade.error', ['reason'], [localizeWithFallback(upgradeError, '')])}
-                                </Text>
-                            )}
-                            {upgradeResult && (
-                                <Text small className="octane-chest__upgrade-error">
-                                    {upgradeResult}
+                                    {localizeWithFallback('wiredchests.upgrade.error', '%reason%', ['reason'], [localizeWithFallback(upgradeError, '')])}
                                 </Text>
                             )}
                             <div className="octane-chest__actions">
-                                <ChestButton wide className="octane-chest__btn--buy" disabled={!!upgradeError} onClick={buyUpgrade}>
+                                <ChestButton wide className="octane-chest__btn--buy" disabled={!!upgradeError || upgradeBuying} onClick={buyUpgrade}>
                                     {LocalizeText('wiredchests.upgrade.buy')}
                                 </ChestButton>
                                 <ChestButton wide onClick={() => setShowUpgrade(false)}>
@@ -1509,17 +1527,21 @@ export const FurnitureChestView: FC = () => {
                                     {chestObject.typeId > 0 && (
                                         <LayoutFurniImageView productType={FurnitureType.FLOOR} productClassId={chestObject.typeId} direction={2} />
                                     )}
+                                    <img alt="" className="octane-chest__upgrade-icon" draggable={false} src={wiredUpgradeIcon} />
                                 </div>
                                 <Column gap={1}>
                                     <Text bold className="octane-chest__title">
                                         {LocalizeText('wiredchests.upgrade.wired.info')}
                                     </Text>
-                                    <Text small dangerouslySetInnerHTML={{ __html: SanitizeHtml(LocalizeText('wiredchests.big_fat_warning')) }} />
+                                    <HtmlContent html={wiredWarning} policy="links" render={<Text small className="octane-chest__upgrade-warning" />} />
                                 </Column>
                             </Flex>
-                            <Text bold className="octane-chest__price">
-                                {LocalizeText('wiredchests.upgrade.wired.cost')}
-                            </Text>
+                            <Flex alignItems="center" gap={1}>
+                                <Text className="octane-chest__price-label">{priceLabel}</Text>
+                                <Text bold className="octane-chest__price">
+                                    {LocalizeText('wiredchests.upgrade.wired.cost')}
+                                </Text>
+                            </Flex>
                             {isStarter && (
                                 <Text small className="octane-chest__upgrade-error">
                                     {LocalizeText(
@@ -1556,7 +1578,7 @@ export const FurnitureChestView: FC = () => {
                     />
                     <OctaneCardContentView>
                         <Column gap={2}>
-                            <Text>{localizeWithFallback(confirmLock ? 'wiredchests.lock.confirm.desc' : 'wiredchests.unlock.confirm.desc', '')}</Text>
+                            <Text style={{ whiteSpace: 'pre-line' }}>{lockConfirmText}</Text>
                             <div className="octane-chest__actions">
                                 <ChestButton
                                     wide
@@ -1586,30 +1608,11 @@ export const FurnitureChestView: FC = () => {
                     side="right"
                     sideOffset={8}
                 >
-                    <Text bold className="octane-chest__title">
-                        {localizeWithFallback('wiredchests.lock_info.title', 'About locking')}
-                    </Text>
-                    <Column gap={2}>
-                        <Text small>{localizeWithFallback('wiredchests.lock_info.desc', '')}</Text>
-                        <ul className="octane-chest__rules">
-                            {LOCK_INFO_RULES.map((key) => (
-                                <li key={key}>
-                                    <Text small>{localizeWithFallback(key, '')}</Text>
-                                </li>
-                            ))}
-                        </ul>
-                        <Text bold className="octane-chest__title">
-                            {localizeWithFallback('wiredchests.capacity_info.title', 'About capacity')}
-                        </Text>
-                        <Text small>{localizeWithFallback('wiredchests.capacity_info.desc', '')}</Text>
-                        <ul className="octane-chest__rules">
-                            {CAPACITY_INFO_RULES.map((key) => (
-                                <li key={key}>
-                                    <Text small>{localizeWithFallback(key, '')}</Text>
-                                </li>
-                            ))}
-                        </ul>
-                    </Column>
+                    <ChestInfoText
+                        rulesClassName="octane-chest__rules"
+                        textClassName="octane-chest__info-text"
+                        titleClassName="octane-chest__title font-bold"
+                    />
                 </PopoverContent>
             </Popover>
 

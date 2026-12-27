@@ -352,6 +352,13 @@
     border-color: var(--hh-air-blue);
 }
 
+:root[data-handheld] .octane-handheld-promote-edit__error {
+    color: var(--hh-air-red);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-m);
+    line-height: 18px;
+}
+
 :root[data-handheld] .octane-handheld-promote-edit__end.octane-handheld-rx__button {
     color: var(--hh-air-red);
 }

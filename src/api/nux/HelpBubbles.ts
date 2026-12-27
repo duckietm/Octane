@@ -34,12 +34,15 @@ export const HELP_BUBBLE_ICON_ENUM: Record<string, string> = {
     DIAMONDS_BUTTON: 'diamond_count_button',
     LOGOUT_BUTTON: 'logout_button',
     ROOM_HISTORY_BACK_BUTTON: 'button_history_back',
-    ROOM_HISTORY_FORWARD_BUTTON: 'button_history_back',
+    ROOM_HISTORY_FORWARD_BUTTON: 'button_history_forward',
     ROOM_HISTORY_BUTTON: 'button_history',
     CHAT_HISTORY_BUTTON: 'button_chat_history',
     LIKE_ROOM_BUTTON: 'button_like',
     CAMERA_BUTTON: 'button_camera'
 };
+
+/** The room tools' own handle, for a tool that is folded away behind it. */
+const ROOM_TOOLS_HANDLES = ['.room-tools-collapse-toggle', '.octane-handheld-room-chip'];
 
 /**
  * Where each AIR element lives in this client: the toolbar icons, the purse, the room tools and
@@ -72,12 +75,46 @@ export const HELP_BUBBLE_ANCHORS: Record<string, string[]> = {
     ducket_count_button: ['.currency-0'],
     diamond_count_button: ['.currency-5'],
     logout_button: ['.octane-purse__btn--logout'],
-    button_history_back: ['.icon-room-history-back-enabled', '.icon-room-history-back-disabled'],
-    button_history: ['.icon-room-history-enabled', '.icon-room-history-disabled'],
-    button_chat_history: ['.room-tool-row:has(.icon-chat-history)', '.icon-chat-history'],
-    button_like: ['.room-tool-row:has(.icon-like-room)', '.icon-like-room'],
+    button_history_back: ['.icon-room-history-back-enabled', '.icon-room-history-back-disabled', ...ROOM_TOOLS_HANDLES],
+    button_history_forward: ['.icon-room-history-next-enabled', '.icon-room-history-next-disabled', ...ROOM_TOOLS_HANDLES],
+    button_history: ['.icon-room-history-enabled', '.icon-room-history-disabled', ...ROOM_TOOLS_HANDLES],
+    button_chat_history: ['.room-tool-row:has(.icon-chat-history)', '.icon-chat-history', ...ROOM_TOOLS_HANDLES],
+    button_like: ['.room-tool-row:has(.icon-like-room)', '.icon-like-room', ...ROOM_TOOLS_HANDLES],
     button_camera: ['.icon-camera']
 };
+
+const meEntry = (name: string) => `.octane-handheld-dock__me [data-name="${name}"]`;
+const purseBalance = (currency: number) => `.octane-handheld-purse__balance[data-currency="${currency}"]`;
+const purseAction = (action: string) => [`.octane-handheld-purse__action[data-action="${action}"]`, '.octane-handheld-purse__toggle'];
+
+/** The elements that live somewhere else on a phone: the dock, the Me popup above it and the purse capsule. */
+const HANDHELD_HELP_BUBBLE_ANCHORS: Record<string, string[] | undefined> = {
+    icon_find_friends: [meEntry('find_friends')],
+    BUILDER: [meEntry('builders_club')],
+    HOME: [meEntry('home')],
+    RECEPTION: [meEntry('hotel_view')],
+    STORIES: [meEntry('stories')],
+    MEMENU: ['[data-dock="me"]'],
+    PROGRESSION: ['[data-dock="me"]'],
+    chat_input: ['[data-dock="chat"]'],
+    hc_join_button: purseAction('club'),
+    help_button: purseAction('help'),
+    settings_button: purseAction('settings'),
+    credit_count_button: [purseBalance(-1)],
+    ducket_count_button: [purseBalance(0)],
+    diamond_count_button: [purseBalance(5)],
+    logout_button: purseAction('logout'),
+    button_camera: [meEntry('camera')]
+};
+
+const ME_MENU_BUBBLES = new Set(['achievements', 'clothes', 'forums', 'talents', 'guide', 'profile', 'rooms']);
+
+export const getHelpBubbleAnchors = (name: string, isHandheld: boolean): string[] =>
+    (isHandheld ? HANDHELD_HELP_BUBBLE_ANCHORS[name] : undefined) ?? HELP_BUBBLE_ANCHORS[name] ?? [];
+
+/** AbstractSubMenuController: the element is an entry of the Me menu, which opens for its bubble. */
+export const isMeMenuHelpBubble = (name: string, isHandheld: boolean): boolean =>
+    ME_MENU_BUBBLES.has(name) || (isHandheld && getHelpBubbleAnchors(name, true).some((selector) => selector.startsWith('.octane-handheld-dock__me ')));
 
 export interface IHelpBubbleItem {
     /** The element value (UiHelpBubbleIconEnum value, or the raw key when the enum has none). */

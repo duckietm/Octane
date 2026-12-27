@@ -1,6 +1,7 @@
 import type { FC } from 'react';
-import { type BadgeLeaderboardEntry, LocalizeText } from '../../api';
+import { type BadgeLeaderboardEntry, formatLeaderboardRank, LocalizeText } from '../../api';
 import { LayoutAvatarImageView } from '../../common';
+import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldActionBar, HandheldPageButton } from '../../common/handheld/HandheldPageParts';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
@@ -35,6 +36,8 @@ export interface HandheldBadgeLeaderboardViewProps {
     totalPages: number;
     onPrevious: () => void;
     onNext: () => void;
+    /** A row was tapped: that player's profile. */
+    onOpenProfile: (userId: number) => void;
     onClose: () => void;
 }
 
@@ -44,7 +47,7 @@ export interface HandheldBadgeLeaderboardViewProps {
  * pages in a bar at the bottom. BadgeLeaderboardView keeps the link, the request and the paging.
  */
 export const HandheldBadgeLeaderboardView: FC<HandheldBadgeLeaderboardViewProps> = (props) => {
-    const { categories, activeKey, onCategory, title, info, emblem, rows, state, pageIndex, totalPages, onPrevious, onNext, onClose } = props;
+    const { categories, activeKey, onCategory, title, info, emblem, rows, state, pageIndex, totalPages, onPrevious, onNext, onOpenProfile, onClose } = props;
     const activeOption = categories.find((category) => category.key === activeKey)?.option ?? '';
 
     return (
@@ -79,19 +82,21 @@ export const HandheldBadgeLeaderboardView: FC<HandheldBadgeLeaderboardViewProps>
                             {info !== null && (
                                 <ol aria-label={title} className="octane-handheld-leaderboard__list">
                                     {rows.map(({ entry, isCurrentUser, isViewerExtra = false }) => (
-                                        <li
-                                            key={`${activeKey}-${entry.userId}-${isViewerExtra ? 'viewer' : 'rank'}`}
-                                            aria-current={isCurrentUser ? 'true' : undefined}
-                                            className={`octane-handheld-leaderboard__row${isCurrentUser ? ' is-current-user' : ''}${isViewerExtra ? ' is-viewer-extra' : ''}`}
-                                            data-rank={entry.rank > 0 && entry.rank <= 3 ? entry.rank : undefined}
-                                        >
-                                            <span className="octane-handheld-leaderboard__rank">{entry.rank}</span>
-                                            <span aria-hidden="true" className="octane-handheld-leaderboard__avatar">
-                                                <LayoutAvatarImageView direction={2} figure={entry.figure} headOnly />
-                                            </span>
-                                            <span className="octane-handheld-leaderboard__name">{entry.username}</span>
-                                            <span className="octane-handheld-leaderboard__score">{entry.score}</span>
-                                            {emblem && <img alt="" className="octane-handheld-leaderboard__emblem" src={emblem} />}
+                                        <li key={`${activeKey}-${entry.userId}-${isViewerExtra ? 'viewer' : 'rank'}`}>
+                                            <BaseButton
+                                                aria-current={isCurrentUser ? 'true' : undefined}
+                                                className={`octane-handheld-leaderboard__row${isCurrentUser ? ' is-current-user' : ''}${isViewerExtra ? ' is-viewer-extra' : ''}`}
+                                                data-rank={entry.rank > 0 && entry.rank <= 3 ? entry.rank : undefined}
+                                                onClick={() => onOpenProfile(entry.userId)}
+                                            >
+                                                <span className="octane-handheld-leaderboard__rank">{formatLeaderboardRank(entry.rank)}</span>
+                                                <span aria-hidden="true" className="octane-handheld-leaderboard__avatar">
+                                                    <LayoutAvatarImageView direction={2} figure={entry.figure} headOnly />
+                                                </span>
+                                                <span className="octane-handheld-leaderboard__name">{entry.username}</span>
+                                                <span className="octane-handheld-leaderboard__score">{entry.score}</span>
+                                                {emblem && <img alt="" className="octane-handheld-leaderboard__emblem" src={emblem} />}
+                                            </BaseButton>
                                         </li>
                                     ))}
                                 </ol>

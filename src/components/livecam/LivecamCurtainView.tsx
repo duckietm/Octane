@@ -70,7 +70,7 @@ export const LivecamCurtainView: FC<{ closed: boolean }> = ({ closed }) => {
 
         if (!canvas) return;
 
-        const fit = () => {
+        const fitCanvas = () => {
             const ratio = Math.min(2, window.devicePixelRatio || 1);
 
             canvas.width = Math.round(canvas.clientWidth * ratio);
@@ -79,10 +79,10 @@ export const LivecamCurtainView: FC<{ closed: boolean }> = ({ closed }) => {
             draw(canvas, tilesRef.current);
         };
 
-        fit();
-        window.addEventListener('resize', fit);
+        fitCanvas();
+        window.addEventListener('resize', fitCanvas);
 
-        return () => window.removeEventListener('resize', fit);
+        return () => window.removeEventListener('resize', fitCanvas);
     }, [still]);
 
     useEffect(() => {

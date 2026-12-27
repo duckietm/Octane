@@ -33,6 +33,12 @@ describe('WiredCustomContract (AIR class_4234)', () => {
         expect(readCustomContractElement([0, 0, 1, 50, -10], 0, 'custom:9')).toMatchObject({ enabled: false, fromVariable: false, literal: '1', token: '' });
     });
 
+    it('reads a variable on any of the four holders, and an unknown one as the room', () => {
+        const targetOf = (target: number) => readCustomContractElement([1, 0, 1, 1, target], 0, 'custom:9').target;
+
+        expect([0, 1, -10, -20, 7].map(targetOf)).toEqual([0, 1, -10, -20, -10]);
+    });
+
     it('writes five ints with the amount held to 1..100000', () => {
         expect(writeCustomContractElement({ ...emptyCustomContractElement(), enabled: true, literal: '250000' }, 0)).toEqual([1, 0, 0, 100000, -10]);
         expect(writeCustomContractElement({ ...emptyCustomContractElement(), enabled: true, literal: '' }, 0)).toEqual([1, 0, 0, 1, -10]);

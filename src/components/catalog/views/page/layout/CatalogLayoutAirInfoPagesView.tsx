@@ -1,7 +1,8 @@
 import type { FC } from 'react';
-import { GetConfigurationValue, handleInternalLinkClick, LocalizeText, OpenUrl, SanitizeHtmlWithInternalLinks } from '../../../../../api';
+import { GetConfigurationValue, LocalizeText, OpenUrl } from '../../../../../api';
 import duckatIcon from '../../../../../assets/images/purse-swf/icons/2381_duckat_icon_0_png$7c0915a94ebd1a1746053f94976b8ba1-1879246012.png';
 import { BaseButton } from '../../../../../common/BaseButton';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useNotificationActions } from '../../../../../hooks';
 import type { CatalogLayoutProps } from './CatalogLayout.types';
@@ -22,7 +23,7 @@ const pageImage = (page: CatalogLayoutProps['page'], index: number, libraryPath:
 
 const PageText: FC<{ html: string; className: string }> = ({ html, className }) => (
     <NativeTextTree>
-        <div className={className} onClick={handleInternalLinkClick} dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(html ?? '') }} />
+        <HtmlContent html={html ?? ''} policy="links" render={<div className={className} />} />
     </NativeTextTree>
 );
 

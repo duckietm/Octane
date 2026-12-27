@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import type { IPurchasableOffer } from '../../../../../api';
 import { CatalogOfferTileView } from './CatalogOfferTileView';
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
@@ -22,7 +23,7 @@ const offer = (getIconUrl?: () => string) =>
             furnitureData: { className: '' },
             getIconUrl
         }
-    }) as any;
+    }) as unknown as IPurchasableOffer;
 
 describe('catalog offer tile', () => {
     it('is keyboard selectable and does not expose technical ids to shoppers', () => {

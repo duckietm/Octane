@@ -1,14 +1,15 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
+import type { DeleteItemConfirmEvent } from '../../../../events';
 import { useHandheldStore } from '../../../../state/handheldStore';
 
 const showConfirm = vi.fn();
 const sent = vi.fn();
-let openDelete: (event: any) => void = () => {};
+let openDelete: (event: DeleteItemConfirmEvent) => void = () => {};
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('@octane/renderer')>()),
     DeleteItemMessageComposer: class {
         public readonly args: unknown[];
 
@@ -19,12 +20,12 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
 }));
 vi.mock('../../../../hooks', () => ({
     useNotificationActions: () => ({ showConfirm }),
-    useUiEvent: (_type: string, handler: (event: any) => void) => {
+    useUiEvent: (_type: string, handler: (event: DeleteItemConfirmEvent) => void) => {
         openDelete = handler;
     }
 }));
 vi.mock('../../../../api', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../../../api')>()),
     LocalizeText: (key: string) => key,
     localizeWithFallback: (_key: string, fallback: string, keys: string[] = [], values: string[] = []) =>
         keys.reduce((text, key, index) => text.replace(`%${key}%`, values[index]), fallback),
@@ -32,7 +33,7 @@ vi.mock('../../../../api', async (importOriginal) => ({
 }));
 vi.mock('../../../../common/layout/LayoutFurniImageView', () => ({ LayoutFurniImageView: () => null }));
 vi.mock('../../../../common', async (importOriginal) => ({
-    ...(await importOriginal<any>()),
+    ...(await importOriginal<typeof import('../../../../common')>()),
     LayoutFurniImageView: () => null
 }));
 
@@ -40,7 +41,7 @@ import { InventoryFurnitureDeleteView } from './InventoryFurnitureDeleteView';
 
 const open = (amount = 5) => {
     render(<InventoryFurnitureDeleteView />);
-    act(() => openDelete({ item: { id: 7, type: 1, isWallItem: false, extra: 0 }, amount }));
+    act(() => openDelete({ item: { id: 7, type: 1, isWallItem: false, extra: 0 }, amount } as unknown as DeleteItemConfirmEvent));
 };
 
 beforeEach(() => {

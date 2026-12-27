@@ -545,5 +545,20 @@ describe('room tabs on a phone', () => {
         expect(screen.getByTestId('wired-chests-lock-all')).toBeDisabled();
         expect(screen.getByTestId('wired-chests-lock-own')).not.toBeDisabled();
         expect(screen.getByText('Only the room owner can lock every chest.')).toBeInTheDocument();
+        expect(screen.getByText('PREVIEW - showing 10 most recent')).toBeInTheDocument();
+        expect(screen.getByTestId('wired-chests-details')).not.toBeDisabled();
+    });
+
+    it.each(['phone', 'desktop'])('chests: your own chests follow the wired modify right, not the room rights (%s)', (layout) => {
+        if (layout === 'phone') phone();
+        mocks.roomSettings.canModify = false;
+        mocks.session.controllerLevel = 4;
+        render(<WiredChestsTabView />);
+
+        expect(screen.getByRole('button', { name: 'Lock my chests' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'Unlock my chests' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: 'View in detail' })).not.toBeDisabled();
+        mocks.roomSettings.canModify = true;
+        mocks.session.controllerLevel = 1;
     });
 });

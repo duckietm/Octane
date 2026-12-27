@@ -1,9 +1,10 @@
 import type { CollectibleCollectionData, CollectibleProductData } from '@octane/renderer';
 import { type FC, useEffect, useMemo, useState } from 'react';
-import { FriendlyTime, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../api';
+import { FriendlyTime, LocalizeText, localizeWithFallback } from '../../api';
 import checkmarkIcon from '../../assets/images/collectibles/icon_checkmark_small.png';
 import { Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
+import { HtmlContent } from '../../common/HtmlContent';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import {
@@ -23,8 +24,7 @@ import { CollectibleProductImageView } from './CollectibleProductImageView';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
 import { HandheldCollectiblesCollectionsView, HandheldCollectiblesCollectionView } from './HandheldCollectiblesCollectionsView';
 
-const html = (key: string, fallback: string, parameters: string[], replacements: string[]) =>
-    SanitizeHtml(localizeWithFallback(key, fallback, parameters, replacements));
+const html = (key: string, fallback: string, parameters: string[], replacements: string[]) => localizeWithFallback(key, fallback, parameters, replacements);
 
 const collectionTitle = (collection: CollectibleCollectionData) =>
     localizeWithFallback(`collectibles.set.${collection.collectionId}`, collection.collectionName || collection.collectionId);
@@ -116,17 +116,16 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                                 </div>
                             </div>
                             <div className="octane-collectibles-preview-bar">
-                                <span
-                                    dangerouslySetInnerHTML={{
-                                        __html: html(
-                                            selectedItem.amount > 0 ? 'collectibles.preview.product.complete' : 'collectibles.preview.product.incomplete',
-                                            selectedItem.amount > 0
-                                                ? 'You earned <b>%amount%</b> XP with this item!'
-                                                : 'Collect this item to get <b>%amount%</b> XP',
-                                            ['amount'],
-                                            [`<font color="#FFC800">${selectedItem.score}</font>`]
-                                        )
-                                    }}
+                                <HtmlContent
+                                    html={html(
+                                        selectedItem.amount > 0 ? 'collectibles.preview.product.complete' : 'collectibles.preview.product.incomplete',
+                                        selectedItem.amount > 0
+                                            ? 'You earned <b>%amount%</b> XP with this item!'
+                                            : 'Collect this item to get <b>%amount%</b> XP',
+                                        ['amount'],
+                                        [`<font color="#FFC800">${selectedItem.score}</font>`]
+                                    )}
+                                    policy="text"
                                 />
                             </div>
                         </>
@@ -164,28 +163,26 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                     )}
                     {!selectedItem && (
                         <div className="octane-collectibles-collection-progress">
-                            <span
-                                dangerouslySetInnerHTML={{
-                                    __html: html(
-                                        'collectibles.preview.score',
-                                        'My current XP for this set: <b>%progress% / %goal%</b>',
-                                        ['progress', 'goal'],
-                                        [`<font color="#00FF12">${collection.score}</font>`, `${collection.goal}`]
-                                    )
-                                }}
+                            <HtmlContent
+                                html={html(
+                                    'collectibles.preview.score',
+                                    'My current XP for this set: <b>%progress% / %goal%</b>',
+                                    ['progress', 'goal'],
+                                    [`<font color="#00FF12">${collection.score}</font>`, `${collection.goal}`]
+                                )}
+                                policy="text"
                             />
                             <div className="octane-collectibles-preview-bar">
-                                <span
-                                    dangerouslySetInnerHTML={{
-                                        __html: html(
-                                            complete ? 'collectibles.preview.reward_collected' : 'collectibles.preview.reward',
-                                            complete
-                                                ? 'You get an extra <b>%amount%</b> XP boost for this complete set!'
-                                                : 'Complete the set for an extra <b>%amount%</b> XP',
-                                            ['amount'],
-                                            [`<font color="#FFC800">${collection.completionXp}</font>`]
-                                        )
-                                    }}
+                                <HtmlContent
+                                    html={html(
+                                        complete ? 'collectibles.preview.reward_collected' : 'collectibles.preview.reward',
+                                        complete
+                                            ? 'You get an extra <b>%amount%</b> XP boost for this complete set!'
+                                            : 'Complete the set for an extra <b>%amount%</b> XP',
+                                        ['amount'],
+                                        [`<font color="#FFC800">${collection.completionXp}</font>`]
+                                    )}
+                                    policy="text"
                                 />
                             </div>
                         </div>

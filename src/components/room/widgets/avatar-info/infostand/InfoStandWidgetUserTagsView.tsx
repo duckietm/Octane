@@ -24,6 +24,7 @@ export const InfoStandWidgetUserTagsView: FC<InfoStandWidgetUserTagsViewProps> =
                 {tags &&
                     tags.length > 0 &&
                     tags.map((tag, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the tags are plain strings from the server, which can repeat
                         <Text component={BaseButton} type="button" key={index} className="text-tags" variant="white" onClick={() => processAction(tag)}>
                             {tag}
                         </Text>

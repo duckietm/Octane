@@ -221,6 +221,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                                 )}
                             </BaseButton>
                         ) : (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the free song slots are identical placeholders, counted from the first.
                             <div key={`empty-${index}`} className="octane-handheld-rx-trax__empty-slot">
                                 <span aria-hidden="true" className="octane-handheld-rx-trax__disk is-empty" />
                                 {text('trax.editor.empty.slot', 'Empty slot')}
@@ -271,12 +272,13 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
 
     const sounds = (
         <div className="octane-handheld-rx-trax__sounds">
-            <div aria-label={text('octane.handheld.room_extras.trax.tracks', 'Tracks')} className="octane-handheld-rx-trax__tracks" role="group">
+            <fieldset aria-label={text('octane.handheld.room_extras.trax.tracks', 'Tracks')} className="octane-handheld-rx-trax__tracks min-w-auto">
                 {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, slot) => {
                     const set = TraxSoundSets[slotSets[slot] - 1];
 
                     return (
                         <ToggleButton
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the index is the track's number, one of the mixer's fixed channels.
                             key={slot}
                             aria-label={`${trackLabel(slot)}: ${set?.title ?? ''}`}
                             className="octane-handheld-rx-trax__track"
@@ -290,7 +292,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                         </ToggleButton>
                     );
                 })}
-            </div>
+            </fieldset>
             <BaseButton className="octane-handheld-rx-trax__set-button" data-testid="trax-open-sets" onClick={() => setPage('sets')}>
                 <Cartridge set={activeSet} />
                 <span className="octane-handheld-rx-trax__set-button-text">
@@ -304,6 +306,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
             <div className="octane-handheld-rx-trax__samples" style={{ '--trax-track': TRACK_COLORS[activeSlot] } as CSSProperties}>
                 {(activeSet?.sampleLengths ?? []).map((length, index) => (
                     <ToggleButton
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the index is the sample's number in its sound set, and the lengths repeat.
                         key={index}
                         aria-label={`#${index + 1}, ${length * 2}s`}
                         className="octane-handheld-rx-trax__sample"
@@ -325,6 +328,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                 style={{ width: songLength * HANDHELD_TRAX_CELL_WIDTH, '--trax-cell': `${HANDHELD_TRAX_CELL_WIDTH}px` } as CSSProperties}
             >
                 <div ref={playheadRef} className="octane-handheld-rx-trax__playhead" style={{ left: playheadUnit * HANDHELD_TRAX_CELL_WIDTH }} />
+                {/* biome-ignore lint/a11y/useFocusableInteractive: the scrub ruler of the phone layout, dragged with a finger; the role tells where the playhead stands */}
                 <div
                     aria-label={text('trax.editor.scrub.hint', 'Click or drag to set the play position')}
                     className="octane-handheld-rx-trax__ruler"
@@ -336,13 +340,16 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                     {...scrub}
                 >
                     {Array.from({ length: Math.floor(songLength / 5) }, (_, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the time stamps mark every fifth cell of the ruler, so the index is the place on it.
                         <span key={index} className="octane-handheld-rx-trax__stamp" style={{ left: (index + 1) * 5 * HANDHELD_TRAX_CELL_WIDTH }}>
                             {stamp((index + 1) * 10)}
                         </span>
                     ))}
                 </div>
                 {Array.from({ length: TRAX_CHANNEL_COUNT }, (_, channel) => (
+                    // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a track of the timeline: a tap places the sample at the cell under the finger, which has no key to stand for it
                     <div
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the index is the channel's number, one of the mixer's fixed channels.
                         key={channel}
                         className="octane-handheld-rx-trax__channel"
                         data-active={channel === activeSlot || undefined}
@@ -360,6 +367,7 @@ export const HandheldTraxEditorView: FC<HandheldTraxEditorViewProps> = (props) =
                             const sampleNumber = placement.sampleId - (cd - 1) * 9;
 
                             return (
+                                // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/noStaticElementInteractions: a block on the timeline: it keeps its tap from the track under it, and goes away with it in erase mode
                                 <div
                                     key={`${placement.position}-${placement.sampleId}`}
                                     className="octane-handheld-rx-trax__block"

@@ -1,13 +1,13 @@
-export class Randomizer {
-    public static getRandomNumber(count: number): number {
+export const Randomizer = {
+    getRandomNumber(count: number): number {
         return Math.floor(Math.random() * count);
-    }
+    },
 
-    public static getRandomElement<T>(elements: T[]): T {
+    getRandomElement<T>(elements: T[]): T {
         return elements[Randomizer.getRandomNumber(elements.length)];
-    }
+    },
 
-    public static getRandomElements<T>(elements: T[], count: number): T[] {
+    getRandomElements<T>(elements: T[], count: number): T[] {
         const result: T[] = new Array(count);
         let len = elements.length;
         const taken = new Array(len);
@@ -20,4 +20,4 @@ export class Randomizer {
 
         return result;
     }
-}
+};

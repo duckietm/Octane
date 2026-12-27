@@ -1,10 +1,11 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FaBars, FaCog } from 'react-icons/fa';
-import { CatalogType, GetConfigurationValue, isBuildersClubEnabled, LocalizeShortNumber, LocalizeText, localizeWithFallback, SanitizeHtml } from '../../api';
+import { CatalogType, GetConfigurationValue, isBuildersClubEnabled, LocalizeShortNumber, LocalizeText, localizeWithFallback } from '../../api';
 import { LayoutCurrencyIcon, OctaneCardContentView, OctaneCardHeaderView, OctaneCardTabsItemView, OctaneCardTabsView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { DraggableWindow } from '../../common/draggable-window/DraggableWindow';
+import { HtmlContent } from '../../common/HtmlContent';
 import { CssNativeText } from '../../common/native-text/CssNativeText';
 import { ToggleButton } from '../../common/ToggleButton';
 import { CatalogEffectsHost, useCatalogActions, useCatalogData, useCatalogUiState, useHasPermission, usePurse } from '../../hooks';
@@ -269,6 +270,7 @@ const CatalogViewInner: FC = () => {
                                     if (!child.isVisible) return null;
                                     return (
                                         <OctaneCardTabsItemView
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: tabs without a page of their own all carry pageId -1, so only the place tells them apart.
                                             key={`${child.pageId}-${child.pageName}-${index}`}
                                             isActive={child.isActive || child === searchTab}
                                             title={child.localization}
@@ -332,21 +334,20 @@ const CatalogViewInner: FC = () => {
                                             textStyle="u_headline_big"
                                         />
                                     </div>
-                                    <div
-                                        className="octane-catalog-standard-header-description"
-                                        dangerouslySetInnerHTML={{
-                                            __html: SanitizeHtml(
-                                                searchResult
-                                                    ? LocalizeText(
-                                                          'catalog.search.results',
-                                                          ['count', 'needle'],
-                                                          [String(searchResult.offers.length), searchResult.searchValue]
-                                                      )
-                                                    : headerTextKey
-                                                      ? LocalizeText(headerTextKey)
-                                                      : getCatalogHeaderDescription(currentPage?.layoutCode, currentPage?.localization)
-                                            )
-                                        }}
+                                    <HtmlContent
+                                        html={
+                                            searchResult
+                                                ? LocalizeText(
+                                                      'catalog.search.results',
+                                                      ['count', 'needle'],
+                                                      [String(searchResult.offers.length), searchResult.searchValue]
+                                                  )
+                                                : headerTextKey
+                                                  ? LocalizeText(headerTextKey)
+                                                  : getCatalogHeaderDescription(currentPage?.layoutCode, currentPage?.localization)
+                                        }
+                                        policy="text"
+                                        render={<div className="octane-catalog-standard-header-description" />}
                                     />
                                 </>
                             )}

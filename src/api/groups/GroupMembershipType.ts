@@ -1,5 +1,5 @@
-export class GroupMembershipType {
-    public static NOT_MEMBER: number = 0;
-    public static MEMBER: number = 1;
-    public static REQUEST_PENDING: number = 2;
-}
+export const GroupMembershipType = {
+    NOT_MEMBER: 0,
+    MEMBER: 1,
+    REQUEST_PENDING: 2
+};

@@ -10,7 +10,7 @@ vi.mock('../notification', () => ({ useNotificationActions: () => ({ simpleAlert
 import { buildRoomLimitAlert, HC_CENTER_LINK, useRoomCreateLimitAlert } from './useRoomCreateLimitAlert';
 
 const canCreateRoom = (resultCode: number, roomLimit: number) => {
-    const event = new (CanCreateRoomEvent as any)() as any;
+    const event = new (CanCreateRoomEvent as unknown as new () => { type: string; getParser: () => { resultCode: number; roomLimit: number } })();
     event.getParser = () => ({ resultCode, roomLimit });
     return event;
 };

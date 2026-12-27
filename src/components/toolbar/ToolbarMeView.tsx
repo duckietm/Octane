@@ -1,6 +1,14 @@
 import { CreateLinkEvent, GetRoomEngine, GetSessionDataManager, RoomObjectCategory } from '@octane/renderer';
 import { type Dispatch, type FC, type PropsWithChildren, type SetStateAction, useEffect, useRef } from 'react';
-import { DispatchUiEvent, GetConfigurationValue, GetRoomSession, GetUserProfile, getRewardTrackMenuTarget, localizeWithFallback } from '../../api';
+import {
+    DispatchUiEvent,
+    GetConfigurationValue,
+    GetRenamedSwitch,
+    GetRoomSession,
+    GetUserProfile,
+    getRewardTrackMenuTarget,
+    localizeWithFallback
+} from '../../api';
 import { Flex, LayoutItemCountView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -41,6 +49,8 @@ export const ToolbarMeView: FC<
     // The entry opens one track (the first with prizes to claim), so it counts that track's claimable prizes only:
     // a total over every track left a badge that the opened track had nothing for.
     const rewardTrack = getRewardTrackMenuTarget(rewardTracks);
+    const showQuests = GetRenamedSwitch('toolbar.quests.enabled', 'toolbar.hide.quests');
+    const showDailyTasks = GetConfigurationValue<boolean>('dailytasks.enabled', true) !== false;
     // GroupForumController.UNSEEN_FORUMS_COUNT: the reader's forums with unread messages.
     const unreadForumsCount = useGroupForumUnreadStore((state) => state.unreadForumsCount);
     // MeMenuNewController: the pending group invitations are the unseen count of the "groups" entry.
@@ -94,19 +104,23 @@ export const ToolbarMeView: FC<
                     count={unseenAchievementCount}
                     onClick={() => CreateLinkEvent('achievements/toggle')}
                 />
-                <MeMenuItem
-                    name="quests"
-                    iconClassName="icon-me-quests"
-                    label={localizeWithFallback('toolbar.me.quests', localizeWithFallback('quests.list.caption', 'Quests'))}
-                    onClick={() => CreateLinkEvent('quests/toggle')}
-                />
-                <MeMenuItem
-                    name="dailytasks"
-                    iconClassName="icon-me-dailytasks"
-                    label={localizeWithFallback('toolbar.me.dailytasks', localizeWithFallback('dailytasks.title', 'Daily rewards'))}
-                    count={unseenDailyTaskCount}
-                    onClick={() => CreateLinkEvent('dailytasks/toggle')}
-                />
+                {showQuests && (
+                    <MeMenuItem
+                        name="quests"
+                        iconClassName="icon-me-quests"
+                        label={localizeWithFallback('toolbar.me.quests', localizeWithFallback('quests.list.caption', 'Quests'))}
+                        onClick={() => CreateLinkEvent('quests/toggle')}
+                    />
+                )}
+                {showDailyTasks && (
+                    <MeMenuItem
+                        name="dailytasks"
+                        iconClassName="icon-me-dailytasks"
+                        label={localizeWithFallback('toolbar.me.dailytasks', localizeWithFallback('dailytasks.title', 'Daily rewards'))}
+                        count={unseenDailyTaskCount}
+                        onClick={() => CreateLinkEvent('dailytasks/toggle')}
+                    />
+                )}
                 <MeMenuItem
                     name="rewardtrack"
                     iconClassName="icon-me-rewardtrack"

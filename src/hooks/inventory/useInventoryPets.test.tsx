@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-const { handlers, removals } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>(), removals: [] as number[] }));
+const { handlers, removals } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), removals: [] as number[] }));
 
 vi.mock('@octane/renderer', () => ({
     PetAddedToInventoryEvent: class {},
@@ -26,7 +26,7 @@ vi.mock('../../api', () => ({
     SendMessageComposer: vi.fn(),
     UnseenItemCategory: { PET: 3 }
 }));
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
 vi.mock('../useSharedVisibility', () => ({ useSharedVisibility: () => ({ isVisible: false, activate: vi.fn(), deactivate: vi.fn() }) }));
 vi.mock('./useInventoryUnseenTracker', () => ({ useInventoryUnseenTracker: () => ({ isUnseen: () => false, resetCategory: () => false }) }));
 

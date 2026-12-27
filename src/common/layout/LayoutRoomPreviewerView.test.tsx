@@ -1,3 +1,4 @@
+import type { RoomPreviewer } from '@octane/renderer';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LayoutRoomPreviewerView, resolvePreviewBackdropColor } from './LayoutRoomPreviewerView';
@@ -59,7 +60,7 @@ const createRoomPreviewer = () => {
         getRoomCanvas: vi.fn(),
         modifyRoomCanvas: vi.fn(),
         updatePreviewRoomView: vi.fn()
-    } as any;
+    } as unknown as RoomPreviewer;
 };
 
 const renderPreview = (roomPreviewer: ReturnType<typeof createRoomPreviewer>, height = 240, initialWidth = 360) => {
@@ -172,7 +173,7 @@ describe('LayoutRoomPreviewerView interactions', () => {
         const roomPreviewer = createRoomPreviewer();
         const view = renderPreview(roomPreviewer, 200);
 
-        fireEvent.click(view.container.querySelector('.shadow-room-previewer')!);
+        fireEvent.click(view.container.querySelector('.shadow-room-previewer'));
 
         expect(roomPreviewer.changeRoomObjectState).toHaveBeenCalledOnce();
     });
@@ -181,7 +182,7 @@ describe('LayoutRoomPreviewerView interactions', () => {
         const roomPreviewer = createRoomPreviewer();
         const view = renderPreview(roomPreviewer, 200);
 
-        fireEvent.click(view.container.querySelector('.shadow-room-previewer')!, { shiftKey: true });
+        fireEvent.click(view.container.querySelector('.shadow-room-previewer'), { shiftKey: true });
 
         expect(roomPreviewer.changeRoomObjectDirection).not.toHaveBeenCalled();
         expect(roomPreviewer.changeRoomObjectState).toHaveBeenCalledOnce();
@@ -191,7 +192,7 @@ describe('LayoutRoomPreviewerView interactions', () => {
         const roomPreviewer = createRoomPreviewer();
         const view = renderPreview(roomPreviewer, 200);
 
-        fireEvent.click(view.container.querySelector('.shadow-room-previewer')!);
+        fireEvent.click(view.container.querySelector('.shadow-room-previewer'));
 
         expect(roomPreviewer.cycleAvatarAction).not.toHaveBeenCalled();
         expect(roomPreviewer.changeRoomObjectState).toHaveBeenCalledOnce();

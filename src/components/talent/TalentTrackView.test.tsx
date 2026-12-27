@@ -31,7 +31,7 @@ vi.mock('../../common', () => ({
 }));
 
 import { GetEventDispatcher, GetSessionDataManager, OctaneEventType } from '@octane/renderer';
-import { TALENT_STATE_ACHIEVED, TALENT_STATE_IN_PROGRESS, TALENT_STATE_LOCKED } from '../../api';
+import { type ITalentTrack, TALENT_STATE_ACHIEVED, TALENT_STATE_IN_PROGRESS, TALENT_STATE_LOCKED } from '../../api';
 import { getTalentTaskInstruction, getTalentTaskRatio, TalentTrackView } from './TalentTrackView';
 
 afterEach(cleanup);
@@ -76,12 +76,12 @@ const helperTrack = {
     ]
 };
 
-const renderTrack = (track = helperTrack, onSelectTask = vi.fn(), onOpenTrack = vi.fn()) =>
-    render(<TalentTrackView track={track as any} onClose={vi.fn()} onOpenTrack={onOpenTrack} onSelectTask={onSelectTask} />);
+const renderTrack = (track: ITalentTrack = helperTrack, onSelectTask = vi.fn(), onOpenTrack = vi.fn()) =>
+    render(<TalentTrackView track={track} onClose={vi.fn()} onOpenTrack={onOpenTrack} onSelectTask={onSelectTask} />);
 
 describe('TalentTrackView', () => {
     it('draws the begin text as AIR formatted text, so <br> breaks the line', () => {
-        const { container } = renderTrack({ name: 'helper', levels: [] } as any);
+        const { container } = renderTrack({ name: 'helper', levels: [] });
         const text = container.querySelector('.octane-talent-begin__text');
 
         expect(text?.querySelectorAll('br')).toHaveLength(2);

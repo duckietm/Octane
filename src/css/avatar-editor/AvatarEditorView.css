@@ -72,7 +72,7 @@
     background: #0e3f52;
 }
 
-.octane-avatar-editor .octane-avatar-editor-nameplate span {
+.octane-avatar-editor .octane-avatar-editor-nameplate .octane-avatar-editor-name {
     position: absolute;
     left: 40px;
     top: 15px;
@@ -497,6 +497,25 @@
     right: 1px;
     bottom: 1px;
     z-index: 3;
+}
+
+/* AIR avatar_name_change: 137x16 at 170,50, centred under the name. */
+.octane-avatar-editor .octane-avatar-editor-change-name {
+    position: absolute;
+    left: 170px;
+    top: 50px;
+    width: 137px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1b79ab;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    text-decoration: underline;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
 .octane-avatar-editor-empty-state {

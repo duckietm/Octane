@@ -2,12 +2,13 @@ import {
     GetRoomEngine,
     GetSessionDataManager,
     type IFurnitureData,
+    RoomControllerLevel,
     RoomEngineTriggerWidgetEvent,
     RoomObjectVariable,
     RoomSessionPresentEvent
 } from '@octane/renderer';
 import { useRef, useState } from 'react';
-import { GetRoomSession, IsAnyRoomController, ProductTypeEnum } from '../../../../api';
+import { GetRoomSession, IsAnyRoomController, IsOwnerOfFurniture, ProductTypeEnum } from '../../../../api';
 import { useOctaneEvent } from '../../../events';
 import { useFurniRemovedEvent } from '../../engine';
 
@@ -22,11 +23,13 @@ export const getEcotronBoxCard = (furniTypeName: string): string => (furniTypeNa
 
 /**
  * Official `EcotronBoxFurniWidget` + its handler: double clicking an Ecotron box opens a small card with
- * the date the box was made (its stuff data), a message and, for the room owner or any room controller,
- * an "Open" button. Opening sends the present open packet; the `PresentOpened` answer turns the card into
+ * the date the box was made (its stuff data), a message and an "Open" button for who may open it: the box's
+ * own owner, in a room where they are the owner, have rights or act as staff (the server refuses anyone else). Opening sends the present open packet; the `PresentOpened` answer turns the card into
  * the prize preview (icon + name) without the button. Another present card, or the box leaving the room
  * while it is not being opened, closes the card.
  */
+const OPEN_RETRY_MS = 10_000;
+
 const useFurnitureEcotronBoxWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
     const [furniTypeName, setFurniTypeName] = useState('ecotron_box');
@@ -36,6 +39,7 @@ const useFurnitureEcotronBoxWidgetState = () => {
     const [prizeImageUrl, setPrizeImageUrl] = useState<string>(null);
     const [prizeChatStyleId, setPrizeChatStyleId] = useState(0);
     const openingRef = useRef(false);
+    const openedAtRef = useRef(0);
 
     const onClose = () => {
         openingRef.current = false;
@@ -48,13 +52,16 @@ const useFurnitureEcotronBoxWidgetState = () => {
     };
 
     const open = () => {
-        if (openingRef.current || objectId === -1 || !isController) return;
+        const isWaiting = openingRef.current && Date.now() - openedAtRef.current < OPEN_RETRY_MS;
+
+        if (isWaiting || objectId === -1 || !isController) return;
 
         const roomSession = GetRoomSession();
 
         if (!roomSession) return;
 
         openingRef.current = true;
+        openedAtRef.current = Date.now();
         roomSession.openGift(objectId);
     };
 
@@ -75,7 +82,10 @@ const useFurnitureEcotronBoxWidgetState = () => {
         setObjectId(event.objectId);
         setDate(data);
         setFurniTypeName(GetSessionDataManager().getFloorItemData(typeId)?.className ?? '');
-        setIsController(!!roomSession?.isRoomOwner || IsAnyRoomController());
+        setIsController(
+            IsOwnerOfFurniture(roomObject) &&
+                (!!roomSession?.isRoomOwner || (roomSession?.controllerLevel ?? 0) >= RoomControllerLevel.GUEST || IsAnyRoomController())
+        );
     });
 
     // Official: the present card replaces the Ecotron card.

@@ -36,7 +36,8 @@ export const translateWiredMenuLink = (url: string): string | null => {
         return parts[3] === '1' ? `wired-tools/inspection/user/${id}` : `wired-tools/inspection/furni/${id}/${FLOOR_CATEGORY}`;
     }
 
-    const tab = OFFICIAL_TABS[parts[2]];
+    /** The hotel texts carry words behind the tab's name (`wiredmenu/open/settings permission to edit `). */
+    const tab = OFFICIAL_TABS[parts[2].trim().split(/\s/)[0]];
     const variableName = parts[2] === 'variable_overview' ? parts.slice(3).join('/') : '';
 
     if (variableName) return `wired-tools/tab/variables/${variableName}`;

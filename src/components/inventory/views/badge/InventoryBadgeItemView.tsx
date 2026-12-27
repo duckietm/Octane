@@ -32,6 +32,7 @@ export const InventoryBadgeItemView: FC<PropsWithChildren<{ badgeCode: string }>
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a badge cell the pointer picks up: a press selects it, a double click wears it and a drag carries it to a slot */}
             <div
                 draggable
                 className={`octane-inventory-thumb octane-inventory-badge-cell ${selectedBadgeCode === badgeCode ? 'is-selected' : ''} ${unseen ? 'is-unseen' : ''} ${isDragging ? 'is-dragging' : ''}`}

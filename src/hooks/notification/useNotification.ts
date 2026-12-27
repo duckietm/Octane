@@ -22,10 +22,10 @@ import {
     SimpleAlertMessageEvent,
     UserBannedMessageEvent
 } from '@octane/renderer';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
-    EscapeHtml,
+    CreateLinkEvent,
     GetConfigurationValue,
     getCalendarRewardBubble,
     type IMentionEntry,
@@ -44,6 +44,7 @@ import {
 } from '../../api';
 import { rememberReceivedBadgeRarity } from '../../api/badges/badgeRarity';
 import { AchievementNotificationBubbleItem } from '../../api/notification/AchievementNotificationBubbleItem';
+import { getChestNotification } from '../../api/notification/ChestNotification';
 import { countSimpleAlert } from '../../api/notification/SimpleAlertCounter';
 import { onSessionReset } from '../../api/octane/session/SessionLifecycle';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
@@ -116,22 +117,23 @@ export const ltdRaffleResultText = (hasWon: boolean): string =>
         ? localizeWithFallback('notification.raffle.won', 'You successfully bought an LTD!')
         : localizeWithFallback('notification.raffle.lost', 'Unfortunately you were not lucky enough to get an LTD this time.');
 
-/**
- * The text of a chest notification. The bubble renders its message as HTML, so the chest name and the name of the
- * user who acted - both chosen by players - are escaped. A chest with no name of its own is still "your chest", so
- * the message falls back rather than announcing an empty string.
- */
-export const chestNotificationText = (key: string, chestName: string, actorName: string, amount: number): string =>
-    LocalizeText(
-        key,
-        ['chest', 'name', 'amount'],
-        [chestName ? EscapeHtml(chestName) : LocalizeText('wiredchests.notification.unnamed'), EscapeHtml(actorName), String(amount)]
-    );
+/** Bubbles on screen at once; the ones after them wait until there is room. */
+export const MAX_VISIBLE_BUBBLES = 5;
+
+const isSameBubble = (first: NotificationBubbleItem, second: NotificationBubbleItem): boolean =>
+    first.notificationType === second.notificationType &&
+    first.message === second.message &&
+    first.iconUrl === second.iconUrl &&
+    first.linkUrl === second.linkUrl;
 
 export const addSingleBubble = (alerts: NotificationBubbleItem[], item: NotificationBubbleItem): NotificationBubbleItem[] => {
     const shouldReplace = item.notificationType === NotificationBubbleType.CLUBGIFT || item.notificationType === NotificationBubbleType.SOUNDBOARD;
 
-    return [...(shouldReplace ? alerts.filter((value) => value.notificationType !== item.notificationType) : alerts), item];
+    if (shouldReplace) return [...alerts.filter((value) => value.notificationType !== item.notificationType), item];
+
+    if (alerts.length >= MAX_VISIBLE_BUBBLES) return [...alerts.filter((value) => !isSameBubble(value, item)), item];
+
+    return [...alerts, item];
 };
 
 /** AIR's bubble notices for a hotel whose `notification` config does not list them. */
@@ -151,6 +153,19 @@ const useNotificationStore = () => {
     const [confirms, setConfirms] = useState<NotificationConfirmItem[]>([]);
     const [bubblesDisabled, setBubblesDisabled] = useState(false);
     const [modDisclaimerShown, setModDisclaimerShown] = useState(false);
+
+    useEffect(
+        () =>
+            onSessionReset((reason) => {
+                if (reason !== 'user-changed') return;
+
+                setAlerts([]);
+                setBubbleAlerts([]);
+                setConfirms([]);
+                setModDisclaimerShown(false);
+            }),
+        []
+    );
 
     const getMainNotificationConfig = () =>
         GetConfigurationValue<{ [key: string]: { delivery?: string; display?: string; title?: string; image?: string } }>('notification', {});
@@ -297,7 +312,7 @@ const useNotificationStore = () => {
         []
     );
 
-    const showModeratorMessage = (message: string, url: string = null, _showHabboWay: boolean = true) => {
+    const showModeratorMessage = (message: string, url: string = null) => {
         simpleAlert(message, NotificationAlertType.DEFAULT, url, LocalizeText('mod.alert.link'), LocalizeText('mod.alert.title'));
     };
 
@@ -345,6 +360,9 @@ const useNotificationStore = () => {
     );
 
     const closeAlert = useCallback((alert: NotificationAlertItem) => {
+        alert.onClosed?.();
+        alert.onClosed = null;
+
         setAlerts((prevValue) => {
             const newAlerts = [...prevValue];
             const index = newAlerts.indexOf(alert);
@@ -456,11 +474,11 @@ const useNotificationStore = () => {
 
     useMessageEvent<ChestNotificationEvent>(ChestNotificationEvent, (event) => {
         const parser = event.getParser();
-        const key = CHEST_NOTIFICATION_KEYS[parser.reason];
+        const notification = getChestNotification(parser.reason, parser.chestName, parser.actorName, parser.roomId);
 
-        if (!key) return;
+        if (!notification) return;
 
-        showSingleBubble(chestNotificationText(key, parser.chestName, parser.actorName, parser.amount), NotificationBubbleType.INFO);
+        showSingleBubble(notification.message, NotificationBubbleType.INFO, notification.iconUrl, notification.linkUrl);
     });
 
     useMessageEvent<BadgeReceivedEvent>(BadgeReceivedEvent, (event) => {
@@ -496,7 +514,7 @@ const useNotificationStore = () => {
             return;
         }
 
-        showModeratorMessage(parser.message, parser.url, false);
+        showModeratorMessage(parser.message, parser.url);
     });
 
     useMessageEvent<ActivityPointNotificationMessageEvent>(ActivityPointNotificationMessageEvent, (event) => {
@@ -545,7 +563,7 @@ const useNotificationStore = () => {
         if (!productData) return;
 
         showSingleBubble(
-            LocalizeText('notifications.text.club_gift.selected'),
+            localizeWithFallback('notifications.text.club_gift.received', 'Gift added to your Inventory!'),
             NotificationBubbleType.INFO,
             ProductImageUtility.getProductImageUrl(productData.productType, productData.furniClassId, productData.extraParam)
         );
@@ -554,7 +572,14 @@ const useNotificationStore = () => {
     useMessageEvent<ModeratorCautionEvent>(ModeratorCautionEvent, (event) => {
         const parser = event.getParser();
 
-        showModeratorMessage(parser.message, parser.url);
+        if (parser.url) {
+            showModeratorMessage(parser.message, parser.url);
+            return;
+        }
+
+        const caution = new NotificationAlertItem([cleanText(parser.message)], NotificationAlertType.DEFAULT, null, null, LocalizeText('mod.alert.title'));
+        caution.onClosed = () => CreateLinkEvent('help/habboway');
+        setAlerts((prevValue) => [caution, ...prevValue]);
     });
 
     useMessageEvent<NotificationDialogMessageEvent>(NotificationDialogMessageEvent, (event) => {
@@ -663,15 +688,6 @@ const useNotificationStore = () => {
         closeConfirm
     };
 };
-
-/** Reasons a chest tells its owner something, in the order the server numbers them. */
-const CHEST_NOTIFICATION_KEYS = [
-    'wiredchests.notification.full',
-    'wiredchests.notification.donation',
-    'wiredchests.notification.withdraw',
-    'wiredchests.notification.empty',
-    'wiredchests.notification.wired'
-];
 
 export const useNotificationActions = () => {
     return useSharedHook(useNotificationStore, (state) => ({

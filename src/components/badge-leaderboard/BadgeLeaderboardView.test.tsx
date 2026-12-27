@@ -3,7 +3,7 @@
 import { AddLinkEventTracker } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { BadgeLeaderboardResponse } from '../../api';
+import { type BadgeLeaderboardResponse, fetchBadgeLeaderboardEntries, GetUserProfile } from '../../api';
 import { BadgeLeaderboardView } from './BadgeLeaderboardView';
 
 const board = { entries: [], totalPlayers: 0 };
@@ -18,7 +18,9 @@ const emptyLeaderboards = response.leaderboards;
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../api')>()),
     fetchBadgeLeaderboard: vi.fn(async () => response),
+    fetchBadgeLeaderboardEntries: vi.fn(async () => []),
     getCachedBadgeLeaderboard: vi.fn(() => response),
+    GetUserProfile: vi.fn(),
     LocalizeText: (key: string) => key
 }));
 
@@ -85,7 +87,7 @@ describe('BadgeLeaderboardView loading', () => {
             open();
 
             expect(await screen.findByRole('combobox')).toHaveTextContent('badge_leaderboard.title.total_badges');
-            expect(document.querySelector('.octane-badge-leaderboard__info-card')).not.toBeNull();
+            await waitFor(() => expect(document.querySelector('.octane-badge-leaderboard__info-card')).not.toBeNull());
         } finally {
             vi.mocked(api.getCachedBadgeLeaderboard).mockImplementation(() => response);
         }
@@ -141,5 +143,47 @@ describe('BadgeLeaderboardView ranking', () => {
 
         expect(names()).toEqual(['user2', 'user3', 'user9']);
         expect(document.querySelector('.is-current-user .octane-badge-leaderboard__username')).toHaveTextContent('user9');
+    });
+
+    it('opens the profile from any row and draws no place as "--"', async () => {
+        showBoard([entry(2, 1, 14)], entry(9, 0, 0));
+        render(<BadgeLeaderboardView />);
+        open();
+
+        fireEvent.click(await screen.findByRole('button', { name: /user2/ }));
+        expect(GetUserProfile).toHaveBeenLastCalledWith(2);
+
+        const own = screen.getByRole('button', { name: /user9/ });
+        expect(own.querySelector('.octane-badge-leaderboard__rank')).toHaveTextContent('--');
+        fireEvent.click(own);
+        expect(GetUserProfile).toHaveBeenLastCalledWith(9);
+    });
+
+    it('pages past the players the board carries', async () => {
+        const first = Array.from({ length: 10 }, (_, index) => entry(index + 1, index + 1, 50 - index));
+        showBoard(first, entry(1, 1, 50));
+        response.leaderboards.totalBadges.rankedPlayers = 12;
+        vi.mocked(fetchBadgeLeaderboardEntries).mockResolvedValueOnce([entry(11, 11, 2), entry(12, 12, 1)]);
+        render(<BadgeLeaderboardView />);
+        open();
+
+        await screen.findByText('1 / 2');
+        fireEvent.click(screen.getByRole('button', { name: 'badge_leaderboard.next' }));
+
+        await waitFor(() => expect(names()).toEqual(['user11', 'user12', 'user1']));
+        expect(fetchBadgeLeaderboardEntries).toHaveBeenCalledTimes(1);
+        expect(fetchBadgeLeaderboardEntries).toHaveBeenCalledWith('totalBadges', 10);
+    });
+
+    it('lists the rarities in order, empty ones too, and no common one', async () => {
+        response.leaderboards = {
+            ...emptyLeaderboards,
+            rarity: { common: board, rare: board, epic: board, legendary: board, mythical: board, unique: board }
+        } as unknown as BadgeLeaderboardResponse['leaderboards'];
+        render(<BadgeLeaderboardView />);
+        open();
+
+        fireEvent.click(await screen.findByRole('combobox'));
+        expect(screen.getAllByRole('option')).toHaveLength(7);
     });
 });

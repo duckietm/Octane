@@ -283,6 +283,7 @@ export const WiredExtraVariableLeaderboardView: FC = () => {
                         'leaderboard-column-count'
                     )}
                     {draft.columns.map((column, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the columns are positions of the board; the column count adds and drops them at the end only
                         <div key={index} className="flex items-center gap-1">
                             <Select
                                 className="form-select form-select-sm"

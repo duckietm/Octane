@@ -40,6 +40,7 @@ import {
     toggleProjectileVariable,
     WiredFurniType
 } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import { Slider, Text } from '../../../../common';
 import { Checkbox as BaseCheckbox } from '../../../../common/Checkbox';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -139,6 +140,7 @@ const Checkbox: FC<{ checked: boolean; disabled?: boolean; label: string; onChan
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: the control is the shared Checkbox, imported here under another name */}
             <label className={`flex items-center gap-1 ${disabled ? 'opacity-50' : 'cursor-pointer'}`}>
                 <BaseCheckbox checked={checked} disabled={disabled} onCheckedChange={onChange} />
                 <Text small>{label}</Text>
@@ -262,7 +264,7 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
                                 props.onToken('');
                             }}
                         >
-                            {VARIABLE_TARGETS.map((option) => (
+                            {visibleWiredTargets(VARIABLE_TARGETS, targetKey).map((option) => (
                                 <option key={option.key} value={option.value}>
                                     {text(`variable_target.${option.key}`, option.fallback)}
                                 </option>

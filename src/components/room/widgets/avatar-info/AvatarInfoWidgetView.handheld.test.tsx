@@ -106,6 +106,7 @@ const mocks = vi.hoisted(() => ({
     canRequestFriend: true,
     showInspect: false,
     staff: false,
+    blocked: false,
     linkTracker: null as { linkReceived: (url: string) => void } | null,
     petInRoom: true,
     messageHandlers: new Map<unknown, (event: unknown) => void>(),
@@ -135,6 +136,7 @@ const mocks = vi.hoisted(() => ({
         sendExpressionMessage: vi.fn(),
         sendPostureMessage: vi.fn(),
         sendChatMessage: vi.fn(),
+        sendMottoMessage: vi.fn(),
         requestPetCommands: vi.fn(),
         pickupPet: vi.fn(),
         userDataManager: {
@@ -316,9 +318,9 @@ vi.mock('../../../../hooks', () => ({
     }),
     useRoom: () => ({ roomSession: mocks.roomSession }),
     useUserDataSnapshot: () => ({ userId: 1, userName: 'Octavia', tags: [] as string[] }),
-    useFriends: () => ({ canRequestFriend: () => mocks.canRequestFriend }),
+    useFriends: () => ({ canRequestFriend: () => mocks.canRequestFriend, getFriend: () => (mocks.canRequestFriend ? null : { id: 5 }) }),
     useHelp: () => ({ report: vi.fn() }),
-    useIsUserBlocked: () => false,
+    useIsUserBlocked: (userId: number) => mocks.blocked && userId > 0,
     useIsUserIgnored: () => false,
     useNotificationActions: () => ({ showConfirm: vi.fn(), simpleAlert: vi.fn() }),
     usePurse: () => ({ getCurrencyAmount: () => 100 }),
@@ -456,6 +458,7 @@ beforeEach(() => {
     mocks.canRequestFriend = true;
     mocks.showInspect = false;
     mocks.staff = false;
+    mocks.blocked = false;
     mocks.messageHandlers.clear();
     mocks.uiHandlers.clear();
     useWiredContextMenuStore.getState().reset();
@@ -678,6 +681,16 @@ describe('phone drawer: players', () => {
         expect(mocks.avatarInfo).not.toBeNull();
     });
 
+    it('hides who a blocked player is and keeps only what still works', () => {
+        mocks.blocked = true;
+        select(peer({ canBeKicked: true }));
+
+        expect(within(drawer()).getAllByText('Blocked user').length).toBeGreaterThan(0);
+        expect(drawer().textContent).not.toContain('Marlowe');
+        expect(drawer().textContent).not.toContain('rubber ducks');
+        expect(actionNames()).toEqual(['Profile', 'Moderate']);
+    });
+
     it('whispers through the chat composer and closes, opens the profile, and respects', () => {
         select(peer());
         tap('Whisper');
@@ -705,7 +718,7 @@ describe('phone drawer: players', () => {
     it('gives the player their own menu: looks, actions, dances, signs', () => {
         select(own());
 
-        expect(actionNames()).toEqual(['Profile', 'Change looks', 'Actions', 'Dance', 'Signs', 'Custom nickname', 'Badge leaderboard']);
+        expect(actionNames()).toEqual(['Profile', 'Change looks', 'Actions', 'Dance', 'Effects', 'Signs', 'Custom nickname', 'Badge leaderboard']);
 
         tap('Dance');
         tap('Pogo Mogo');
@@ -722,6 +735,13 @@ describe('phone drawer: players', () => {
         select(own());
         tap('Change looks');
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('avatar-editor/show');
+
+        select(null);
+        select(own());
+        tap('Effects');
+        expect(mocks.avatarInfo).toBeNull();
+        expect(screen.getByRole('region', { name: 'Effects' })).toBeInTheDocument();
+        expect(screen.getByText(/No active effects/)).toBeInTheDocument();
     });
 });
 
@@ -815,6 +835,38 @@ describe('phone drawer: pets and bots', () => {
 });
 
 describe('desktop', () => {
+    it('shows no infostand for a blocked player, and a menu with the way to the profile', () => {
+        mocks.handheld = false;
+        mocks.blocked = true;
+        window.matchMedia = ((query: string) => ({
+            matches: false,
+            media: query,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn()
+        })) as unknown as typeof window.matchMedia;
+        act(() => useHandheldStore.setState({ layout: { active: false, orientation: 'landscape' } }));
+        select(peer());
+
+        expect(document.querySelector('.octane-infostand')).toBeNull();
+        expect(document.body.textContent).not.toContain('Marlowe');
+        expect(screen.getByText('Blocked user')).toBeTruthy();
+        expect(screen.queryByText('Whisper')).toBeNull();
+
+        fireEvent.click(screen.getByText('Open profile'));
+        expect(mocks.getUserProfile).toHaveBeenCalledWith(42);
+    });
+
+    it('saves a motto that was being typed when a click in the room takes the infostand away', () => {
+        mocks.handheld = false;
+        select(own());
+
+        fireEvent.click(screen.getByText('Building the hotel, one tile at a time'));
+        fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Test 1' } });
+        select(null);
+
+        expect(mocks.roomSession.sendMottoMessage.mock.calls).toEqual([['Test 1']]);
+    });
+
     it('keeps the infostand and its buttons, and no drawer', () => {
         mocks.handheld = false;
         window.matchMedia = ((query: string) => ({

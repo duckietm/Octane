@@ -188,6 +188,7 @@ const ContextMenuBubbleView: FC<ContextMenuViewProps> = ({
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: the frame of the menu, whose entries are the controls; it only notes whether the pointer is over it */}
             <div
                 ref={elementRef}
                 className={getClassNames.join(' ')}

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { GroupItem } from '../../../../../../api';
 import {
     addRecyclerSlot,
     getRecyclerEligibleItemIds,
@@ -24,8 +25,8 @@ describe('recycler helpers', () => {
             }
         ];
 
-        expect(getRecyclerInventoryChoices(groups as any, new Set())).toEqual([{ iconUrl: 'chair.png', itemId: 3, name: 'Chair' }]);
-        expect(getRecyclerInventoryChoices(groups as any, new Set([3]))).toEqual([]);
+        expect(getRecyclerInventoryChoices(groups as unknown as GroupItem[], new Set())).toEqual([{ iconUrl: 'chair.png', itemId: 3, name: 'Chair' }]);
+        expect(getRecyclerInventoryChoices(groups as unknown as GroupItem[], new Set([3]))).toEqual([]);
     });
 
     it('bounds configuration before creating slots', () => {
@@ -60,7 +61,7 @@ describe('recycler helpers', () => {
             { iconUrl: 'chair.png', itemId: 3, name: 'Chair' },
             { iconUrl: 'chair.png', itemId: 4, name: 'Chair' }
         ];
-        const eligibleIds = getRecyclerEligibleItemIds(groups as any);
+        const eligibleIds = getRecyclerEligibleItemIds(groups as unknown as GroupItem[]);
 
         expect(reconcileRecyclerSlots(selected, eligibleIds)).toEqual([selected[0]]);
     });
@@ -75,7 +76,7 @@ describe('recycler helpers', () => {
             ]
         },
         { iconUrl: 'rare.png', name: 'Rare', items: [{ id: 9, locked: false, recyclable: false }] }
-    ] as any;
+    ] as unknown as GroupItem[];
 
     it('takes the furni held from the inventory, or another free one of its stack', () => {
         expect(pickRecyclerChoiceForPlacedItem(stack, 2, new Set())).toEqual({ iconUrl: 'chair.png', itemId: 2, name: 'Chair' });
@@ -111,7 +112,7 @@ describe('recycler helpers', () => {
                     { id: 3, ref: 13, locked: false, recyclable: true }
                 ]
             }
-        ] as any;
+        ] as unknown as GroupItem[];
 
         // 1 is in a slot (locked by the recycler), 2 is locked by something else.
         expect([...getRecyclerEligibleItemIds(groups, new Set([1]))]).toEqual([1, 3]);

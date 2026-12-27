@@ -63,6 +63,12 @@ describe('PurseNoticesView (AIR SingularNotificationController notices)', () => 
 
         expect(mocks.links).toEqual(['catalog/open/club_gifts']);
         expect(screen.queryByText('Choose your gift')).toBeNull();
+
+        fire(ClubGiftInfoEvent, { giftsAvailable: 2 });
+        expect(screen.queryByText('Choose your gift')).toBeNull();
+
+        fire(ClubGiftNotificationEvent, { numGifts: 2 });
+        expect(screen.getByText('Choose your gift')).toBeInTheDocument();
     });
 
     it('stays away for the session after "Not now"', () => {

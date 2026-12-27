@@ -24,7 +24,6 @@ export const WIRED_VALUE_TARGETS: Array<{ key: WiredVariablePickerTarget; value:
     { key: 'context', value: -20 }
 ];
 
-/** @public */
 export const WIRED_VALUE_TARGET_FURNI = 0;
 /** @public */
 export const WIRED_VALUE_TARGET_USER = 1;
@@ -38,9 +37,28 @@ export const wiredValueTargetKey = (value: number): WiredVariablePickerTarget =>
 
 export const wiredValueTargetValue = (key: WiredVariablePickerTarget): number => WIRED_VALUE_TARGETS.find((target) => target.key === key)?.value ?? 0;
 
+/** A stored value target, or the given one when it is none of the official four. */
+export const readWiredValueTarget = (value: number | undefined, fallback: number): number =>
+    WIRED_VALUE_TARGETS.find((target) => target.value === value)?.value ?? fallback;
+
+const SOURCE_FIRST_PICKS = 100;
+const SOURCE_SECOND_PICKS = 101;
+
 const VALUE_FURNI_SOURCES = sortWiredSourceOptions(
     [
         { value: 0, label: 'wiredfurni.params.sources.furni.0' },
+        { value: 200, label: 'wiredfurni.params.sources.furni.200' },
+        { value: 201, label: 'wiredfurni.params.sources.furni.201' }
+    ],
+    'furni'
+);
+
+/** The sources of a holder slot that may also read the box's own picks (server InputSourcesConf ALL_FURNI). */
+const VALUE_PICKED_FURNI_SOURCES = sortWiredSourceOptions(
+    [
+        { value: 0, label: 'wiredfurni.params.sources.furni.0' },
+        { value: SOURCE_FIRST_PICKS, label: 'wiredfurni.params.sources.furni.100' },
+        { value: SOURCE_SECOND_PICKS, label: 'wiredfurni.params.sources.furni.101' },
         { value: 200, label: 'wiredfurni.params.sources.furni.200' },
         { value: 201, label: 'wiredfurni.params.sources.furni.201' }
     ],
@@ -130,6 +148,16 @@ export interface IWiredValueHolderSource {
     userSource: number;
     onFurniSourceChange: (source: number) => void;
     onUserSourceChange: (source: number) => void;
+    /** The box's pick lists, for a holder slot that may read them; without them a furni holder has no picks. */
+    picks?: IWiredValueHolderPicks;
+}
+
+/** The dual furni picking a holder row can switch on. */
+export interface IWiredValueHolderPicks {
+    active: 'primary' | 'secondary';
+    primaryIds: number[];
+    secondaryIds: number[];
+    activate: (list: 'primary' | 'secondary') => void;
 }
 
 /** The holder source of a box that offers only room and context variables: one fixed row per type. */
@@ -193,13 +221,17 @@ export const WiredValueOrVariableField: FC<WiredValueOrVariableFieldProps> = (pr
 
     const sourceOptions =
         targetKey === 'furni'
-            ? VALUE_FURNI_SOURCES
+            ? holderSource?.picks
+                ? VALUE_PICKED_FURNI_SOURCES
+                : VALUE_FURNI_SOURCES
             : targetKey === 'user'
               ? availableUserSources
               : targetKey === 'global'
                 ? WIRED_GLOBAL_HOLDER_SOURCES
                 : WIRED_CONTEXT_HOLDER_SOURCES;
     const sourceValue = !holderSource ? 0 : targetKey === 'furni' ? holderSource.furniSource : targetKey === 'user' ? holderSource.userSource : 0;
+    const picks = targetKey === 'furni' ? holderSource?.picks : undefined;
+    const pickList = sourceValue === SOURCE_FIRST_PICKS ? 'primary' : 'secondary';
 
     return (
         <NativeTextTree>
@@ -222,14 +254,15 @@ export const WiredValueOrVariableField: FC<WiredValueOrVariableFieldProps> = (pr
                                   <WiredFurniSelectionSourceRow
                                       headerContent={typeSelector}
                                       options={sourceOptions}
-                                      selectionActive={false}
-                                      selectionCount={0}
-                                      selectionEnabledValues={[]}
-                                      selectionKind="secondary"
-                                      selectionLimit={0}
-                                      showSelectionToggle={false}
+                                      selectionActive={!!picks && picks.active === pickList}
+                                      selectionCount={(pickList === 'primary' ? picks?.primaryIds : picks?.secondaryIds)?.length ?? 0}
+                                      selectionEnabledValues={picks ? [SOURCE_FIRST_PICKS, SOURCE_SECOND_PICKS] : []}
+                                      selectionKind={pickList}
+                                      selectionLimit={picks ? (trigger?.maximumItemSelectionCount ?? 0) : 0}
+                                      showSelectionToggle={!!picks}
                                       title={holderTitle}
                                       value={sourceValue}
+                                      onSelectionActivate={() => picks?.activate(pickList)}
                                       onChange={(source) => {
                                           if (targetKey === 'furni') holderSource.onFurniSourceChange(source);
                                           else if (targetKey === 'user') holderSource.onUserSourceChange(source);

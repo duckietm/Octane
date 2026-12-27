@@ -1,4 +1,4 @@
-export class MentionType {
-    public static DIRECT: number = 0;
-    public static ROOM: number = 1;
-}
+export const MentionType = {
+    DIRECT: 0,
+    ROOM: 1
+};

@@ -195,6 +195,7 @@ export const NeighborhoodFloor: FC<NeighborhoodFloorProps> = ({ radius, tiles, r
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: the drawing surface of the neighbourhood: the pointer paints its tiles, and the modes beside it are the controls */}
             <div
                 data-testid="neighborhood-floor"
                 style={{ position: 'relative', width, height, flexShrink: 0, cursor: 'pointer', touchAction: 'none' }}

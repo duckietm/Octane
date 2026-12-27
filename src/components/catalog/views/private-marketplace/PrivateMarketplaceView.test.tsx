@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ButtonHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PrivateMarketplaceView } from './PrivateMarketplaceView';
 
@@ -23,7 +24,7 @@ vi.mock('@octane/renderer', () => ({
 }));
 
 vi.mock('../../../../common/SuggestInput', () => ({
-    SuggestInput: ({ value, onChange, options, ...rest }: any) => (
+    SuggestInput: ({ value, onChange, options, ...rest }: { value: string; onChange: (value: string) => void; options: string[]; 'aria-label'?: string }) => (
         <input aria-label={rest['aria-label']} data-options={options.join(',')} value={value} onChange={(event) => onChange(event.target.value)} />
     )
 }));
@@ -35,34 +36,39 @@ vi.mock('../../../../api', () => ({
 }));
 
 vi.mock('../../../../common', () => ({
-    BaseButton: ({ children, ...rest }: any) => (
+    BaseButton: ({ children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) => (
         <button type="button" {...rest}>
             {children}
         </button>
     ),
     LayoutImage: () => null,
-    Select: ({ children, value, onChange, ...rest }: any) => (
+    Select: ({
+        children,
+        value,
+        onChange,
+        ...rest
+    }: Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange'> & { onChange: (event: { target: { value: string } }) => void }) => (
         <select value={value} onChange={(event) => onChange({ target: { value: event.target.value } })} {...rest}>
             {children}
         </select>
     ),
-    ToggleButton: ({ children, pressed, ...rest }: any) => (
+    ToggleButton: ({ children, pressed, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { pressed?: boolean }) => (
         <button type="button" aria-pressed={pressed} {...rest}>
             {children}
         </button>
     )
 }));
 
-vi.mock('../../../../common/native-text/NativeTextTree', () => ({ NativeTextTree: ({ children }: any) => children }));
+vi.mock('../../../../common/native-text/NativeTextTree', () => ({ NativeTextTree: ({ children }: { children?: ReactNode }) => children }));
 
 vi.mock('../../../../layout', () => {
-    const Card = ({ children }: any) => <div>{children}</div>;
+    const Card = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
 
     return {
         OctaneCard: Object.assign(Card, {
-            Header: ({ headerText }: any) => <h1>{headerText}</h1>,
-            Content: ({ children }: any) => <div>{children}</div>,
-            Tabs: ({ children }: any) => <div>{children}</div>
+            Header: ({ headerText }: { headerText: string }) => <h1>{headerText}</h1>,
+            Content: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+            Tabs: ({ children }: { children?: ReactNode }) => <div>{children}</div>
         })
     };
 });
@@ -72,9 +78,9 @@ const group = (id: number, name: string, count = 1) => ({ name, isSellable: true
 vi.mock('../../../../hooks', () => ({
     PRIVATE_OFFER_FRIEND_SUGGESTIONS: 6,
     privateOfferFriendNames: (names: string[]) => names,
-    visiblePrivateOffers: (offers: any[], search: string) => offers.filter((offer) => !search || offer.sellerName.includes(search)),
+    visiblePrivateOffers: (offers: { sellerName: string }[], search: string) => offers.filter((offer) => !search || offer.sellerName.includes(search)),
     useFriends: () => ({ friends: [{ name: 'Friend' }, { name: 'Buddy' }] }),
-    privateOfferItems: (groups: any[]) => groups,
+    privateOfferItems: (groups: unknown[]) => groups,
     privateOfferTimeText: (minutes: number) => `${minutes} min left`,
     useInventoryFurni: () => ({ groupItems: [group(31, 'Throne', 2)], activate: mocks.activate, deactivate: mocks.deactivate }),
     useNotificationActions: () => ({ showConfirm: mocks.showConfirm, simpleAlert: mocks.simpleAlert }),

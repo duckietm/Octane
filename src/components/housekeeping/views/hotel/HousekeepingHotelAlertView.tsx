@@ -94,7 +94,7 @@ export const HousekeepingHotelAlertView: FC = () => {
                         <div className="mb-1 text-[9px] font-semibold uppercase tracking-wide text-zinc-500">
                             {LocalizeText('housekeeping.hotel.alert.preview')}
                         </div>
-                        <div className="whitespace-pre-wrap break-words">{trimmedAlert}</div>
+                        <div className="whitespace-pre-wrap wrap-break-word">{trimmedAlert}</div>
                     </div>
                 )}
             </HousekeepingSection>

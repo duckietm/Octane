@@ -77,26 +77,42 @@ export const HandheldModRecordsView: FC<HandheldModRecordsViewProps> = ({ title,
 interface HandheldModClassificationViewProps {
     title: string;
     entries: { userId: number; userName: string; classType: string }[];
+    visitLabel: string;
+    /** Anyone else sees the names alone. */
+    isModerator: boolean;
     onOpenUserInfo: (userId: number) => void;
+    onVisit: (userId: number) => void;
     onClose: () => void;
 }
 
-/** The room's user classification on a phone (UserClassificationView's twin): each user (to their info) with the class. */
-export const HandheldModClassificationView: FC<HandheldModClassificationViewProps> = ({ title, entries, onOpenUserInfo, onClose }) => (
+/** The room's user classification on a phone (UserClassificationView's twin): each user (to their info) with the class and Visit. */
+export const HandheldModClassificationView: FC<HandheldModClassificationViewProps> = ({
+    title,
+    entries,
+    visitLabel,
+    isModerator,
+    onOpenUserInfo,
+    onVisit,
+    onClose
+}) => (
     <NativeTextTree>
         <HandheldModPage className="is-classification" title={title} onClose={onClose}>
             <div className="octane-handheld-modtools__list" data-testid="mod-classification">
-                {entries.map((entry) => (
-                    <BaseButton
-                        key={entry.userId}
-                        className="octane-handheld-modtools__visit is-user"
-                        type="button"
-                        onClick={() => onOpenUserInfo(entry.userId)}
-                    >
-                        <span className="octane-handheld-modtools__visit-room">{entry.userName}</span>
-                        <span className="octane-handheld-modtools__tag">{entry.classType}</span>
-                    </BaseButton>
-                ))}
+                {entries.map((entry) =>
+                    isModerator ? (
+                        <div key={entry.userId} className="octane-handheld-modtools__visit">
+                            <BaseButton className="octane-handheld-modtools__visit-room" type="button" onClick={() => onOpenUserInfo(entry.userId)}>
+                                {entry.userName}
+                            </BaseButton>
+                            <span className="octane-handheld-modtools__tag">{entry.classType}</span>
+                            <HandheldModButton label={visitLabel} onClick={() => onVisit(entry.userId)} />
+                        </div>
+                    ) : (
+                        <div key={entry.userId} className="octane-handheld-modtools__visit">
+                            <span className="octane-handheld-modtools__visit-room">{entry.userName}</span>
+                        </div>
+                    )
+                )}
             </div>
         </HandheldModPage>
     </NativeTextTree>

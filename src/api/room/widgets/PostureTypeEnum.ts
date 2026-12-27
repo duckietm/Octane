@@ -1,4 +1,4 @@
-export class PostureTypeEnum {
-    public static POSTURE_STAND: number = 0;
-    public static POSTURE_SIT: number = 1;
-}
+export const PostureTypeEnum = {
+    POSTURE_STAND: 0,
+    POSTURE_SIT: 1
+};

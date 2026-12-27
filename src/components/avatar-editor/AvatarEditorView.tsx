@@ -29,9 +29,10 @@ import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import { Hint } from '../../common/Tooltip';
-import { useAvatarEditor, useAvatarEffects, useHotLooks, useNftWardrobe, useUserDataSnapshot } from '../../hooks';
+import { useAvatarEditor, useAvatarEditorEffect, useAvatarEffects, useHotLooks, useNftWardrobe, useUserDataSnapshot } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useFurniWindowLifetime } from '../../hooks/rooms/widgets/furniture/useFurniWindowLifetime';
+import { AvatarEditorChangeNameLink } from './AvatarEditorChangeNameLink';
 import { AvatarEditorEffectsView } from './AvatarEditorEffectsView';
 import { AvatarEditorFigurePreviewView } from './AvatarEditorFigurePreviewView';
 import { AvatarEditorHotLooksView } from './AvatarEditorHotLooksView';
@@ -79,6 +80,8 @@ const MAIN_TAB_NAMES: Record<string, [key: string, fallback: string]> = {
     [AvatarEditorFigureCategory.PETS]: ['octane.handheld.looks.tab.companions', 'Companions']
 };
 
+const isEffectsTabOn = () => GetConfigurationValue<boolean>('effects.in.avatar.editor', true);
+
 export const AvatarEditorView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isWardrobeOpen, setIsWardrobeOpen] = useState(false);
@@ -87,8 +90,8 @@ export const AvatarEditorView: FC = () => {
     const isHandheld = useIsHandheld();
     const { userName } = useUserDataSnapshot();
     const [isHandheldWardrobeOpen, setIsHandheldWardrobeOpen] = useState(false);
-    // Effect picked in the effects tab; null until the user picks one.
-    const [effectSelection, setEffectSelection] = useState<number>(null);
+    const { effectSelection, selectEffect, previewEffect } = useAvatarEditorEffect(isVisible);
+    const [setTypes, setSetTypes] = useState<Record<string, string>>({});
     const { activeEffectType = 0, activateEffect = null } = useAvatarEffects();
     const {
         setIsVisible: setEditorVisibility,
@@ -97,6 +100,7 @@ export const AvatarEditorView: FC = () => {
         avatarModels,
         activeModelKey,
         setActiveModelKey,
+        openOnTab,
         loadAvatarData,
         getFigureStringWithFace,
         gender,
@@ -110,6 +114,7 @@ export const AvatarEditorView: FC = () => {
         'avatarModels',
         'activeModelKey',
         'setActiveModelKey',
+        'openOnTab',
         'loadAvatarData',
         'getFigureStringWithFace',
         'gender',
@@ -131,7 +136,7 @@ export const AvatarEditorView: FC = () => {
     const isPetsOpen = activeModelKey === AvatarEditorFigureCategory.PETS;
     const isNftOpen = activeModelKey === AvatarEditorFigureCategory.NFT;
     // Official effects.in.avatar.editor; not for a clothing change booth.
-    const effectsEnabled = !clothingChangeData && GetConfigurationValue<boolean>('effects.in.avatar.editor', true);
+    const effectsEnabled = !clothingChangeData && isEffectsTabOn();
     const isEffectsOpen = effectsEnabled && activeModelKey === AVATAR_EDITOR_EFFECTS_TAB;
     // AIR HotLooksModel: not part of a clothing change booth's restricted categories.
     const hotLooksEnabled = !clothingChangeData;
@@ -145,6 +150,7 @@ export const AvatarEditorView: FC = () => {
         nftWardrobe.onTabChange(modelKey);
         setActiveModelKey(modelKey);
     };
+    const selectSetType = useCallback((setType: string) => setSetTypes((previous) => ({ ...previous, [activeModelKey]: setType })), [activeModelKey]);
     const orderedModelKeys = [
         ...Object.keys(avatarModels),
         ...(hotLooksEnabled ? [AvatarEditorFigureCategory.HOTLOOKS] : []),
@@ -164,12 +170,15 @@ export const AvatarEditorView: FC = () => {
     const processAction = (action: string) => {
         switch (action) {
             case AvatarEditorAction.ACTION_RESET:
+                nftWardrobe.dropOutfit();
                 loadAvatarData(GetSessionDataManager().figure, GetSessionDataManager().gender);
                 return;
             case AvatarEditorAction.ACTION_CLEAR:
+                nftWardrobe.dropOutfit();
                 loadAvatarData(getFigureStringWithFace(0, false), gender);
                 return;
             case AvatarEditorAction.ACTION_RANDOMIZE:
+                nftWardrobe.dropOutfit();
                 randomizeCurrentFigure();
                 return;
             case AvatarEditorAction.ACTION_SAVE:
@@ -201,6 +210,8 @@ export const AvatarEditorView: FC = () => {
                         } else {
                             setClothingChangeData(null);
                             setIsWardrobeOpen(true);
+
+                            if (parts[2] === AVATAR_EDITOR_EFFECTS_TAB && isEffectsTabOn()) openOnTab(AVATAR_EDITOR_EFFECTS_TAB);
                         }
                         setIsVisible(true);
                         return;
@@ -224,7 +235,7 @@ export const AvatarEditorView: FC = () => {
         AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
-    }, [setClothingChangeData]);
+    }, [setClothingChangeData, openOnTab]);
 
     useEffect(() => {
         setEditorVisibility(isVisible);
@@ -233,7 +244,7 @@ export const AvatarEditorView: FC = () => {
             setClothingChangeData(null);
             setIsWardrobeOpen(false);
             setIsHandheldWardrobeOpen(false);
-            setEffectSelection(null);
+            setSetTypes({});
         }
     }, [isVisible, setEditorVisibility, setClothingChangeData]);
 
@@ -250,7 +261,12 @@ export const AvatarEditorView: FC = () => {
     const categoryContent = (
         <>
             {activeModelKey.length > 0 && !isPetsOpen && !isNftOpen && !isEffectsOpen && !isHotLooksOpen && avatarModels[activeModelKey] && (
-                <AvatarEditorModelView categories={avatarModels[activeModelKey]} name={activeModelKey} />
+                <AvatarEditorModelView
+                    activeSetType={setTypes[activeModelKey]}
+                    categories={avatarModels[activeModelKey]}
+                    name={activeModelKey}
+                    onSetType={selectSetType}
+                />
             )}
             {isPetsOpen && <AvatarEditorPetView categories={avatarModels[activeModelKey]} />}
             {isNftOpen && (
@@ -264,11 +280,14 @@ export const AvatarEditorView: FC = () => {
             {isHotLooksOpen && (
                 <AvatarEditorHotLooksView
                     hotLooks={hotLooks[gender === AvatarFigurePartType.FEMALE ? 'F' : 'M']}
-                    onSelect={(look) => loadAvatarData(look.figure, look.gender)}
+                    onSelect={(look) => {
+                        nftWardrobe.dropOutfit();
+                        loadAvatarData(look.figure, look.gender);
+                    }}
                 />
             )}
             {isEffectsOpen && (
-                <AvatarEditorEffectsView selectedType={effectSelection ?? (activeEffectType > 0 ? activeEffectType : -1)} onSelect={setEffectSelection} />
+                <AvatarEditorEffectsView selectedType={effectSelection ?? (activeEffectType > 0 ? activeEffectType : -1)} onSelect={selectEffect} />
             )}
         </>
     );
@@ -317,7 +336,8 @@ export const AvatarEditorView: FC = () => {
                         <div className="octane-handheld-looks__layout">
                             <section className="octane-handheld-looks__stage" aria-label={userName}>
                                 <span className="octane-handheld-looks__name">{userName}</span>
-                                <AvatarEditorFigurePreviewView effectType={effectSelection ?? 0} />
+                                {!clothingChangeData && <AvatarEditorChangeNameLink className="octane-handheld-looks__change-name" />}
+                                <AvatarEditorFigurePreviewView effectType={clothingChangeData ? 0 : previewEffect} />
                                 {isNftOpen && <AvatarEditorNftOutfitInfoView outfit={nftWardrobe.selectedOutfit} />}
                                 {!clothingChangeData && !isNftOpen && (
                                     <div className="octane-handheld-looks__tools">
@@ -334,7 +354,9 @@ export const AvatarEditorView: FC = () => {
                                     </div>
                                 )}
                             </section>
-                            <div className="octane-handheld-looks__editor">{showWardrobe ? <AvatarEditorWardrobeView /> : categoryContent}</div>
+                            <div className="octane-handheld-looks__editor">
+                                {showWardrobe ? <AvatarEditorWardrobeView onWear={nftWardrobe.dropOutfit} /> : categoryContent}
+                            </div>
                             <BaseButton className="octane-handheld-looks__save" onClick={() => processAction(AvatarEditorAction.ACTION_SAVE)}>
                                 {LocalizeText('avatareditor.save')}
                             </BaseButton>
@@ -357,7 +379,8 @@ export const AvatarEditorView: FC = () => {
                 <OctaneCardContentView className="octane-avatar-editor-content">
                     <div className="octane-avatar-editor-stage">
                         <div className="octane-avatar-editor-nameplate">
-                            <span>{userName}</span>
+                            <span className="octane-avatar-editor-name">{userName}</span>
+                            {!clothingChangeData && <AvatarEditorChangeNameLink className="octane-avatar-editor-change-name" />}
                         </div>
                         <div className="octane-avatar-editor-tab-row">
                             <OctaneCardTabsView classNames={['avatar-editor-tabs']}>
@@ -386,7 +409,7 @@ export const AvatarEditorView: FC = () => {
                         )}
                         <div className="octane-avatar-editor-main">
                             {categoryContent}
-                            <AvatarEditorFigurePreviewView effectType={effectSelection ?? 0} />
+                            <AvatarEditorFigurePreviewView effectType={clothingChangeData ? 0 : previewEffect} />
                             {isNftOpen && <AvatarEditorNftOutfitInfoView outfit={nftWardrobe.selectedOutfit} />}
                             {!clothingChangeData && !isNftOpen && (
                                 <div className="octane-avatar-editor-secondary-actions">
@@ -424,7 +447,7 @@ export const AvatarEditorView: FC = () => {
                             </BaseButton>
                         </div>
                     </div>
-                    {isWardrobeOpen && canUseWardrobe && <AvatarEditorWardrobeView />}
+                    {isWardrobeOpen && canUseWardrobe && <AvatarEditorWardrobeView onWear={nftWardrobe.dropOutfit} />}
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

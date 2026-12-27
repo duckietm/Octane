@@ -20,6 +20,7 @@ vi.mock('../../../api/octane/SendMessageComposer', () => ({ SendMessageComposer:
 
 vi.mock('../../../hooks', () => ({
     useGuideSessionTyping: () => ({ restart: () => undefined }),
+    useNotificationActions: () => ({ simpleAlert: vi.fn() }),
     useMessageEvent: () => undefined,
     useUserDataSnapshot: () => ({ userId: 1, userName: 'me', figure: '' })
 }));

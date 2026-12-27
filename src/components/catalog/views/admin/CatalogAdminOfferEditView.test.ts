@@ -1,6 +1,7 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
 import type { IPurchasableOffer } from '../../../../api';
+import type { IOfferEditData } from '../../CatalogAdminContext';
 import * as OfferEditor from './CatalogAdminOfferEditView';
 
 describe('catalog admin offer form state', () => {
@@ -24,7 +25,7 @@ describe('catalog admin offer form state', () => {
     });
 
     it('explains session and detail loading states before saving an offer', () => {
-        const resolveInteraction = (OfferEditor as any).resolveCatalogAdminOfferInteraction;
+        const resolveInteraction = OfferEditor.resolveCatalogAdminOfferInteraction;
 
         expect(resolveInteraction(false, false, false, null)).toEqual({
             canSave: false,
@@ -38,7 +39,7 @@ describe('catalog admin offer form state', () => {
     });
 
     it('uses the complete authoritative offer response including bundle quantities', () => {
-        const createFormState = (OfferEditor as any).createCatalogAdminOfferFormState;
+        const createFormState = OfferEditor.createCatalogAdminOfferFormState;
         const state = createFormState({
             offerId: 99,
             pageId: 42,
@@ -79,7 +80,7 @@ describe('catalog admin offer form state', () => {
     });
 
     it('preserves legacy negative offer ordering', () => {
-        const validate = (OfferEditor as any).validateCatalogAdminOfferForm;
+        const validate = OfferEditor.validateCatalogAdminOfferForm;
         const form = {
             pageId: 42,
             itemIds: '100',
@@ -101,7 +102,7 @@ describe('catalog admin offer form state', () => {
     });
 
     it('creates a complete new-offer form with the next available order', () => {
-        const createNewFormState = (OfferEditor as any).createCatalogAdminNewOfferFormState;
+        const createNewFormState = OfferEditor.createCatalogAdminNewOfferFormState;
 
         expect(createNewFormState(42, 8)).toEqual({
             pageId: 42,
@@ -122,7 +123,7 @@ describe('catalog admin offer form state', () => {
     });
 
     it('validates bundle syntax and limited stock before sending an offer', () => {
-        const validate = (OfferEditor as any).validateCatalogAdminOfferForm;
+        const validate = OfferEditor.validateCatalogAdminOfferForm;
         const valid = {
             pageId: 42,
             itemIds: '100:2;200:5',
@@ -137,7 +138,7 @@ describe('catalog admin offer form state', () => {
             offerId_group: 0,
             limitedStack: 100,
             orderNumber: 4
-        };
+        } as IOfferEditData;
 
         expect(validate(valid, false, 12)).toBeNull();
         expect(validate({ ...valid, itemIds: '100:0' }, false, 12)).toMatch(/item ids/i);

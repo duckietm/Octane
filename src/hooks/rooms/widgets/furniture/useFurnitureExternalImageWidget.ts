@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { getCameraPhotoCreatorId, type IPhotoData } from '../../../../api';
 import { parsePhotoData } from '../../../../api/inventory/InventoryPhoto';
 import { useOctaneEvent } from '../../../events';
-import { useFurniRemovedEvent } from '../../engine';
+import { useFurniAddedEvent, useFurniRemovedEvent } from '../../engine';
 import { useRoom } from '../../useRoom';
 
 export interface IPhotoCreator {
@@ -12,16 +12,17 @@ export interface IPhotoCreator {
 }
 
 /**
- * Who took the photo. Official data names the creator (`n`, id `s`); our server stores the room id in
- * `s` and no name, so the id then comes from the file name (`<userId>_<ts>.png`) or the owner fields,
- * and the name only from the wall item's owner when that is the same user.
+ * Who took the photo. Official data names the creator (`n`, id `s`); our server stores the room id in `s`, so the id
+ * comes from the file name (`<userId>_<ts>.png`) first. Photos from before the server stored the name have none: it is
+ * then taken from the owner fields or the wall item's owner, when that is the same user.
  */
 export const getPhotoCreator = (photo: IPhotoData, ownerId: number = 0, ownerName: string = ''): IPhotoCreator => {
     if (!photo) return { id: 0, name: '' };
 
-    if (photo.n) return { id: Number(photo.s ?? photo.oi ?? 0) || 0, name: photo.n };
-
     const fileCreatorId = getCameraPhotoCreatorId(photo.w);
+
+    if (photo.n) return { id: fileCreatorId || Number(photo.s ?? photo.oi ?? 0) || 0, name: photo.n };
+
     const namedOwnerId = Number(photo.oi ?? 0) || 0;
 
     if (photo.o && namedOwnerId && (!fileCreatorId || fileCreatorId === namedOwnerId)) return { id: namedOwnerId, name: photo.o };
@@ -31,9 +32,29 @@ export const getPhotoCreator = (photo: IPhotoData, ownerId: number = 0, ownerNam
     return { id, name: id && id === ownerId ? (ownerName ?? '') : '' };
 };
 
+/** Official: browsing goes through the wall items of the clicked item's type only, as they hang there now. */
+const collectPhotos = (roomId: number, type: string, removedObjectId: number = -1) => {
+    const datas: IPhotoData[] = [];
+    const objectIds: number[] = [];
+
+    for (const object of GetRoomEngine().getRoomObjects(roomId, RoomObjectCategory.WALL) ?? []) {
+        if (object.type !== type || object.id === removedObjectId) continue;
+
+        const data = parsePhotoData(object.model.getValue<string>(RoomObjectVariable.FURNITURE_DATA));
+
+        if (!data) continue;
+
+        datas.push(data);
+        objectIds.push(object.id);
+    }
+
+    return { datas, objectIds };
+};
+
 const useFurnitureExternalImageWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
     const [category, setCategory] = useState(-1);
+    const [photoType, setPhotoType] = useState('');
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(-1);
     const [currentPhotos, setCurrentPhotos] = useState<IPhotoData[]>([]);
     // The wall item behind each photo, in the same order: report and remove act on the one shown.
@@ -43,6 +64,7 @@ const useFurnitureExternalImageWidgetState = () => {
     const onClose = () => {
         setObjectId(-1);
         setCategory(-1);
+        setPhotoType('');
         setCurrentPhotoIndex(-1);
         setCurrentPhotos([]);
         setCurrentObjectIds([]);
@@ -53,21 +75,7 @@ const useFurnitureExternalImageWidgetState = () => {
 
         if (!roomObject) return;
 
-        // Official: browsing cycles the wall items of the clicked item's type only.
-        const roomTotalImages = GetRoomEngine().getRoomObjects(roomSession?.roomId ?? event.roomId, RoomObjectCategory.WALL) ?? [];
-        const datas: IPhotoData[] = [];
-        const objectIds: number[] = [];
-
-        roomTotalImages.forEach((object) => {
-            if (object.type !== roomObject.type) return;
-
-            const jsonData = parsePhotoData(object.model.getValue<string>(RoomObjectVariable.FURNITURE_DATA));
-
-            if (!jsonData) return;
-
-            datas.push(jsonData);
-            objectIds.push(object.id);
-        });
+        const { datas, objectIds } = collectPhotos(roomSession?.roomId ?? event.roomId, roomObject.type);
 
         // The photo that was clicked: by its wall item first, then by its photo id.
         let index = objectIds.indexOf(event.objectId);
@@ -86,22 +94,45 @@ const useFurnitureExternalImageWidgetState = () => {
 
         setObjectId(event.objectId);
         setCategory(event.category);
+        setPhotoType(roomObject.type);
         setCurrentPhotos(datas);
         setCurrentObjectIds(objectIds);
         setCurrentPhotoIndex(index);
     });
 
-    useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {
-        if (event.category !== category) return;
+    const shownObjectId = currentObjectIds[currentPhotoIndex] ?? objectId;
 
-        const shownObjectId = currentObjectIds[currentPhotoIndex] ?? objectId;
+    /** AIR rebuilds the list at every step: photos hung or taken down meanwhile count at once. */
+    const showPhoto = (step: number, removedObjectId: number = -1) => {
+        const { datas, objectIds } = collectPhotos(roomSession?.roomId ?? 0, photoType, removedObjectId);
 
-        if (event.id !== shownObjectId) return;
+        if (!datas.length) {
+            onClose();
+            return;
+        }
 
-        onClose();
+        const index = objectIds.indexOf(shownObjectId);
+        const start = index >= 0 ? index : Math.min(currentPhotoIndex, datas.length - 1);
+
+        setCurrentPhotos(datas);
+        setCurrentObjectIds(objectIds);
+        setCurrentPhotoIndex((start + step + datas.length) % datas.length);
+    };
+
+    const isOpen = objectId !== -1 && category !== -1;
+
+    useFurniAddedEvent(isOpen, (event) => {
+        if (event.category === category) showPhoto(0);
     });
 
-    return { objectId, currentPhotoIndex, setCurrentPhotoIndex, currentPhotos, currentObjectIds, onClose };
+    useFurniRemovedEvent(isOpen, (event) => {
+        if (event.category !== category) return;
+
+        if (event.id === shownObjectId) onClose();
+        else showPhoto(0, event.id);
+    });
+
+    return { objectId, currentPhotoIndex, browse: showPhoto, currentPhotos, currentObjectIds, onClose };
 };
 
 export const useFurnitureExternalImageWidget = useFurnitureExternalImageWidgetState;

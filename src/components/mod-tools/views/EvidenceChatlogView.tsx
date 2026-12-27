@@ -78,6 +78,7 @@ export const EvidenceChatlogView: FC<EvidenceChatlogProps> = ({
                 onClose={onClose}
                 onEnterRoom={onEnterRoom}
                 onOpenRoomTool={onOpenRoomTool}
+                onHidden={onClose}
                 onOpenUserInfo={onOpenUserInfo}
                 onQuery={setQuery}
             />
@@ -125,6 +126,7 @@ export const EvidenceChatlogView: FC<EvidenceChatlogProps> = ({
                             viewHeight={listHeight - 35}
                             viewportWidth={width - 37}
                             onEnterRoom={onEnterRoom}
+                            onHidden={onClose}
                             onOpenRoomTool={onOpenRoomTool}
                             onOpenUserInfo={onOpenUserInfo}
                         />

@@ -1,12 +1,12 @@
 import { AvatarFigurePartType } from '@octane/renderer';
 import { type FC, type SyntheticEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AvatarEditorThumbnailsHelper, CreateLinkEvent, GetClubMemberLevel, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
+import { AvatarEditorThumbnailsHelper, CreateLinkEvent, getCategoryPaletteCount, type IAvatarEditorCategory, localizeWithFallback } from '../../api';
 import { slotImageFit } from '../../api/avatar/avatarThumbnailUrls';
 import { LayoutCurrencyIcon } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
-import { useAvatarEditor } from '../../hooks';
+import { useAvatarEditor, useClubMemberLevel } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { AvatarEditorIcon } from './AvatarEditorIcon';
 import { AvatarEditorFigureSetView } from './figure-set';
@@ -27,17 +27,17 @@ export const AvatarEditorPetView: FC<{
         selectedParts = null,
         selectEditorPart = null,
         selectedColorParts = null,
-        maxPaletteCount = 1,
         getFirstSelectableColor = null,
         selectEditorColor = null
-    } = useAvatarEditor('selectedParts', 'selectEditorPart', 'selectedColorParts', 'maxPaletteCount', 'getFirstSelectableColor', 'selectEditorColor');
-    const hasHC = GetClubMemberLevel() > 0;
+    } = useAvatarEditor('selectedParts', 'selectEditorPart', 'selectedColorParts', 'getFirstSelectableColor', 'selectEditorColor');
+    const hasHC = useClubMemberLevel() > 0;
     // Phone layout: the worn companion as a strip over the phone's part grid (HandheldLooksPartsView).
     const isHandheld = useIsHandheld();
 
     const petCategory = categories.length ? categories[0] : null;
     const selectedPetSetId = selectedParts?.pt ?? null;
     const selectedPetColors = selectedColorParts?.pt ?? null;
+    const maxPaletteCount = getCategoryPaletteCount(petCategory, selectedPetSetId ?? undefined, selectedPetColors?.length ?? 0);
     const hasColors = !!petCategory?.colorItems?.[0]?.length;
 
     const selectedPartItem = useMemo(() => {

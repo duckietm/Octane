@@ -19,7 +19,7 @@ export const WordQuizWidgetView: FC = () => {
                     yesVotes={answerCounts.get(VALUE_KEY_LIKE) || 0}
                 />
             )}
-            {userAnswers && Array.from(userAnswers.entries()).map(([key, value], index) => <WordQuizVoteView key={index} userIndex={key} vote={value.value} />)}
+            {userAnswers && Array.from(userAnswers.entries()).map(([key, value]) => <WordQuizVoteView key={key} userIndex={key} vote={value.value} />)}
         </NativeTextTree>
     );
 };

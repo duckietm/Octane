@@ -81,6 +81,7 @@ export const HandheldCatalogMenuView: FC<HandheldCatalogMenuViewProps> = (props)
     return (
         <NativeTextTree>
             <div className="octane-handheld-shop__menu">
+                {/* biome-ignore lint/a11y/noStaticElementInteractions: the search field inside takes the keys; the frame only hears its enter key, to show the results */}
                 <div className="octane-handheld-shop__search" onKeyDown={onSearchKeyDown}>
                     <span aria-hidden="true" className="octane-handheld-shop__search-glass" />
                     <CatalogSearchView />

@@ -27,6 +27,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
 import { ClearStoredChatHistory, usePurse } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { selectCinematicControlled, useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { ClubExtendView } from './views/ClubExtendView';
 import { ClubPromoView, isClubPromoVisible } from './views/ClubPromoView';
@@ -71,6 +72,8 @@ export const PurseView: FC = () => {
     const vipQuestsPromo = useVipQuestsPromo();
     const earningsUnseen = useEarningsIndicatorStore((state) => state.showing);
     const isHandheld = useIsHandheld();
+    /** AIR PurseAreaExtension: while a cinematic controls the camera only the settings button is left of the purse. */
+    const cinematicControlled = useWiredCinematicStore(selectCinematicControlled);
 
     // AIR SettingsExtension: one row per settings window, each closing the menu.
     const openSettingsLink = useCallback((link: string) => {
@@ -274,6 +277,7 @@ export const PurseView: FC = () => {
                 settingsLabel={settingsLabel}
                 settingsRows={settingsMenuRows}
                 onSettingsLink={openSettingsLink}
+                cinematic={cinematicControlled}
             >
                 {showClubPromo && <ClubPromoView purse={purse} />}
                 {vipQuestsPromo.visible && <VipQuestsPromoView onClose={vipQuestsPromo.close} />}
@@ -289,102 +293,110 @@ export const PurseView: FC = () => {
         );
     }
 
+    const settingsButton = (
+        <Hint content={settingsLabel}>
+            <BaseButton
+                aria-label={settingsLabel}
+                aria-expanded={settingsMenuOpen}
+                type="button"
+                className="octane-purse__btn octane-purse__btn--icon octane-purse__btn--settings octane-purse-right-button settings"
+                onClick={(event) => {
+                    event.stopPropagation();
+                    setSettingsMenuOpen((value) => !value);
+                }}
+            >
+                <img src={settingsIcon} alt="" className="octane-purse__btn-img" />
+            </BaseButton>
+        </Hint>
+    );
+    const cinematicClasses = cinematicControlled ? 'hidden' : 'contents';
+
     return (
         <NativeTextTree>
             <Column alignItems="end" className="octane-purse-container" gap={0}>
-                <div className="octane-purse">
-                    <div className="octane-purse__chrome" aria-hidden="true" />
-                    <div className="octane-purse__body">
-                        <div className="octane-purse__currencies">
-                            {hasDiamonds && (
-                                <CurrencyView
-                                    type={5}
-                                    amount={purse.activityPoints.get(5) || 0}
-                                    short={currencyDisplayNumberShort}
-                                    onClick={() => CreateLinkEvent('catalog/open/loyalty_info')}
-                                />
-                            )}
-                            <CurrencyView type={-1} amount={purse.credits} short={currencyDisplayNumberShort} onClick={openCredits} />
-                            {hasDuckets && (
-                                <CurrencyView
-                                    type={0}
-                                    amount={purse.activityPoints.get(0) || 0}
-                                    short={currencyDisplayNumberShort}
-                                    onClick={() => CreateLinkEvent('catalog/open/ducket_info')}
-                                />
-                            )}
-                        </div>
-                        <div className="octane-purse__col octane-purse__col--primary subscription-container">
-                            {!hcDisabled && (
-                                <Hint content={clubTooltip}>
+                <div className={cinematicClasses}>
+                    <div className="octane-purse">
+                        <div className="octane-purse__chrome" aria-hidden="true" />
+                        <div className="octane-purse__body">
+                            <div className="octane-purse__currencies">
+                                {hasDiamonds && (
+                                    <CurrencyView
+                                        type={5}
+                                        amount={purse.activityPoints.get(5) || 0}
+                                        short={currencyDisplayNumberShort}
+                                        onClick={() => CreateLinkEvent('catalog/open/loyalty_info')}
+                                    />
+                                )}
+                                <CurrencyView type={-1} amount={purse.credits} short={currencyDisplayNumberShort} onClick={openCredits} />
+                                {hasDuckets && (
+                                    <CurrencyView
+                                        type={0}
+                                        amount={purse.activityPoints.get(0) || 0}
+                                        short={currencyDisplayNumberShort}
+                                        onClick={() => CreateLinkEvent('catalog/open/ducket_info')}
+                                    />
+                                )}
+                            </div>
+                            <div className="octane-purse__col octane-purse__col--primary subscription-container">
+                                {!hcDisabled && (
+                                    <Hint content={clubTooltip}>
+                                        <BaseButton
+                                            type="button"
+                                            className={`octane-purse__btn octane-purse__btn--join octane-purse-subscription club-text${clubBouncing ? ' is-bouncing' : ''}`}
+                                            onClick={openClub}
+                                        >
+                                            <img src={hcIcon} alt="" className="octane-purse__btn-img" />
+                                            <span className={hasClubTime ? 'octane-purse__btn-days' : 'octane-purse__btn-join'}>{clubLabel}</span>
+                                        </BaseButton>
+                                    </Hint>
+                                )}
+                                <Hint content={earningsLabel}>
                                     <BaseButton
                                         type="button"
-                                        className={`octane-purse__btn octane-purse__btn--join octane-purse-subscription club-text${clubBouncing ? ' is-bouncing' : ''}`}
-                                        onClick={openClub}
+                                        className="octane-purse__btn octane-purse__btn--earnings octane-purse-subscription club-text"
+                                        onClick={openEarnings}
                                     >
-                                        <img src={hcIcon} alt="" className="octane-purse__btn-img" />
-                                        <span className={hasClubTime ? 'octane-purse__btn-days' : 'octane-purse__btn-join'}>{clubLabel}</span>
+                                        <img src={earningsIcon} alt="" className="octane-purse__btn-img" />
+                                        <span className="octane-purse__btn-earnings">{earningsLabel}</span>
+                                        {earningsUnseen && <img src={earningsUnseenIcon} alt="" className="octane-purse__earnings-unseen" />}
                                     </BaseButton>
                                 </Hint>
-                            )}
-                            <Hint content={earningsLabel}>
-                                <BaseButton
-                                    type="button"
-                                    className="octane-purse__btn octane-purse__btn--earnings octane-purse-subscription club-text"
-                                    onClick={openEarnings}
-                                >
-                                    <img src={earningsIcon} alt="" className="octane-purse__btn-img" />
-                                    <span className="octane-purse__btn-earnings">{earningsLabel}</span>
-                                    {earningsUnseen && <img src={earningsUnseenIcon} alt="" className="octane-purse__earnings-unseen" />}
-                                </BaseButton>
-                            </Hint>
-                        </div>
-                        <div className="octane-purse__divider" aria-hidden="true" />
-                        <div className="octane-purse__col octane-purse__col--actions">
-                            <Hint content={helpLabel}>
-                                <BaseButton
-                                    type="button"
-                                    className="octane-purse__btn octane-purse__btn--help octane-purse-right-button help"
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        CreateLinkEvent('help/show');
-                                    }}
-                                >
-                                    <span className="octane-purse__help-label" style={{ left: helpLabelLeft(helpLabelWidth) }}>
-                                        <NativeText background={null} overrides={{ color: 0xffffff }} text={helpLabel} textStyle="u_regular" />
-                                    </span>
-                                </BaseButton>
-                            </Hint>
-                            <Hint content={logoutLabel}>
-                                <BaseButton
-                                    aria-label={logoutLabel}
-                                    type="button"
-                                    className="octane-purse__btn octane-purse__btn--icon octane-purse__btn--logout octane-purse-right-button disconnect"
-                                    onClick={handleLogout}
-                                >
-                                    <img src={logoutIcon} alt="" className="octane-purse__btn-img" />
-                                </BaseButton>
-                            </Hint>
-                            <Hint content={settingsLabel}>
-                                <BaseButton
-                                    aria-label={settingsLabel}
-                                    aria-expanded={settingsMenuOpen}
-                                    type="button"
-                                    className="octane-purse__btn octane-purse__btn--icon octane-purse__btn--settings octane-purse-right-button settings"
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        setSettingsMenuOpen((value) => !value);
-                                    }}
-                                >
-                                    <img src={settingsIcon} alt="" className="octane-purse__btn-img" />
-                                </BaseButton>
-                            </Hint>
+                            </div>
+                            <div className="octane-purse__divider" aria-hidden="true" />
+                            <div className="octane-purse__col octane-purse__col--actions">
+                                <Hint content={helpLabel}>
+                                    <BaseButton
+                                        type="button"
+                                        className="octane-purse__btn octane-purse__btn--help octane-purse-right-button help"
+                                        onClick={(event) => {
+                                            event.stopPropagation();
+                                            CreateLinkEvent('help/show');
+                                        }}
+                                    >
+                                        <span className="octane-purse__help-label" style={{ left: helpLabelLeft(helpLabelWidth) }}>
+                                            <NativeText background={null} overrides={{ color: 0xffffff }} text={helpLabel} textStyle="u_regular" />
+                                        </span>
+                                    </BaseButton>
+                                </Hint>
+                                <Hint content={logoutLabel}>
+                                    <BaseButton
+                                        aria-label={logoutLabel}
+                                        type="button"
+                                        className="octane-purse__btn octane-purse__btn--icon octane-purse__btn--logout octane-purse-right-button disconnect"
+                                        onClick={handleLogout}
+                                    >
+                                        <img src={logoutIcon} alt="" className="octane-purse__btn-img" />
+                                    </BaseButton>
+                                </Hint>
+                                {!cinematicControlled && settingsButton}
+                            </div>
                         </div>
                     </div>
+                    {showClubPromo && <ClubPromoView purse={purse} />}
+                    {vipQuestsPromo.visible && <VipQuestsPromoView onClose={vipQuestsPromo.close} />}
+                    <ClubExtendView />
                 </div>
-                {showClubPromo && <ClubPromoView purse={purse} />}
-                {vipQuestsPromo.visible && <VipQuestsPromoView onClose={vipQuestsPromo.close} />}
-                <ClubExtendView />
+                {cinematicControlled && settingsButton}
                 {settingsMenuOpen && (
                     <div className="octane-purse-menu" role="menu">
                         {settingsMenuRows.map((row) => (
@@ -400,13 +412,15 @@ export const PurseView: FC = () => {
                         ))}
                     </div>
                 )}
-                {otherCurrencies.length > 0 && (
-                    <div className="octane-purse__other">
-                        {otherCurrencies.map((type) => (
-                            <SeasonalView key={type} type={type} amount={purse.activityPoints.get(type) || 0} />
-                        ))}
-                    </div>
-                )}
+                <div className={cinematicClasses}>
+                    {otherCurrencies.length > 0 && (
+                        <div className="octane-purse__other">
+                            {otherCurrencies.map((type) => (
+                                <SeasonalView key={type} type={type} amount={purse.activityPoints.get(type) || 0} />
+                            ))}
+                        </div>
+                    )}
+                </div>
             </Column>
         </NativeTextTree>
     );

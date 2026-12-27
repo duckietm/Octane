@@ -1,9 +1,10 @@
 import type { IPartColor } from '@octane/renderer';
 import type { ButtonHTMLAttributes, CSSProperties, FC } from 'react';
-import { ColorUtils, GetClubMemberLevel, GetRenamedSwitch } from '../../../api';
+import { ColorUtils, GetRenamedSwitch } from '../../../api';
 import hcSmallSrc from '../../../assets/images/avatareditor/air/hc-small.png';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../../common/ToggleButton';
+import { useClubMemberLevel } from '../../../hooks';
 
 export const AvatarEditorPaletteSetItem: FC<
     {
@@ -13,10 +14,12 @@ export const AvatarEditorPaletteSetItem: FC<
 > = (props) => {
     const { partColor = null, isSelected = false, className = '', style = {}, ...rest } = props;
 
+    const clubMemberLevel = useClubMemberLevel();
+
     if (!partColor) return null;
 
     const isHC = GetRenamedSwitch('hc.enabled', 'hc.disabled') && partColor.clubLevel > 0;
-    const isLocked = isHC && GetClubMemberLevel() < partColor.clubLevel;
+    const isLocked = isHC && clubMemberLevel < partColor.clubLevel;
 
     return (
         <NativeTextTree>

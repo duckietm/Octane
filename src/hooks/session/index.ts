@@ -1,4 +1,5 @@
 export * from './useAirLinkAliases';
+export * from './useClubMemberLevel';
 export * from './useFirstLoginOfDay';
 export * from './useFirstLoginSetup';
 export * from './usePerkAllowances';

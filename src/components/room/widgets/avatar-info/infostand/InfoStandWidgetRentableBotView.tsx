@@ -74,12 +74,14 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
                             <div className="octane-infostand__rule" />
                         </div>
                         <div className="flex flex-col gap-1">
-                            <div className="flex items-center gap-1">
-                                <UserProfileIconView userId={avatarInfo.ownerId} />
-                                <Text small wrap variant="white">
-                                    {LocalizeText('infostand.text.botowner', ['name'], [avatarInfo.ownerName])}
-                                </Text>
-                            </div>
+                            {avatarInfo.ownerId > -1 && (
+                                <div className="flex items-center gap-1">
+                                    <UserProfileIconView userId={avatarInfo.ownerId} />
+                                    <Text small wrap variant="white">
+                                        {LocalizeText('infostand.text.botowner', ['name'], [avatarInfo.ownerName])}
+                                    </Text>
+                                </div>
+                            )}
                             <InfoStandUnitIdView id={avatarInfo.webID} ownerId={avatarInfo.ownerId} />
                             {avatarInfo.carryItem > 0 && (
                                 <>

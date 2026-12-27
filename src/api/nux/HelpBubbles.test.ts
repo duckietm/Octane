@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HELP_BUBBLE_ANCHORS, HELP_BUBBLE_ICON_ENUM, isLastHelpBubble, parseHelpBubbleLink, placeHelpBubble } from './HelpBubbles';
+import { HELP_BUBBLE_ANCHORS, HELP_BUBBLE_ICON_ENUM, isLastHelpBubble, isMeMenuHelpBubble, parseHelpBubbleLink, placeHelpBubble } from './HelpBubbles';
 import { decodeNuxGiftSeparator, getNuxGiftCaption, getNuxGiftOptionName, getNuxGiftThumbnailUrl, selectNuxGift } from './NuxGifts';
 
 describe('HelpBubbles', () => {
@@ -35,6 +35,13 @@ describe('HelpBubbles', () => {
         ]) {
             expect(HELP_BUBBLE_ANCHORS[HELP_BUBBLE_ICON_ENUM[key]]?.length).toBeGreaterThan(0);
         }
+    });
+
+    it('knows which elements are entries of the Me menu, which holds more on a phone', () => {
+        expect(isMeMenuHelpBubble('clothes', false)).toBe(true);
+        expect(isMeMenuHelpBubble('RECEPTION', false)).toBe(false);
+        expect(isMeMenuHelpBubble('RECEPTION', true)).toBe(true);
+        expect(isMeMenuHelpBubble('NAVIGATOR', true)).toBe(false);
     });
 
     it('puts the bubble above its element and below it near the top', () => {

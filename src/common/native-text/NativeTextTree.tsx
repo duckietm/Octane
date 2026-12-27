@@ -1,4 +1,4 @@
-import { cloneElement, type FC, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, createElement, type FC, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { NativeLabel } from './NativeLabel';
 import { isNativeTextEnabled } from './nativeTextEnabled';
 
@@ -33,6 +33,8 @@ interface ElementProps {
     className?: unknown;
     disabled?: unknown;
     dangerouslySetInnerHTML?: unknown;
+    /** The string an HtmlContent element renders as HTML. */
+    html?: unknown;
     'aria-pressed'?: unknown;
     'aria-selected'?: unknown;
 }
@@ -90,6 +92,7 @@ const isTextlessElement = (part: unknown) =>
     isValidElement<ElementProps>(part) &&
     (part.props.children === undefined || part.props.children === null) &&
     !part.props.dangerouslySetInnerHTML &&
+    typeof part.props.html !== 'string' &&
     !(typeof part.type === 'string' && SKIP.has(part.type) && part.type !== 'input' && part.type !== 'svg');
 
 // Consecutive text parts become one label each; the elements between them stay as they are.
@@ -151,9 +154,12 @@ const convertElement = (node: ReactElement<ElementProps>): ReactNode => {
     return sameChildren(children, next) ? node : withChildren(node, next);
 };
 
+const ROOT = createElement<ElementProps>(Fragment);
+
 /**
  * Draws the labels of a JSX tree with AIR's text renderer: every element in it whose children are only text (a span, label, link,
  * button, heading...) gets a NativeLabel, the children of components included. Text inside components' own markup is theirs to
- * convert. Off where native text is off (jsdom, `ui.native.text.enabled`), when the tree is returned as it is.
+ * convert. Several children go back as separate arguments, as in `withChildren`, so React asks for no keys. Off where native text is
+ * off (jsdom, `ui.native.text.enabled`), when the tree is returned as it is.
  */
-export const NativeTextTree: FC<{ children: ReactNode }> = ({ children }) => <>{isNativeTextEnabled() ? convert(children) : children}</>;
+export const NativeTextTree: FC<{ children: ReactNode }> = ({ children }) => (isNativeTextEnabled() ? withChildren(ROOT, convert(children)) : children);

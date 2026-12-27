@@ -1,8 +1,8 @@
-export class YoutubeVideoPlaybackStateEnum {
-    public static readonly UNSTARTED = -1;
-    public static readonly ENDED = 0;
-    public static readonly PLAYING = 1;
-    public static readonly PAUSED = 2;
-    public static readonly BUFFERING = 3;
-    public static readonly CUED = 5;
-}
+export const YoutubeVideoPlaybackStateEnum = {
+    UNSTARTED: -1,
+    ENDED: 0,
+    PLAYING: 1,
+    PAUSED: 2,
+    BUFFERING: 3,
+    CUED: 5
+} as const;

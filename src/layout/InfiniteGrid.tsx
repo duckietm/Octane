@@ -107,6 +107,7 @@ const InfiniteGridSquare = <T,>(props: Props<T>) => {
     const content = (
         <div className={`grid ${fixedColsClass} gap-1 w-full`} style={autoFillStyle ?? undefined}>
             {items.map((item, index) => {
+                // biome-ignore lint/suspicious/noArrayIndexKey: an empty cell renders nothing and has only its place in the grid
                 if (!item) return <Fragment key={`${index}-empty`} />;
 
                 return <Fragment key={itemKey ? itemKey(item, index) : `${index}-item`}>{itemRender(item, index)}</Fragment>;
@@ -225,6 +226,7 @@ const InfiniteGridVirtualized = <T,>(props: Props<T>) => {
                 const index = i + virtualRow.index * columnCount;
                 const item = items[index];
 
+                // biome-ignore lint/suspicious/noArrayIndexKey: an empty cell renders nothing and has only its place in the row
                 if (!item) return <Fragment key={`${virtualRow.index + i}b`} />;
 
                 return <Fragment key={itemKey ? itemKey(item, index) : i}>{itemRender(item, index)}</Fragment>;

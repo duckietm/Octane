@@ -134,7 +134,7 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
     const caption = (name: string) => text(findNativeNode(fields, name));
     const at = (name: string) => rectOf(findNativeNode(fields, name));
     // Sanction age: the last sanction time turns red for forty-eight hours, fading with the age.
-    const sanctionColor = data && data.sanctionAgeHours <= 48 ? Math.trunc((255 * (48 - data.sanctionAgeHours)) / 48) << 16 : 0;
+    const sanctionColor = data?.lastSanctionTime && data.sanctionAgeHours <= 48 ? Math.trunc((255 * (48 - data.sanctionAgeHours)) / 48) << 16 : 0;
     const canMessage = settings.alertPermission;
     const canModAction = (settings.alertPermission || settings.kickPermission || settings.banPermission) && data?.primaryEmailAddress !== 'No identity';
     const countRow = (name: string, value: number, linkName?: string, onLink?: () => void, linkBackground = SHADE) => (
@@ -253,6 +253,7 @@ export const UserInfoPanel: FC<UserInfoPanelProps> = ({
                         {fields.children
                             .filter((node) => node.tag === 'text' && !node.attrs.name)
                             .map((node, index) => (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: the labels are the unnamed text nodes of the fixed window layout, in its order
                                 <Native0Text key={index} text={text(node)} width={rectOf(node).width} x={rectOf(node).x} y={rectOf(node).y} />
                             ))}
                         <Native0Text text={data.userName} width={at('name_txt').width} x={at('name_txt').x} y={at('name_txt').y} />

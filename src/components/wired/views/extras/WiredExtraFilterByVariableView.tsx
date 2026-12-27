@@ -1,5 +1,6 @@
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialVariableTarget, WiredFurniType } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
@@ -332,7 +333,7 @@ export const WiredExtraFilterByVariableView: FC<WiredExtraFilterByVariableViewPr
                                 <Radio checked={amountMode === 'variable'} onCheckedChange={() => setAmountMode('variable')} />
                                 <Text>{LocalizeText('wiredfurni.params.variables.reference_value.from_variable')}</Text>
                                 <div className="octane-wired__give-var-targets">
-                                    {TARGET_BUTTONS.map((button) => (
+                                    {visibleWiredTargets(TARGET_BUTTONS, referenceTargetType).map((button) => (
                                         <BaseButton
                                             key={`reference-${button.key}`}
                                             type="button"

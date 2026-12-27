@@ -31,6 +31,7 @@ export const WiredUICutsceneOptions: FC<{ content: WiredUICutsceneContent; class
                 </BaseButton>
             ))}
             {Array.from({ length: content.padding }, (_, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: blank tiles that pad a short page differ only by position
                 <span key={`blank-${index}`} aria-hidden="true" className={`${className}__option is-blank`} />
             ))}
         </div>

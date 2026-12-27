@@ -1,4 +1,4 @@
-import { type ElementType, type FC, type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ElementType, type FC, type FormEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FaBolt, FaChartLine, FaCircle, FaCrown, FaExclamationTriangle, FaHome, FaPaperPlane, FaServer, FaSync, FaTicketAlt } from 'react-icons/fa';
 import {
     formatCompactNumber,
@@ -55,7 +55,7 @@ const StatCard: FC<StatCardProps> = ({ icon, label, value, subtle, tone = 'sky',
         <NativeTextTree>
             <Root
                 onClick={onClick}
-                className={`flex w-full items-center gap-2.5 rounded-lg p-2.5 border bg-gradient-to-br text-left shadow-sm ${TONE_BG[tone]} ${interactive ? 'cursor-pointer hover:shadow-md transition-shadow' : ''}`}
+                className={`flex w-full items-center gap-2.5 rounded-lg p-2.5 border bg-linear-to-br text-left shadow-sm ${TONE_BG[tone]} ${interactive ? 'cursor-pointer hover:shadow-md transition-shadow' : ''}`}
             >
                 <div className={`${TONE_ICON[tone]} shrink-0 rounded-md p-1.5`}>{icon}</div>
                 <div className="flex flex-col grow min-w-0">
@@ -69,6 +69,7 @@ const StatCard: FC<StatCardProps> = ({ icon, label, value, subtle, tone = 'sky',
 };
 
 export const HousekeepingDashboardTab: FC = () => {
+    const alertFieldId = useId();
     const { dashboard, isDashboardLoading, refreshDashboard, actionLog, recentLookups, lookupUserById, lookupRoomById, setActiveTab } = useHousekeepingStore(
         'dashboard',
         'isDashboardLoading',
@@ -171,6 +172,7 @@ export const HousekeepingDashboardTab: FC = () => {
                 {!dashboard && isDashboardLoading && (
                     <div className="grid grid-cols-2 gap-1.5">
                         {Array.from({ length: 4 }).map((_, i) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: four identical placeholders shown while the dashboard loads.
                             <div key={i} className="rounded-lg border bg-zinc-50 animate-pulse h-16" />
                         ))}
                     </div>
@@ -185,7 +187,7 @@ export const HousekeepingDashboardTab: FC = () => {
 
                 {dashboard && (
                     <>
-                        <div className="relative overflow-hidden rounded-lg border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 p-3 shadow-sm">
+                        <div className="relative overflow-hidden rounded-lg border border-emerald-200 bg-linear-to-br from-emerald-50 via-white to-sky-50 p-3 shadow-sm">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                     <div className="rounded-full bg-emerald-100 p-2 flex items-center justify-center">
@@ -244,12 +246,13 @@ export const HousekeepingDashboardTab: FC = () => {
                         <HousekeepingStatsView />
 
                         <form onSubmit={onSubmitAlert} className="flex flex-col gap-1.5 rounded-lg border border-amber-200 bg-amber-50/40 p-2.5">
-                            <label className="text-[10px] uppercase tracking-wider font-semibold opacity-60 flex items-center gap-1">
+                            <label className="text-[10px] uppercase tracking-wider font-semibold opacity-60 flex items-center gap-1" htmlFor={alertFieldId}>
                                 <FaBolt size={9} className="text-amber-500" />
                                 {LocalizeText('housekeeping.hotel.alert.label')}
                             </label>
                             <div className="flex items-center gap-1.5">
                                 <input
+                                    id={alertFieldId}
                                     type="text"
                                     value={alertMessage}
                                     onChange={(e) => setAlertMessage(e.target.value)}
@@ -313,8 +316,8 @@ export const HousekeepingDashboardTab: FC = () => {
                     <div className="flex flex-col gap-1">
                         <h4 className="m-0 text-xs font-bold text-black pt-1">{LocalizeText('housekeeping.dashboard.recent_lookups')}</h4>
                         <div className="flex flex-wrap gap-1">
-                            {recentLookups.map((entry, index) => (
-                                <Hint key={`${entry.kind}-${entry.id}-${index}`} content={`${entry.kind} #${entry.id}`}>
+                            {recentLookups.map((entry) => (
+                                <Hint key={`${entry.kind}-${entry.id}`} content={`${entry.kind} #${entry.id}`}>
                                     <BaseButton
                                         type="button"
                                         onClick={() => onRecentClick(entry)}

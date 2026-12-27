@@ -197,7 +197,10 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
 
                         {activeTab === 'prefix' && (
                             <>
-                                <div aria-label={localizeWithFallback('octane.customize.prefix', 'Prefix')} className="octane-handheld-rx__chips" role="group">
+                                <fieldset
+                                    aria-label={localizeWithFallback('octane.customize.prefix', 'Prefix')}
+                                    className="octane-handheld-rx__chips min-w-auto"
+                                >
                                     <ToggleButton
                                         className="octane-handheld-rx__chip"
                                         pressed={prefixSubTab === 'library'}
@@ -212,7 +215,7 @@ export const HandheldCustomizeNickIconView: FC<HandheldCustomizeNickIconViewProp
                                     >
                                         {customLabel}
                                     </ToggleButton>
-                                </div>
+                                </fieldset>
 
                                 {prefixSubTab === 'library' && (
                                     <>

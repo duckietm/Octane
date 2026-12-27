@@ -3,7 +3,12 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), sent: [] as string[], link: null as null | ((url: string) => void) }));
+const h = vi.hoisted(() => ({
+    handlers: new Map<unknown, (event: unknown) => void>(),
+    sent: [] as string[],
+    config: {} as Record<string, unknown>,
+    link: null as null | ((url: string) => void)
+}));
 
 vi.mock('../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) => key }));
 vi.mock('../../hooks', async (importOriginal) => ({
@@ -14,7 +19,7 @@ vi.mock('../../hooks', async (importOriginal) => ({
 }));
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../api')>()),
-    GetConfigurationValue: (_key: string, fallback: unknown) => fallback,
+    GetConfigurationValue: (key: string, fallback: unknown) => h.config[key] ?? fallback,
     SendMessageComposer: (composer: { constructor: { name: string } }) => h.sent.push(composer.constructor.name)
 }));
 vi.mock('@octane/renderer', async (importOriginal) => {
@@ -58,6 +63,7 @@ const open = () => {
 
 beforeEach(() => {
     h.sent = [];
+    h.config = {};
 });
 
 afterEach(() => {
@@ -91,6 +97,41 @@ describe('earnings on a phone', () => {
         // A claim under way locks the row and "claim all" until the result comes.
         expect(within(daily).getByRole('button')).toBeDisabled();
         expect(screen.getByRole('button', { name: 'Richiedili Tutti' })).toBeDisabled();
+    });
+
+    it.each([false, true])('leaves the games row out when the hotel hides the wired earnings (phone: %s)', (phone) => {
+        h.config['wired.game_earnings'] = false;
+        if (phone) act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
+        render(<VaultView />);
+        open();
+
+        expect(document.body.textContent).toContain('Daily gift');
+        expect(document.body.textContent).not.toContain('Giochi');
+    });
+
+    it.each([false, true])('takes a second claim at once and unlocks only the row that was answered (phone: %s)', (phone) => {
+        if (phone) act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
+        render(<VaultView />);
+        act(() => h.link?.('habboUI/open/vault'));
+
+        const entry = (categoryKey: string, claimable = true) => ({ categoryKey, enabled: true, claimable, rewards: [] });
+
+        act(() => h.handlers.get(R.EarningsCenterEvent)?.({ getParser: () => ({ entries: [entry('daily_gift'), entry('games')] }) }));
+
+        const claims = () => screen.getAllByRole('button', { name: 'Riscatta' });
+
+        fireEvent.click(claims()[0]);
+        fireEvent.click(claims()[1]);
+        expect(h.sent.filter((name) => name === 'ClaimEarningsRewardComposer')).toHaveLength(1);
+        expect(claims()[1]).toBeDisabled();
+
+        act(() =>
+            h.handlers.get(R.EarningsClaimResultEvent)?.({
+                getParser: () => ({ results: [{ categoryKey: 'daily_gift', success: false, hasEntry: true, entry: entry('daily_gift') }] })
+            })
+        );
+        expect(claims()[0]).toBeEnabled();
+        expect(claims()[1]).toBeDisabled();
     });
 
     it('claims everything from the bottom bar', () => {

@@ -1,6 +1,10 @@
 import { RoomSessionDoorbellEvent } from '@octane/renderer';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { GetRoomSession } from '../../../api';
 import { useOctaneEvent } from '../../events';
+
+/** AIR DoorbellWidget: the list holds fifty people, everyone after them is refused. */
+const MAX_WAITING = 50;
 
 /**
  * Reduces the three doorbell events (DOORBELL, RSDE_ACCEPTED, RSDE_REJECTED)
@@ -9,15 +13,35 @@ import { useOctaneEvent } from '../../events';
  */
 export const useDoorbellState = (): readonly string[] => {
     const [users, setUsers] = useState<string[]>([]);
+    /** The list as the events leave it: one socket frame can carry several rings and answers before React renders. */
+    const waiting = useRef<string[]>([]);
 
-    // Functional updates: one socket frame can carry several rings and answers before React renders.
-    const handleAdd = useCallback((event: RoomSessionDoorbellEvent) => {
-        setUsers((previous) => (previous.includes(event.userName) ? previous : [...previous, event.userName]));
+    const update = useCallback((names: string[]) => {
+        waiting.current = names;
+        setUsers(names);
     }, []);
 
-    const handleRemove = useCallback((event: RoomSessionDoorbellEvent) => {
-        setUsers((previous) => (previous.includes(event.userName) ? previous.filter((name) => name !== event.userName) : previous));
-    }, []);
+    const handleAdd = useCallback(
+        (event: RoomSessionDoorbellEvent) => {
+            if (waiting.current.includes(event.userName)) return;
+
+            if (waiting.current.length >= MAX_WAITING) {
+                GetRoomSession()?.sendDoorbellApprovalMessage(event.userName, false);
+
+                return;
+            }
+
+            update([...waiting.current, event.userName]);
+        },
+        [update]
+    );
+
+    const handleRemove = useCallback(
+        (event: RoomSessionDoorbellEvent) => {
+            if (waiting.current.includes(event.userName)) update(waiting.current.filter((name) => name !== event.userName));
+        },
+        [update]
+    );
 
     useOctaneEvent<RoomSessionDoorbellEvent>(RoomSessionDoorbellEvent.DOORBELL, handleAdd);
     useOctaneEvent<RoomSessionDoorbellEvent>(RoomSessionDoorbellEvent.RSDE_ACCEPTED, handleRemove);

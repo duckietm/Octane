@@ -1,6 +1,7 @@
 import {
     AddLinkEventTracker,
     CreateLinkEvent,
+    FollowFriendMessageComposer,
     HabboSearchComposer,
     type HabboSearchResultData,
     HabboSearchResultEvent,
@@ -18,6 +19,7 @@ import { activeModPage, backModPage, focusModPage, modPageId, openedModPages } f
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import {
     MOD_WINDOW_SIZE,
+    type ModWindow,
     useHasPermission,
     useIssueManager,
     useMessageEvent,
@@ -30,7 +32,7 @@ import {
 } from '../../hooks';
 import { useHandheldLayout, useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldModPageContext } from './handheld/HandheldModPage';
-import { HandheldModToolsView } from './handheld/HandheldModToolsView';
+import { HandheldModSheet, HandheldModToolsView } from './handheld/HandheldModToolsView';
 import { EvidenceChatlogView } from './views/EvidenceChatlogView';
 import { IssueBrowserView } from './views/IssueBrowserView';
 import { IssueHandlerView } from './views/IssueHandlerView';
@@ -43,6 +45,9 @@ import { StartPanelView } from './views/StartPanelView';
 import { type UserClassificationEntry, UserClassificationView } from './views/UserClassificationView';
 import { UserInfoView } from './views/UserInfoView';
 import { type UserRecordKind, UserRecordsView } from './views/UserRecordsView';
+
+/** The report a window was opened from goes along to the windows opened from it. */
+const issueParams = (entry: ModWindow): { issueId?: number } => (entry.params.issueId === undefined ? {} : { issueId: Number(entry.params.issueId) });
 
 interface SelectedUser {
     userId: number;
@@ -170,10 +175,9 @@ export const ModToolsView: FC = () => {
         setChatlogEnabled(entered && panelCreatedRef.current && !!settingsRef.current?.chatlogsPermission);
     });
 
-    // AIR ModerationMessageHandler.onRoomUserClassification: a new classification window opens (and replaces the one open) with the users of the message
+    // AIR ModerationMessageHandler.onRoomUserClassification: a new classification window opens (and replaces the one open) with the users of the message, for an
+    // ambassador (who has no other moderator window) too
     useMessageEvent<UserClassificationMessageEvent>(UserClassificationMessageEvent, (event) => {
-        if (!settingsRef.current) return;
-
         const parser = event.getParser();
         const names = parser?.classifiedUsernameMap;
         const types = parser?.classifiedUserTypeMap;
@@ -360,7 +364,7 @@ export const ModToolsView: FC = () => {
                             parent: entry,
                             below: true,
                             toggle: true,
-                            params: { userId: Number(entry.key) }
+                            params: { userId: Number(entry.key), ...issueParams(entry) }
                         })
                     }
                     onOpenRecords={(kind, userName) =>
@@ -385,7 +389,7 @@ export const ModToolsView: FC = () => {
                             parent: entry,
                             below: true,
                             toggle: true,
-                            params: { userId: Number(entry.key) }
+                            params: { userId: Number(entry.key), ...issueParams(entry) }
                         })
                     }
                 />
@@ -416,12 +420,14 @@ export const ModToolsView: FC = () => {
                 <UserClassificationView
                     key={key}
                     entries={classifications}
+                    isModerator={!!settings}
                     height={entry.height}
                     width={entry.width}
                     x={entry.x}
                     y={entry.y}
                     onClose={() => closeWindow('userClassification', entry.key)}
                     onOpenUserInfo={(userId) => show({ type: 'userInfo', key: `${userId}`, ...MOD_WINDOW_SIZE.userInfo, parent: entry, toggle: true })}
+                    onVisit={(userId) => SendMessageComposer(new FollowFriendMessageComposer(userId))}
                     onResize={(width, height) => resizeWindow('userClassification', entry.key, width, height)}
                 />
             );
@@ -493,8 +499,8 @@ export const ModToolsView: FC = () => {
                     onClose={() => closeWindow('issueHandler', entry.key)}
                     onEnterRoom={enterRoom}
                     onOpenChatlog={(userId) => show({ type: 'userChatlog', key: `${userId}`, ...MOD_WINDOW_SIZE.userChatlog, parent: entry, toggle: true })}
-                    onOpenModAction={(userId, userName) =>
-                        show({ type: 'modAction', key: userName, ...MOD_WINDOW_SIZE.modAction, parent: entry, toggle: true, params: { userId } })
+                    onOpenModAction={(userId, userName, issueId) =>
+                        show({ type: 'modAction', key: userName, ...MOD_WINDOW_SIZE.modAction, parent: entry, toggle: true, params: { userId, issueId } })
                     }
                     onOpenRecords={(userId, kind, userName) =>
                         show({
@@ -508,10 +514,12 @@ export const ModToolsView: FC = () => {
                     }
                     onOpenRoomTool={(roomId) => show({ type: 'roomTool', key: `${roomId}`, ...MOD_WINDOW_SIZE.roomTool, parent: null, toggle: true })}
                     onOpenRoomVisits={(userId) => show({ type: 'roomVisits', key: `${userId}`, ...MOD_WINDOW_SIZE.roomVisits, parent: entry, toggle: true })}
-                    onOpenSendMessage={(userId, userName) =>
-                        show({ type: 'sendMessage', key: userName, ...MOD_WINDOW_SIZE.sendMessage, parent: entry, toggle: true, params: { userId } })
+                    onOpenSendMessage={(userId, userName, issueId) =>
+                        show({ type: 'sendMessage', key: userName, ...MOD_WINDOW_SIZE.sendMessage, parent: entry, toggle: true, params: { userId, issueId } })
                     }
-                    onOpenUserInfo={(userId, parent) => show({ type: 'userInfo', key: `${userId}`, ...MOD_WINDOW_SIZE.userInfo, parent, toggle: true })}
+                    onOpenUserInfo={(userId, parent, issueId) =>
+                        show({ type: 'userInfo', key: `${userId}`, ...MOD_WINDOW_SIZE.userInfo, parent, toggle: true, params: { issueId } })
+                    }
                     onResize={(width, height) => resizeWindow('issueHandler', entry.key, width, height)}
                 />
             );
@@ -524,6 +532,7 @@ export const ModToolsView: FC = () => {
                     settings={settings}
                     userId={Number(entry.params.userId)}
                     userName={entry.key}
+                    {...issueParams(entry)}
                     x={entry.x}
                     y={entry.y}
                     onClose={() => closeWindow('modAction', entry.key)}
@@ -538,6 +547,7 @@ export const ModToolsView: FC = () => {
                     settings={settings}
                     userId={Number(entry.params.userId)}
                     userName={entry.key}
+                    {...issueParams(entry)}
                     x={entry.x}
                     y={entry.y}
                     onClose={() => closeWindow('sendMessage', entry.key)}
@@ -614,6 +624,14 @@ export const ModToolsView: FC = () => {
                         })}
                     </HandheldModToolsView>
                 )}
+                {!settings && open.some((entry) => entry.type === 'userClassification') && (
+                    <HandheldModSheet
+                        title={localizeWithFallback('octane.handheld.mod_tools.title', 'Mod tools')}
+                        onClose={() => closeWindow('userClassification', '1')}
+                    >
+                        {open.filter((entry) => entry.type === 'userClassification').map((entry) => renderWindow(entry))}
+                    </HandheldModSheet>
+                )}
                 <NativeAlertView />
             </NativeTextTree>
         );
@@ -657,8 +675,8 @@ export const ModToolsView: FC = () => {
                     onUserInfo={() => selectedUser && CreateLinkEvent(`mod-tools/toggle-user-info/${selectedUser.userId}`)}
                 />
             )}
-            {/* every window reads the moderator's permissions and templates: nothing opens before the init message */}
-            {settings && windows.map((entry) => renderWindow(entry))}
+            {/* every window but the classification reads the moderator's permissions and templates: nothing else opens before the init message */}
+            {windows.filter((entry) => settings || entry.type === 'userClassification').map((entry) => renderWindow(entry))}
             <NativeAlertView />
         </NativeTextTree>
     );

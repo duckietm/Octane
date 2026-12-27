@@ -53,7 +53,7 @@ export const InfoStandStat: FC<{ icon: ReactNode; label: string; value: string |
                         small
                         truncate
                         variant="white"
-                        className={`flex-1 min-w-0 font-bold tabular-nums transition-colors duration-100 ${iconAfter ? 'text-right' : 'text-left'} ${copied ? '!text-[#7ec8e3]' : 'group-hover:!text-[#7ec8e3]'}`}
+                        className={`flex-1 min-w-0 font-bold tabular-nums transition-colors duration-100 ${iconAfter ? 'text-right' : 'text-left'} ${copied ? 'text-[#7ec8e3]!' : 'group-hover:text-[#7ec8e3]!'}`}
                     >
                         {shown}
                     </Text>
@@ -67,7 +67,7 @@ export const StatIcon: FC<{ src: string }> = ({ src }) => (
     <NativeTextTree>
         <img
             alt=""
-            className="shrink-0 w-5.5 h-5.5 -my-[1px] transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125"
+            className="shrink-0 w-5.5 h-5.5 -my-px transition-[filter] duration-100 group-hover:brightness-150 group-active:brightness-125"
             draggable={false}
             src={src}
             style={{ imageRendering: PIXEL_ART_RENDERING }}
@@ -87,15 +87,22 @@ export function formatPlantDuration(totalSeconds: number): string {
     return `${secs}s`;
 }
 
-export function getValidRoomObjectDirection(roomObject: any, isPositive: boolean) {
+/** What the rotation helper reads of a room object. */
+interface DirectedRoomObject {
+    type: string;
+    model: { getValue: (key: string) => unknown } | null;
+    getDirection: () => { x: number };
+}
+
+export function getValidRoomObjectDirection(roomObject: DirectedRoomObject | null, isPositive: boolean) {
     if (!roomObject?.model) return 0;
 
     let allowedDirections: number[] = [];
 
     if (roomObject.type === 'monster_plant') {
-        allowedDirections = roomObject.model.getValue('pet_allowed_directions');
+        allowedDirections = roomObject.model.getValue('pet_allowed_directions') as number[];
     } else {
-        allowedDirections = roomObject.model.getValue('furniture_allowed_directions');
+        allowedDirections = roomObject.model.getValue('furniture_allowed_directions') as number[];
     }
 
     let direction = roomObject.getDirection().x;

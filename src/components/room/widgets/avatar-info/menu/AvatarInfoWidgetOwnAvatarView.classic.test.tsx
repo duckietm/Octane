@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { AvatarInfoUser } from '../../../../../api';
 import { AvatarInfoWidgetOwnAvatarView } from './AvatarInfoWidgetOwnAvatarView';
 
 const mocks = vi.hoisted(() => ({
@@ -113,7 +114,7 @@ const avatarInfo = {
     roomIndex: 7,
     userType: 1,
     webID: 42
-} as any;
+} as unknown as AvatarInfoUser;
 
 const renderMenu = (onClose = vi.fn(), isDancing = false) =>
     render(<AvatarInfoWidgetOwnAvatarView avatarInfo={avatarInfo} isDancing={isDancing} setIsDecorating={vi.fn()} onClose={onClose} />);
@@ -136,6 +137,7 @@ describe('AIR own-avatar menu', () => {
             'widget.memenu.myclothes',
             'infostand.link.expressions',
             'widget.memenu.dance',
+            'Effects',
             'infostand.show.signs',
             'avatar.widget.drop_hand_item',
             'infostand.button.wired_inspect',
@@ -143,8 +145,30 @@ describe('AIR own-avatar menu', () => {
             'Badge leaderboard'
         ]);
         expect(screen.queryByText('product.type.effect')).not.toBeInTheDocument();
-        // Effects are bought in the catalogue and worn from the inventory, so the menu has no Effects entry.
-        expect(screen.queryByText('widget.memenu.effects')).not.toBeInTheDocument();
+    });
+
+    it('opens the effects panel, unless the hotel hides the entry', () => {
+        const onShowEffects = vi.fn();
+        const onClose = vi.fn();
+        const menu = (
+            <AvatarInfoWidgetOwnAvatarView
+                avatarInfo={avatarInfo}
+                isDancing={false}
+                setIsDecorating={vi.fn()}
+                onShowEffects={onShowEffects}
+                onClose={onClose}
+            />
+        );
+
+        render(menu);
+        fireEvent.click(screen.getByText('Effects'));
+        expect(onShowEffects).toHaveBeenCalledTimes(1);
+        expect(onClose).toHaveBeenCalledTimes(1);
+
+        cleanup();
+        mocks.config.set('memenu.effects.widget.disabled', true);
+        render(menu);
+        expect(screen.queryByText('Effects')).toBeNull();
     });
 
     it('keeps the retained AIR and Polaris actions wired', () => {

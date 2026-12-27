@@ -136,6 +136,7 @@ export const WiredVariableHolderPanelView = (props: WiredVariableHolderPanelView
                             <div className="octane-wired-holder__preview">{preview}</div>
                             <div className="octane-wired-holder__lines">
                                 {infoLines.map((line, index) => (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the lines of the holder's description, in reading order.
                                     <div key={`${line}-${index}`}>{line}</div>
                                 ))}
                             </div>

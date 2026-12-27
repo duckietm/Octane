@@ -327,8 +327,10 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                     const west = state.tiles[r + 1]?.[c];
                     const southH = south && !south.blocked ? south.h : 0;
                     const westH = west && !west.blocked ? west.h : 0;
+                    // biome-ignore lint/suspicious/noArrayIndexKey: a tile is a cell of the floor grid, addressed by its row and column
                     return <FloorplanTile key={`${r}-${c}`} row={r} col={c} tile={tile} selected={selected} isDoor={isDoor} southH={southH} westH={westH} />;
                 });
+                // biome-ignore lint/suspicious/noArrayIndexKey: a group is one row of the floor grid, addressed by its row number
                 return <g key={`row-${r}`}>{cells}</g>;
             }),
         [state.tiles, state.door.x, state.door.y, state.selection]
@@ -408,6 +410,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                     onScroll={(event) => setScroll({ left: event.currentTarget.scrollLeft, top: event.currentTarget.scrollTop })}
                 >
                     <div className="fp-stage-content" style={{ width: contentW, height: contentH }}>
+                        {/* biome-ignore lint/a11y/noSvgWithoutTitle: the drawing surface of the editor, painted and edited with the pointer; a title would show as a tooltip over the whole stage */}
                         <svg
                             ref={svgRef}
                             viewBox={viewBox}

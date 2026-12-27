@@ -1,6 +1,12 @@
 import { WiredRewardResultMessageEvent, WiredTradeErrorEvent, WiredTransactionFailEvent, WiredTransactionSuccessEvent } from '@octane/renderer';
 import { LocalizeText, NotificationAlertType, NotificationBubbleType } from '../../api';
-import { WIRED_TRADE_ERROR_ICON, wiredTradeErrorMessage } from '../../api/inventory/WiredTradingUtilities';
+import {
+    WIRED_TRADE_ERROR_ICON,
+    WIRED_TRANSACTION_FAIL_ICON,
+    WIRED_TRANSACTION_SUCCESS_ICON,
+    wiredTradeErrorMessage,
+    wiredTransactionFailReason
+} from '../../api/inventory/WiredTradingUtilities';
 import { wiredRewardResultAlert } from '../../api/wired/WiredRewardResult';
 import { useMessageEvent } from '../events';
 import { receiveWiredReward } from '../rooms/widgets/wiredRewardStore';
@@ -10,12 +16,11 @@ type ShowSingleBubble = (message: string, type: string, imageUrl?: string, inter
 
 /** The bubbles and alerts of the wired transactions, trades and rewards. */
 export const useWiredTransactionNotifications = (simpleAlert: SimpleAlert, showSingleBubble: ShowSingleBubble) => {
-    // WiredTransactionFail: AIR shows `wired_transactions.notification.fail` with the failure reason's own text as %reason%.
     useMessageEvent<WiredTransactionFailEvent>(WiredTransactionFailEvent, (event) => {
-        const reasonText = LocalizeText(`wired_transactions.notification.fail.${event.getParser().failureReason}`);
+        const reasonText = wiredTransactionFailReason(event.getParser().failureReason);
         const message = LocalizeText('wired_transactions.notification.fail', ['reason'], [reasonText]);
 
-        showSingleBubble(message, NotificationBubbleType.INFO);
+        showSingleBubble(message, NotificationBubbleType.INFO, WIRED_TRANSACTION_FAIL_ICON);
     });
 
     // WiredTradeError: a refused trade action, with AIR's trading error icon (e.g. 5, more than the requirements ask).
@@ -33,7 +38,7 @@ export const useWiredTransactionNotifications = (simpleAlert: SimpleAlert, showS
         const rewardLink = receiveWiredReward(parser);
         const key = `wired_transactions.notification.success.${parser.successType}`;
 
-        showSingleBubble(LocalizeText(rewardLink ? `${key}.click_to_popup` : key), NotificationBubbleType.INFO, null, rewardLink);
+        showSingleBubble(LocalizeText(rewardLink ? `${key}.click_to_popup` : key), NotificationBubbleType.INFO, WIRED_TRANSACTION_SUCCESS_ICON, rewardLink);
     });
 
     useMessageEvent<WiredRewardResultMessageEvent>(WiredRewardResultMessageEvent, (event) => {

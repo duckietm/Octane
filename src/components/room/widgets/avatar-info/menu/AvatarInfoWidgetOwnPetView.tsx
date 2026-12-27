@@ -34,6 +34,7 @@ import {
     localizeWithFallback,
     SendMessageComposer
 } from '../../../../../api';
+import { openReviveOffer } from '../../../../../api/room/widgets/revivePlantOffer';
 import { Checkbox } from '../../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useNotificationActions, useRoom, useSessionInfo, useWiredTools } from '../../../../../hooks';
@@ -96,7 +97,7 @@ export const AvatarInfoWidgetOwnPetView: FC<AvatarInfoWidgetOwnPetViewProps> = (
                 case 'treat':
                     SendMessageComposer(new PetRespectComposer(avatarInfo.id));
                     break;
-                case 'pass_handitem':
+                case 'pass_hand_item':
                     SendMessageComposer(new RoomUnitGiveHandItemPetComposer(avatarInfo.id));
                     break;
                 case 'train':
@@ -136,7 +137,7 @@ export const AvatarInfoWidgetOwnPetView: FC<AvatarInfoWidgetOwnPetViewProps> = (
                     roomSession.harvestPet(avatarInfo.id);
                     break;
                 case 'revive':
-                    //
+                    openReviveOffer();
                     break;
                 case 'compost':
                     confirmCompostPlant(showConfirm, () => roomSession.compostPlant(avatarInfo.id));

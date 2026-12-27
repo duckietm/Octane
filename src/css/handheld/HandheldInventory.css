@@ -1116,6 +1116,184 @@
     font-size: 16px !important;
 }
 
+/* A wired trade upright: the own furni over the panel, whose AIR positions (478 px wide) become rows of the sheet. On
+   its side the two stand next to each other as on the desktop. */
+:root[data-handheld="portrait"] .octane-wired-trade {
+    flex-direction: column;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-inventory {
+    flex: none;
+    height: 42dvh;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-panel {
+    flex: none;
+    width: 100%;
+    height: auto;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+    align-items: start;
+    height: auto;
+    padding: var(--hh-space-2) var(--hh-space-1);
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-info {
+    position: static;
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-height: 32px;
+    padding: 0 48px;
+    white-space: normal;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-requirements-button {
+    top: 0;
+    right: 0;
+    left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-offers {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    width: 136px;
+    height: 200px;
+    justify-self: center;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-offers.is-own {
+    grid-column: 1;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-offers:is(.is-receive, .is-payment) {
+    grid-column: 3;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-offers.is-payment img {
+    left: 0;
+    width: 136px;
+    object-fit: contain;
+}
+
+:root[data-handheld="portrait"] :is(.octane-wired-trade-title, .octane-wired-trade-count) {
+    width: 100%;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-grid {
+    left: 0;
+}
+
+:root[data-handheld="portrait"] :is(.octane-wired-trade-splitter, .octane-wired-trade-lock) {
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    width: 32px;
+    justify-self: center;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-splitter {
+    margin-top: 66px;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-lock {
+    margin-top: 162px;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-bubble {
+    top: var(--hh-touch);
+    right: var(--hh-space-1);
+    left: var(--hh-space-1);
+    width: auto;
+    max-height: none;
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-buttons {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+    align-items: center;
+    width: auto;
+    height: auto;
+    margin-top: var(--hh-space-2);
+}
+
+:root[data-handheld="portrait"] :is(.octane-wired-trade-accept, .octane-wired-trade-time, .octane-wired-trade-cancel) {
+    position: static;
+    width: auto;
+}
+
+:root[data-handheld="portrait"] :is(.octane-wired-trade-accept, .octane-wired-trade-cancel) {
+    height: var(--hh-touch);
+}
+
+:root[data-handheld="portrait"] .octane-wired-trade-accept {
+    flex: 1 1 auto;
+}
+
+/* The filter bar over the own furni: the AIR bar's places and frames (the trade sits in the AIR class) give way to the
+   phone's pills, the search on a row of its own. */
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-bar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+    width: 100%;
+    height: auto;
+}
+
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-bar::before,
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-choice::before {
+    content: none;
+}
+
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-search {
+    top: auto;
+    left: auto;
+    flex: 1 1 100%;
+    width: auto;
+}
+
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-input {
+    position: static;
+    height: 100% !important;
+    font-size: 16px !important;
+}
+
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-clear {
+    top: auto;
+    left: auto;
+}
+
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-choice {
+    top: auto;
+    left: auto;
+    flex: 1 1 0;
+    width: auto;
+    height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-inv .octane-wired-trade-inventory .octane-inventory-filter-select {
+    width: 100%;
+    height: var(--hh-touch);
+    padding: 0 28px 0 14px;
+    border: 1px solid var(--hh-air-box) !important;
+    background: var(--hh-air-white) !important;
+    font-size: var(--hh-size-m) !important;
+}
+
 :root[data-handheld] .octane-trade-minimized {
     width: calc(100vw - 12px) !important;
 }

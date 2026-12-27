@@ -737,10 +737,10 @@
 }
 
 .octane-playlist-editor-widget {
-    width: min(625px, calc(100vw - 16px));
+    width: min(582px, calc(100vw - 16px));
     min-width: 0;
     max-width: calc(100vw - 16px);
-    height: min(440px, calc(100vh - 16px));
+    height: min(437px, calc(100vh - 16px));
     min-height: 0;
     max-height: calc(100vh - 16px);
 
@@ -749,7 +749,11 @@
     }
 
     .playlist-editor-pane {
-        flex: 1 1 0;
+        flex: 263 1 0;
+    }
+
+    .playlist-editor-pane.is-music {
+        flex-grow: 303;
     }
 
     img.my-music {
@@ -837,8 +841,8 @@
     }
 
     .layout-grid-item {
-        min-height: 106px;
-        min-width: 95px;
+        min-height: 104px;
+        min-width: 88px;
         position: relative;
 
         .disk-image {

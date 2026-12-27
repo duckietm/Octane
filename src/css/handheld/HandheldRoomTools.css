@@ -75,6 +75,8 @@
 /* A place in the ranking: rank, head, name, score and the board's emblem in one 52 px row. */
 :root[data-handheld] .octane-handheld-leaderboard__row {
     display: flex;
+    width: 100%;
+    text-align: start;
     box-sizing: border-box;
     align-items: center;
     gap: var(--hh-space-2);

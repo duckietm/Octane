@@ -11,6 +11,8 @@ export interface HandheldStackHeightViewProps {
     text: string;
     height: number;
     maxHeight: number;
+    /** How far the slider goes; a higher tile is typed. */
+    sliderMax: number;
     /** What the field shows while it is typed in (the desktop's own draft). */
     fieldValue: string;
     isWalkTile: boolean;
@@ -35,6 +37,7 @@ export const HandheldStackHeightView: FC<HandheldStackHeightViewProps> = ({
     text,
     height,
     maxHeight,
+    sliderMax,
     fieldValue,
     isWalkTile,
     multiWalk,
@@ -83,10 +86,10 @@ export const HandheldStackHeightView: FC<HandheldStackHeightViewProps> = ({
                 </div>
                 <HandheldFurniSlider
                     label={localizeWithFallback('octane.handheld.furni_widgets.height', 'Height')}
-                    max={maxHeight}
+                    max={sliderMax}
                     min={0}
                     step={0.01}
-                    value={height}
+                    value={Math.min(height, sliderMax)}
                     valueText={String(height)}
                     onChange={onHeight}
                 />

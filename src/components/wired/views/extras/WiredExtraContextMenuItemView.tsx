@@ -202,7 +202,7 @@ export const WiredExtraContextMenuItemView: FC = () => {
                 <div className="flex flex-col gap-2 octane-wired-context-menu-editor" data-testid="wired-context-menu-item">
                     <div className="octane-wired__give-var-heading">
                         <Text>{localizeWithFallback('wiredfurni.context_menu.item', 'Context menu item')}</Text>
-                        <div className="octane-wired__give-var-targets" role="group">
+                        <fieldset className="octane-wired__give-var-targets min-w-auto">
                             {MENU_TYPES.map((type) => (
                                 <BaseButton
                                     key={type.value}
@@ -215,7 +215,7 @@ export const WiredExtraContextMenuItemView: FC = () => {
                                     <img alt="" src={type.icon} />
                                 </BaseButton>
                             ))}
-                        </div>
+                        </fieldset>
                     </div>
 
                     <div className="flex flex-col gap-1">

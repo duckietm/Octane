@@ -23,3 +23,6 @@ export const getBadgesRank = (leaderboard: BadgeLeaderboardResponse | null, user
 
     return entry && Number.isInteger(entry.rank) && entry.rank > 0 ? entry.rank : -1;
 };
+
+/** The rank as a row shows it: AIR draws "--" for a player without a place. */
+export const formatLeaderboardRank = (rank: number): string => (rank > 0 ? rank.toString() : '--');

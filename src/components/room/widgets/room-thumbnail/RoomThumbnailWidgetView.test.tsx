@@ -1,3 +1,4 @@
+import type { ThumbnailStatusMessageParser } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
@@ -6,10 +7,14 @@ import { useNavigatorUiStore } from '../../../../hooks/navigator/navigatorUiStor
 import { useHandheldStore } from '../../../../state/handheldStore';
 import { RoomThumbnailWidgetView } from './RoomThumbnailWidgetView';
 
+type ThumbnailStatus = { getParser: () => Pick<ThumbnailStatusMessageParser, 'isRenderLimitHit' | 'ok'> };
+
 const mocks = vi.hoisted(() => ({
     captureCameraRenderMessage: vi.fn((): unknown => ({ id: 'thumbnail-scene' })),
+    viewFits: true,
+    octaneHandler: null as null | ((event: { roomId: number }) => void),
     renderMode: 'upload' as 'upload' | 'server',
-    messageHandler: null as null | ((event: any) => void),
+    messageHandler: null as null | ((event: ThumbnailStatus) => void),
     refreshRoomThumbnail: vi.fn(),
     saveTextureAsScreenshot: vi.fn(() => Promise.resolve()),
     sendMessageComposer: vi.fn(),
@@ -29,13 +34,22 @@ vi.mock('@octane/renderer', async () => {
 vi.mock('../../../../api', () => ({
     CaptureCameraRenderMessage: mocks.captureCameraRenderMessage,
     GetCameraRenderMode: () => mocks.renderMode,
+    isRoomViewFitForCamera: () => mocks.viewFits,
     LocalizeText: (key: string) => key,
     RefreshRoomThumbnail: mocks.refreshRoomThumbnail,
     SendMessageComposer: mocks.sendMessageComposer
 }));
 
 vi.mock('../../../../common', () => ({
-    LayoutMiniCameraView: ({ isSaving, onClose, textureReceiver }: any) => (
+    LayoutMiniCameraView: ({
+        isSaving,
+        onClose,
+        textureReceiver
+    }: {
+        isSaving?: boolean;
+        onClose: () => void;
+        textureReceiver: (texture: unknown, frame: unknown) => void;
+    }) => (
         <div role="dialog" aria-label="room-thumbnail-camera">
             <button
                 type="button"
@@ -52,8 +66,11 @@ vi.mock('../../../../common', () => ({
 }));
 
 vi.mock('../../../../hooks', () => ({
-    useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
+    useMessageEvent: (_eventType: unknown, handler: (event: ThumbnailStatus) => void) => {
         mocks.messageHandler = handler;
+    },
+    useOctaneEvent: (_type: string, handler: (event: { roomId: number }) => void) => {
+        mocks.octaneHandler = handler;
     },
     useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }),
     useRoom: () => ({ roomSession: { roomId: 42 }, roomBackgroundColor: 0x123456 }),
@@ -67,6 +84,7 @@ afterEach(() => {
     cleanup();
     mocks.messageHandler = null;
     mocks.renderMode = 'upload';
+    mocks.viewFits = true;
     mocks.captureCameraRenderMessage.mockClear();
     mocks.refreshRoomThumbnail.mockClear();
     mocks.saveTextureAsScreenshot.mockClear();
@@ -116,6 +134,25 @@ describe('the room info the camera was opened from', () => {
         toggle();
         fireEvent.click(screen.getByRole('button', { name: 'cancel' }));
         expect(isRoomInfoOpen()).toBe(false);
+    });
+});
+
+describe('the room view the thumbnail is taken of', () => {
+    it('has to be upright and not zoomed out', () => {
+        mocks.viewFits = false;
+        openCamera();
+
+        expect(screen.queryByRole('dialog', { name: 'room-thumbnail-camera' })).not.toBeInTheDocument();
+        expect(mocks.simpleAlert).toHaveBeenCalledWith('camera.zoom.missing.body', null, null, null, 'camera.zoom.missing.header');
+    });
+
+    it('closes the camera when it changes', () => {
+        openCamera();
+        act(() => mocks.octaneHandler?.({ roomId: 42 }));
+        expect(screen.getByRole('dialog', { name: 'room-thumbnail-camera' })).toBeInTheDocument();
+        mocks.viewFits = false;
+        act(() => mocks.octaneHandler?.({ roomId: 42 }));
+        expect(screen.queryByRole('dialog', { name: 'room-thumbnail-camera' })).not.toBeInTheDocument();
     });
 });
 

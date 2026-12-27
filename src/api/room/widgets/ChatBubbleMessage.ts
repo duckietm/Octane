@@ -1,4 +1,5 @@
 import type { ChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
+import type { ChatBubbleBounds, ChatRoomStage } from './ChatBubbleTracking';
 
 const pendingPlacements = new Set<ChatBubbleMessage>();
 
@@ -25,6 +26,10 @@ export class ChatBubbleMessage {
     public visualOffsetTop: number = 0;
     public visualOffsetBottom: number = 0;
     public elementRef: HTMLDivElement = null;
+    /** The pointer under the bubble, or null for a bubble without a speaker. */
+    public pointerRef: HTMLElement = null;
+    /** Where the room picture stood when `left` and `location` were last right (useChatBubbleTracking). */
+    public stage: ChatRoomStage = null;
     public skipMovement: boolean = false;
     public prefixText: string = '';
     public prefixColor: string = '';
@@ -56,6 +61,7 @@ export class ChatBubbleMessage {
 
     private _top: number = 0;
     private _left: number = 0;
+    private _bounds: ChatBubbleBounds = null;
 
     constructor(
         public senderId: number = -1,
@@ -92,7 +98,25 @@ export class ChatBubbleMessage {
     public set left(value: number) {
         this._left = value;
 
-        if (this.elementRef) this.elementRef.style.left = `${this._left}px`;
+        if (this.elementRef) this.elementRef.style.left = `${this.drawnLeft}px`;
+    }
+
+    /** Where the bubble is drawn: `left`, kept inside the bounds of line-by-line chat. The left bound wins. */
+    public get drawnLeft(): number {
+        if (!this._bounds) return this._left;
+
+        return Math.max(this._bounds.left, Math.min(this._bounds.right - this.width, this._left));
+    }
+
+    /** Keeps the drawn bubble between two screen positions; null lets it stand anywhere. */
+    public setBounds(bounds: ChatBubbleBounds): void {
+        this._bounds = bounds;
+
+        if (!this.elementRef || pendingPlacements.has(this)) return;
+
+        const left = `${this.drawnLeft}px`;
+
+        if (this.elementRef.style.left !== left) this.elementRef.style.left = left;
     }
 
     /**

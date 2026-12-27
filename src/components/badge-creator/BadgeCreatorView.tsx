@@ -568,6 +568,7 @@ export const BadgeCreatorView: FC = () => {
         <>
             <Flex gap={2} className="badge-creator-main">
                 <Column gap={2}>
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the drawing surface: the pointer paints the badge on it pixel by pixel, and the tools beside it are the controls */}
                     <div
                         className="badge-creator-canvas"
                         style={{
@@ -633,11 +634,11 @@ export const BadgeCreatorView: FC = () => {
                             {t('badgecreator.palette', 'Palette')}
                         </Text>
                         <div className="badge-creator-palette" style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 22px)', gap: 4, marginTop: 4 }}>
-                            {PALETTE.map((color, idx) => {
+                            {PALETTE.map((color) => {
                                 const isTransparent = color === TRANSPARENT;
                                 const isSelected = color === selectedColor;
                                 return (
-                                    <Hint key={idx} content={isTransparent ? 'Transparent' : argbToCss(color)}>
+                                    <Hint key={color} content={isTransparent ? 'Transparent' : argbToCss(color)}>
                                         <BaseButton
                                             aria-label={isTransparent ? 'Transparent' : argbToCss(color)}
                                             className="badge-creator-swatch"

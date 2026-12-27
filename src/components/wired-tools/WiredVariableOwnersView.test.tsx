@@ -1,5 +1,6 @@
 /* @vitest-environment jsdom */
 
+import type { IWiredVariableHolder } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,7 +9,7 @@ import { selectOption } from '../../test-utils/selectOption';
 const mocks = vi.hoisted(() => ({
     send: vi.fn(),
     openProfile: vi.fn(),
-    handlers: [] as Array<(event: any) => void>
+    handlers: [] as Array<(event: unknown) => void>
 }));
 
 vi.mock('../../api', () => ({
@@ -35,7 +36,7 @@ vi.mock('../../common', () => ({
 }));
 
 vi.mock('../../hooks', () => ({
-    useMessageEvent: (_eventType: unknown, handler: (event: any) => void) => {
+    useMessageEvent: (_eventType: unknown, handler: (event: unknown) => void) => {
         mocks.handlers.push(handler);
     }
 }));
@@ -59,7 +60,7 @@ const deliverPage = (page: {
     variableId?: string;
     totalEntries: number;
     currentPage: number;
-    elements: any[];
+    elements: IWiredVariableHolder[];
     userTypeFilter?: number;
     sortTypeFilter?: number;
 }) => {

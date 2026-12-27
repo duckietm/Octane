@@ -26,6 +26,8 @@ export interface HandheldCalendarViewProps {
     body: string;
     days: readonly HandheldCalendarDay[];
     selectedDay: number;
+    /** Whether the server may be asked for the selected day: it is there, or may have come since the data was sent. */
+    canOpen: boolean;
     /** Staff with `acc_calendar_force`. */
     isModerator: boolean;
     /** The desktop's click on a day: selects another day, opens the selected day when it can be opened. */
@@ -76,10 +78,9 @@ const DayTile: FC<{ day: HandheldCalendarDay; selected: boolean; onClick: (day: 
  * states and the open packets.
  */
 export const HandheldCalendarView: FC<HandheldCalendarViewProps> = (props) => {
-    const { title, heading, body, days, selectedDay, isModerator, onDayClick, onSelect, onForceOpen, onClose } = props;
+    const { title, heading, body, days, selectedDay, canOpen, isModerator, onDayClick, onSelect, onForceOpen, onClose } = props;
     const gridRef = useRef<HTMLDivElement>(null);
     const selectedState = days[selectedDay]?.state ?? null;
-    const canOpen = selectedState === CalendarItemState.STATE_LOCKED_AVAILABLE;
 
     // The selected day (today when the calendar opens) is brought into view.
     useEffect(() => {

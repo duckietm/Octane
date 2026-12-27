@@ -22,7 +22,7 @@ export const infostandFurniOwnerText = (info: FurniKind & Pick<AvatarInfoFurni, 
 export const BRANDING_NUMBER_RANGES: Readonly<Record<string, { min: number; max: number }>> = {
     offsetX: { min: -10000, max: 10000 },
     offsetY: { min: -10000, max: 10000 },
-    offsetZ: { min: -1000, max: 1000 },
+    offsetZ: { min: -1000000, max: 1000000 },
     scale: { min: 0, max: 500 },
     alpha: { min: 0, max: 100 }
 };

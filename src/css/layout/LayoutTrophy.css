@@ -16,6 +16,13 @@
         background-position: 0px 346px;
     }
 
+    &.is-tinted {
+        background-color: var(--trophy-tint);
+        background-blend-mode: multiply;
+        mask-image: url("@/assets/images/room-widgets/trophy-widget/trophy-spritesheet.png");
+        mask-position: 0px 173px;
+    }
+
     .trophy-header {
         height: 22px;
 

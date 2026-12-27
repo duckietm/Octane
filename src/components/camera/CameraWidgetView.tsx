@@ -5,15 +5,15 @@ import {
     GetSessionDataManager,
     type ILinkEventTracker,
     type IRoomCameraWidgetSelectedEffect,
+    PerkEnum,
     RemoveLinkEventTracker,
     RoomEngineEvent,
-    RoomGeometry,
     RoomSessionEvent
 } from '@octane/renderer';
 import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { type CameraPicture, GetConfigurationValue, LocalizeText, localizeWithFallback } from '../../api';
+import { type CameraPicture, GetConfigurationValue, isRoomViewFitForCamera, LocalizeText, localizeWithFallback } from '../../api';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { useAchievements, useCamera, useMessageEvent, useNotificationActions, useOctaneEvent, useRoom } from '../../hooks';
+import { useAchievements, useCamera, useMessageEvent, useNotificationActions, useOctaneEvent, usePerkAllowed, useRoom } from '../../hooks';
 import { getCameraAchievementLevel } from './CameraAirUtilities';
 import { CameraWidgetCaptureView } from './views/CameraWidgetCaptureView';
 import { CameraWidgetCheckoutView } from './views/CameraWidgetCheckoutView';
@@ -23,20 +23,6 @@ const MODE_NONE: number = 0;
 const MODE_CAPTURE: number = 1;
 const MODE_EDITOR: number = 2;
 const MODE_CHECKOUT: number = 3;
-const CAMERA_CANVAS_ID = 1;
-const DEFAULT_ROOM_ZOOM = 1;
-const ROOM_ZOOM_EPSILON = 0.001;
-
-const getLogicalRoomZoom = (roomId: number): number => {
-    const roomEngine = GetRoomEngine();
-    const displayScale = roomEngine.getRoomInstanceRenderingCanvasScale(roomId, CAMERA_CANVAS_ID);
-    const geometry = roomEngine.getRoomInstanceGeometry(roomId, CAMERA_CANVAS_ID);
-    const geometryScale = geometry?.scale ?? RoomGeometry.SCALE_ZOOMED_IN;
-
-    return displayScale * (geometryScale / RoomGeometry.SCALE_ZOOMED_IN);
-};
-
-const isDefaultRoomZoom = (roomId: number): boolean => Math.abs(getLogicalRoomZoom(roomId) - DEFAULT_ROOM_ZOOM) <= ROOM_ZOOM_EPSILON;
 
 /** AIR RoomSession.cameraDisabled: the room's camera disabler is on (ConfigurationItemStates). False on an older renderer. */
 const isCameraDisabledInRoom = (): boolean => GetRoomEngine()?.activeRoomHasCameraDisabled === true;
@@ -58,11 +44,12 @@ export const CameraWidgetView: FC = () => {
     const { achievementCategories = [] } = useAchievements('achievementCategories');
     const { simpleAlert = null } = useNotificationActions();
     const { roomSession = null } = useRoom('roomSession');
+    const isCameraAllowed = usePerkAllowed(PerkEnum.CAMERA);
 
     const myLevel = useMemo(() => getCameraAchievementLevel(achievementCategories), [achievementCategories]);
 
     const openCamera = useCallback(() => {
-        if (!roomSession) return;
+        if (!roomSession || !isCameraAllowed) return;
 
         // AIR CameraWidget.startTakingPhoto refuses before anything else while the room's camera is off.
         if (isCameraDisabledInRoom()) {
@@ -76,14 +63,14 @@ export const CameraWidgetView: FC = () => {
             return;
         }
 
-        if (!isDefaultRoomZoom(roomSession.roomId)) {
+        if (!isRoomViewFitForCamera(roomSession.roomId)) {
             simpleAlert(LocalizeText('camera.zoom.missing.body'), null, null, null, LocalizeText('camera.zoom.missing.header'));
             return;
         }
 
         setSelectedPictureIndex(-1);
         setMode(MODE_CAPTURE);
-    }, [roomSession, setSelectedPictureIndex, simpleAlert]);
+    }, [isCameraAllowed, roomSession, setSelectedPictureIndex, simpleAlert]);
 
     const processAction = (type: string) => {
         switch (type) {
@@ -132,8 +119,21 @@ export const CameraWidgetView: FC = () => {
             return;
         }
 
+        const picture = cameraRoll[selectedPictureIndex] ?? null;
+
+        if (picture?.roomId && picture.roomId !== roomSession?.roomId) {
+            simpleAlert(
+                localizeWithFallback('camera.alert.other_room', 'You can only buy or publish a photo in the room where you took it.'),
+                null,
+                null,
+                null,
+                LocalizeText('generic.alert.title')
+            );
+            return;
+        }
+
         setSavedPictureUrl(pictureUrl);
-        setCheckout({ picture: cameraRoll[selectedPictureIndex] ?? null, effects, zoom });
+        setCheckout({ picture, effects, zoom });
         setMode(MODE_CHECKOUT);
     };
 
@@ -151,12 +151,13 @@ export const CameraWidgetView: FC = () => {
     });
 
     useOctaneEvent<RoomEngineEvent>(RoomEngineEvent.ROOM_ZOOMED, (event) => {
-        if (!roomSession || event.roomId !== roomSession.roomId || isDefaultRoomZoom(event.roomId)) return;
+        if (!roomSession || event.roomId !== roomSession.roomId || isRoomViewFitForCamera(event.roomId)) return;
 
         setSelectedPictureIndex(-1);
         setMode(MODE_NONE);
     });
 
+    /** AIR CameraWidget.startTakingPhoto: the camera button in the editor or the checkout goes back to the viewfinder. */
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
             linkReceived: (url: string) => {
@@ -175,8 +176,8 @@ export const CameraWidgetView: FC = () => {
                     case 'toggle':
                         setSelectedPictureIndex(-1);
 
-                        if (mode === MODE_NONE) openCamera();
-                        else setMode(MODE_NONE);
+                        if (mode === MODE_CAPTURE) setMode(MODE_NONE);
+                        else openCamera();
                         return;
                 }
             },

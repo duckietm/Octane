@@ -15,13 +15,15 @@ export class RoomWidgetUpdateRoomObjectEvent extends RoomWidgetUpdateEvent {
     private _id: number;
     private _category: number;
     private _roomId: number;
+    private _modifierKey: boolean;
 
-    constructor(type: string, id: number, category: number, roomId: number) {
+    constructor(type: string, id: number, category: number, roomId: number, modifierKey: boolean = false) {
         super(type);
 
         this._id = id;
         this._category = category;
         this._roomId = roomId;
+        this._modifierKey = modifierKey;
     }
 
     public get id(): number {
@@ -34,5 +36,10 @@ export class RoomWidgetUpdateRoomObjectEvent extends RoomWidgetUpdateEvent {
 
     public get roomId(): number {
         return this._roomId;
+    }
+
+    /** The click came with Alt, Ctrl or Shift held: it moves, picks up or turns the furni. */
+    public get modifierKey(): boolean {
+        return this._modifierKey;
     }
 }

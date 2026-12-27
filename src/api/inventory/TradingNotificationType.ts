@@ -1,11 +1,11 @@
-export class TradingNotificationType {
-    public static ALERT_SCAM: number = 0;
-    public static HOTEL_TRADING_DISABLED = 1;
-    public static YOU_NOT_ALLOWED: number = 2;
-    public static THEY_NOT_ALLOWED: number = 4;
-    public static ROOM_DISABLED: number = 6;
-    public static YOU_OPEN: number = 7;
-    public static THEY_OPEN: number = 8;
-    public static ERROR_WHILE_COMMIT: number = 9;
-    public static THEY_CANCELLED: number = 10;
-}
+export const TradingNotificationType = {
+    ALERT_SCAM: 0,
+    HOTEL_TRADING_DISABLED: 1,
+    YOU_NOT_ALLOWED: 2,
+    THEY_NOT_ALLOWED: 4,
+    ROOM_DISABLED: 6,
+    YOU_OPEN: 7,
+    THEY_OPEN: 8,
+    ERROR_WHILE_COMMIT: 9,
+    THEY_CANCELLED: 10
+};

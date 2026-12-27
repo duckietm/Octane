@@ -3,18 +3,31 @@ import {
     CallForHelpFromForumThreadMessageComposer,
     CallForHelpFromIMMessageComposer,
     CallForHelpFromPhotoMessageComposer,
-    CallForHelpMessageComposer
+    CallForHelpMessageComposer,
+    GetSessionDataManager
 } from '@octane/renderer';
 import type { FC } from 'react';
-import { ChatEntryPlainText, GoToDesktop, LocalizeText, localizeWithFallback, ReportType, SendMessageComposer } from '../../../api';
+import { ChatEntryPlainText, CreateLinkEvent, GoToDesktop, LocalizeText, localizeWithFallback, ReportType } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldReportSummaryView } from './HandheldHelpReportSteps';
 
+/** The official self-harm topic: someone who needs help is reported, not put on ignore. */
+const TOPIC_SELF_HARM = 21;
+
+/** AIR ignores the reported player as soon as the report is sent. */
+const ignoreReportedUser = (userId: number, topicId: number) => {
+    const session = GetSessionDataManager();
+
+    if (!(userId > 0) || topicId === TOPIC_SELF_HARM || userId === session.userId || session.isUserIgnored(userId)) return;
+
+    session.ignoreUser(userId);
+};
+
 export const ReportSummaryView: FC = () => {
-    const { activeReport = null, setActiveReport = null } = useHelp('activeReport', 'setActiveReport');
+    const { activeReport = null, setActiveReport = null, sendReport = null } = useHelp('activeReport', 'setActiveReport', 'sendReport');
     const { cfhCategories = [] } = useModTools('cfhCategories');
     const isHandheld = useIsHandheld();
 
@@ -25,15 +38,13 @@ export const ReportSummaryView: FC = () => {
             case ReportType.BULLY:
             case ReportType.EMERGENCY:
             case ReportType.ROOM: {
-                const reportedRoomId = activeReport.roomId <= 0 ? activeReport.reportedChats[0].roomId : activeReport.roomId;
+                const reportedRoomId = activeReport.roomId > 0 ? activeReport.roomId : (activeReport.reportedChats[0]?.roomId ?? -1);
 
                 activeReport.reportedChats.forEach((entry) => {
                     chats.push(entry.webId, ChatEntryPlainText(entry));
                 });
 
-                SendMessageComposer(
-                    new CallForHelpMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, reportedRoomId, chats)
-                );
+                sendReport(new CallForHelpMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, reportedRoomId, chats));
                 break;
             }
             case ReportType.IM:
@@ -41,15 +52,15 @@ export const ReportSummaryView: FC = () => {
                     chats.push(entry.webId, ChatEntryPlainText(entry));
                 });
 
-                SendMessageComposer(new CallForHelpFromIMMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, chats));
+                sendReport(new CallForHelpFromIMMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, chats));
                 break;
             case ReportType.THREAD:
-                SendMessageComposer(
+                sendReport(
                     new CallForHelpFromForumThreadMessageComposer(activeReport.groupId, activeReport.threadId, activeReport.cfhTopic, activeReport.message)
                 );
                 break;
             case ReportType.MESSAGE:
-                SendMessageComposer(
+                sendReport(
                     new CallForHelpFromForumMessageMessageComposer(
                         activeReport.groupId,
                         activeReport.threadId,
@@ -60,7 +71,7 @@ export const ReportSummaryView: FC = () => {
                 );
                 break;
             case ReportType.PHOTO:
-                SendMessageComposer(
+                sendReport(
                     new CallForHelpFromPhotoMessageComposer(
                         activeReport.extraData,
                         activeReport.roomId,
@@ -72,9 +83,12 @@ export const ReportSummaryView: FC = () => {
                 break;
         }
 
+        ignoreReportedUser(activeReport.reportedUserId, activeReport.cfhTopic);
+
         if (activeReport.leaveRoom) GoToDesktop();
 
         setActiveReport(null);
+        CreateLinkEvent('help/hide');
     };
 
     if (isHandheld) {

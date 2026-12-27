@@ -1,6 +1,7 @@
 /* @vitest-environment jsdom */
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../state/handheldStore';
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
     createLinkEvent: vi.fn(),
     showConfirm: vi.fn(),
     blocked: false,
+    sentRequests: [] as number[],
     // The renderer's user data snapshot: a stable object, replaced (never mutated) when the player data changes.
     userData: { userId: 7, userName: 'DeployCheck' } as { userId: number; userName: string }
 }));
@@ -53,6 +55,19 @@ vi.mock('../../api', async (importOriginal) => ({
 vi.mock('../../hooks', async () => ({
     useUserDataSnapshot: (await vi.importActual<typeof import('../../hooks/session/useSessionSnapshots')>('../../hooks/session/useSessionSnapshots'))
         .useUserDataSnapshot,
+    useFriends: () => {
+        const [sentRequests, setSentRequests] = useState(mocks.sentRequests);
+
+        return {
+            sentRequests,
+            getFriend: () => null,
+            requestFriend: (id: number, name: string) => {
+                setSentRequests((prevValue) => [...prevValue, id]);
+                mocks.send({ name });
+                return true;
+            }
+        };
+    },
     useBackgroundTone: () => null,
     useIsUserBlocked: () => mocks.blocked,
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => mocks.handlers.set(type, handler),
@@ -149,6 +164,7 @@ afterEach(() => {
     vi.clearAllMocks();
     mocks.handlers.clear();
     mocks.blocked = false;
+    mocks.sentRequests.length = 0;
     mocks.userData = { userId: 7, userName: 'DeployCheck' };
 });
 

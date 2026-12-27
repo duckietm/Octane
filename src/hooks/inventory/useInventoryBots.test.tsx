@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-const { handlers } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: any) => void>() }));
+const { handlers } = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>() }));
 
 vi.mock('@octane/renderer', () => ({
     BotAddedToInventoryEvent: class {},
@@ -18,7 +18,7 @@ vi.mock('../../api', () => ({
     SendMessageComposer: vi.fn(),
     UnseenItemCategory: { BOT: 5 }
 }));
-vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: any) => void) => handlers.set(type, handler) }));
+vi.mock('../events', () => ({ useMessageEvent: (type: unknown, handler: (event: unknown) => void) => handlers.set(type, handler) }));
 vi.mock('../useSharedVisibility', () => ({ useSharedVisibility: () => ({ isVisible: false, activate: vi.fn(), deactivate: vi.fn() }) }));
 vi.mock('./useInventoryUnseenTracker', () => ({ useInventoryUnseenTracker: () => ({ isUnseen: () => false, resetCategory: () => false }) }));
 

@@ -48,6 +48,20 @@ export const getQuestDescription = (quest: QuestMessageData): string => localize
 
 export const getQuestHint = (quest: QuestMessageData): string => localizeWithFallback(`${getQuestLocalizationKey(quest)}.hint`, '');
 
+/**
+ * The navigator link of a quest (AIR HabboQuestEngine.openNavigator): a search on the tag its texts name, the quest's own
+ * before its campaign's. Null without one, while the quest still waits, or when it opens the catalogue instead.
+ */
+export const getQuestNavigatorLink = (quest: QuestMessageData): string | null => {
+    if (quest.catalogPageName || quest.waitPeriodSeconds > 0) return null;
+
+    const tag =
+        localizeWithFallback(`${getQuestLocalizationKey(quest)}.searchtag`, '') ||
+        localizeWithFallback(`${getCampaignLocalizationKey(quest.campaignCode)}.searchtag`, '');
+
+    return tag ? `navigator/search/hotel_view/tag:${tag}` : null;
+};
+
 export const getQuestCompletedText = (quest: QuestMessageData): string =>
     localizeWithFallback(`${getQuestLocalizationKey(quest)}.completed`, getQuestDescription(quest));
 

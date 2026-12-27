@@ -3,10 +3,11 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
+import type { TranslationValue } from '../../hooks';
 import { useHandheldStore } from '../../state/handheldStore';
 import { selectOption } from '../../test-utils/selectOption';
 
-const state = vi.hoisted(() => ({ translation: null as any }));
+const state = vi.hoisted(() => ({ translation: null as Partial<TranslationValue> | null }));
 
 vi.mock('../../hooks', async () => {
     const actual = await vi.importActual<typeof import('../../hooks')>('../../hooks');
@@ -22,7 +23,7 @@ const open = () => {
 
     const tracker = [...vi.mocked(AddLinkEventTracker).mock.calls]
         .reverse()
-        .map((call) => call[0] as any)
+        .map((call) => call[0])
         .find((entry) => entry.eventUrlPrefix === 'translation-settings/');
 
     act(() => tracker.linkReceived('translation-settings/show'));

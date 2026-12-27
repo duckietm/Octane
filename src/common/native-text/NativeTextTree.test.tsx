@@ -179,4 +179,29 @@ describe('NativeTextTree labels beside text-less elements', () => {
         expect(screen.getByRole('checkbox')).toBeInTheDocument();
         expect(screen.getByText('wereld').tagName).toBe('B');
     });
+
+    it('asks for no keys for several children of its own, and keeps their state when one before them comes or goes', () => {
+        forceNativeTextEnabled(true);
+
+        const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+        const Notices: FC<{ gift: boolean }> = ({ gift }) => (
+            <NativeTextTree>
+                {gift && <div>Cadeau</div>}
+                <div>
+                    <p>Beveiligd</p>
+                    <input aria-label="field" defaultValue="" />
+                </div>
+            </NativeTextTree>
+        );
+
+        const view = render(<Notices gift={true} />);
+        const field = screen.getByRole('textbox');
+
+        view.rerender(<Notices gift={false} />);
+
+        expect(screen.getByRole('textbox')).toBe(field);
+        expect(screen.getAllByTestId('label').map((node) => node.textContent)).toEqual(['Beveiligd']);
+        expect(errors).not.toHaveBeenCalled();
+        errors.mockRestore();
+    });
 });

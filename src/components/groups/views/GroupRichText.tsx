@@ -126,6 +126,7 @@ export const GroupRichText: FC<GroupRichTextProps> = ({ html, x, y, width }) => 
             {layout?.lines.map((line, index) =>
                 line.segments.map((segment) => (
                     <NativeText
+                        // biome-ignore lint/suspicious/noArrayIndexKey: the lines of one wrapped text; a segment is its line and its offset in it.
                         key={`${index}-${segment.x}`}
                         background={0xffffff}
                         overrides={{ bold: segment.bold }}

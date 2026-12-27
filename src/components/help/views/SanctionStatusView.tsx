@@ -67,7 +67,8 @@ export const SanctionSatusView: FC = () => {
             });
             lines.push({ text: `${LocalizeText('generic.start.time')} ${formatServerDate(sanctionInfo.sanctionCreationTime)}` });
             lines.push({ text: `${LocalizeText('generic.reason')} ${sanctionInfo.sanctionReason}` });
-            lines.push({ text: `${LocalizeText('help.sanction.probation.days.left')} ${Math.trunc(sanctionInfo.probationHoursLeft / 24) + 1}` });
+            if (sanctionInfo.probationHoursLeft > 0)
+                lines.push({ text: `${LocalizeText('help.sanction.probation.days.left')} ${Math.ceil(sanctionInfo.probationHoursLeft / 24)}` });
         }
         if (sanctionInfo.hasCustomMute && !sanctionInfo.isSanctionActive) lines.push({ text: LocalizeText('help.sanction.custom.mute'), look: 'strong' });
         if (sanctionInfo.tradeLockExpiryTime && sanctionInfo.tradeLockExpiryTime.length > 0)
@@ -114,9 +115,11 @@ export const SanctionSatusView: FC = () => {
                                     <div>
                                         {LocalizeText('generic.reason')} {sanctionInfo.sanctionReason}
                                     </div>
-                                    <div>
-                                        {LocalizeText('help.sanction.probation.days.left')} {Math.trunc(sanctionInfo.probationHoursLeft / 24) + 1}
-                                    </div>
+                                    {sanctionInfo.probationHoursLeft > 0 && (
+                                        <div>
+                                            {LocalizeText('help.sanction.probation.days.left')} {Math.ceil(sanctionInfo.probationHoursLeft / 24)}
+                                        </div>
+                                    )}
                                 </>
                             )}
                             {sanctionInfo.hasCustomMute && !sanctionInfo.isSanctionActive && (

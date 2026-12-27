@@ -17,7 +17,10 @@ const startListening = () => {
             window.removeEventListener(type, onEvent);
         });
 
-    const onEvent = () => (canPlaySound = true) && stopListening();
+    const onEvent = () => {
+        canPlaySound = true;
+        stopListening();
+    };
 
     eventTypes.forEach((type) => {
         window.addEventListener(type, onEvent);

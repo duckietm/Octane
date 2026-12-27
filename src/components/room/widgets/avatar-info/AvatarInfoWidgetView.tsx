@@ -35,6 +35,7 @@ import { useAvatarInfoWidget, useFurniPickupGuard, useIsHandheld, useOctaneEvent
 import { useWiredContextMenuEvents } from '../../../../hooks/rooms/widgets/useWiredContextMenuEvents';
 import { useWiredContextMenuStore } from '../../../../hooks/rooms/widgets/wiredContextMenuStore';
 import { WiredContextMenuView } from '../context-menu/WiredContextMenuView';
+import { AvatarInfoEffectsView } from './AvatarInfoEffectsView';
 import { AvatarInfoPetRenameView } from './AvatarInfoPetRenameView';
 import { AvatarInfoPetTrainingPanelView } from './AvatarInfoPetTrainingPanelView';
 import { AvatarInfoRentableBotChatView } from './AvatarInfoRentableBotChatView';
@@ -62,6 +63,7 @@ export const AvatarInfoWidgetView: FC = () => {
     const [isGameMode, setGameMode] = useState(false);
     const { pickupRoomObject } = useFurniPickupGuard();
     const [isDancing, setIsDancing] = useState(false);
+    const [effectsOpen, setEffectsOpen] = useState(false);
     const [isTouchLayout, setIsTouchLayout] = useState(false);
     const [mobileFurniDetailsOpen, setMobileFurniDetailsOpen] = useState(false);
     const [mobileUserDetailsOpen, setMobileUserDetailsOpen] = useState(false);
@@ -95,7 +97,7 @@ export const AvatarInfoWidgetView: FC = () => {
     useWiredContextMenuEvents();
 
     const updateAvatarClickControl = useCallback((updates: { suppressMenuUntil?: number; suppressRotateUntil?: number }) => {
-        const globalScope = globalThis as any;
+        const globalScope = globalThis as unknown as { __octaneAvatarClickControl?: { suppressMenuUntil: number; suppressRotateUntil: number } };
 
         if (!globalScope.__octaneAvatarClickControl) {
             globalScope.__octaneAvatarClickControl = {
@@ -332,6 +334,7 @@ export const AvatarInfoWidgetView: FC = () => {
                                     avatarInfo={info}
                                     isDancing={isDancing}
                                     setIsDecorating={setIsDecorating}
+                                    onShowEffects={() => setEffectsOpen(true)}
                                     onClose={() => setAvatarInfo(null)}
                                 />
                             </NativeTextTree>
@@ -464,6 +467,7 @@ export const AvatarInfoWidgetView: FC = () => {
                 />
             )}
             {getMenuView()}
+            {effectsOpen && <AvatarInfoEffectsView onClose={() => setEffectsOpen(false)} />}
             {avatarInfo && isHandheld && getHandheldDrawer()}
             {!avatarInfo && isHandheld && getWiredUnitOnlyDrawer()}
             {avatarInfo && !isHandheld && (

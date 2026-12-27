@@ -58,6 +58,7 @@ describe('wired chest stuff data (AIR WiredChestWrapperView / ChestSettingsUI ke
             previewAmount: 4,
             wiredEnabled: false,
             locked: false,
+            withdrawOwnerOnly: false,
             autoLock: true,
             capacity: 700,
             capacityLevel: 2,
@@ -118,6 +119,13 @@ describe('wired chest rights and layout (AIR WiredChestWrapperView)', () => {
         expect(rights(false, { hasWiredWrite: true, data: stuff({ locked: '1' }) })).toMatchObject({ canWithdraw: false, canDeposit: false });
     });
 
+    it('keeps a chest without a lock for its owner when the server says so', () => {
+        const data = stuff({ withdraw_owner_only: '1' });
+
+        expect(rights(false, { hasWiredRead: true, hasWiredWrite: true, data })).toMatchObject({ canWithdraw: false, canDeposit: true });
+        expect(rights(true, { data }).canWithdraw).toBe(true);
+    });
+
     it("lets the room owner lock but not unlock somebody else's chest", () => {
         expect(rights(false, { roomOwner: true }).canToggleLock).toBe(true);
         expect(rights(false, { roomOwner: true, data: stuff({ locked: '1' }) }).canToggleLock).toBe(false);
@@ -129,6 +137,8 @@ describe('wired chest rights and layout (AIR WiredChestWrapperView)', () => {
             showSettings: false,
             showLockingOptions: false,
             showCapacityOptions: false,
+            showUsedCount: false,
+            showUsedOfTotal: true,
             showWithdrawAll: false,
             depositKey: 'wiredchests.donate'
         });
@@ -139,6 +149,19 @@ describe('wired chest rights and layout (AIR WiredChestWrapperView)', () => {
             showLockingOptions: false
         });
         expect(getWiredChestLayout(true, true, WIRED_CHEST_KIND_FURNI)).toMatchObject({ showLockingOptions: true, depositKey: 'wiredchests.start_deposit' });
+    });
+
+    it('shows a normal chest its used count and a wired chest the capacity field instead', () => {
+        expect(getWiredChestLayout(true, false, WIRED_CHEST_KIND_FURNI)).toMatchObject({
+            showCapacityInput: false,
+            showUsedCount: true,
+            showUsedOfTotal: false
+        });
+        expect(getWiredChestLayout(true, true, WIRED_CHEST_KIND_FURNI)).toMatchObject({
+            showCapacityInput: true,
+            showUsedCount: false,
+            showUsedOfTotal: false
+        });
     });
 
     it('snaps a capacity typed above the maximum to the maximum (AIR onCapacityChange)', () => {

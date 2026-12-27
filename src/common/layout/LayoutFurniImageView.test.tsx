@@ -1,3 +1,4 @@
+import type { IObjectData } from '@octane/renderer';
 import { render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { LayoutFurniImageView } from './LayoutFurniImageView';
@@ -36,7 +37,7 @@ describe('LayoutFurniImageView', () => {
     });
 
     it('draws the furni with the object data it is given, as the room would (a group furni in its group colours)', async () => {
-        const objectData = { getLegacyString: () => '0' } as any;
+        const objectData = { getLegacyString: () => '0' } as unknown as IObjectData;
 
         floorImage.mockClear();
         render(<LayoutFurniImageView objectData={objectData} productClassId={7} productType="s" />);

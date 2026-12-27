@@ -136,7 +136,7 @@ export const HandheldResolutionPickerView: FC<HandheldResolutionPickerViewProps>
             <p className="octane-handheld-resolution__text">
                 {localizeWithFallback('resolution.header', 'Pick an achievement and see what level you need to reach.')}
             </p>
-            <div aria-label={title} className="octane-handheld-resolution__grid" role="group">
+            <fieldset aria-label={title} className="octane-handheld-resolution__grid min-w-auto">
                 {achievements.map((achievement) => (
                     <ToggleButton
                         key={achievement.achievementId}
@@ -149,7 +149,7 @@ export const HandheldResolutionPickerView: FC<HandheldResolutionPickerViewProps>
                         <LayoutBadgeImageView badgeCode={achievement.badgeId} />
                     </ToggleButton>
                 ))}
-            </div>
+            </fieldset>
             {selected && (
                 <div className="octane-handheld-resolution__detail" data-testid="handheld-resolution-detail">
                     <h4 className="octane-handheld-resolution__name">{LocalizeBadgeName(selected.badgeId)}</h4>

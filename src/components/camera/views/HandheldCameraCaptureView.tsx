@@ -85,6 +85,7 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                                             height={HANDHELD_CAMERA_VIEWFINDER_SIZE}
                                             width={HANDHELD_CAMERA_VIEWFINDER_SIZE}
                                         />
+                                        {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a video without controls takes no focus; the rule counts the tag as focusable */}
                                         <video ref={videoRef} aria-hidden="true" className="octane-camera-viewfinder__stream" muted playsInline />
                                     </>
                                 )}
@@ -98,16 +99,16 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                     </div>
 
                     {/* Always on screen on a phone: the empty slots show where the next pictures go, and a tap picks the one. */}
-                    <div
+                    <fieldset
                         aria-label={localizeWithFallback('octane.handheld.camera.roll', 'Your pictures')}
-                        className={`octane-handheld-camera__roll${hasPictures ? '' : ' is-empty'}`}
-                        role="group"
+                        className={`octane-handheld-camera__roll min-w-auto${hasPictures ? '' : ' is-empty'}`}
                     >
                         {Array.from({ length: rollLimit }, (_, index) => {
                             const picture = cameraRoll[index] ?? null;
 
                             return (
                                 <ToggleButton
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the roll is a fixed strip of slots, empty ones included.
                                     key={index}
                                     aria-label={
                                         picture
@@ -122,7 +123,7 @@ export const HandheldCameraCaptureView: FC<HandheldCameraCaptureViewProps> = (pr
                                 </ToggleButton>
                             );
                         })}
-                    </div>
+                    </fieldset>
 
                     <div className="octane-handheld-camera__actions">
                         <span className="octane-handheld-camera__side is-start">

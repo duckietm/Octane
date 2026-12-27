@@ -37,7 +37,7 @@ export const HotelDayNightMomentPicker: FC = () => {
         <NativeTextTree>
             <div className={`octane-daynight-picker${open ? ' is-open' : ''}`} data-testid="hotelview-daynight-picker">
                 {open && (
-                    <div className="octane-daynight-picker-options" role="group" aria-label={title}>
+                    <fieldset className="octane-daynight-picker-options min-w-auto" aria-label={title}>
                         <ToggleButton className="octane-daynight-picker-option" pressed={moment === null} onClick={() => setMoment(null)}>
                             {localizeWithFallback('octane.hotel_view.daynight.moment.auto', 'Auto')}
                         </ToggleButton>
@@ -52,7 +52,7 @@ export const HotelDayNightMomentPicker: FC = () => {
                                 {MOMENT_NAMES[value]()}
                             </ToggleButton>
                         ))}
-                    </div>
+                    </fieldset>
                 )}
                 <BaseButton
                     className="octane-daynight-picker-toggle"

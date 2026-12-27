@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import { GetConfigurationValue, GetProductIconUrl, handleInternalLinkClick, SanitizeHtmlWithInternalLinks } from '../../../../../api';
+import { GetConfigurationValue, GetProductIconUrl } from '../../../../../api';
+import { HtmlContent } from '../../../../../common/HtmlContent';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
 import { useCatalogData } from '../../../../../hooks';
 import { CatalogAddOnBadgeWidgetView } from '../widgets/CatalogAddOnBadgeWidgetView';
@@ -11,7 +12,7 @@ import { CatalogSimplePriceWidgetView } from '../widgets/CatalogSimplePriceWidge
 import type { CatalogLayoutProps } from './CatalogLayout.types';
 
 const PageHtml: FC<{ html: string; className: string }> = ({ html, className }) =>
-    html ? <div className={className} onClick={handleInternalLinkClick} dangerouslySetInnerHTML={{ __html: SanitizeHtmlWithInternalLinks(html) }} /> : null;
+    html ? <HtmlContent html={html} policy="links" render={<div className={className} />} /> : null;
 
 /**
  * AIR layout_single_bundle_xml, in AIR's arrangement but stretched over the whole catalog page: the description

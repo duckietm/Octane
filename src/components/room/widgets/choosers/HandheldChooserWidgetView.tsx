@@ -164,6 +164,7 @@ export const HandheldChooserWidgetView: FC<HandheldChooserWidgetViewProps> = (pr
                                 />
                             </div>
                         )}
+                        {/* biome-ignore lint/a11y/useSemanticElements: the scroller puts its own boxes between the list and its rows, which a ul cannot hold */}
                         <div className="octane-handheld-chooser__list" role="list">
                             {rows.length === 0 ? (
                                 <div className="octane-handheld-chooser__empty">{foundText}</div>
@@ -171,6 +172,7 @@ export const HandheldChooserWidgetView: FC<HandheldChooserWidgetViewProps> = (pr
                                 <InfiniteScroll
                                     rows={rows}
                                     rowRender={(row: HandheldChooserRow) => (
+                                        // biome-ignore lint/a11y/useSemanticElements: an item of the list above, which is not a ul
                                         <div className={`octane-handheld-chooser__row${row.selected ? ' is-selected' : ''}`} role="listitem">
                                             {pickall && (
                                                 <Checkbox

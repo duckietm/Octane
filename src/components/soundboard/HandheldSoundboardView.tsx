@@ -155,13 +155,13 @@ export const HandheldSoundboardContentView: FC<HandheldSoundboardContentViewProp
                     onChange={(event) => onQuery(event.target.value)}
                 />
             </div>
-            <div aria-label={LocalizeText('soundboard.categories')} className="octane-handheld-rx__chips" role="group">
+            <fieldset aria-label={LocalizeText('soundboard.categories')} className="octane-handheld-rx__chips min-w-auto">
                 {chips.map((chip) => (
                     <ToggleButton key={chip.id} className="octane-handheld-rx__chip" pressed={chip.id === categoryId} onClick={() => onCategory(chip.id)}>
                         {chip.label}
                     </ToggleButton>
                 ))}
-            </div>
+            </fieldset>
             <Progress.Root
                 aria-label={LocalizeText('soundboard.cooldown')}
                 className="octane-handheld-rx-sb__cooldown"

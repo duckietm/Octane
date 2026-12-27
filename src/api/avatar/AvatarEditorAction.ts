@@ -1,6 +1,6 @@
-export class AvatarEditorAction {
-    public static ACTION_SAVE: string = 'AEA_ACTION_SAVE';
-    public static ACTION_CLEAR: string = 'AEA_ACTION_CLEAR';
-    public static ACTION_RESET: string = 'AEA_ACTION_RESET';
-    public static ACTION_RANDOMIZE: string = 'AEA_ACTION_RANDOMIZE';
-}
+export const AvatarEditorAction = {
+    ACTION_SAVE: 'AEA_ACTION_SAVE',
+    ACTION_CLEAR: 'AEA_ACTION_CLEAR',
+    ACTION_RESET: 'AEA_ACTION_RESET',
+    ACTION_RANDOMIZE: 'AEA_ACTION_RANDOMIZE'
+};

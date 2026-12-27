@@ -50,6 +50,7 @@ export const GroupIcon: FC<{ name: GroupIconName }> = ({ name }) => (
 export const HandheldGroupHtml: FC<{ html: string; className?: string }> = ({ html, className = '' }) => (
     <p className={`octane-handheld-groups__html ${className}`.trim()}>
         {parseHtml(html ?? '').map((run, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the runs are consecutive pieces of one text, and the same piece can repeat.
             <Fragment key={index}>{run.text === '\n' ? <br /> : run.bold ? <strong>{run.text}</strong> : run.text}</Fragment>
         ))}
     </p>

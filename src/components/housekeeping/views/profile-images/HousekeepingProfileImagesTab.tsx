@@ -138,7 +138,7 @@ export const HousekeepingProfileImagesTab: FC = () => {
                             return (
                                 <div key={pictureId} className="flex flex-col gap-1 rounded border border-zinc-200 bg-white p-2 text-[11px]">
                                     <div
-                                        className={`w-full rounded border border-zinc-300 bg-zinc-100 bg-cover bg-center ${kind === 'banner' ? 'aspect-[640/110]' : 'aspect-[640/690]'}`}
+                                        className={`w-full rounded border border-zinc-300 bg-zinc-100 bg-cover bg-center ${kind === 'banner' ? 'aspect-640/110' : 'aspect-640/690'}`}
                                         style={{ backgroundImage: `url(${profileImageUrl(cell(row, 'file'))})` }}
                                         role="img"
                                         aria-label={`${username} ${kind}`}

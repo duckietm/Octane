@@ -1,8 +1,12 @@
 /* @vitest-environment jsdom */
 import { act, cleanup, render } from '@testing-library/react';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { CatalogConfirmedPurchaseView, CatalogPurchaseOutcome } from './CatalogConfirmedPurchaseView';
 
-const state = vi.hoisted(() => ({ props: null as any, skip: false, sent: [] as any[] }));
+type ConfirmedPurchaseProps = ComponentProps<typeof CatalogConfirmedPurchaseView>;
+
+const state = vi.hoisted(() => ({ props: null as ConfirmedPurchaseProps | null, skip: false, sent: [] as unknown[] }));
 
 vi.mock('../../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../../api')>()),
@@ -10,18 +14,19 @@ vi.mock('../../../api', async (importOriginal) => ({
 }));
 vi.mock('../../../hooks', () => ({ useCatalogSkipPurchaseConfirmation: () => [state.skip, vi.fn()] }));
 vi.mock('./CatalogConfirmedPurchaseView', () => ({
-    CatalogConfirmedPurchaseView: (props: any) => {
+    CatalogConfirmedPurchaseView: (props: ConfirmedPurchaseProps) => {
         state.props = props;
 
         return <div data-testid="ask" />;
     }
 }));
 
-import { PlacedObjectPurchaseData } from '../../../api';
+import { type IPurchasableOffer, PlacedObjectPurchaseData } from '../../../api';
 import { INITIAL_CATALOG_UI_STATE, useCatalogStore } from '../../../hooks/catalog/catalogStore';
 import { CatalogPlacementPurchaseView } from './CatalogPlacementPurchaseView';
 
-const offer = (limited = false) => ({ offerId: 40, page: { pageId: 12 }, product: { extraParam: 'x', isUniqueLimitedItem: limited } }) as any;
+const offer = (limited = false) =>
+    ({ offerId: 40, page: { pageId: 12 }, product: { extraParam: 'x', isUniqueLimitedItem: limited } }) as unknown as IPurchasableOffer;
 const drop = (limited = false) => new PlacedObjectPurchaseData(5, -40, 10, '', 2, 3, 0, offer(limited));
 
 const resetPlacedOfferData = vi.fn();
@@ -56,7 +61,7 @@ describe('CatalogPlacementPurchaseView', () => {
         expect(requestOfferToMover).not.toHaveBeenCalled();
     });
 
-    it.each(['cancelled', 'refused'])('takes the furni back when the purchase is %s', (outcome) => {
+    it.each<CatalogPurchaseOutcome>(['cancelled', 'refused'])('takes the furni back when the purchase is %s', (outcome) => {
         render(<CatalogPlacementPurchaseView />);
         act(() => useCatalogStore.setState({ placementToBuy: drop(), catalogPlaceMultipleObjects: true }));
         act(() => state.props.onOutcome(outcome));

@@ -41,7 +41,8 @@ const OFFICIAL: Record<string, number> = {
 
 describe('wired trigger codes', () => {
     it('match the official client', () => {
-        for (const [name, code] of Object.entries(OFFICIAL)) expect([name, (WiredTriggerLayout as any)[name]]).toEqual([name, code]);
+        for (const [name, code] of Object.entries(OFFICIAL))
+            expect([name, (WiredTriggerLayout as unknown as Record<string, number>)[name]]).toEqual([name, code]);
     });
 
     it('keep triggers the official client does not have at 1000 and up', () => {

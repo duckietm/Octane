@@ -1,5 +1,6 @@
 /* @vitest-environment jsdom */
 import { describe, expect, it } from 'vitest';
+import type { IPurchasableOffer } from '../../../../../api';
 import {
     catalogPageUsesAirBaseTemplate,
     getAirCatalogColumnCount,
@@ -9,7 +10,14 @@ import {
 } from './catalogAirGrid.helpers';
 
 describe('getVisibleAirGridEntries', () => {
-    const entry = (index: number, y: number, height: number) => ({ offer: { offerId: index } as any, index, x: 0, y, width: 36, height });
+    const entry = (index: number, y: number, height: number) => ({
+        offer: { offerId: index } as unknown as IPurchasableOffer,
+        index,
+        x: 0,
+        y,
+        width: 36,
+        height
+    });
     const entries = [entry(0, 0, 36), entry(1, 36, 36), entry(2, 500, 74), entry(3, 1000, 36)];
 
     it('returns the entries intersecting the viewport plus the overscan', () => {
@@ -34,7 +42,7 @@ describe('the AIR box an offer is drawn in', () => {
             offerId,
             priceInCredits: priced ? 10 : 0,
             priceInActivityPoints: 0
-        }) as any;
+        }) as unknown as IPurchasableOffer;
 
     it('keeps the 36x36 base box for a page where nothing carries a price', () => {
         const offers = [offer(1, false), offer(2, false)];

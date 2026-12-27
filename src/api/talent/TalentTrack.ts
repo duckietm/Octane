@@ -66,19 +66,21 @@ export const prepareTalentTrack = (track: ITalentTrack, citizenshipEnabled: bool
     return { ...track, levels: track.levels.slice(1) };
 };
 
-/** The index of the level in progress (class_4264.parse keeps the last one). */
+/** The index of the level in progress (class_4264.parse keeps the last one); a finished track stays on its last achieved level. */
 export const getCurrentLevelIndex = (levels: ITalentLevel[]): number => {
-    let index = 0;
+    const inProgress = levels.findLastIndex((level) => level.state === TALENT_STATE_IN_PROGRESS);
 
-    levels.forEach((level, levelIndex) => {
-        if (level.state === TALENT_STATE_IN_PROGRESS) index = levelIndex;
-    });
+    if (inProgress >= 0) return inProgress;
 
-    return index;
+    return Math.max(
+        0,
+        levels.findLastIndex((level) => level.state === TALENT_STATE_ACHIEVED)
+    );
 };
 
-/** class_2646: the share of the tasks of a level that are achieved. */
+/** class_2646: the share of the tasks of a level that are achieved; an achieved level is full. */
 export const getLevelProgress = (level: ITalentLevel): number => {
+    if (level?.state === TALENT_STATE_ACHIEVED) return 1;
     if (!level?.tasks.length) return 0;
 
     const done = level.tasks.filter((task) => task.state === TALENT_STATE_ACHIEVED).length;
@@ -139,8 +141,15 @@ export const getTalentTaskAction = (badgeCode: string): TalentTaskAction => {
 /** The achievement of a level badge (`ACH_RoomEntry2` -> `ACH_RoomEntry`), as the instruction texts are keyed. */
 export const getAchievementBaseCode = (badgeCode: string): string => (badgeCode ?? '').replace(/\d+$/, '');
 
+/** mapBadgeCode: both levels of the room visits share one hint and button ("Open the Navigator"). */
+const getTaskActionBadgeCode = (badgeCode: string): string =>
+    badgeCode === TALENT_TASK_ROOM_ENTRY_1 || badgeCode === TALENT_TASK_ROOM_ENTRY_2 ? getAchievementBaseCode(badgeCode) : badgeCode;
+
 export const getTalentTaskActionKey = (track: string, badgeCode: string, suffix: 'description' | 'link'): string =>
-    `talent.track.task.action.${track}.${badgeCode}.${suffix}`;
+    `talent.track.task.action.${track}.${getTaskActionBadgeCode(badgeCode)}.${suffix}`;
+
+/** The safety quiz in progress has no dialog: its row opens the safety booklet directly. */
+export const opensTalentTaskDirectly = (task: ITalentTask): boolean => task.badgeCode === TALENT_TASK_SAFETY_QUIZ && task.state === TALENT_STATE_IN_PROGRESS;
 
 /** TalentPromoCtrl: the promo shows until the promoted track's top level is reached. */
 export const isTalentPromoVisible = (promotedTrack: string, level: number, maxLevel: number): boolean => !!promotedTrack && maxLevel > 0 && level < maxLevel;

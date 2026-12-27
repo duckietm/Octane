@@ -67,6 +67,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     const isBlocked = useIsUserBlocked(avatarInfo?.webID ?? 0);
     const [isEditingMotto, setIsEditingMotto] = useState(false);
     const isEditingMottoRef = useRef(false);
+    const mottoBeforeEditRef = useRef<string>(null);
 
     useLayoutEffect(() => {
         isEditingMottoRef.current = isEditingMotto;
@@ -79,8 +80,9 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     const [borderId, setBorderId] = useState<number>(null);
     const [badgesRank, setBadgesRank] = useState<{ userId: number; rank: number }>(null);
     const { roomSession = null } = useRoom('roomSession');
-    const { tags: sessionTags } = useUserDataSnapshot();
+    const { tags: sessionTags, userId: ownUserId } = useUserDataSnapshot();
     const webID = avatarInfo?.webID ?? 0;
+    const isOwnAvatar = webID > 0 && webID === ownUserId;
     const packetBadgesRank = avatarInfo?.badgesRank ?? -1;
 
     // Official badges rank line: the room user list carries it; older servers fall back to the leaderboard.
@@ -132,6 +134,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
         )
             return;
 
+        isEditingMottoRef.current = false;
         roomSession.sendMottoMessage(motto);
         setIsEditingMotto(false);
     };
@@ -225,6 +228,10 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
         setRelationships(parser);
     });
 
+    const onLeave = useEffectEvent(() => {
+        if (isEditingMottoRef.current && motto !== mottoBeforeEditRef.current) saveMotto(motto);
+    });
+
     // Once per user shown: every figure, effect or badge update of the same user is a new avatarInfo object, and
     // keying this on the object closed the motto editor (losing the text) and asked for the relationships again.
     const onUserChange = useEffectEvent(() => {
@@ -234,6 +241,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
         SendMessageComposer(new UserRelationshipsComposer(avatarInfo.webID));
 
         return () => {
+            onLeave();
             setRelationships(null);
         };
     });
@@ -249,12 +257,12 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
         setBorderId(avatarInfo.borderId ?? 0);
     }, [avatarInfo]);
 
-    if (!avatarInfo) return null;
+    if (!avatarInfo || isBlocked) return null;
 
     const isOwnUser = avatarInfo.type === AvatarInfoUser.OWN_USER;
     const mottoMaxLength = resolveServerLength(GetHotelSettings(), 'mottoMaxLength', GetConfigurationValue<number>('motto.max.length', 38));
     const showAchievementScore = GetConfigurationValue<boolean>('activity.point.display.enabled', true);
-    const hasRelationships = !!relationships?.relationshipStatusMap.length;
+    const hasRelationships = !!relationships?.relationshipStatusMap.length && GetConfigurationValue<boolean>('relationship.status.enabled', true) !== false;
 
     return (
         <NativeTextTree>
@@ -294,7 +302,6 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                                 username={avatarInfo.name}
                             />
                         </BaseButton>
-                        {isBlocked && <span className="text-[11px] italic opacity-80">{localizeWithFallback('infostand.blocked_user', 'Blocked user')}</span>}
                     </div>
                     <div className="octane-infostand__rule" />
                     <div className="octane-infostand__figure-row">
@@ -383,7 +390,10 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                                 wrap
                                 className={`octane-infostand__motto-text ${motto ? '' : 'is-placeholder'}`}
                                 variant="white"
-                                onClick={() => setIsEditingMotto(true)}
+                                onClick={() => {
+                                    mottoBeforeEditRef.current = motto;
+                                    setIsEditingMotto(true);
+                                }}
                             >
                                 {motto || LocalizeText('infostand.motto.change')} 
                             </Text>
@@ -448,8 +458,8 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                     )}
                     <InfoStandWornCollectiblesView roomIndex={avatarInfo.roomIndex} />
                     <div className={`octane-infostand__rule ${hasRelationships ? '' : 'octane-infostand__rule--footer'}`} />
-                    <InfoStandWidgetUserRelationshipsView relationships={relationships} />
-                    {GetConfigurationValue('user.tags.enabled') && (
+                    {hasRelationships && <InfoStandWidgetUserRelationshipsView relationships={relationships} />}
+                    {isOwnAvatar && GetConfigurationValue('user.tags.enabled') && (
                         <Column className="mt-1" gap={1}>
                             <InfoStandWidgetUserTagsView tags={sessionTags as string[]} />
                         </Column>

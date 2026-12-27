@@ -101,7 +101,8 @@ export const awaitOctaneResponse = <TParser extends IMessageEvent, TData>(
             if (listener) GetCommunication().removeMessageEvent(listener);
         };
 
-        listener = new (ParserCtor as any)((event: TParser) => {
+        // Every message event class takes the callback alone; the base class the config is typed with also asks for a parser.
+        listener = new (ParserCtor as unknown as new (callback: (event: TParser) => void) => IMessageEvent)((event: TParser) => {
             if (settled) return;
             if (accept && !accept(event)) return;
             settled = true;

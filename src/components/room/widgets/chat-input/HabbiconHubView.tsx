@@ -202,6 +202,7 @@ export const HabbiconHubView: FC = () => {
                                     <div className="habbicon-hub-grid has-classic-scrollbar">
                                         {activeSet.entries.map(renderTile)}
                                         {Array.from({ length: Math.max(0, 20 - activeSet.entries.length) }, (_, index) => (
+                                            // biome-ignore lint/suspicious/noArrayIndexKey: the empty tiles are the grid positions left after the set's entries
                                             <div className="habbicon-empty-tile air-bitmap-surface" key={`empty-${index}`} />
                                         ))}
                                     </div>

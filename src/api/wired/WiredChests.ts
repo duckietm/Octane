@@ -25,6 +25,8 @@ export interface IWiredChestStuffData {
     previewAmount: number;
     wiredEnabled: boolean;
     locked: boolean;
+    /** Only the owner takes something out: the hotel's rule for a chest without a lock. */
+    withdrawOwnerOnly: boolean;
     autoLock: boolean;
     capacity: number;
     capacityLevel: number;
@@ -57,6 +59,7 @@ export const readWiredChestStuffData = (data: StuffMap): IWiredChestStuffData =>
     previewAmount: int(data, 'preview_amount', 1),
     wiredEnabled: flag(data, 'is_wired_enabled'),
     locked: flag(data, 'locked'),
+    withdrawOwnerOnly: flag(data, 'withdraw_owner_only'),
     autoLock: flag(data, 'auto_lock'),
     capacity: int(data, 'capacity', 0),
     capacityLevel: int(data, 'capacity_level', 0),
@@ -130,7 +133,7 @@ export const getWiredChestRights = (input: {
         roomOwner,
         canRead,
         canEdit,
-        canWithdraw: !empty && canEdit && (!data.locked || owner),
+        canWithdraw: !empty && canEdit && ((!data.locked && !data.withdrawOwnerOnly) || owner),
         canDeposit: !(!data.everyoneCanDonate && (!canEdit || (data.locked && !owner))),
         canToggleLock: owner || (roomOwner && !data.locked)
     };
@@ -140,7 +143,14 @@ export interface IWiredChestLayout {
     showSettings: boolean;
     showNotificationSettings: boolean;
     showLockingOptions: boolean;
+    /** The maximum capacity and the "+" that raises it. */
     showCapacityOptions: boolean;
+    /** The field that sets a wired chest's capacity below its maximum. */
+    showCapacityInput: boolean;
+    /** `wiredchests.space_used2`: how much a normal chest holds, for who may read it. */
+    showUsedCount: boolean;
+    /** `wiredchests.space_used`: how much of its capacity a chest uses, for a visitor. */
+    showUsedOfTotal: boolean;
     showLogs: boolean;
     showWithdrawAll: boolean;
     /** Deposit button caption key. */
@@ -162,6 +172,9 @@ export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, _ki
             showNotificationSettings: false,
             showLockingOptions: false,
             showCapacityOptions: false,
+            showCapacityInput: false,
+            showUsedCount: false,
+            showUsedOfTotal: true,
             showLogs: false,
             showWithdrawAll: false,
             depositKey: 'wiredchests.donate'
@@ -173,6 +186,9 @@ export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, _ki
         showNotificationSettings: true,
         showLockingOptions: wiredEnabled,
         showCapacityOptions: true,
+        showCapacityInput: wiredEnabled,
+        showUsedCount: !wiredEnabled,
+        showUsedOfTotal: false,
         showLogs: true,
         showWithdrawAll: true,
         depositKey

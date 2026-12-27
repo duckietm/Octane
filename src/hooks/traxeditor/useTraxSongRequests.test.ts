@@ -1,18 +1,22 @@
 /* @vitest-environment jsdom */
+import type { ITraxEditorSong } from '@octane/renderer';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TRAX_REQUEST_TIMEOUT_MS, useTraxSongRequests } from './useTraxSongRequests';
 
-const song = (id: number) => ({ id, name: `song ${id}`, data: '', length: 0 }) as any;
+const song = (id: number) => ({ id, name: `song ${id}`, data: '', length: 0 }) as ITraxEditorSong;
 
-const setup = (songs: any[] = [song(1)]) => {
+const setup = (songs: ITraxEditorSong[] = [song(1)]) => {
     const buySong = vi.fn();
     const saveSong = vi.fn();
     const onBought = vi.fn();
     const onSaveRefused = vi.fn();
-    const hook = renderHook((props: { songs: any[]; errorCount: number }) => useTraxSongRequests({ ...props, buySong, saveSong, onBought, onSaveRefused }), {
-        initialProps: { songs, errorCount: 0 }
-    });
+    const hook = renderHook(
+        (props: { songs: ITraxEditorSong[]; errorCount: number }) => useTraxSongRequests({ ...props, buySong, saveSong, onBought, onSaveRefused }),
+        {
+            initialProps: { songs, errorCount: 0 }
+        }
+    );
 
     return { hook, buySong, saveSong, onBought, onSaveRefused };
 };

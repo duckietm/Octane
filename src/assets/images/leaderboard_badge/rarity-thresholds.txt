@@ -1,4 +1,5 @@
-raro > 10
-epico > 6
-leggendario > 3
-unico > 0
+rare > 10
+epic > 6
+mythical > 3
+legendary > 1
+unique = 1

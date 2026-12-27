@@ -3,19 +3,19 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 const { handlers, on } = vi.hoisted(() => {
-    const handlers = new Map<unknown, (event: any) => void>();
-    const on = (type: unknown, handler: (event: any) => void) => {
+    const handlers = new Map<unknown, (event: unknown) => void>();
+    const on = (type: unknown, handler: (event: unknown) => void) => {
         for (const key of Array.isArray(type) ? type : [type]) handlers.set(key, handler);
     };
     return { handlers, on };
 });
-const fire = (type: unknown, event: any) => act(() => handlers.get(type)?.(event));
+const fire = (type: unknown, event: unknown) => act(() => handlers.get(type)?.(event));
 
 vi.mock('../../../events', () => ({ useMessageEvent: on, useOctaneEvent: on }));
 vi.mock('../../engine', () => ({
-    useObjectSelectedEvent: (handler: any) => on('selected', handler),
-    useObjectDeselectedEvent: (handler: any) => on('deselected', handler),
-    useFurniRemovedEvent: (_active: boolean, handler: any) => on('removed', handler)
+    useObjectSelectedEvent: (handler: (event: unknown) => void) => on('selected', handler),
+    useObjectDeselectedEvent: (handler: (event: unknown) => void) => on('deselected', handler),
+    useFurniRemovedEvent: (_active: boolean, handler: (event: unknown) => void) => on('removed', handler)
 }));
 vi.mock('../../useRoom', () => ({ useRoom: () => ({ roomSession: { roomId: 1 } }) }));
 

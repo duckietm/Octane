@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useRef } from 'react';
+import { type FC, useCallback, useEffect, useId, useRef } from 'react';
 import { FaCubes, FaSave, FaSpinner, FaTrash, FaUndo } from 'react-icons/fa';
 import { CatalogType, GetConfigurationValue, type IPurchasableOffer, LocalizeText, localizeWithFallback, ProductTypeEnum } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
@@ -115,6 +115,7 @@ export const resolveCatalogAdminOfferInteraction = (sessionReady: boolean, detai
 };
 
 export const CatalogAdminOfferEditView: FC = () => {
+    const uid = useId();
     const { currentPage = null } = useCatalogData();
     const { currentType } = useCatalogUiState();
     const { purse } = usePurse('purse');
@@ -358,8 +359,11 @@ export const CatalogAdminOfferEditView: FC = () => {
                                     {localizeWithFallback('catalog.admin.offer.section.details', 'Details')}
                                 </div>
                                 <div className="octane-catalog-admin-form-field">
-                                    <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.name')}</label>
+                                    <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-catalogName`}>
+                                        {LocalizeText('catalog.admin.offer.name')}
+                                    </label>
                                     <input
+                                        id={`${uid}-catalogName`}
                                         ref={catalogNameInputRef}
                                         aria-invalid={!!smartSave.fieldErrors.catalogName}
                                         className={inputClass}
@@ -374,10 +378,11 @@ export const CatalogAdminOfferEditView: FC = () => {
                                 </div>
                                 <div className="octane-catalog-admin-form-grid is-3col">
                                     <div className="octane-catalog-admin-form-field is-span-3">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-itemIds`}>
                                             {localizeWithFallback('catalog.admin.offer.item.ids', 'Item IDs')}
                                         </label>
                                         <input
+                                            id={`${uid}-itemIds`}
                                             ref={itemIdsInputRef}
                                             aria-invalid={!!smartSave.fieldErrors.itemIds}
                                             className={inputClass}
@@ -391,8 +396,11 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         )}
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.quantity')}</label>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-quantity`}>
+                                            {LocalizeText('catalog.admin.offer.quantity')}
+                                        </label>
                                         <NumberInput
+                                            id={`${uid}-quantity`}
                                             ref={limitedStackInputRef}
                                             aria-invalid={!!smartSave.fieldErrors.limitedStack}
                                             className={inputClass}
@@ -402,18 +410,22 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.order')}</label>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-order`}>
+                                            {LocalizeText('catalog.admin.order')}
+                                        </label>
                                         <NumberInput
+                                            id={`${uid}-order`}
                                             className={inputClass}
                                             value={orderNumber}
                                             onChange={(e) => setOrderNumber(parseInt(e.target.value, 10) || 0)}
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-offerId`}>
                                             {localizeWithFallback('catalog.admin.offer.id', 'Offer ID')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-offerId`}
                                             className={inputClass}
                                             value={offerId}
                                             onChange={(e) => setOfferIdGroup(parseInt(e.target.value, 10) || -1)}
@@ -426,8 +438,11 @@ export const CatalogAdminOfferEditView: FC = () => {
                                 <div className="octane-catalog-admin-section-title">{LocalizeText('catalog.admin.offer.prices')}</div>
                                 <div className="octane-catalog-admin-form-grid is-3col">
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.credits')}</label>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-credits`}>
+                                            {LocalizeText('catalog.admin.offer.credits')}
+                                        </label>
                                         <NumberInput
+                                            id={`${uid}-credits`}
                                             className={inputClass}
                                             min={0}
                                             value={costCredits}
@@ -435,8 +450,11 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.points')}</label>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-points`}>
+                                            {LocalizeText('catalog.admin.offer.points')}
+                                        </label>
                                         <NumberInput
+                                            id={`${uid}-points`}
                                             className={inputClass}
                                             min={0}
                                             value={costPoints}
@@ -444,8 +462,15 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.points.type')}</label>
-                                        <Select className={inputClass} value={pointsType} onChange={(e) => setPointsType(parseInt(e.target.value, 10))}>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-pointsType`}>
+                                            {LocalizeText('catalog.admin.offer.points.type')}
+                                        </label>
+                                        <Select
+                                            id={`${uid}-pointsType`}
+                                            className={inputClass}
+                                            value={pointsType}
+                                            onChange={(e) => setPointsType(parseInt(e.target.value, 10))}
+                                        >
                                             {currencyTypes.map((type) => (
                                                 <option key={type} value={type}>
                                                     {localizeWithFallback(`purse.seasonal.currency.${type}`, `Currency ${type}`)} ({type})
@@ -460,17 +485,20 @@ export const CatalogAdminOfferEditView: FC = () => {
                                 <div className="octane-catalog-admin-section-title">{LocalizeText('catalog.admin.offer.options')}</div>
                                 <div className="octane-catalog-admin-form-grid is-3col">
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.club.only')}</label>
-                                        <Select className={inputClass} value={clubOnly} onChange={(e) => setClubOnly(e.target.value)}>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-clubOnly`}>
+                                            {LocalizeText('catalog.admin.offer.club.only')}
+                                        </label>
+                                        <Select id={`${uid}-clubOnly`} className={inputClass} value={clubOnly} onChange={(e) => setClubOnly(e.target.value)}>
                                             <option value="0">{localizeWithFallback('generic.no', 'No')}</option>
                                             <option value="1">{localizeWithFallback('generic.yes', 'Yes')}</option>
                                         </Select>
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-limitedStack`}>
                                             {localizeWithFallback('catalog.admin.offer.limited.stack', 'Limited stack')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-limitedStack`}
                                             className={inputClass}
                                             min={0}
                                             value={limitedStack}
@@ -482,15 +510,18 @@ export const CatalogAdminOfferEditView: FC = () => {
                                     </div>
                                     {!isNewOffer && (
                                         <div className="octane-catalog-admin-form-field">
-                                            <label className="octane-catalog-admin-label is-field">
+                                            <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-limitedSold`}>
                                                 {localizeWithFallback('catalog.admin.offer.limited.sold', 'Already sold')}
                                             </label>
-                                            <NumberInput className={inputClass} readOnly value={limitedSells} />
+                                            <NumberInput id={`${uid}-limitedSold`} className={inputClass} readOnly value={limitedSells} />
                                         </div>
                                     )}
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">{LocalizeText('catalog.admin.offer.extradata')}</label>
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-extradata`}>
+                                            {LocalizeText('catalog.admin.offer.extradata')}
+                                        </label>
                                         <input
+                                            id={`${uid}-extradata`}
                                             className={inputClass}
                                             placeholder={LocalizeText('catalog.admin.offer.extradata')}
                                             type="text"
@@ -499,10 +530,11 @@ export const CatalogAdminOfferEditView: FC = () => {
                                         />
                                     </div>
                                     <div className="octane-catalog-admin-form-field">
-                                        <label className="octane-catalog-admin-label is-field">
+                                        <label className="octane-catalog-admin-label is-field" htmlFor={`${uid}-songId`}>
                                             {localizeWithFallback('catalog.admin.offer.song.id', 'Song ID')}
                                         </label>
                                         <NumberInput
+                                            id={`${uid}-songId`}
                                             className={inputClass}
                                             min={0}
                                             value={songId}

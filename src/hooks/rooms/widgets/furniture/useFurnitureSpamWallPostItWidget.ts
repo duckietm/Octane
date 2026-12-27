@@ -15,10 +15,8 @@ const useFurnitureSpamWallPostItWidgetState = () => {
     const [canModify, setCanModify] = useState(false);
     const { getWallItemById = null } = useInventoryFurni('getWallItemById');
 
-    const onClose = () => {
-        // The server drops a note over its limit without a word, so the pole would stay empty.
-        SendMessageComposer(new AddSpamWallPostItMessageComposer(objectId, location, color, clampStickieText(text)));
-
+    /** The bin: the note is thrown away and stays in the inventory, as AIR's `sendDelete` does. */
+    const discard = () => {
         setObjectId(-1);
         setCategory(-1);
         setItemType('');
@@ -26,6 +24,12 @@ const useFurnitureSpamWallPostItWidgetState = () => {
         setColor('0');
         setText('');
         setCanModify(false);
+    };
+
+    /** Posts the note. The server drops one over its limit without a word, so the text is cut to what it takes. */
+    const onClose = () => {
+        SendMessageComposer(new AddSpamWallPostItMessageComposer(objectId, location, color, clampStickieText(text)));
+        discard();
     };
 
     useMessageEvent<RequestSpamWallPostItMessageEvent>(RequestSpamWallPostItMessageEvent, (event) => {
@@ -51,7 +55,7 @@ const useFurnitureSpamWallPostItWidgetState = () => {
         setCanModify(true);
     });
 
-    return { objectId, color, setColor, text, setText, canModify, onClose };
+    return { objectId, color, setColor, text, setText, canModify, onClose, discard };
 };
 
 export const useFurnitureSpamWallPostItWidget = useFurnitureSpamWallPostItWidgetState;

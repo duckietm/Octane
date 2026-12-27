@@ -14,7 +14,8 @@ import {
     wiredTradeErrorMessage,
     wiredTradeInitialSecondsLeft,
     wiredTradePaymentLayout,
-    wiredTradeTimeLeft
+    wiredTradeTimeLeft,
+    wiredTransactionFailReason
 } from './WiredTradingUtilities';
 
 const chair: IWiredTradeCandidate = { className: 'chair_basic', isWallItem: false, typeId: 30, posterId: '', isPoster: false, unlockedCount: 3 };
@@ -95,6 +96,13 @@ describe('wired trade: the panel', () => {
         ]);
 
         expect(slots.map((slot) => slot.items.map((item) => item.itemId))).toEqual([[1, 2], [3], [4], [5], [6]]);
+    });
+});
+
+describe('wired transaction failures', () => {
+    it('has words for reason 21, which the hotel texts miss, and never shows a raw key', () => {
+        expect(wiredTransactionFailReason(21)).toBe('Wired must have exactly one contract selected');
+        expect(wiredTransactionFailReason(999)).toBe('Unknown error');
     });
 });
 

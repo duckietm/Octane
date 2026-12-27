@@ -21,6 +21,15 @@ export const getCalendarDayState = (day: number, currentDay: number, openedDays:
     return CalendarItemState.STATE_LOCKED_AVAILABLE;
 };
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Whether a day that was still ahead when the calendar data came may be open by now. The data names the day of that
+ * moment only, so a client left open over midnight cannot tell; the server decides, and its answer brings the day of now.
+ */
+export const mayCalendarDayHaveCome = (day: number, currentDay: number, receivedAt: number, now: number): boolean =>
+    day > currentDay && day <= currentDay + 1 + Math.floor(Math.max(0, now - receivedAt) / DAY_MS);
+
 /** How many day columns fit next to each other on a stage this wide (at least one, at most AIR's five). */
 export const getCalendarItemsOnScreen = (stageWidth: number): number =>
     Math.max(1, Math.min(CALENDAR_MAX_ITEMS, Math.floor((stageWidth - CALENDAR_STAGE_MARGIN * 2) / (CALENDAR_ITEM_WIDTH + CALENDAR_ITEM_GAP))));

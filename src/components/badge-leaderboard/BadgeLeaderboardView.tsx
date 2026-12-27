@@ -1,13 +1,18 @@
 import { AddLinkEventTracker, GetSessionDataManager, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
-import { type CSSProperties, type FC, useEffect, useMemo, useState } from 'react';
+import { type CSSProperties, type FC, useEffect, useMemo, useRef, useState } from 'react';
 import {
+    BADGE_LEADERBOARD_STALE_MS,
     type BadgeLeaderboardBoard,
     type BadgeLeaderboardEntry,
     type BadgeLeaderboardLinkTarget,
     type BadgeLeaderboardResponse,
     type BadgeRarityKey,
     fetchBadgeLeaderboard,
+    fetchBadgeLeaderboardEntries,
+    formatLeaderboardRank,
+    GetUserProfile,
     getCachedBadgeLeaderboard,
+    isBadgeLeaderboardStale,
     LocalizeText,
     localizeWithFallback,
     parseBadgeLeaderboardLink
@@ -15,7 +20,6 @@ import {
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import {
     badgeEmblemAchievement,
-    badgeEmblemCommon,
     badgeEmblemDefault,
     badgeEmblemEpic,
     badgeEmblemLegendary,
@@ -23,7 +27,6 @@ import {
     badgeEmblemRare,
     badgeEmblemUnique,
     frameLeaderboardAchievement,
-    frameLeaderboardRarityCommon,
     frameLeaderboardRarityEpic,
     frameLeaderboardRarityLegendary,
     frameLeaderboardRarityMythical,
@@ -40,12 +43,15 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldBadgeLeaderboardView } from './HandheldBadgeLeaderboardView';
 
+/** AIR ranks no common badges. */
+type RankedRarityKey = Exclude<BadgeRarityKey, 'common'>;
+
 type LeaderboardPage =
     | { key: 'totalBadges'; board: BadgeLeaderboardBoard; frame: string; emblem: string; title: () => string; info: () => string; option: () => string }
     | { key: 'achievementLevel'; board: BadgeLeaderboardBoard; frame: string; emblem: string; title: () => string; info: () => string; option: () => string }
     | {
-          key: `rarity-${BadgeRarityKey}`;
-          rarity: BadgeRarityKey;
+          key: `rarity-${RankedRarityKey}`;
+          rarity: RankedRarityKey;
           board: BadgeLeaderboardBoard;
           frame: string;
           emblem: string;
@@ -54,8 +60,7 @@ type LeaderboardPage =
           option: () => string;
       };
 
-const RARITY_ASSETS: Record<BadgeRarityKey, { frame: string; emblem: string }> = {
-    common: { frame: frameLeaderboardRarityCommon, emblem: badgeEmblemCommon },
+const RARITY_ASSETS: Record<RankedRarityKey, { frame: string; emblem: string }> = {
     rare: { frame: frameLeaderboardRarityRare, emblem: badgeEmblemRare },
     epic: { frame: frameLeaderboardRarityEpic, emblem: badgeEmblemEpic },
     legendary: { frame: frameLeaderboardRarityLegendary, emblem: badgeEmblemLegendary },
@@ -63,8 +68,17 @@ const RARITY_ASSETS: Record<BadgeRarityKey, { frame: string; emblem: string }> =
     unique: { frame: frameLeaderboardRarityUnique, emblem: badgeEmblemUnique }
 };
 
-const RARITY_ORDER: BadgeRarityKey[] = ['common', 'rare', 'epic', 'legendary', 'mythical', 'unique'];
+/** AIR's order: the rarer, the lower. */
+const RARITY_ORDER: RankedRarityKey[] = ['rare', 'epic', 'mythical', 'legendary', 'unique'];
 const PAGE_SIZE = 10;
+
+const countRankedPlayers = (board: BadgeLeaderboardBoard | undefined): number =>
+    Math.max(board?.rankedPlayers ?? board?.totalPlayers ?? 0, board?.entries?.length ?? 0);
+
+const countPages = (board: BadgeLeaderboardBoard | undefined): number => Math.max(1, Math.ceil(countRankedPlayers(board) / PAGE_SIZE));
+
+/** The board's name for the server's `board` argument. */
+const serverBoardKey = (page: LeaderboardPage): string => ('rarity' in page ? page.rarity : page.key);
 
 export const BadgeLeaderboardView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -78,6 +92,13 @@ export const BadgeLeaderboardView: FC = () => {
     // Held in state and filled from the reply itself: the module cache drops a reply that arrives after the session
     // user changed, and reading it during render left the window blank with nothing to say why.
     const [leaderboard, setLeaderboard] = useState<BadgeLeaderboardResponse>(() => getCachedBadgeLeaderboard());
+
+    const loadedVersionRef = useRef(0);
+    /** The pages past the entries the boards carry, for as long as those boards are shown. */
+    const [laterEntries, setLaterEntries] = useState<{ source: BadgeLeaderboardResponse | null; chunks: ReadonlyMap<string, BadgeLeaderboardEntry[]> }>({
+        source: null,
+        chunks: new Map()
+    });
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -117,12 +138,23 @@ export const BadgeLeaderboardView: FC = () => {
 
         let cancelled = false;
 
+        const isRefresh = version !== loadedVersionRef.current;
+
+        if (!isRefresh && !isBadgeLeaderboardStale(getCachedBadgeLeaderboard())) {
+            setLeaderboard(getCachedBadgeLeaderboard());
+            setIsLoading(false);
+
+            return;
+        }
+
         setIsLoading(true);
         setLoadError(null);
 
-        fetchBadgeLeaderboard(version > 0)
+        fetchBadgeLeaderboard(isRefresh, BADGE_LEADERBOARD_STALE_MS)
             .then((payload) => {
                 if (cancelled) return;
+
+                loadedVersionRef.current = version;
 
                 if (payload?.leaderboards?.totalBadges) setLeaderboard(payload);
                 else setLoadError(localizeWithFallback('octane.badge_leaderboard.unavailable', 'The leaderboard is not available right now.'));
@@ -139,7 +171,7 @@ export const BadgeLeaderboardView: FC = () => {
         return () => {
             cancelled = true;
         };
-    }, [isVisible, version]);
+    }, [isVisible, version, categoryIndex, entryPageIndex]);
 
     const pages = useMemo<LeaderboardPage[]>(() => {
         if (!leaderboard) return [];
@@ -168,7 +200,7 @@ export const BadgeLeaderboardView: FC = () => {
         for (const rarity of RARITY_ORDER) {
             const board = leaderboard.leaderboards.rarity?.[rarity];
 
-            if (!board?.totalPlayers) continue;
+            if (!board) continue;
 
             const assets = RARITY_ASSETS[rarity];
             const rarityText = LocalizeText(`badge.rarity.${rarity}`);
@@ -204,7 +236,7 @@ export const BadgeLeaderboardView: FC = () => {
 
         const index = pages.findIndex((page) => page.key === linkTarget.key);
         const page = pages[index] ?? pages[0];
-        const lastPage = Math.max(0, Math.ceil((page?.board?.entries?.length ?? 0) / PAGE_SIZE) - 1);
+        const lastPage = countPages(page?.board) - 1;
 
         setCategoryIndex(Math.max(0, index));
         setLinkPage(Math.min(linkTarget.page, lastPage));
@@ -240,11 +272,44 @@ export const BadgeLeaderboardView: FC = () => {
     }, [currentPage?.board?.viewerEntry, leaderboard?.viewerUserId]);
     // The viewer keeps their place in the ranking and is highlighted there; the extra row at the bottom shows them only when
     // they are not on the page in view.
-    const rankedTotalPlayers = Math.max(currentPage?.board?.totalPlayers || 0, allEntries.length);
-    const totalEntryPages = Math.max(1, Math.ceil(rankedTotalPlayers / PAGE_SIZE));
+    const totalEntryPages = countPages(currentPage?.board);
     const clampedEntryPageIndex = Math.min(entryPageIndex, totalEntryPages - 1);
     const pageStart = clampedEntryPageIndex * PAGE_SIZE;
-    const pageEntries = allEntries.slice(pageStart, pageStart + PAGE_SIZE);
+    const isLaterPage = pageStart >= allEntries.length && pageStart < countRankedPlayers(currentPage?.board);
+    const chunkSize = Math.max(PAGE_SIZE, allEntries.length);
+    const chunkStart = Math.floor(pageStart / chunkSize) * chunkSize;
+    const chunkBoard = isLaterPage && currentPage ? serverBoardKey(currentPage) : null;
+    const laterChunk = laterEntries.source === leaderboard ? laterEntries.chunks.get(`${chunkBoard}:${chunkStart}`) : undefined;
+    const needsLaterChunk = isVisible && chunkBoard !== null && !laterChunk;
+    const pageEntries = isLaterPage
+        ? (laterChunk ?? []).slice(pageStart - chunkStart, pageStart - chunkStart + PAGE_SIZE)
+        : allEntries.slice(pageStart, pageStart + PAGE_SIZE);
+
+    useEffect(() => {
+        if (!needsLaterChunk) return;
+
+        let cancelled = false;
+
+        setLoadError(null);
+
+        fetchBadgeLeaderboardEntries(chunkBoard, chunkStart)
+            .then((entries) => {
+                if (cancelled) return;
+
+                setLaterEntries((previous) => ({
+                    source: leaderboard,
+                    chunks: new Map(previous.source === leaderboard ? previous.chunks : []).set(`${chunkBoard}:${chunkStart}`, entries)
+                }));
+            })
+            .catch((error) => {
+                if (!cancelled) setLoadError(String((error as Error)?.message || error));
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [needsLaterChunk, chunkBoard, chunkStart, leaderboard]);
+
     const isViewer = (entry: BadgeLeaderboardEntry) => !!viewerEntry?.userId && entry.userId === viewerEntry.userId;
     const showViewerEntry = !!viewerEntry?.userId && !pageEntries.some(isViewer);
     const isHandheld = useIsHandheld();
@@ -264,11 +329,11 @@ export const BadgeLeaderboardView: FC = () => {
                     ...(showViewerEntry && currentPage ? [{ entry: viewerEntry, isCurrentUser: true, isViewerExtra: true }] : [])
                 ]}
                 state={
-                    leaderboard
+                    leaderboard && !needsLaterChunk
                         ? null
                         : loadError
                           ? { text: loadError, isError: true }
-                          : isLoading
+                          : isLoading || needsLaterChunk
                             ? { text: LocalizeText('generic.loading'), isError: false }
                             : null
                 }
@@ -281,6 +346,7 @@ export const BadgeLeaderboardView: FC = () => {
                 }}
                 onClose={() => setIsVisible(false)}
                 onNext={() => setEntryPageIndex((value) => Math.min(totalEntryPages - 1, value + 1))}
+                onOpenProfile={GetUserProfile}
                 onPrevious={() => setEntryPageIndex((value) => Math.max(0, value - 1))}
             />
         );
@@ -340,8 +406,10 @@ export const BadgeLeaderboardView: FC = () => {
                             </div>
                         </div>
                         <div className="octane-badge-leaderboard__content">
-                            {isLoading && !leaderboard && <div className="octane-badge-leaderboard__state">{LocalizeText('generic.loading')}</div>}
-                            {loadError && !leaderboard && (
+                            {((isLoading && !leaderboard) || (needsLaterChunk && !loadError)) && (
+                                <div className="octane-badge-leaderboard__state">{LocalizeText('generic.loading')}</div>
+                            )}
+                            {loadError && (!leaderboard || needsLaterChunk) && (
                                 <div className="octane-badge-leaderboard__state octane-badge-leaderboard__state--error">{loadError}</div>
                             )}
                             {currentPage && (
@@ -420,8 +488,11 @@ const LeaderboardRow: FC<LeaderboardRowProps> = (props) => {
 
     return (
         <NativeTextTree>
-            <div className={`octane-badge-leaderboard__row ${isCurrentUser ? 'is-current-user' : ''} ${rowIndex % 2 === 0 ? 'is-even' : 'is-odd'}`}>
-                <div className={`octane-badge-leaderboard__rank ${rankClassName}`}>{entry.rank}</div>
+            <BaseButton
+                className={`octane-badge-leaderboard__row ${isCurrentUser ? 'is-current-user' : ''} ${rowIndex % 2 === 0 ? 'is-even' : 'is-odd'}`}
+                onClick={() => GetUserProfile(entry.userId)}
+            >
+                <div className={`octane-badge-leaderboard__rank ${rankClassName}`}>{formatLeaderboardRank(entry.rank)}</div>
                 <div className="octane-badge-leaderboard__avatar">
                     <LayoutAvatarImageView figure={entry.figure} headOnly direction={2} />
                 </div>
@@ -432,7 +503,7 @@ const LeaderboardRow: FC<LeaderboardRowProps> = (props) => {
                     {entry.score}
                 </Text>
                 <img className="octane-badge-leaderboard__row-emblem" src={emblem} alt="" />
-            </div>
+            </BaseButton>
         </NativeTextTree>
     );
 };

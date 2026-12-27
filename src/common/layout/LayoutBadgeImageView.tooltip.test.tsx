@@ -3,9 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LayoutBadgeImageView } from './LayoutBadgeImageView';
 
 vi.mock('@octane/renderer', () => ({
-    BadgeImageReadyEvent: class {
-        public static IMAGE_READY = 'badge_image_ready';
-    },
+    BadgeImageReadyEvent: { IMAGE_READY: 'badge_image_ready' },
     GetEventDispatcher: () => ({ addEventListener: vi.fn(), removeEventListener: vi.fn() }),
     GetSessionDataManager: () => ({
         getBadgeImage: () => null,

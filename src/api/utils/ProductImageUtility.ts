@@ -1,8 +1,8 @@
 import { FurnitureType, GetRoomEngine } from '@octane/renderer';
 import { FurniCategory } from '../inventory';
 
-export class ProductImageUtility {
-    public static getProductImageUrl(productType: FurnitureType, furniClassId: number, extraParam: string): string {
+export const ProductImageUtility = {
+    getProductImageUrl(productType: FurnitureType, furniClassId: number, extraParam: string): string {
         let imageUrl: string = null;
 
         switch (productType) {
@@ -32,9 +32,9 @@ export class ProductImageUtility {
         }
 
         return imageUrl;
-    }
+    },
 
-    public static getProductCategory(productType: FurnitureType, furniClassId: number): number {
+    getProductCategory(productType: FurnitureType, furniClassId: number): number {
         if (productType === FurnitureType.FLOOR) return 1;
 
         if (productType === FurnitureType.WALL) {
@@ -47,4 +47,4 @@ export class ProductImageUtility {
 
         return 1;
     }
-}
+};

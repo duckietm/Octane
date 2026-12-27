@@ -134,6 +134,7 @@ export const HousekeepingPermissionsTab: FC = () => {
                                         const label = `${row.key} · ${rank.name || `#${rank.id}`}`;
 
                                         return (
+                                            // biome-ignore lint/a11y/noLabelWithoutControl: the control is the check box or the select the label picks between
                                             <label key={rank.id} className="octane-handheld-hk__rank" data-own={rank.own} data-locked={!rank.editable}>
                                                 <span className="octane-handheld-hk__rank-name">
                                                     {!rank.editable && <FaLock size={10} />}
@@ -156,6 +157,7 @@ export const HousekeepingPermissionsTab: FC = () => {
                                                         onChange={(event) => change(row.key, rank, rankIndex, value, Number(event.target.value))}
                                                     >
                                                         {Array.from({ length: row.max + 1 }, (_, option) => (
+                                                            // biome-ignore lint/suspicious/noArrayIndexKey: the options are the levels 0 to max; the index is the level.
                                                             <option key={option} value={option}>
                                                                 {option}
                                                             </option>
@@ -226,6 +228,7 @@ export const HousekeepingPermissionsTab: FC = () => {
                                                             onChange={(event) => change(row.key, rank, rankIndex, value, Number(event.target.value))}
                                                         >
                                                             {Array.from({ length: row.max + 1 }, (_, option) => (
+                                                                // biome-ignore lint/suspicious/noArrayIndexKey: the options are the levels 0 to max; the index is the level.
                                                                 <option key={option} value={option}>
                                                                     {option}
                                                                 </option>

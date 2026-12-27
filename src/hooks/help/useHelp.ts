@@ -10,6 +10,7 @@ import {
     GuideReportingStatusMessageEvent,
     GuideTicketCreationResultMessageEvent,
     GuideTicketResolutionMessageEvent,
+    type IMessageComposer,
     IssueCloseNotificationMessageEvent,
     type PendingGuideTicketData,
     SanctionStatusEvent,
@@ -32,6 +33,7 @@ import {
     resolutionCode,
     SendMessageComposer
 } from '../../api';
+import { createHelpReport } from '../../api/help/createHelpReport';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 
@@ -40,23 +42,6 @@ export const isGuardiansEnabled = (): boolean => GetConfigurationValue<boolean>(
 
 /** AIR ChatReviewReporterFeedbackCtrl.enabled: the reporter sees what became of the report. */
 const isReporterFeedbackEnabled = (): boolean => GetConfigurationValue<boolean>('chatreviewreporterfeedbackctrl.enabled', true) !== false;
-
-const createReport = (type: number): IHelpReport => ({
-    reportType: type,
-    reportedUserId: -1,
-    reportedChats: [],
-    cfhCategory: -1,
-    cfhTopic: -1,
-    roomId: -1,
-    roomName: '',
-    messageId: -1,
-    threadId: -1,
-    groupId: -1,
-    extraData: '',
-    roomObjectId: -1,
-    message: '',
-    currentStep: 0
-});
 
 const useHelpState = () => {
     const [activeReport, setActiveReport] = useState<IHelpReport>(null);
@@ -67,6 +52,9 @@ const useHelpState = () => {
     const [pendingBullyTicket, setPendingBullyTicket] = useState<PendingGuideTicketData>(null);
     /** The user a bully report was asked for, while the server answers whether one may be made. */
     const pendingBullyReportRef = useRef<number>(null);
+    /** The report sent last, until the server took it: sent again when the user has their pending one deleted for it. */
+    const sentReportRef = useRef<IMessageComposer<unknown[]>>(null);
+    const resendReportRef = useRef(false);
     const { simpleAlert = null, showConfirm = null } = useNotificationActions();
 
     /**
@@ -78,28 +66,19 @@ const useHelpState = () => {
         SendMessageComposer(new GetGuideReportingStatusMessageComposer());
     };
 
+    const sendReport = (composer: IMessageComposer<unknown[]>) => {
+        sentReportRef.current = composer;
+        resendReportRef.current = false;
+        SendMessageComposer(composer);
+    };
+
     const report = (type: number, options: Partial<IHelpReport>) => {
         if (type === ReportType.BULLY && isGuardiansEnabled()) {
             startBullyReport(options?.reportedUserId ?? -1);
             return;
         }
 
-        const newReport: IHelpReport = {
-            reportType: type,
-            reportedUserId: -1,
-            reportedChats: [],
-            cfhCategory: -1,
-            cfhTopic: -1,
-            roomId: -1,
-            roomName: '',
-            messageId: -1,
-            threadId: -1,
-            groupId: -1,
-            extraData: '',
-            roomObjectId: -1,
-            message: '',
-            currentStep: 0
-        };
+        const newReport = createHelpReport(type);
 
         switch (type) {
             case ReportType.BULLY:
@@ -152,6 +131,8 @@ const useHelpState = () => {
                 simpleAlert(LocalizeText('help.cfh.error.abusive'), NotificationAlertType.ABUSIVE, null, null, LocalizeText('help.cfh.error.title'));
                 break;
             default:
+                sentReportRef.current = null;
+
                 if (message.trim().length === 0) {
                     message = LocalizeText('help.cfh.sent.text');
                 }
@@ -175,9 +156,12 @@ const useHelpState = () => {
             showConfirm(
                 `${LocalizeText('help.emergency.pending.title')}\n${parser.pendingCalls[0].message}`,
                 () => {
+                    resendReportRef.current = sentReportRef.current !== null;
                     SendMessageComposer(new DeletePendingCallsForHelpMessageComposer());
                 },
-                null,
+                () => {
+                    sentReportRef.current = null;
+                },
                 LocalizeText('help.emergency.pending.button.discard'),
                 LocalizeText('help.emergency.pending.button.keep'),
                 LocalizeText('help.emergency.pending.message.subtitle')
@@ -186,6 +170,15 @@ const useHelpState = () => {
     });
 
     useMessageEvent<CallForHelpPendingCallsDeletedMessageEvent>(CallForHelpPendingCallsDeletedMessageEvent, () => {
+        if (resendReportRef.current && sentReportRef.current) {
+            const composer = sentReportRef.current;
+
+            sentReportRef.current = null;
+            resendReportRef.current = false;
+            SendMessageComposer(composer);
+            return;
+        }
+
         const message = localizeWithFallback('octane.help.your_pending_calls_were_deleted', 'Your pending calls were deleted'); // todo: add localization
 
         simpleAlert(message, NotificationAlertType.MODERATION, null, null, LocalizeText('mod.alert.title'));
@@ -228,7 +221,7 @@ const useHelpState = () => {
                 // Nothing was asked for: an answer on its own opens nothing.
                 if (reportedUserId === null) return;
 
-                setActiveReport({ ...createReport(ReportType.BULLY), reportedUserId, currentStep: ReportState.SELECT_USER });
+                setActiveReport({ ...createHelpReport(ReportType.BULLY), reportedUserId, currentStep: ReportState.SELECT_USER });
                 return;
             case 1:
                 if (parser.pendingTicket) setPendingBullyTicket(parser.pendingTicket);
@@ -259,6 +252,7 @@ const useHelpState = () => {
         sanctionInfo,
         setSanctionInfo,
         report,
+        sendReport,
         startBullyReport,
         bullyReportFeedback,
         setBullyReportFeedback,

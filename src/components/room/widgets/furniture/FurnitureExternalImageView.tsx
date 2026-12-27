@@ -16,7 +16,7 @@ export const FurnitureExternalImageView: FC = () => {
     const {
         objectId = -1,
         currentPhotoIndex = -1,
-        setCurrentPhotoIndex = null,
+        browse = null,
         currentPhotos = null,
         currentObjectIds = [],
         onClose = null
@@ -46,8 +46,6 @@ export const FurnitureExternalImageView: FC = () => {
     const canBrowse = currentPhotos.length > 1;
     // Official: the remove button needs room owner rights (controller level 4) or more.
     const canRemove = !!roomSession && (roomSession.isRoomOwner || roomSession.controllerLevel >= RoomControllerLevel.ROOM_OWNER);
-
-    const browse = (step: number) => setCurrentPhotoIndex((currentPhotoIndex + step + currentPhotos.length) % currentPhotos.length);
 
     // Official openReportImage: the photographer, the photo id and the wall item, not the reporter.
     const onReport = () =>

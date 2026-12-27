@@ -13,11 +13,13 @@ const renderInlineFontMarkup = (text: string): ReactNode => {
     return segments.map((segment, index) => {
         if (segment.color)
             return (
+                // biome-ignore lint/suspicious/noArrayIndexKey: the segments are consecutive pieces of one name and can repeat.
                 <span key={index} style={{ color: segment.color }}>
                     {segment.text}
                 </span>
             );
 
+        // biome-ignore lint/suspicious/noArrayIndexKey: the segments are consecutive pieces of one name and can repeat.
         return <Fragment key={index}>{segment.text}</Fragment>;
     });
 };
@@ -106,6 +108,7 @@ export const UserIdentityView: FC<UserIdentityViewProps> = ({
                                 {hasMultiColor
                                     ? [...prefixText].map((char, index) => (
                                           <span
+                                              // biome-ignore lint/suspicious/noArrayIndexKey: the characters of one prefix, which can repeat.
                                               key={index}
                                               style={{
                                                   ...prefixFontStyle,

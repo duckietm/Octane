@@ -1,5 +1,6 @@
 import { AvatarFigurePartType } from '@octane/renderer';
 import { useCallback, useMemo, useState } from 'react';
+import { fitPartColors } from '../../api';
 
 const useFigureDataState = () => {
     const [selectedParts, setSelectedParts] = useState<{ [index: string]: number }>({});
@@ -66,16 +67,19 @@ const useFigureDataState = () => {
         if (!setType?.length) return;
 
         setSelectedColors((prevValue) => {
-            const newValue = { ...prevValue };
+            const colors = [...(prevValue[setType] ?? [])];
 
-            if (!newValue[setType]) newValue[setType] = [];
+            while (colors.length < paletteId) colors.push(0);
 
-            if (!newValue[setType][paletteId]) newValue[setType][paletteId] = 0;
+            colors[paletteId] = colorId;
 
-            newValue[setType][paletteId] = colorId;
-
-            return newValue;
+            return { ...prevValue, [setType]: colors };
         });
+    }, []);
+
+    /** Keeps one colour per layer of the part just chosen; a layer without one gets `defaultColor`. */
+    const fitColors = useCallback((setType: string, layerCount: number, defaultColor: number) => {
+        setSelectedColors((prevValue) => ({ ...prevValue, [setType]: fitPartColors(prevValue[setType] ?? [], layerCount, defaultColor) }));
     }, []);
 
     const getFigureString = useMemo(() => {
@@ -131,7 +135,7 @@ const useFigureDataState = () => {
         [selectedParts, selectedColors]
     );
 
-    return { selectedParts, selectedColors, gender, setGender, loadAvatarData, selectPart, selectColor, getFigureString, getFigureStringWithFace };
+    return { selectedParts, selectedColors, gender, setGender, loadAvatarData, selectPart, selectColor, fitColors, getFigureString, getFigureStringWithFace };
 };
 
 export const useFigureData = useFigureDataState;

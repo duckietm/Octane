@@ -141,6 +141,7 @@ export const ChatNativeContent: FC<ChatNativeContentProps> = ({ measureKey, chil
                     .filter((run) => run.text.trim())
                     .map((run) => (
                         <NativeText
+                            // biome-ignore lint/suspicious/noArrayIndexKey: a run is placed by its line number and x offset in one laid-out text
                             key={`${lineIndex}:${run.x}`}
                             background={null}
                             overrides={fonts[run.style]}

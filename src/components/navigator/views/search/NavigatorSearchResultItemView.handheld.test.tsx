@@ -1,3 +1,4 @@
+import type { RoomDataParser } from '@octane/renderer';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../../../api/handheld/handheldLayout';
@@ -48,7 +49,7 @@ const room = {
     showOwner: true,
     tags: ['sun', 'chill'],
     userCount: 4
-} as any;
+} as unknown as RoomDataParser;
 
 beforeEach(() => visits.createRoomSession.mockClear());
 
@@ -92,7 +93,7 @@ describe('NavigatorSearchResultItemView', () => {
 
     it('shows how full the room is on a phone: the level, the head count and the share of its places', () => {
         act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
-        const { container } = render(<NavigatorSearchResultItemView thumbnail roomData={{ ...room, userCount: 20, maxUserCount: 25 } as any} />);
+        const { container } = render(<NavigatorSearchResultItemView thumbnail roomData={{ ...room, userCount: 20, maxUserCount: 25 } as RoomDataParser} />);
         const meter = container.querySelector<HTMLElement>('.octane-handheld-room__meter');
 
         expect(meter.getAttribute('data-level')).toBe('busy');

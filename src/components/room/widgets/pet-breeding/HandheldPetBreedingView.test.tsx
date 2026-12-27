@@ -6,7 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const h = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), sent: [] as { name: string; args: unknown[] }[] }));
 
 vi.mock('../../../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) => key }));
-vi.mock('../../../../common/layout/LayoutPetImageView', () => ({ LayoutPetImageView: () => <i data-testid="pet-picture" /> }));
+vi.mock('../../../../common/layout/LayoutPetImageView', () => ({
+    LayoutPetImageView: ({ figure }: { figure: string }) => <i data-testid="pet-picture" data-figure={figure} />
+}));
 vi.mock('../../../../common/layout/LayoutFurniImageView', () => ({ LayoutFurniImageView: () => <i data-testid="seed-picture" /> }));
 
 const users: Record<number, unknown> = {
@@ -16,11 +18,16 @@ const users: Record<number, unknown> = {
 
 vi.mock('../../../../hooks', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
+    usePlantSeedActions: () => (seed: { userId: number }, slot: number) =>
+        seed.userId === 1 ? { label: `place seed ${slot}`, isDisabled: false, run: () => h.sent.push({ name: 'place', args: [slot] }) } : null,
     useOctaneEvent: (type: unknown, handler: (event: unknown) => void) => h.handlers.set(type, handler),
     useRoom: () => ({
         roomSession: {
             roomId: 1,
-            userDataManager: { getPetData: (id: number) => ({ name: 'Baby', roomIndex: id + 10 }), getUserDataByIndex: (index: number) => users[index] ?? null }
+            userDataManager: {
+                getPetData: (id: number) => ({ name: 'Baby', roomIndex: id + 10, figure: `3 ${id} ffffff` }),
+                getUserDataByIndex: (index: number) => users[index] ?? null
+            }
         }
     })
 }));
@@ -72,7 +79,8 @@ const request = {
     nestId: 4,
     pet1: { webId: 1, name: 'Bruno', level: 12, figure: '1 2', owner: 'Alice' },
     pet2: { webId: 2, name: 'Molly', level: 9, figure: '1 3', owner: 'Bob' },
-    rarityCategories: [{ chance: 50 }]
+    rarityCategories: [{ chance: 50, breeds: [4, 7] }],
+    resultPetTypeId: 25
 };
 
 beforeEach(() => {
@@ -122,7 +130,12 @@ describe('breeding on a phone', () => {
 
         expect(screen.getByText('Bruno')).toBeInTheDocument();
         expect(screen.getByText('Molly')).toBeInTheDocument();
-        expect(screen.getAllByTestId('pet-picture')).toHaveLength(2);
+        expect(screen.getAllByTestId('pet-picture').map((picture) => picture.dataset.figure)).toEqual([
+            '3 1 ffffff',
+            '3 2 ffffff',
+            '25 4 ffffff',
+            '25 7 ffffff'
+        ]);
 
         fireEvent.click(screen.getByRole('button', { name: "Let's Breed" }));
         expect(screen.getByText('Your baby pet needs a name!')).toBeInTheDocument();
@@ -151,5 +164,19 @@ describe('breeding on a phone', () => {
         fireEvent.click(screen.getByRole('button', { name: 'breedpets.widget.cancel' }));
         expect(h.sent.at(-1)).toEqual({ name: 'BreedPetsMessageComposer', args: [1, 1, 2] });
         expect(screen.queryByTestId('handheld-monsterplant-waiting')).toBeNull();
+    });
+
+    it.each([true, false])('offers the owner of a seed its button and the other owner none (phone: %s)', (active) => {
+        act(() => useHandheldStore.setState({ layout: active ? { active, orientation: 'portrait' } : DESKTOP_LAYOUT }));
+        render(<MonsterPlantBreedingView />);
+        const seed = { classId: 5, rarityLevel: 1, hasMutation: false };
+        fire('plants-result', {
+            resultData: { ...seed, stuffId: 70, userId: 2, userName: 'Bob' },
+            otherResultData: { ...seed, stuffId: 71, userId: 1, userName: 'Alice' }
+        });
+
+        expect(screen.queryByRole('button', { name: 'place seed 1' })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'place seed 2' }));
+        expect(h.sent).toEqual([{ name: 'place', args: [2] }]);
     });
 });

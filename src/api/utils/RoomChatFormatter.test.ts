@@ -99,8 +99,31 @@ describe('RoomChatFormatter — legitimate markup is preserved', () => {
 describe('RoomChatFormatter — a player line', () => {
     it('shows bracket tags as typed and keeps the player colours', () => {
         expect(RoomChatFormatter('[b]hi[/b] [red]x[/red] [a]y')).toBe('[b]hi[/b] [red]x[/red] [a]y');
-        expect(RoomChatFormatter('@red@hi')).toContain('color: red');
+        expect(RoomChatFormatter('@red@hi')).toBe('<span style="color: #8b1919">hi</span>');
         expect(RoomChatFormatter('<font color="blue">hi</font>')).toContain('color:blue');
+    });
+});
+
+describe('RoomChatFormatter — colour tags at the start of a line', () => {
+    it('keeps a line that starts with one mention and holds another', () => {
+        expect(RoomChatFormatter('@Bob hi @Ann')).toBe('@Bob hi @Ann');
+        expect(RoomChatFormatter('@Bob@ hi')).toBe('@Bob@ hi');
+        expect(RoomChatFormatter('@constructor@ hi')).toBe('@constructor@ hi');
+    });
+
+    it('colours only from the start and drops one space behind the tag', () => {
+        expect(RoomChatFormatter('@red@ hi @blue@ there')).toBe('<span style="color: #8b1919">hi @blue@ there</span>');
+        expect(RoomChatFormatter('hi @red@ there')).toBe('hi @red@ there');
+    });
+
+    it('takes the light colours on a bubble with white text', () => {
+        expect(RoomChatFormatter('@red@hi', false, true)).toContain('#ff8585');
+        expect(RoomChatFormatter('[blue]hi[/blue]', true, true)).toContain('#6baeff');
+    });
+
+    it('knows the short names and the two extra colours', () => {
+        expect(RoomChatFormatter('@pk@hi')).toContain('#9c145b');
+        expect(RoomChatFormatter('@w@hi')).toContain('color: white');
     });
 });
 

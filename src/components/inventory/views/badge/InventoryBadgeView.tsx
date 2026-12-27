@@ -39,6 +39,7 @@ const ActiveBadgeSlot: FC<{
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/noStaticElementInteractions: a slot for a worn badge: a place to drop one and to drag one from, and a press selects the badge in it */}
             <div
                 className={`octane-inventory-badge-slot ${badgeCode ? 'has-badge octane-inventory-thumb octane-inventory-badge-cell' : 'is-empty'} ${isSelected ? 'is-selected' : ''} ${isDragOver ? 'is-dragover' : ''}`}
                 draggable={!!badgeCode}
@@ -259,6 +260,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         <div className="octane-handheld-inv__wearing-slots">
                             {Array.from({ length: maxSlots }).map((_, index) => (
                                 <ActiveBadgeSlot
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the slots are the fixed places of the worn badges, empty ones included.
                                     key={index}
                                     badgeCode={activeBadgeCodes[index]}
                                     isSelected={selectedBadgeCode === activeBadgeCodes[index] && !!activeBadgeCodes[index]}
@@ -294,6 +296,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         {pageCount > 1 && (
                             <div className="octane-handheld-inv__pages">
                                 {Array.from({ length: pageCount }, (_, index) => (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: a button is the page number it opens.
                                     <BaseButton key={index} aria-current={index === currentPage ? 'page' : undefined} onClick={() => setPage(index)}>
                                         {index + 1}
                                     </BaseButton>
@@ -333,6 +336,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
         <NativeTextTree>
             <div className="octane-inventory-badges">
                 <div className="octane-inventory-badges-main">
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: the place where a worn badge is dropped to take it off; it is no control by itself */}
                     <div
                         className={`octane-inventory-badges-owned ${isDragOverInventory && isDraggingFromActive ? 'is-drop-remove' : ''}`}
                         onDragLeave={() => {
@@ -362,6 +366,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         {pageCount > 1 && (
                             <div className="octane-inventory-badges-pages">
                                 {Array.from({ length: pageCount }, (_, index) => (
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: a button is the page number it opens.
                                     <BaseButton key={index} type="button" className={currentPage === index ? 'is-active' : ''} onClick={() => setPage(index)}>
                                         {index}
                                     </BaseButton>
@@ -374,6 +379,7 @@ export const InventoryBadgeView: FC<{ filteredBadgeCodes?: string[] }> = (props)
                         <div className="octane-inventory-badges-wearing-grid">
                             {Array.from({ length: maxSlots }).map((_, index) => (
                                 <ActiveBadgeSlot
+                                    // biome-ignore lint/suspicious/noArrayIndexKey: the slots are the fixed places of the worn badges, empty ones included.
                                     key={index}
                                     badgeCode={activeBadgeCodes[index]}
                                     isSelected={selectedBadgeCode === activeBadgeCodes[index] && !!activeBadgeCodes[index]}

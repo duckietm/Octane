@@ -1,5 +1,6 @@
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { fromOfficialVariableTarget, LocalizeText, localizeWithFallback, toOfficialVariableTarget, WiredFurniType } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
@@ -226,7 +227,7 @@ export const WiredConditionHasVariableView: FC = () => {
                     <div className="octane-wired__give-var-heading">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
                         <div className="octane-wired__give-var-targets">
-                            {TARGET_BUTTONS.map((button) => (
+                            {visibleWiredTargets(TARGET_BUTTONS, targetType).map((button) => (
                                 <BaseButton
                                     key={button.key}
                                     type="button"

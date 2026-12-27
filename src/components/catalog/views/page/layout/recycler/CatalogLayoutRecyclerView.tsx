@@ -470,12 +470,14 @@ export const CatalogLayoutRecyclerView: FC<CatalogLayoutProps> = () => {
                                     : LocalizeText('catalog.recycler.button.recycle')}
                             </BaseButton>
                             <div className="octane-catalog-air-recycler__frame is-slots">
+                                {/* biome-ignore lint/a11y/useSemanticElements: the items are the slot buttons themselves, each placed by its own offset; a ul needs an li around each */}
                                 <div aria-label={LocalizeText('catalog.recycler.button.recycle')} className="octane-catalog-air-recycler__slots" role="list">
                                     {Array.from({ length: slotCount }, (_, index) => {
                                         const slot = slots[index];
 
                                         return (
                                             <BaseButton
+                                                // biome-ignore lint/suspicious/noArrayIndexKey: the slots are positions of the recycler grid, empty ones included
                                                 key={index}
                                                 aria-label={slot?.name ?? `${index + 1}`}
                                                 className={`octane-catalog-air-recycler__slot${slot ? ' is-filled' : ''}`}

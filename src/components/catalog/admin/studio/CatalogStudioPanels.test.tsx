@@ -34,7 +34,7 @@ describe('Catalog Studio essential panels', () => {
         Object.values(studio).forEach((value) => {
             if (typeof value === 'function') value.mockClear();
         });
-        vi.mocked(useCatalogStudio).mockReturnValue(studio as any);
+        vi.mocked(useCatalogStudio).mockReturnValue(studio as unknown as ReturnType<typeof useCatalogStudio>);
     });
 
     it('uses SQL as the only catalog transfer format', () => {
@@ -88,7 +88,7 @@ describe('Catalog Studio essential panels', () => {
                     }
                 ]
             }
-        } as any);
+        } as unknown as ReturnType<typeof useCatalogStudio>);
 
         render(<CatalogStudioTransferPanel />);
 

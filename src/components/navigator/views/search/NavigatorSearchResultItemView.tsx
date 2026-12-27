@@ -81,6 +81,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
     if (thumbnail)
         return (
             <NativeTextTree>
+                {/* biome-ignore lint/a11y/useSemanticElements: the tile holds the info button, and a button cannot contain a button */}
                 <div
                     role="button"
                     tabIndex={0}
@@ -107,6 +108,7 @@ export const NavigatorSearchResultItemView: FC<NavigatorSearchResultItemViewProp
 
     return (
         <NativeTextTree>
+            {/* biome-ignore lint/a11y/useSemanticElements: the row holds the info button, and a button cannot contain a button */}
             <div
                 role="button"
                 tabIndex={0}

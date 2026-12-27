@@ -1,5 +1,6 @@
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import {
     emptySendRow,
     type ILinkSendRow,
@@ -307,6 +308,7 @@ export const WiredActionSendLinkDataframeView: FC = () => {
                     <Text bold>{localizeWithFallback('wiredfurni.params.link.row_count', 'Row count')}</Text>
                     <Select className="form-select form-select-sm w-17.5" value={rows.length} onChange={(event) => setCount(parseInt(event.target.value, 10))}>
                         {Array.from({ length: LINK_DATAFRAME_MAX_ROWS + 1 }, (_, count) => (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: each option is a row count, from 0 to the maximum
                             <option key={count} value={count}>
                                 {count}
                             </option>
@@ -319,6 +321,7 @@ export const WiredActionSendLinkDataframeView: FC = () => {
                         const usesVariable = row.mode === LINK_SEND_VARIABLE_VALUE || row.mode === LINK_SEND_VARIABLE_TEXT;
 
                         return (
+                            // biome-ignore lint/suspicious/noArrayIndexKey: the rows are numbered slots; the row count adds and drops them at the end only
                             <div key={index} className="flex flex-col gap-1 rounded border border-[#d6d1c4] p-1">
                                 <Text bold small>
                                     {localizeWithFallback('wiredfurni.params.link.row', `Row ${index + 1}`, ['number'], [String(index + 1)])}
@@ -392,7 +395,7 @@ export const WiredActionSendLinkDataframeView: FC = () => {
                                                     value={row.target}
                                                     onChange={(event) => updateRow(index, { target: parseInt(event.target.value, 10), variableId: '' })}
                                                 >
-                                                    {TARGETS.map((entry) => (
+                                                    {TARGETS.filter((entry) => visibleWiredTargets([entry.picker], target.picker).length > 0).map((entry) => (
                                                         <option key={entry.value} value={entry.value}>
                                                             {localizeWithFallback(entry.key, entry.picker)}
                                                         </option>

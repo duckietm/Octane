@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useState } from 'react';
 import { LocalizeText } from '../../../../../api';
 import { OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../../../../common';
 import { useFurniturePlaylistEditorWidget } from '../../../../../hooks';
@@ -23,17 +23,27 @@ export const FurniturePlaylistEditorWidgetView: FC = () => {
     } = useFurniturePlaylistEditorWidget();
 
     const isHandheld = useIsHandheld();
+    const [activeSide, setActiveSide] = useState<'music' | 'playlist'>('music');
 
     if (objectId === -1) return null;
 
     if (isHandheld)
         return (
             <HandheldPlaylistEditorView
-                music={<DiskInventoryView addToPlaylist={addToPlaylist} diskInventory={diskInventory} />}
+                music={
+                    <DiskInventoryView
+                        addToPlaylist={addToPlaylist}
+                        diskInventory={diskInventory}
+                        isActive={activeSide === 'music'}
+                        onActivate={() => setActiveSide('music')}
+                    />
+                }
                 playlist={
                     <SongPlaylistView
                         currentPlayingIndex={currentPlayingIndex}
                         furniId={objectId}
+                        isActive={activeSide === 'playlist'}
+                        onActivate={() => setActiveSide('playlist')}
                         playlist={playlist}
                         removeFromPlaylist={removeFromPlaylist}
                         togglePlayPause={togglePlayPause}
@@ -55,13 +65,20 @@ export const FurniturePlaylistEditorWidgetView: FC = () => {
                 <OctaneCardHeaderView headerText={LocalizeText('playlist.editor.title')} onCloseClick={onClose} />
                 <OctaneCardContentView>
                     <div className="playlist-editor-layout flex flex-row gap-1 h-full min-h-0">
-                        <div className="playlist-editor-pane relative overflow-hidden h-full rounded flex flex-col min-w-0">
-                            <DiskInventoryView addToPlaylist={addToPlaylist} diskInventory={diskInventory} />
+                        <div className="playlist-editor-pane is-music relative overflow-hidden h-full rounded flex flex-col min-w-0">
+                            <DiskInventoryView
+                                addToPlaylist={addToPlaylist}
+                                diskInventory={diskInventory}
+                                isActive={activeSide === 'music'}
+                                onActivate={() => setActiveSide('music')}
+                            />
                         </div>
                         <div className="playlist-editor-pane relative overflow-hidden h-full rounded flex flex-col min-w-0">
                             <SongPlaylistView
                                 currentPlayingIndex={currentPlayingIndex}
                                 furniId={objectId}
+                                isActive={activeSide === 'playlist'}
+                                onActivate={() => setActiveSide('playlist')}
                                 playlist={playlist}
                                 removeFromPlaylist={removeFromPlaylist}
                                 togglePlayPause={togglePlayPause}

@@ -31,7 +31,7 @@ export const CatalogProductDetailsView: FC<{ offer: IPurchasableOffer }> = ({ of
 
     return (
         <NativeTextTree>
-            <div aria-label={name} className="octane-catalog-product-details" role="group">
+            <fieldset aria-label={name} className="octane-catalog-product-details min-w-auto">
                 <strong className="octane-catalog-product-details-name">{name}</strong>
                 <span className="octane-catalog-product-details-description">{description}</span>
                 {effectDuration && (
@@ -42,32 +42,30 @@ export const CatalogProductDetailsView: FC<{ offer: IPurchasableOffer }> = ({ of
                     </span>
                 )}
                 {(showNoTrade || showNoRecycle) && (
-                    <div className="octane-catalog-product-details-badges" role="list">
+                    <ul className="octane-catalog-product-details-badges">
                         {showNoTrade && (
-                            <span
+                            <li
                                 aria-label={tradeableLabel}
                                 className="octane-catalog-product-capability is-no-trade"
                                 data-capability="tradeable"
-                                role="listitem"
                                 title={tradeableLabel}
                             >
                                 <img alt="" aria-hidden="true" src={noTradeIcon} />
-                            </span>
+                            </li>
                         )}
                         {showNoRecycle && (
-                            <span
+                            <li
                                 aria-label={recyclableLabel}
                                 className="octane-catalog-product-capability is-no-recycle"
                                 data-capability="recyclable"
-                                role="listitem"
                                 title={recyclableLabel}
                             >
                                 <img alt="" aria-hidden="true" src={noRecycleIcon} />
-                            </span>
+                            </li>
                         )}
-                    </div>
+                    </ul>
                 )}
-            </div>
+            </fieldset>
         </NativeTextTree>
     );
 };

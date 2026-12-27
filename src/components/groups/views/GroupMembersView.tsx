@@ -426,6 +426,7 @@ export const GroupMembersView: FC = () => {
                                 member.rank === GroupRank.OWNER || member.rank === GroupRank.ADMIN || (membersData.admin && member.rank === GroupRank.MEMBER);
 
                             return (
+                                // biome-ignore lint/suspicious/noArrayIndexKey: a page is replaced whole, and the hotel does not guarantee one row per user in it.
                                 <Flex key={index} alignItems="center" className="octane-group-member-row" gap={0} overflow="hidden">
                                     <BaseButton
                                         type="button"
