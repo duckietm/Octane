@@ -8,7 +8,7 @@ vi.mock('../../../../api', async (importOriginal) => ({
     GetConfigurationValue: (key: string, fallback: unknown) => (key in config.values ? config.values[key] : fallback)
 }));
 
-const { CAPACITY_INFO, configNumber, LOCK_INFO } = await import('./FurnitureChest.helpers');
+const { CAPACITY_INFO, chestUpgradeCost, configNumber, LOCK_INFO } = await import('./FurnitureChest.helpers');
 
 describe('the wired chest helpers', () => {
     it('reads a number from the configuration, and nothing else', () => {
@@ -18,6 +18,14 @@ describe('the wired chest helpers', () => {
         expect(configNumber('chest.b')).toBeNull();
         expect(configNumber('chest.c')).toBeNull();
         expect(configNumber('chest.missing')).toBeNull();
+    });
+
+    it('takes the upgrade prices from the hotel, 10 and 10 without them', () => {
+        config.values = {};
+        expect(chestUpgradeCost()).toEqual({ credits: 10, diamonds: 10 });
+
+        config.values = { 'wired.chests.upgrade_cost_credits': 25, 'wired.chests.upgrade_cost_diamonds': 0 };
+        expect(chestUpgradeCost()).toEqual({ credits: 25, diamonds: 0 });
     });
 
     it('lists the official lock and capacity rule texts', () => {

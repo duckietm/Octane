@@ -1,5 +1,6 @@
 import { type FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import {
     emptySendRow,
     type ILinkSendRow,
@@ -394,7 +395,7 @@ export const WiredActionSendLinkDataframeView: FC = () => {
                                                     value={row.target}
                                                     onChange={(event) => updateRow(index, { target: parseInt(event.target.value, 10), variableId: '' })}
                                                 >
-                                                    {TARGETS.map((entry) => (
+                                                    {TARGETS.filter((entry) => visibleWiredTargets([entry.picker], target.picker).length > 0).map((entry) => (
                                                         <option key={entry.value} value={entry.value}>
                                                             {localizeWithFallback(entry.key, entry.picker)}
                                                         </option>

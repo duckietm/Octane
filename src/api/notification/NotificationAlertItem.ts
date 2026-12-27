@@ -13,6 +13,9 @@ export class NotificationAlertItem {
     private _timeoutSeconds: number;
     private _data: Map<string, string>;
 
+    /** Runs once the user closed the alert. */
+    public onClosed: () => void = null;
+
     constructor(
         messages: string[],
         alertType: string = NotificationAlertType.DEFAULT,

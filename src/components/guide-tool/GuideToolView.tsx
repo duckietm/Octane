@@ -38,7 +38,7 @@ import { DraggableWindow } from '../../common/draggable-window';
 import { HandheldSheetFrame } from '../../common/handheld/HandheldSheetFrame';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { GuideToolEvent } from '../../events';
-import { useGuardianChatReview, useMessageEvent, useNotificationActions, useUiEvent } from '../../hooks';
+import { useGuardianChatReview, useGuideIdleOffDuty, useMessageEvent, useNotificationActions, useUiEvent } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { GuardianChatReviewAcceptView } from './views/GuardianChatReviewAcceptView';
 import { GuardianChatReviewResultsView } from './views/GuardianChatReviewResultsView';
@@ -114,6 +114,11 @@ export const GuideToolView: FC = () => {
     useEffect(() => {
         if (!isVisible) setIsAside(false);
     }, [isVisible]);
+
+    useGuideIdleOffDuty(isOnDuty && !sessionRole && !review.state, () => {
+        setIsOnDuty(false);
+        SendMessageComposer(new GuideSessionOnDutyUpdateMessageComposer(false, false, false, false));
+    });
 
     const isMenuOpen = isVisible && sessionState === GuideSessionState.GUIDE_TOOL_MENU && !sessionRole;
     const askOnDutyCounts = useEffectEvent(() =>

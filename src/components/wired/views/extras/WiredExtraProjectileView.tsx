@@ -40,6 +40,7 @@ import {
     toggleProjectileVariable,
     WiredFurniType
 } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import { Slider, Text } from '../../../../common';
 import { Checkbox as BaseCheckbox } from '../../../../common/Checkbox';
 import { NumberInput } from '../../../../common/NumberInput';
@@ -263,7 +264,7 @@ const ValueOrVariable: FC<ValueOrVariableProps> = (props) => {
                                 props.onToken('');
                             }}
                         >
-                            {VARIABLE_TARGETS.map((option) => (
+                            {visibleWiredTargets(VARIABLE_TARGETS, targetKey).map((option) => (
                                 <option key={option.key} value={option.value}>
                                     {text(`variable_target.${option.key}`, option.fallback)}
                                 </option>

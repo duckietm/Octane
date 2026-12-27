@@ -28,6 +28,8 @@ const POSTER: string = 'poster';
 /** AIR `PresentFurniWidget.showCustomIcon`: a floor, wallpaper or landscape has no furni picture of its own. */
 const SPACES_ICONS: Record<string, string> = { [FLOOR]: packageCardFloor, [WALLPAPER]: packageCardWallpaper, [LANDSCAPE]: packageCardLandscape };
 
+const OPEN_RETRY_MS = 10_000;
+
 const useFurniturePresentWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
     const [classId, setClassId] = useState(-1);
@@ -47,6 +49,7 @@ const useFurniturePresentWidgetState = () => {
     // Official `PresentFurniWidget` only shows the contents of the present it is opening itself, so the
     // `PresentOpened` answer to an Ecotron box (the same packet) stays with the Ecotron card.
     const openingRef = useRef(false);
+    const openedAtRef = useRef(0);
     // The present whose image is awaited: an image for an earlier present that arrives late is dropped.
     const imageRequestRef = useRef(0);
 
@@ -69,10 +72,10 @@ const useFurniturePresentWidgetState = () => {
     };
 
     const openPresent = () => {
-        // A second click while the first open is on its way opened it twice.
-        if (objectId === -1 || openingRef.current) return;
+        if (objectId === -1 || (openingRef.current && Date.now() - openedAtRef.current < OPEN_RETRY_MS)) return;
 
         openingRef.current = true;
+        openedAtRef.current = Date.now();
         roomSession.openGift(objectId);
 
         GetRoomEngine().changeObjectModelData(

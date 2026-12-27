@@ -10,6 +10,7 @@ import {
     WiredFurniType,
     writePointerEditor
 } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
@@ -108,7 +109,7 @@ export const WiredExtraPointerVariableView: FC = () => {
             >
                 <div className="flex flex-col gap-2">
                     <div className="octane-wired__give-var-targets" role="radiogroup">
-                        {SOURCE_BUTTONS.map((button) => (
+                        {visibleWiredTargets(SOURCE_BUTTONS, sourceType === POINTER_SOURCE_CONTEXT ? 'context' : '').map((button) => (
                             <BaseButton
                                 key={button.key}
                                 type="button"

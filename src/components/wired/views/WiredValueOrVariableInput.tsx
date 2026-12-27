@@ -1,6 +1,7 @@
 import { type FC, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalizeText, localizeWithFallback } from '../../../api';
+import { visibleWiredTargets } from '../../../api/wired/WiredContextTarget';
 import contextVariableIcon from '../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../assets/images/wired/var/icon_source_global.png';
@@ -83,7 +84,7 @@ export const WiredVariableTargetButtons: FC<{
     onChange: (target: WiredVariablePickerTarget) => void;
 }> = ({ targets, value, disabled = false, onChange }) => (
     <div className="octane-wired__give-var-targets">
-        {targets.map((target) => (
+        {visibleWiredTargets(targets, value).map((target) => (
             <Hint key={target} content={LocalizeText(`wiredfurni.params.sourcetype.${TARGET_TYPE_NAMES[target]}`)}>
                 <BaseButton
                     type="button"

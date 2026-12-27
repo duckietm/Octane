@@ -10,17 +10,18 @@ export interface ActiveFriendRequest {
 }
 
 /**
- * State + event subscriptions for the friend-request room widget.
+ * State + event subscriptions for the friend-request room widget: the players in this room whose request came in while
+ * this player was online. A request that was already waiting at login stays in the friend list.
  * Pure imperative action (hideFriendRequest) lives in
  * useFriendRequestActions.
  */
 export const useFriendRequestState = () => {
     const [activeRequests, setActiveRequests] = useState<ActiveFriendRequest[]>([]);
-    const { requests = [], dismissedRequestIds = [] } = useFriends('requests', 'dismissedRequestIds');
+    const { requests = [], dismissedRequestIds = [], newRequestIds = [] } = useFriends('requests', 'dismissedRequestIds', 'newRequestIds');
 
     const displayedRequests = useMemo(
-        () => activeRequests.filter((entry) => dismissedRequestIds.indexOf(entry.request.requesterUserId) === -1),
-        [activeRequests, dismissedRequestIds]
+        () => activeRequests.filter(({ request }) => newRequestIds.includes(request.requesterUserId) && !dismissedRequestIds.includes(request.requesterUserId)),
+        [activeRequests, dismissedRequestIds, newRequestIds]
     );
 
     useUserAddedEvent(true, (event) => {

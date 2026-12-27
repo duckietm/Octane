@@ -25,6 +25,8 @@ export interface IWiredChestStuffData {
     previewAmount: number;
     wiredEnabled: boolean;
     locked: boolean;
+    /** Only the owner takes something out: the hotel's rule for a chest without a lock. */
+    withdrawOwnerOnly: boolean;
     autoLock: boolean;
     capacity: number;
     capacityLevel: number;
@@ -57,6 +59,7 @@ export const readWiredChestStuffData = (data: StuffMap): IWiredChestStuffData =>
     previewAmount: int(data, 'preview_amount', 1),
     wiredEnabled: flag(data, 'is_wired_enabled'),
     locked: flag(data, 'locked'),
+    withdrawOwnerOnly: flag(data, 'withdraw_owner_only'),
     autoLock: flag(data, 'auto_lock'),
     capacity: int(data, 'capacity', 0),
     capacityLevel: int(data, 'capacity_level', 0),
@@ -130,7 +133,7 @@ export const getWiredChestRights = (input: {
         roomOwner,
         canRead,
         canEdit,
-        canWithdraw: !empty && canEdit && (!data.locked || owner),
+        canWithdraw: !empty && canEdit && ((!data.locked && !data.withdrawOwnerOnly) || owner),
         canDeposit: !(!data.everyoneCanDonate && (!canEdit || (data.locked && !owner))),
         canToggleLock: owner || (roomOwner && !data.locked)
     };

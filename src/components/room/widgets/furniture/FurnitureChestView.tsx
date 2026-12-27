@@ -86,9 +86,8 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import {
     COIN_MAX_CAPACITY,
-    COST_CREDITS,
-    COST_DIAMONDS,
     CREDITS,
+    chestUpgradeCost,
     chestUpgradeResultText,
     configNumber,
     FURNI_MAX_CAPACITY,
@@ -479,10 +478,11 @@ export const FurnitureChestView: FC = () => {
     const upgradeOptions = Array.from({ length: upgradesLeft }, (_, index) => index + 1);
     const upgradeQty = clampUpgradeQuantity(chosenUpgradeQty, upgradesLeft);
 
+    const upgradeCost = chestUpgradeCost();
     /** The reason the buy button is off, in the official's own order: capacity first, then money. */
     const upgradeError = !upgradesLeft
         ? 'wiredchests.upgrade.error.reason.at_capacity'
-        : creditsWallet < COST_CREDITS * upgradeQty || diamondsWallet < COST_DIAMONDS * upgradeQty
+        : creditsWallet < upgradeCost.credits * upgradeQty || diamondsWallet < upgradeCost.diamonds * upgradeQty
           ? 'wiredchests.upgrade.error.reason.not_enough_currency'
           : '';
 
@@ -593,10 +593,19 @@ export const FurnitureChestView: FC = () => {
                         </Select>
                         <div className="octane-handheld-fd-chest__price">
                             <span>{priceLabel}</span>
-                            <strong>{COST_CREDITS * upgradeQty}</strong>
-                            <LayoutCurrencyIcon type={-1} />
-                            <strong>+ {COST_DIAMONDS * upgradeQty}</strong>
-                            <LayoutCurrencyIcon type={5} />
+                            {upgradeCost.credits > 0 && (
+                                <>
+                                    <strong>{upgradeCost.credits * upgradeQty}</strong>
+                                    <LayoutCurrencyIcon type={-1} />
+                                </>
+                            )}
+                            {upgradeCost.credits > 0 && upgradeCost.diamonds > 0 && <strong>+</strong>}
+                            {upgradeCost.diamonds > 0 && (
+                                <>
+                                    <strong>{upgradeCost.diamonds * upgradeQty}</strong>
+                                    <LayoutCurrencyIcon type={5} />
+                                </>
+                            )}
                         </div>
                         {upgradeError && (
                             <p className="octane-handheld-fd__text is-error">
@@ -1455,24 +1464,24 @@ export const FurnitureChestView: FC = () => {
                             </Flex>
                             <Flex alignItems="center" gap={1}>
                                 <Text className="octane-chest__price-label">{priceLabel}</Text>
-                                {COST_CREDITS > 0 && (
+                                {upgradeCost.credits > 0 && (
                                     <>
                                         <LayoutCurrencyIcon type={-1} />
                                         <Text bold className="octane-chest__price">
-                                            {COST_CREDITS * upgradeQty}
+                                            {upgradeCost.credits * upgradeQty}
                                         </Text>
                                     </>
                                 )}
-                                {COST_CREDITS > 0 && COST_DIAMONDS > 0 && (
+                                {upgradeCost.credits > 0 && upgradeCost.diamonds > 0 && (
                                     <Text bold className="octane-chest__price">
                                         +
                                     </Text>
                                 )}
-                                {COST_DIAMONDS > 0 && (
+                                {upgradeCost.diamonds > 0 && (
                                     <>
                                         <LayoutCurrencyIcon type={5} />
                                         <Text bold className="octane-chest__price">
-                                            {COST_DIAMONDS * upgradeQty}
+                                            {upgradeCost.diamonds * upgradeQty}
                                         </Text>
                                     </>
                                 )}

@@ -28,6 +28,8 @@ export const getEcotronBoxCard = (furniTypeName: string): string => (furniTypeNa
  * the prize preview (icon + name) without the button. Another present card, or the box leaving the room
  * while it is not being opened, closes the card.
  */
+const OPEN_RETRY_MS = 10_000;
+
 const useFurnitureEcotronBoxWidgetState = () => {
     const [objectId, setObjectId] = useState(-1);
     const [furniTypeName, setFurniTypeName] = useState('ecotron_box');
@@ -37,6 +39,7 @@ const useFurnitureEcotronBoxWidgetState = () => {
     const [prizeImageUrl, setPrizeImageUrl] = useState<string>(null);
     const [prizeChatStyleId, setPrizeChatStyleId] = useState(0);
     const openingRef = useRef(false);
+    const openedAtRef = useRef(0);
 
     const onClose = () => {
         openingRef.current = false;
@@ -49,13 +52,16 @@ const useFurnitureEcotronBoxWidgetState = () => {
     };
 
     const open = () => {
-        if (openingRef.current || objectId === -1 || !isController) return;
+        const isWaiting = openingRef.current && Date.now() - openedAtRef.current < OPEN_RETRY_MS;
+
+        if (isWaiting || objectId === -1 || !isController) return;
 
         const roomSession = GetRoomSession();
 
         if (!roomSession) return;
 
         openingRef.current = true;
+        openedAtRef.current = Date.now();
         roomSession.openGift(objectId);
     };
 

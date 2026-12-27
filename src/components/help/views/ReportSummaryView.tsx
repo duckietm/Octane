@@ -3,7 +3,8 @@ import {
     CallForHelpFromForumThreadMessageComposer,
     CallForHelpFromIMMessageComposer,
     CallForHelpFromPhotoMessageComposer,
-    CallForHelpMessageComposer
+    CallForHelpMessageComposer,
+    GetSessionDataManager
 } from '@octane/renderer';
 import type { FC } from 'react';
 import { ChatEntryPlainText, CreateLinkEvent, GoToDesktop, LocalizeText, localizeWithFallback, ReportType } from '../../../api';
@@ -12,6 +13,18 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp, useModTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { HandheldReportSummaryView } from './HandheldHelpReportSteps';
+
+/** The official self-harm topic: someone who needs help is reported, not put on ignore. */
+const TOPIC_SELF_HARM = 21;
+
+/** AIR ignores the reported player as soon as the report is sent. */
+const ignoreReportedUser = (userId: number, topicId: number) => {
+    const session = GetSessionDataManager();
+
+    if (!(userId > 0) || topicId === TOPIC_SELF_HARM || userId === session.userId || session.isUserIgnored(userId)) return;
+
+    session.ignoreUser(userId);
+};
 
 export const ReportSummaryView: FC = () => {
     const { activeReport = null, setActiveReport = null, sendReport = null } = useHelp('activeReport', 'setActiveReport', 'sendReport');
@@ -69,6 +82,8 @@ export const ReportSummaryView: FC = () => {
                 );
                 break;
         }
+
+        ignoreReportedUser(activeReport.reportedUserId, activeReport.cfhTopic);
 
         if (activeReport.leaveRoom) GoToDesktop();
 

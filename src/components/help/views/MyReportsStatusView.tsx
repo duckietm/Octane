@@ -16,6 +16,20 @@ const canAppeal = (report: MyReportStatusData): boolean => report.closeTime > 0 
 
 /** The state of a report and, once it is decided, what came of it: the texts of the official table. */
 const statusText = (report: MyReportStatusData): { state: string; outcome: string } => {
+    if (report.appealStatus === MyReportStatusData.APPEAL_ACTION) {
+        return {
+            state: localizeWithFallback('report.status.state.decided', 'Decided'),
+            outcome: localizeWithFallback('report.status.info.appeal.action', 'Appeal granted, action taken')
+        };
+    }
+
+    if (report.appealStatus === MyReportStatusData.APPEAL_NO_ACTION) {
+        return {
+            state: localizeWithFallback('report.status.state.decided', 'Decided'),
+            outcome: localizeWithFallback('report.status.info.appeal.no_action', 'Appeal rejected, no action taken')
+        };
+    }
+
     if (report.appealStatus !== MyReportStatusData.APPEAL_NONE) {
         return { state: localizeWithFallback('report.status.state.appealed', 'Appealed'), outcome: '' };
     }
@@ -62,7 +76,7 @@ export const MyReportsStatusView: FC = () => {
                         reason: report.userMessage,
                         state: status.state,
                         outcome: status.outcome,
-                        tone: report.appealStatus !== MyReportStatusData.APPEAL_NONE ? 'appealed' : report.closeTime <= 0 ? 'pending' : 'decided',
+                        tone: report.appealStatus === MyReportStatusData.APPEAL_PENDING ? 'appealed' : report.closeTime <= 0 ? 'pending' : 'decided',
                         canAppeal: canAppeal(report)
                     };
                 })}

@@ -71,6 +71,8 @@ const useFriendsStore = () => {
     const [requests, setRequests] = useState<MessengerRequest[]>([]);
     const [sentRequests, setSentRequests] = useState<number[]>([]);
     const [dismissedRequestIds, setDismissedRequestIds] = useState<number[]>([]);
+    /** Who asked while this player was online: only these get the bubble in the room, as in AIR. */
+    const [newRequestIds, setNewRequestIds] = useState<number[]>([]);
     const [settings, setSettings] = useState<MessengerSettings>(null);
     const [offlineMessagesReady, setOfflineMessagesReady] = useState(false);
     const friendsRef = useRef<MessengerFriend[]>([]);
@@ -389,6 +391,10 @@ const useFriendsStore = () => {
         const parser = event.getParser();
         const request = parser.request;
 
+        setNewRequestIds((prevValue) => (prevValue.includes(request.requesterUserId) ? prevValue : [...prevValue, request.requesterUserId]));
+        setDismissedRequestIds((prevValue) =>
+            prevValue.includes(request.requesterUserId) ? prevValue.filter((id) => id !== request.requesterUserId) : prevValue
+        );
         setRequests((prevValue) => {
             const newRequests = [...prevValue];
 
@@ -441,6 +447,7 @@ const useFriendsStore = () => {
         requests,
         sentRequests,
         dismissedRequestIds,
+        newRequestIds,
         setDismissedRequestIds,
         settings,
         onlineFriends,

@@ -132,8 +132,12 @@ const CATEGORIES: EarningCategory[] = [
 const isClaimable = (entry: IEarningsEntry | undefined): boolean => !!entry?.enabled && entry.claimable;
 
 /** The rows the window shows: every fixed row, a conditional row only once the server enabled it or (`shownKeys`) it had something to claim. */
+/** The rows of credits given by wired; `wired.game_earnings` off hides them, as in AIR. */
+const WIRED_GAME_CATEGORIES: ReadonlySet<string> = new Set(['games', 'agency']);
+
 const visibleEarningCategories = (entries: ReadonlyMap<string, IEarningsEntry>, shownKeys: ReadonlySet<string>): EarningCategory[] =>
     CATEGORIES.filter((category) => {
+        if (WIRED_GAME_CATEGORIES.has(category.key) && !GetConfigurationValue<boolean>('wired.game_earnings', true)) return false;
         if (category.onlyWhenClaimable) return shownKeys.has(category.key) || isClaimable(entries.get(category.key));
 
         return !category.onlyWhenEnabled || !!entries.get(category.key)?.enabled;

@@ -25,6 +25,7 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { registerSharedHook, useSharedHook } from '@/state/useSharedHook';
 import {
+    CreateLinkEvent,
     GetConfigurationValue,
     getCalendarRewardBubble,
     type IMentionEntry,
@@ -311,7 +312,7 @@ const useNotificationStore = () => {
         []
     );
 
-    const showModeratorMessage = (message: string, url: string = null, _showHabboWay: boolean = true) => {
+    const showModeratorMessage = (message: string, url: string = null) => {
         simpleAlert(message, NotificationAlertType.DEFAULT, url, LocalizeText('mod.alert.link'), LocalizeText('mod.alert.title'));
     };
 
@@ -359,6 +360,9 @@ const useNotificationStore = () => {
     );
 
     const closeAlert = useCallback((alert: NotificationAlertItem) => {
+        alert.onClosed?.();
+        alert.onClosed = null;
+
         setAlerts((prevValue) => {
             const newAlerts = [...prevValue];
             const index = newAlerts.indexOf(alert);
@@ -510,7 +514,7 @@ const useNotificationStore = () => {
             return;
         }
 
-        showModeratorMessage(parser.message, parser.url, false);
+        showModeratorMessage(parser.message, parser.url);
     });
 
     useMessageEvent<ActivityPointNotificationMessageEvent>(ActivityPointNotificationMessageEvent, (event) => {
@@ -568,7 +572,14 @@ const useNotificationStore = () => {
     useMessageEvent<ModeratorCautionEvent>(ModeratorCautionEvent, (event) => {
         const parser = event.getParser();
 
-        showModeratorMessage(parser.message, parser.url);
+        if (parser.url) {
+            showModeratorMessage(parser.message, parser.url);
+            return;
+        }
+
+        const caution = new NotificationAlertItem([cleanText(parser.message)], NotificationAlertType.DEFAULT, null, null, LocalizeText('mod.alert.title'));
+        caution.onClosed = () => CreateLinkEvent('help/habboway');
+        setAlerts((prevValue) => [caution, ...prevValue]);
     });
 
     useMessageEvent<NotificationDialogMessageEvent>(NotificationDialogMessageEvent, (event) => {

@@ -4,6 +4,7 @@ import { AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, GetUserProfile, t
 import { LayoutAvatarImageView, LayoutPetImageView } from '../../../../../common';
 import { HandheldDrawerAction, HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
+import { useIsUserBlocked } from '../../../../../hooks';
 
 interface HandheldUnitDrawerViewProps {
     /** A user, the player's own avatar, a bot, a rentable bot or a pet. */
@@ -23,18 +24,17 @@ interface HandheldUnitDrawerViewProps {
  * as there, sub-menus (moderate, dances, signs) included; the infostand is the drawer's details.
  */
 export const HandheldUnitDrawerView: FC<HandheldUnitDrawerViewProps> = ({ avatarInfo, details, menu, expanded, onExpandedChange, onClose }) => {
+    const userId = avatarInfo instanceof AvatarInfoUser && avatarInfo.type !== AvatarInfoUser.BOT ? avatarInfo.webID : 0;
+    const isBlocked = useIsUserBlocked(userId) && userId > 0;
     let picture: ReactNode = null;
     let subtitle: ReactNode = null;
-    let profileId = 0;
 
     if (avatarInfo instanceof AvatarInfoPet) {
         picture = <LayoutPetImageView direction={2} figure={avatarInfo.petFigure} headOnly={true} posture={avatarInfo.posture} />;
         subtitle = LocalizeText(`pet.breed.${avatarInfo.petType}.${avatarInfo.petBreed}`);
-    } else if (avatarInfo instanceof AvatarInfoUser || avatarInfo instanceof AvatarInfoRentableBot) {
+    } else if (!isBlocked && (avatarInfo instanceof AvatarInfoUser || avatarInfo instanceof AvatarInfoRentableBot)) {
         picture = <LayoutAvatarImageView direction={2} figure={avatarInfo.figure} headOnly={true} />;
         subtitle = avatarInfo.motto;
-
-        if (avatarInfo instanceof AvatarInfoUser && avatarInfo.type !== AvatarInfoUser.BOT) profileId = avatarInfo.webID;
     }
 
     return (
@@ -42,8 +42,8 @@ export const HandheldUnitDrawerView: FC<HandheldUnitDrawerViewProps> = ({ avatar
             <HandheldInfoDrawer
                 actions={
                     <>
-                        {profileId > 0 && (
-                            <HandheldDrawerAction data-action="profile" icon={<FaUser />} onClick={() => GetUserProfile(profileId)}>
+                        {userId > 0 && (
+                            <HandheldDrawerAction data-action="profile" icon={<FaUser />} onClick={() => GetUserProfile(userId)}>
                                 {localizeWithFallback('octane.handheld.drawer.profile', 'Profile')}
                             </HandheldDrawerAction>
                         )}
@@ -51,12 +51,12 @@ export const HandheldUnitDrawerView: FC<HandheldUnitDrawerViewProps> = ({ avatar
                     </>
                 }
                 actionsLabel={localizeWithFallback('octane.handheld.drawer.section.actions', 'Actions')}
-                details={details}
+                details={isBlocked ? null : details}
                 expanded={expanded}
                 label={localizeWithFallback('octane.handheld.drawer.title', 'Selected in the room')}
                 picture={picture}
                 subtitle={subtitle}
-                title={(avatarInfo as { name?: string }).name ?? ''}
+                title={isBlocked ? localizeWithFallback('infostand.blocked_user', 'Blocked user') : ((avatarInfo as { name?: string }).name ?? '')}
                 onClose={onClose}
                 onExpandedChange={onExpandedChange}
             />

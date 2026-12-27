@@ -1,5 +1,6 @@
 import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
+import { visibleWiredTargets } from '../../../../api/wired/WiredContextTarget';
 import contextVariableIcon from '../../../../assets/images/wired/var/icon_source_context_clean.png';
 import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_furni.png';
 import globalVariableIcon from '../../../../assets/images/wired/var/icon_source_global.png';
@@ -233,7 +234,7 @@ export const WiredExtraVariableEchoView: FC = () => {
                     <div className="octane-wired__give-var-heading">
                         <Text>{LocalizeText('wiredfurni.params.variables.variable_selection')}</Text>
                         <div className="octane-wired__give-var-targets" role="radiogroup">
-                            {TARGET_BUTTONS.map((button) => (
+                            {visibleWiredTargets(TARGET_BUTTONS, sourceTargetType).map((button) => (
                                 <BaseButton
                                     key={button.key}
                                     type="button"

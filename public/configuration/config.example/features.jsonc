@@ -96,6 +96,18 @@
     // Capacity each furni chest upgrade adds.
     "wired.furni_chest.upgrade_capacity": 1000,
 
+    // Credits one capacity upgrade of a chest costs; set it the same as wired.chests.upgrade_cost_credits in emulator_settings.
+    "wired.chests.upgrade_cost_credits": 10,
+
+    // Diamonds one capacity upgrade of a chest costs; set it the same as wired.chests.upgrade_cost_diamonds in emulator_settings.
+    "wired.chests.upgrade_cost_diamonds": 10,
+
+    // Shows the games and agency rows, credits given by wired, in the earnings window.
+    "wired.game_earnings": true,
+
+    // Wired editors offer the context as holder of a variable; false: only in boxes that use it already.
+    "wired.variables.context_visible": true,
+
     // Darken levels the furni highlight effect offers, e.g. [0, 25, 50, 75]; empty: the built-in levels.
     "wired.furni_highlight.darken_levels": [],
 
@@ -155,6 +167,9 @@
 
     // ==== Staff tools ====
     // Moderation tools and housekeeping.
+
+    // Seconds without mouse or keyboard after which a waiting guide goes off duty (official: 300); 0 turns it off.
+    "guidetool.idle.timeout": 0,
 
     // Master switch of the housekeeping panel; staff permissions still apply.
     "housekeeping.enabled": false,

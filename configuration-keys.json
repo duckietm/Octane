@@ -348,6 +348,10 @@
         {"key":"wired.furni_chest.starter_capacity","comment":"Capacity of a starter furni chest.","value":100},
         {"key":"wired.furni_chest.initial_capacity","comment":"Capacity of a furni chest before any upgrade.","value":1000},
         {"key":"wired.furni_chest.upgrade_capacity","comment":"Capacity each furni chest upgrade adds.","value":1000},
+        {"key":"wired.chests.upgrade_cost_credits","comment":"Credits one capacity upgrade of a chest costs; set it the same as wired.chests.upgrade_cost_credits in emulator_settings.","value":10,"runtime":true},
+        {"key":"wired.chests.upgrade_cost_diamonds","comment":"Diamonds one capacity upgrade of a chest costs; set it the same as wired.chests.upgrade_cost_diamonds in emulator_settings.","value":10,"runtime":true},
+        {"key":"wired.game_earnings","comment":"Shows the games and agency rows, credits given by wired, in the earnings window.","value":true,"runtime":true},
+        {"key":"wired.variables.context_visible","comment":"Wired editors offer the context as holder of a variable; false: only in boxes that use it already.","value":true,"runtime":true},
         {"key":"wired.furni_highlight.darken_levels","comment":"Darken levels the furni highlight effect offers, e.g. [0, 25, 50, 75]; empty: the built-in levels.","value":[],"runtime":true},
         {"key":"wired.webapi.url","comment":"Web API base address; empty derives it from socket.url.","value":"","runtime":true},
         {"key":"wired.webapi.docs_url","comment":"Web API docs address, opened from the web API box and the wired menu; empty: <api base>/api/public/api-docs/.","value":"","runtime":true,"replaces":[{"key":"wired.api.docs.link"}]},
@@ -363,6 +367,7 @@
     ],
     "staff": [
         {"title":"Staff tools","about":"Moderation tools and housekeeping."},
+        {"key":"guidetool.idle.timeout","comment":"Seconds without mouse or keyboard after which a waiting guide goes off duty (official: 300); 0 turns it off.","value":0,"runtime":true},
         {"key":"housekeeping.enabled","comment":"Master switch of the housekeeping panel; staff permissions still apply.","value":false,"runtime":true},
         {"key":"housekeeping.telemetry.enabled","comment":"Shows the action metrics section in the housekeeping audit tab.","value":false,"runtime":true},
         {"key":"housekeeping.audit.poll_interval_ms","comment":"Ms between audit log refreshes while the panel is open; min 5000, 0 turns it off.","value":30000,"runtime":true},

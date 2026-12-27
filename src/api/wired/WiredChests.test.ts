@@ -58,6 +58,7 @@ describe('wired chest stuff data (AIR WiredChestWrapperView / ChestSettingsUI ke
             previewAmount: 4,
             wiredEnabled: false,
             locked: false,
+            withdrawOwnerOnly: false,
             autoLock: true,
             capacity: 700,
             capacityLevel: 2,
@@ -116,6 +117,13 @@ describe('wired chest rights and layout (AIR WiredChestWrapperView)', () => {
         expect(rights(false, { data: stuff({ everyone_can_donate: '1' }) }).canDeposit).toBe(true);
         expect(rights(false, { hasWiredRead: true, hasWiredWrite: true })).toMatchObject({ canRead: true, canEdit: true, canWithdraw: true, canDeposit: true });
         expect(rights(false, { hasWiredWrite: true, data: stuff({ locked: '1' }) })).toMatchObject({ canWithdraw: false, canDeposit: false });
+    });
+
+    it('keeps a chest without a lock for its owner when the server says so', () => {
+        const data = stuff({ withdraw_owner_only: '1' });
+
+        expect(rights(false, { hasWiredRead: true, hasWiredWrite: true, data })).toMatchObject({ canWithdraw: false, canDeposit: true });
+        expect(rights(true, { data }).canWithdraw).toBe(true);
     });
 
     it("lets the room owner lock but not unlock somebody else's chest", () => {

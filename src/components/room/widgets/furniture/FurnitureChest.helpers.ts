@@ -44,8 +44,8 @@ export const CAPACITY_INFO = infoTexts('capacity_info', 'About capacity', 'The c
     'With a capacity of 0 everything goes straight to your inventory and earnings.'
 ]);
 export const FURNI_SEARCH_THRESHOLD = 31;
-export const COST_CREDITS = 10;
-export const COST_DIAMONDS = 10;
+const COST_CREDITS = 10;
+const COST_DIAMONDS = 10;
 
 export const furniName = (baseItemId: number, wallItem = false): string => {
     const data = wallItem ? GetSessionDataManager().getWallItemData(baseItemId) : GetSessionDataManager().getFloorItemData(baseItemId);
@@ -76,6 +76,12 @@ export const configNumber = (key: string): number | null => {
 
     return typeof value === 'number' && Number.isFinite(value) ? value : null;
 };
+
+/** What one capacity upgrade costs; the server charges its own setting of the same name. */
+export const chestUpgradeCost = (): { credits: number; diamonds: number } => ({
+    credits: Math.max(0, configNumber('wired.chests.upgrade_cost_credits') ?? COST_CREDITS),
+    diamonds: Math.max(0, configNumber('wired.chests.upgrade_cost_diamonds') ?? COST_DIAMONDS)
+});
 
 /** The chest furni as the room engine holds it: stuff data map, owner and furni type. */
 export const readChestObject = (chestId: number) => {
