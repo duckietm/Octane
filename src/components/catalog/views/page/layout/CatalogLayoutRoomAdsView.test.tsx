@@ -44,7 +44,7 @@ vi.mock('../../CatalogConfirmedPurchaseView', () => ({
     }
 }));
 
-import { PurchaseRoomAdMessageComposer, RoomAdPurchaseInfoEvent } from '@octane/renderer';
+import { PurchaseRoomAdMessageComposer, RoomAdErrorEvent, RoomAdPurchaseInfoEvent } from '@octane/renderer';
 import { selectOption } from '../../../../../test-utils/selectOption';
 import { CatalogLayoutRoomAdsView } from './CatalogLayoutRoomAdsView';
 
@@ -144,5 +144,24 @@ describe('room ads page (AIR layout_roomads_xml)', () => {
         if (buy && !buy.hasAttribute('disabled') && buy.getAttribute('aria-disabled') !== 'true') fireEvent.click(buy);
 
         expect(state.sent.some((composer) => composer instanceof PurchaseRoomAdMessageComposer)).toBe(false);
+    });
+
+    it('takes 25 and 100 characters and tells the buyer which words were filtered', () => {
+        render(<CatalogLayoutRoomAdsView page={page} hideNavigation={() => undefined} />);
+
+        act(() => state.handlers.get(RoomAdPurchaseInfoEvent)?.({ getParser: () => ({ rooms: [{ roomId: 99, roomName: 'My room' }] }) }));
+
+        const filtered = { getParser: () => ({ errorCode: 0, filteredText: 'bobba party' }) };
+
+        act(() => state.handlers.get(RoomAdErrorEvent)?.(filtered));
+        expect(state.alerts).toHaveLength(0);
+
+        expect(screen.getByLabelText('roomad.catalog_name')).toHaveAttribute('maxlength', '25');
+        expect(screen.getByLabelText('roomad.catalog_description')).toHaveAttribute('maxlength', '100');
+        fireEvent.change(screen.getByLabelText('roomad.catalog_name'), { target: { value: 'bad party' } });
+        fireEvent.click(screen.getByRole('button', { name: 'buy' }));
+        act(() => state.handlers.get(RoomAdErrorEvent)?.(filtered));
+
+        expect(state.alerts.at(-1)).toContain('"bobba party"');
     });
 });

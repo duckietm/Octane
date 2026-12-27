@@ -47,4 +47,19 @@ describe('UITexts example files', () => {
 
         expect(keys).toEqual(sorted);
     });
+
+    /**
+     * These files load after the hotel's own texts and win: a text of ours under one of these keys said something else
+     * than the official one or than what the server does.
+     */
+    it.each(LANGUAGES)('%s leaves the wired chest rules and refusals to the official texts', (lang) => {
+        const official =
+            /^(wired_transactions\.notification\.fail\.(?:1?\d|20)|wiredchests\.(lock_info|capacity_info)\.(desc|rule_\d)|wiredchests\.(un)?lock\.confirm\.desc|wiredchests\.space_used2?|wiredchests\.notification_settings\.notification_mode\.when\.1)$/;
+
+        expect(
+            read(lang)
+                .map(([key]) => key)
+                .filter((key) => official.test(key))
+        ).toEqual([]);
+    });
 });

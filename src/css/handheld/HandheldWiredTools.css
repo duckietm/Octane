@@ -1043,17 +1043,28 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 52px;
-    min-height: 52px;
+    width: 76px;
+    height: auto;
+    min-height: 60px;
     padding: var(--hh-space-1);
     border-radius: var(--hh-radius-s);
     background: var(--hh-air-panel);
     font-size: var(--hh-size-s);
 }
 
-:root[data-handheld] .octane-handheld-wired .octane-chest-log__incomplete {
+/* No hover on a phone: the name stands in the tile. */
+:root[data-handheld] .octane-handheld-wired .octane-chest-log__item small {
     color: var(--hh-air-text-muted);
     font-size: var(--hh-size-s);
+    line-height: 13px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* The name that opens a profile: a taller target than its line of text. */
+:root[data-handheld] .octane-handheld-wired .octane-chest-log__user {
+    padding-block: var(--hh-space-3);
+    margin-block: calc(-1 * var(--hh-space-3));
 }
 
 /* The Give form scrolls into view above the sticky bar, not under it. */

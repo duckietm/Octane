@@ -6,6 +6,8 @@ import { useRoom } from '../useRoom';
 import { usePollActions } from './usePollActions';
 
 const DEFAULT_DISPLAY_DELAY = 4000;
+/** The result comes from the server when the time is up: the question waits this long for it, so it does not blink. */
+const RESULT_GRACE = 1000;
 const SIGN_FADE_DELAY = 3;
 
 const useWordQuizWidgetState = () => {
@@ -19,6 +21,8 @@ const useWordQuizWidgetState = () => {
     // (re)schedule it and lets the cleanup effect read the *latest*
     // handle on unmount instead of the closed-over one.
     const questionClearTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    /** The room's last question: its result is shown even when the question has left the screen already. */
+    const lastQuestionRef = useRef<IQuestion | null>(null);
     const { answerPoll } = usePollActions();
     const { roomSession = null } = useRoom('roomSession');
 
@@ -71,7 +75,10 @@ const useWordQuizWidgetState = () => {
     });
 
     useOctaneEvent<RoomSessionWordQuizEvent>(RoomSessionWordQuizEvent.FINISHED, (event) => {
-        if (question && question.id === event.questionId) {
+        const finished = question ?? lastQuestionRef.current;
+
+        if (finished && finished.id === event.questionId) {
+            setQuestion(finished);
             setAnswerCounts(event.answerCounts);
             setAnswerSent(true);
 
@@ -84,12 +91,13 @@ const useWordQuizWidgetState = () => {
     useOctaneEvent<RoomSessionWordQuizEvent>(RoomSessionWordQuizEvent.QUESTION, (event) => {
         setPollId(event.id);
         setQuestion(event.question);
+        lastQuestionRef.current = event.question;
         setAnswerSent(false);
         setAnswerCounts(new Map());
         setUserAnswers(new Map());
 
         if (event.duration > 0) {
-            const delay = event.duration < 1000 ? DEFAULT_DISPLAY_DELAY : event.duration;
+            const delay = event.duration < 1000 ? DEFAULT_DISPLAY_DELAY : event.duration + RESULT_GRACE;
             scheduleQuestionClear(delay);
         } else if (questionClearTimeoutRef.current) {
             clearTimeout(questionClearTimeoutRef.current);

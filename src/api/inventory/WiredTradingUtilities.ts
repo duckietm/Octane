@@ -1,4 +1,8 @@
+import { GetSessionDataManager } from '@octane/renderer';
+import rejectedIcon from '../../assets/images/notifications/wired/chests_icon_rejected.png';
+import successfulIcon from '../../assets/images/notifications/wired/chests_icon_successful.png';
 import tradingErrorIcon from '../../assets/images/notifications/wired/chests_icon_trading_error.png';
+import { localizeWithFallback } from '../utils/localizeWithFallback';
 
 /**
  * The rules of AIR's wired trade panel (inventory/wired_trading: WiredTradingModel, WiredTradingView,
@@ -132,6 +136,31 @@ export const groupWiredTradeItems = <
 
     return [...slots.values()];
 };
+
+/**
+ * AIR FurniChestView.getChestBasedItemName: what an item type of a contract or a transaction is called, a poster by
+ * the name of its own picture (`poster_<id>_name`). A type the furnidata does not know shows its number.
+ */
+export const wiredItemTypeName = (isWallItem: boolean, typeId: number, posterId: string = ''): string => {
+    const session = GetSessionDataManager();
+    const data = isWallItem ? session?.getWallItemData?.(typeId) : session?.getFloorItemData?.(typeId);
+    const name = data?.name || data?.className || `#${typeId}`;
+
+    return isWallItem && posterId ? localizeWithFallback(`poster_${posterId}_name`, name) : name;
+};
+
+/** AIR's icons on the bubbles of a finished and of a failed transaction (`chests_icon_successful` / `_rejected`). */
+export const WIRED_TRANSACTION_SUCCESS_ICON: string = successfulIcon;
+export const WIRED_TRANSACTION_FAIL_ICON: string = rejectedIcon;
+
+/** Failure reasons the server sends that the hotel texts have no words for. */
+const TRANSACTION_FAIL_FALLBACKS: Record<number, string> = {
+    21: 'Wired must have exactly one contract selected'
+};
+
+/** The text of a failure reason (`wired_transactions.notification.fail.<id>`), never the raw key. */
+export const wiredTransactionFailReason = (failureId: number): string =>
+    localizeWithFallback(`wired_transactions.notification.fail.${failureId}`, TRANSACTION_FAIL_FALLBACKS[failureId] ?? 'Unknown error');
 
 /** AIR's icon on a refused trade action (the notifications asset `chests_icon_trading_error`). */
 export const WIRED_TRADE_ERROR_ICON: string = tradingErrorIcon;

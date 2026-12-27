@@ -1,10 +1,11 @@
 /**
  * The official Custom Contract (addon 20, AIR `chests/class_4234`): one payment element and one reward element,
- * each coins or furni and a fixed amount (1..100000) or a global / context variable.
+ * each coins or furni and a fixed amount (1..100000) or a variable of a furni, user, the room or the context.
  *
  *   ints [payment on, payment type, from a variable, amount, target, reward on, reward type, from a variable, amount, target]
  *   variable ids [payment variable, reward variable]
  *   furni slot 0 the payment furni (first picks), slot 1 the reward furni (second picks)
+ *   furni slots 2 / 3 and user slots 0 / 1 the holders the payment / reward variable is read on
  *
  * Contracts our older free-form editor saved (`[-1, rules...]`) keep that editor; the server sends the official ints
  * for every contract the official form can say.
@@ -14,7 +15,7 @@ export const CUSTOM_CONTRACT_FURNI = 1;
 export const CUSTOM_CONTRACT_MIN_AMOUNT = 1;
 export const CUSTOM_CONTRACT_MAX_AMOUNT = 100000;
 export const CUSTOM_CONTRACT_GLOBAL_TARGET = -10;
-export const CUSTOM_CONTRACT_CONTEXT_TARGET = -20;
+const CUSTOM_CONTRACT_TARGETS = [0, 1, CUSTOM_CONTRACT_GLOBAL_TARGET, -20];
 export const CUSTOM_CONTRACT_PARAMS = 10;
 
 export interface CustomContractElement {
@@ -57,7 +58,7 @@ export const readCustomContractElement = (data: number[], offset: number, variab
         type: data[offset + 1] === CUSTOM_CONTRACT_FURNI ? CUSTOM_CONTRACT_FURNI : CUSTOM_CONTRACT_COINS,
         fromVariable,
         literal: String(enabled && !fromVariable ? clampAmount(data[offset + 3] ?? CUSTOM_CONTRACT_MIN_AMOUNT) : CUSTOM_CONTRACT_MIN_AMOUNT),
-        target: data[offset + 4] === CUSTOM_CONTRACT_CONTEXT_TARGET ? CUSTOM_CONTRACT_CONTEXT_TARGET : CUSTOM_CONTRACT_GLOBAL_TARGET,
+        target: CUSTOM_CONTRACT_TARGETS.includes(data[offset + 4]) ? data[offset + 4] : CUSTOM_CONTRACT_GLOBAL_TARGET,
         token: fromVariable ? variableToken : ''
     };
 };

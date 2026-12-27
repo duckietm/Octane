@@ -1,10 +1,8 @@
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
-import { LocalizeText, localizeWithFallback, WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { LocalizeText, localizeWithFallback, WiredFurniType } from '../../../../api';
 import {
     CUSTOM_CONTRACT_COINS,
-    CUSTOM_CONTRACT_CONTEXT_TARGET,
     CUSTOM_CONTRACT_FURNI,
-    CUSTOM_CONTRACT_GLOBAL_TARGET,
     CUSTOM_CONTRACT_MAX_AMOUNT,
     CUSTOM_CONTRACT_MIN_AMOUNT,
     type CustomContractElement,
@@ -17,9 +15,11 @@ import { Checkbox } from '../../../../common/Checkbox';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired } from '../../../../hooks';
+import { useWiredDualPicks } from '../../../../hooks/wired/useWiredDualPicks';
+import { useWiredReferenceHolder } from '../../../../hooks/wired/useWiredReferenceHolder';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, type WiredSourceOption } from '../WiredSourcesSelector';
-import { variableTokenFromId, WIRED_FIXED_HOLDER_SOURCE, WiredValueOrVariableField } from '../WiredValueOrVariableField';
+import { type IWiredValueHolderSource, variableTokenFromId, WIRED_VALUE_TARGET_FURNI, WiredValueOrVariableField } from '../WiredValueOrVariableField';
 import { toWiredVariableIdOnTarget, wiredVariableIdList } from '../WiredVariableIds';
 import { getCustomVariableItemId } from '../WiredVariablePickerData';
 import { WiredExtraBaseView } from './WiredExtraBaseView';
@@ -45,12 +45,14 @@ type Half = 'payment' | 'reward';
 interface ElementSectionProps {
     half: Half;
     element: CustomContractElement;
+    /** The merged source the amount's variable is read on. */
+    holderSource: IWiredValueHolderSource;
     onChange: (element: CustomContractElement) => void;
     onValidityChange: (valid: boolean) => void;
 }
 
 /** AIR: a collapsed section with the enable checkbox revealing the element type and the value-or-variable amount. */
-const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onValidityChange }) => {
+const ElementSection: FC<ElementSectionProps> = ({ half, element, holderSource, onChange, onValidityChange }) => {
     const title = LocalizeText(`wiredfurni.params.custom_contract.${half}`);
     const enableLabel = LocalizeText(`wiredfurni.params.custom_contract.enable_${half}`);
     const amountLabel = localizeWithFallback('wiredfurni.params.custom_contract.amount_selection', 'Select amount:');
@@ -89,14 +91,14 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
                         <Text bold>{amountLabel}</Text>
                         <WiredValueOrVariableField
                             disabled={!element.enabled}
-                            holderSource={WIRED_FIXED_HOLDER_SOURCE}
+                            holderSource={holderSource}
+                            holderTitle={`wiredfurni.params.sources.merged.title.variables_reference_${half}`}
                             isVariable={element.fromVariable}
                             label={`${title}: ${amountLabel}`}
                             literal={element.literal}
                             max={CUSTOM_CONTRACT_MAX_AMOUNT}
                             min={CUSTOM_CONTRACT_MIN_AMOUNT}
                             target={element.target}
-                            targets={[CUSTOM_CONTRACT_GLOBAL_TARGET, CUSTOM_CONTRACT_CONTEXT_TARGET]}
                             token={element.token}
                             onIsVariableChange={(fromVariable) => onChange({ ...element, fromVariable })}
                             onLiteralChange={(literal) => onChange({ ...element, literal })}
@@ -114,9 +116,10 @@ const ElementSection: FC<ElementSectionProps> = ({ half, element, onChange, onVa
 /**
  * The official Custom Contract (addon 20, AIR `chests/class_4234`): the usage warning, then a payment and a reward
  * section, each switched on by its checkbox and holding the element type (coins or furni) and the amount (1..100000,
- * a value or a room / context variable). Ints `[payment on, type, from a variable, amount, target, reward on, type,
+ * a value or a variable). Ints `[payment on, type, from a variable, amount, target, reward on, type,
  * from a variable, amount, target]`, variable ids `[payment, reward]`; furni slot 0 the payment furni (first picks),
- * slot 1 the reward furni (second picks), each usable only while its element is on and furni.
+ * slot 1 the reward furni (second picks), each usable only while its element is on and furni; furni slots 2 and 3 with
+ * user slots 0 and 1 the holders the payment and reward variables are read on.
  */
 export const WiredCustomContractOfficialView: FC = () => {
     const {
@@ -136,43 +139,18 @@ export const WiredCustomContractOfficialView: FC = () => {
     const [rewardValid, setRewardValid] = useState(true);
     const [paymentSource, setPaymentSource] = useState(SOURCE_SELECTED);
     const [rewardSource, setRewardSource] = useState(SOURCE_SECONDARY_SELECTED);
-    const [paymentIds, setPaymentIds] = useState<number[]>([]);
-    const [rewardIds, setRewardIds] = useState<number[]>([]);
-    const [selectionMode, setSelectionMode] = useState<Half>('payment');
-    const highlightedIds = useRef<number[]>([]);
+    const paymentReference = useWiredReferenceHolder(trigger, 2, 0);
+    const rewardReference = useWiredReferenceHolder(trigger, 3, 1);
 
     const paymentPicksFurni = payment.enabled && payment.type === CUSTOM_CONTRACT_FURNI;
     const rewardPicksFurni = reward.enabled && reward.type === CUSTOM_CONTRACT_FURNI;
-
-    const syncHighlights = useCallback((nextPaymentIds: number[], nextRewardIds: number[]) => {
-        if (highlightedIds.current.length) {
-            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlightedIds.current);
-            WiredSelectionVisualizer.clearSecondarySelectionShaderFromFurni(highlightedIds.current);
-        }
-
-        const rewardSet = new Set(nextRewardIds);
-        const paymentOnlyIds = nextPaymentIds.filter((id) => !rewardSet.has(id));
-
-        if (paymentOnlyIds.length) WiredSelectionVisualizer.applySelectionShaderToFurni(paymentOnlyIds);
-        if (nextRewardIds.length) WiredSelectionVisualizer.applySecondarySelectionShaderToFurni(nextRewardIds);
-
-        highlightedIds.current = Array.from(new Set([...nextPaymentIds, ...nextRewardIds]));
-    }, []);
-
-    const switchSelection = useCallback(
-        (next: Half) => {
-            if (next === 'payment' && (paymentSource !== SOURCE_SELECTED || !paymentPicksFurni)) return;
-            if (next === 'reward' && (rewardSource !== SOURCE_SECONDARY_SELECTED || !rewardPicksFurni)) return;
-
-            const nextPaymentIds = selectionMode === 'payment' ? [...furniIds] : [...paymentIds];
-            const nextRewardIds = selectionMode === 'reward' ? [...furniIds] : [...rewardIds];
-
-            setPaymentIds(nextPaymentIds);
-            setRewardIds(nextRewardIds);
-            setSelectionMode(next);
-            setFurniIds([...(next === 'payment' ? nextPaymentIds : nextRewardIds)]);
-        },
-        [selectionMode, furniIds, paymentSource, rewardSource, paymentPicksFurni, rewardPicksFurni, paymentIds, rewardIds, setFurniIds]
+    const readsPicks = (source: number) =>
+        (payment.enabled && payment.target === WIRED_VALUE_TARGET_FURNI && paymentReference.furniSource === source) ||
+        (reward.enabled && reward.target === WIRED_VALUE_TARGET_FURNI && rewardReference.furniSource === source);
+    const picks = useWiredDualPicks(
+        { trigger, furniIds, setFurniIds, setFurniIds2, setAllowsFurni },
+        (paymentSource === SOURCE_SELECTED && paymentPicksFurni) || readsPicks(SOURCE_SELECTED),
+        (rewardSource === SOURCE_SECONDARY_SELECTED && rewardPicksFurni) || readsPicks(SOURCE_SECONDARY_SELECTED)
     );
 
     useEffect(() => {
@@ -180,82 +158,30 @@ export const WiredCustomContractOfficialView: FC = () => {
 
         const data = trigger.intData ?? [];
         const slots = trigger.furniSourceTypes ?? [];
-        const nextPaymentIds = [...(trigger.selectedItems ?? [])];
-        const nextRewardIds = [...(trigger.selectedItems2 ?? [])];
 
         setPayment(readCustomContractElement(data, 0, variableTokenFromId(trigger.variableIds?.[0] ?? '')));
         setReward(readCustomContractElement(data, 5, variableTokenFromId(trigger.variableIds?.[1] ?? '')));
         setPaymentSource(slots.length >= 1 ? slots[0] : SOURCE_SELECTED);
         setRewardSource(slots.length >= 2 ? (slots[1] === SOURCE_SELECTED ? SOURCE_SECONDARY_SELECTED : slots[1]) : SOURCE_SECONDARY_SELECTED);
-        setPaymentIds(nextPaymentIds);
-        setRewardIds(nextRewardIds);
-        setSelectionMode('payment');
-        setFurniIds([...nextPaymentIds]);
-    }, [trigger, setFurniIds]);
-
-    useEffect(() => {
-        if (selectionMode === 'payment') setPaymentIds(furniIds);
-        else setRewardIds(furniIds);
-    }, [furniIds, selectionMode]);
-
-    useEffect(() => {
-        syncHighlights(paymentIds, rewardIds);
-    }, [paymentIds, rewardIds, syncHighlights]);
-
-    useEffect(() => {
-        const canEditPayment = paymentSource === SOURCE_SELECTED && paymentPicksFurni;
-        const canEditReward = rewardSource === SOURCE_SECONDARY_SELECTED && rewardPicksFurni;
-
-        if (selectionMode === 'payment' && !canEditPayment && canEditReward) {
-            switchSelection('reward');
-            return;
-        }
-
-        if (selectionMode === 'reward' && !canEditReward && canEditPayment) {
-            switchSelection('payment');
-            return;
-        }
-
-        const canEditCurrent = selectionMode === 'payment' ? canEditPayment : canEditReward;
-
-        setAllowsFurni(canEditCurrent ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE);
-    }, [selectionMode, paymentSource, rewardSource, paymentPicksFurni, rewardPicksFurni, switchSelection, setAllowsFurni]);
-
-    useEffect(() => {
-        return () => {
-            if (!highlightedIds.current.length) return;
-
-            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlightedIds.current);
-            WiredSelectionVisualizer.clearSecondarySelectionShaderFromFurni(highlightedIds.current);
-            highlightedIds.current = [];
-        };
-    }, []);
+    }, [trigger]);
 
     const save = () => {
-        const nextPaymentIds = selectionMode === 'payment' ? [...furniIds] : [...paymentIds];
-        const nextRewardIds = selectionMode === 'reward' ? [...furniIds] : [...rewardIds];
         const paymentVariable = payment.enabled && payment.fromVariable ? getCustomVariableItemId(payment.token) : 0;
         const rewardVariable = reward.enabled && reward.fromVariable ? getCustomVariableItemId(reward.token) : 0;
 
-        setPaymentIds(nextPaymentIds);
-        setRewardIds(nextRewardIds);
-
-        if (selectionMode === 'reward') {
-            setSelectionMode('payment');
-            setFurniIds([...nextPaymentIds]);
-        }
-
         setIntParams([...writeCustomContractElement(payment, paymentVariable), ...writeCustomContractElement(reward, rewardVariable)]);
         setStringParam('');
-        // The variable list's ids (room:12 / ctx:12), as AIR sends them.
         setVariableIds(
             wiredVariableIdList(
                 paymentVariable > 0 ? toWiredVariableIdOnTarget(payment.target, payment.token) : '',
                 rewardVariable > 0 ? toWiredVariableIdOnTarget(reward.target, reward.token) : ''
             )
         );
-        setSourceTypes({ furni: [paymentSource, rewardSource], users: [] });
-        setFurniIds2(rewardSource === SOURCE_SECONDARY_SELECTED ? nextRewardIds.filter((id) => id > 0) : []);
+        setSourceTypes({
+            furni: [paymentSource, rewardSource, paymentReference.furniSource, rewardReference.furniSource],
+            users: [paymentReference.userSource, rewardReference.userSource]
+        });
+        picks.commit(rewardSource === SOURCE_SECONDARY_SELECTED || readsPicks(SOURCE_SECONDARY_SELECTED));
     };
 
     const elementValid = (element: CustomContractElement, valid: boolean) =>
@@ -283,12 +209,12 @@ export const WiredCustomContractOfficialView: FC = () => {
                                 options={FURNI_SOURCES}
                                 value={paymentSource}
                                 selectionKind="primary"
-                                selectionActive={selectionMode === 'payment'}
-                                selectionCount={paymentIds.length}
+                                selectionActive={picks.active === 'primary'}
+                                selectionCount={picks.primaryIds.length}
                                 selectionLimit={selectionLimit}
                                 selectionEnabledValues={[SOURCE_SELECTED]}
                                 onChange={setPaymentSource}
-                                onSelectionActivate={() => switchSelection('payment')}
+                                onSelectionActivate={() => picks.activate('primary')}
                             />
                         </fieldset>
                         <fieldset disabled={!rewardPicksFurni} className={rewardPicksFurni ? undefined : 'opacity-50'}>
@@ -297,12 +223,12 @@ export const WiredCustomContractOfficialView: FC = () => {
                                 options={REWARD_SOURCES}
                                 value={rewardSource}
                                 selectionKind="secondary"
-                                selectionActive={selectionMode === 'reward'}
-                                selectionCount={rewardIds.length}
+                                selectionActive={picks.active === 'secondary'}
+                                selectionCount={picks.secondaryIds.length}
                                 selectionLimit={selectionLimit}
                                 selectionEnabledValues={[SOURCE_SECONDARY_SELECTED]}
                                 onChange={(value) => setRewardSource(value === SOURCE_SELECTED ? SOURCE_SECONDARY_SELECTED : value)}
-                                onSelectionActivate={() => switchSelection('reward')}
+                                onSelectionActivate={() => picks.activate('secondary')}
                             />
                         </fieldset>
                     </div>
@@ -312,8 +238,20 @@ export const WiredCustomContractOfficialView: FC = () => {
                     <Text small className="whitespace-pre-line">
                         {LocalizeText('wiredfurni.params.custom_contract.usage_warning').replace(/\\n/g, '\n')}
                     </Text>
-                    <ElementSection half="payment" element={payment} onChange={setPayment} onValidityChange={setPaymentValid} />
-                    <ElementSection half="reward" element={reward} onChange={setReward} onValidityChange={setRewardValid} />
+                    <ElementSection
+                        half="payment"
+                        element={payment}
+                        holderSource={{ ...paymentReference, picks }}
+                        onChange={setPayment}
+                        onValidityChange={setPaymentValid}
+                    />
+                    <ElementSection
+                        half="reward"
+                        element={reward}
+                        holderSource={{ ...rewardReference, picks }}
+                        onChange={setReward}
+                        onValidityChange={setRewardValid}
+                    />
                 </div>
             </WiredExtraBaseView>
         </NativeTextTree>

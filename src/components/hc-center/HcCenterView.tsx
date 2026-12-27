@@ -7,7 +7,8 @@ import {
     RemoveLinkEventTracker,
     ScrGetKickbackInfoMessageComposer,
     type ScrKickbackData,
-    ScrSendKickbackInfoMessageEvent
+    ScrSendKickbackInfoMessageEvent,
+    UserSubscriptionComposer
 } from '@octane/renderer';
 import { type FC, useEffect, useState } from 'react';
 import { ClubStatus, EscapeHtml, FriendlyTime, GetClubBadge, GetConfigurationRecord, LocalizeText, SendMessageComposer } from '../../api';
@@ -46,12 +47,10 @@ export const HcCenterView: FC = () => {
     const { purse = null, clubStatus = null } = usePurse('purse', 'clubStatus');
     const { badgeCodes = [], activate = null, deactivate = null } = useInventoryBadges('badgeCodes', 'activate', 'deactivate');
 
+    /** ClubCenterView.dataReceived: the time left comes from the minutes, so it reads hours and minutes near the end; 0 is not known. */
     const getClubText = () => {
         if (purse.clubDays <= 0) return LocalizeText('purse.clubdays.zero.amount.text');
-
-        if (purse.minutesUntilExpiration > -1 && purse.minutesUntilExpiration < 60 * 24) {
-            return FriendlyTime.shortFormat(purse.minutesUntilExpiration * 60);
-        }
+        if (purse.minutesUntilExpiration > 0) return FriendlyTime.shortFormat(purse.minutesUntilExpiration * 60);
 
         return FriendlyTime.shortFormat((purse.clubPeriods * 31 + purse.clubDays) * 86400);
     };
@@ -131,10 +130,10 @@ export const HcCenterView: FC = () => {
         return () => deactivate(id);
     }, [isVisible, activate, deactivate]);
 
-    // The gift count and the payday figures change while the window is closed, so ask again on every opening.
     useEffect(() => {
         if (!isVisible) return;
 
+        SendMessageComposer(new UserSubscriptionComposer('habbo_club'));
         SendMessageComposer(new GetClubGiftInfo());
         SendMessageComposer(new ScrGetKickbackInfoMessageComposer());
     }, [isVisible]);

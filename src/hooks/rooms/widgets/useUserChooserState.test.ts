@@ -5,19 +5,28 @@ import { RoomObjectItem } from '../../../api/room/widgets/RoomObjectItem';
 
 const state = vi.hoisted(() => ({
     allowed: true,
+    level: 0,
+    configured: null as ((event: { getParser: () => { chooserDisabled: boolean } }) => void) | null,
     added: null as (event: { id: number; category: number }) => void,
     removed: null as (event: { id: number; category: number }) => void,
     users: new Map<number, { roomIndex: number; type: number; name: string }>()
 }));
 
 vi.mock('@octane/renderer', () => ({
+    ConfigurationItemStatesEvent: class {},
+    RoomControllerLevel: { GUEST: 1 },
     RoomObjectCategory: { UNIT: 100 },
     GetRoomEngine: () => ({ getRoomObjects: () => [...state.users.keys()].map((id) => ({ id })) })
 }));
 vi.mock('../../../api', () => ({
     RoomObjectItem,
     CanOpenUserChooser: () => state.allowed,
-    GetRoomSession: () => ({ roomId: 1, userDataManager: { getUserDataByIndex: (id: number) => state.users.get(id) } })
+    GetRoomSession: () => ({ roomId: 1, controllerLevel: state.level, userDataManager: { getUserDataByIndex: (id: number) => state.users.get(id) } })
+}));
+vi.mock('../../events', () => ({
+    useMessageEvent: (_type: unknown, handler: NonNullable<typeof state.configured>) => {
+        state.configured = handler;
+    }
 }));
 vi.mock('../engine', () => ({
     useUserAddedEvent: (_enabled: boolean, callback: (event: { id: number; category: number }) => void) => {
@@ -34,6 +43,7 @@ afterEach(cleanup);
 
 beforeEach(() => {
     state.allowed = true;
+    state.level = 0;
     state.users.clear();
 });
 
@@ -81,6 +91,25 @@ describe('useUserChooserState (AIR UserChooserWidgetHandler)', () => {
 
         act(() => result.current.populateChooser());
 
+        expect(result.current.items).toBeNull();
+    });
+
+    it('closes an open list when the room switches its chooser blocker on, except for rights holders', () => {
+        state.users.set(0, { roomIndex: 0, type: 1, name: 'Henk' });
+
+        const { result } = renderHook(useUserChooserState);
+        const configure = (chooserDisabled: boolean) => act(() => state.configured?.({ getParser: () => ({ chooserDisabled }) }));
+
+        act(() => result.current.populateChooser());
+        configure(false);
+        expect(result.current.items).toHaveLength(1);
+
+        state.level = 1;
+        configure(true);
+        expect(result.current.items).toHaveLength(1);
+
+        state.level = 0;
+        configure(true);
         expect(result.current.items).toBeNull();
     });
 });

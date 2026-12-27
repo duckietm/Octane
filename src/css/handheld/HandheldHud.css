@@ -643,6 +643,17 @@
     pointer-events: auto;
 }
 
+/* While a wired cinematic runs only the settings button is left, with its menu under it. */
+:root[data-handheld] .octane-handheld-purse.is-cinematic .octane-handheld-purse__panel {
+    grid-template-columns: 1fr;
+    justify-items: end;
+    width: auto;
+}
+
+:root[data-handheld] .octane-handheld-purse.is-cinematic .octane-handheld-purse__action {
+    width: var(--hh-touch);
+}
+
 :root[data-handheld] .octane-handheld-purse__action {
     position: relative;
     display: flex;

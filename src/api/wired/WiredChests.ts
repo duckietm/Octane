@@ -140,7 +140,14 @@ export interface IWiredChestLayout {
     showSettings: boolean;
     showNotificationSettings: boolean;
     showLockingOptions: boolean;
+    /** The maximum capacity and the "+" that raises it. */
     showCapacityOptions: boolean;
+    /** The field that sets a wired chest's capacity below its maximum. */
+    showCapacityInput: boolean;
+    /** `wiredchests.space_used2`: how much a normal chest holds, for who may read it. */
+    showUsedCount: boolean;
+    /** `wiredchests.space_used`: how much of its capacity a chest uses, for a visitor. */
+    showUsedOfTotal: boolean;
     showLogs: boolean;
     showWithdrawAll: boolean;
     /** Deposit button caption key. */
@@ -162,6 +169,9 @@ export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, _ki
             showNotificationSettings: false,
             showLockingOptions: false,
             showCapacityOptions: false,
+            showCapacityInput: false,
+            showUsedCount: false,
+            showUsedOfTotal: true,
             showLogs: false,
             showWithdrawAll: false,
             depositKey: 'wiredchests.donate'
@@ -173,6 +183,9 @@ export const getWiredChestLayout = (canRead: boolean, wiredEnabled: boolean, _ki
         showNotificationSettings: true,
         showLockingOptions: wiredEnabled,
         showCapacityOptions: true,
+        showCapacityInput: wiredEnabled,
+        showUsedCount: !wiredEnabled,
+        showUsedOfTotal: false,
         showLogs: true,
         showWithdrawAll: true,
         depositKey

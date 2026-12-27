@@ -19,6 +19,7 @@ import {
     FaIdBadge,
     FaKissWinkHeart,
     FaLaughBeam,
+    FaMagic,
     FaMale,
     FaMusic,
     FaPaintRoller,
@@ -57,6 +58,8 @@ interface AvatarInfoWidgetOwnAvatarViewProps {
     avatarInfo: AvatarInfoUser;
     isDancing: boolean;
     setIsDecorating: Dispatch<SetStateAction<boolean>>;
+    /** Opens the effects panel, which stays when this menu closes. */
+    onShowEffects?: () => void;
     onClose: () => void;
 }
 
@@ -96,7 +99,7 @@ const AIR_SIGNS: AirSign[] = [
 ];
 
 export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProps> = (props) => {
-    const { avatarInfo = null, isDancing = false, setIsDecorating = null, onClose = null } = props;
+    const { avatarInfo = null, isDancing = false, setIsDecorating = null, onShowEffects = null, onClose = null } = props;
     const hasClub = HasHabboClub();
     const hasVip = HasHabboVip();
     const ownPosture = GetOwnPosture();
@@ -113,6 +116,7 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
     const { openInspectionForUser, showInspectButton } = useWiredTools('openInspectionForUser', 'showInspectButton');
 
     const expressionsMenuEnabled = GetConfigurationValue('avatar.expressions_menu.enabled', true);
+    const effectsEnabled = !GetConfigurationValue('memenu.effects.widget.disabled', false);
     const signsEnabled = GetConfigurationValue('avatar.signs.enabled', true);
     const handItemDropEnabled = GetConfigurationValue('handitem.drop.enabled', true);
     const sittingEnabled = GetConfigurationValue('avatar.sitting.enabled', true);
@@ -191,6 +195,9 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                     case 'dance_3':
                     case 'dance_4':
                         roomSession.sendDanceMessage(parseInt(name.charAt(name.length - 1), 10));
+                        break;
+                    case 'effects':
+                        onShowEffects?.();
                         break;
                     case 'signs':
                         hideMenu = false;
@@ -282,6 +289,11 @@ export const AvatarInfoWidgetOwnAvatarView: FC<AvatarInfoWidgetOwnAvatarViewProp
                             {isDancing && !hasClub && !isRidingHorse && (
                                 <ContextMenuListItemView icon={<FaStop />} onClick={() => processAction('dance_stop')}>
                                     {LocalizeText('widget.memenu.dance.stop')}
+                                </ContextMenuListItemView>
+                            )}
+                            {effectsEnabled && !isRidingHorse && (
+                                <ContextMenuListItemView icon={<FaMagic />} onClick={() => processAction('effects')}>
+                                    {localizeWithFallback('widget.memenu.effects', 'Effects')}
                                 </ContextMenuListItemView>
                             )}
                             {signsEnabled && (

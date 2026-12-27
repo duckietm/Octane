@@ -1,17 +1,28 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { selectOption } from '../../../../test-utils/selectOption';
 
 vi.mock('@octane/renderer', () => ({ FurniturePickupAllComposer: class {}, RoomObjectCategory: { FLOOR: 1, WALL: 2, UNIT: 100 } }));
-vi.mock('../../../../api', () => ({
+vi.mock('../../../../api', async () => ({
+    ...(await vi.importActual<typeof import('../../../../api/room/widgets/ChooserSearch')>('../../../../api/room/widgets/ChooserSearch')),
     chooserSelectionVisualizer: { clearAll: vi.fn(), show: vi.fn(), hide: vi.fn() },
     localizeWithFallback: (_key: string, fallback: string, names?: string[], values?: string[]) =>
         (names ?? []).reduce((text, name, index) => text.replace(`\${${name}}`, values[index]), fallback),
     LocalizeText: (key: string) => key,
     SendMessageComposer: vi.fn()
 }));
-vi.mock('../../../../hooks', () => ({ useFurniPickupGuard: () => ({ confirmIfWebApiBox: vi.fn() }) }));
+type RoomSelection = { id: number; category: number };
+const room = vi.hoisted(() => ({ selected: null as ((event: RoomSelection) => void) | null, deselected: null as (() => void) | null }));
+vi.mock('../../../../hooks', () => ({
+    useFurniPickupGuard: () => ({ confirmIfWebApiBox: vi.fn() }),
+    useObjectDeselectedEvent: (handler: () => void) => {
+        room.deselected = handler;
+    },
+    useObjectSelectedEvent: (handler: (event: RoomSelection) => void) => {
+        room.selected = handler;
+    }
+}));
 vi.mock('../../../../common', () => ({
     Button: (props: { children: ReactNode }) => <button type="button">{props.children}</button>,
     InfiniteScroll: (props: { rows: { id: number }[]; rowRender: (row: never) => ReactNode }) => (
@@ -163,5 +174,73 @@ describe('ChooserWidgetView', () => {
         const selected = screen.getAllByRole('row').filter((row) => row.getAttribute('aria-selected') === 'true');
 
         expect(selected.map((row) => row.textContent)).toEqual(['PosterBob7']);
+    });
+
+    it('stops the glow when the room selects something else or nothing', () => {
+        const visualizer = vi.mocked(chooserSelectionVisualizer);
+
+        render(
+            <ChooserWidgetView
+                items={[furni(1, 'Green Lamp', 'Bob'), furni(2, 'Chair', 'Bob')]}
+                onClose={() => undefined}
+                selectItem={() => undefined}
+                title="Furni"
+                type="furni"
+            />
+        );
+
+        fireEvent.click(screen.getByText('Green Lamp'));
+        visualizer.clearAll.mockClear();
+        act(() => room.selected?.({ id: 1, category: 1 }));
+        expect(visualizer.clearAll).not.toHaveBeenCalled();
+
+        act(() => room.selected?.({ id: 9, category: 100 }));
+        expect(visualizer.clearAll).toHaveBeenCalledTimes(1);
+        expect(screen.getAllByRole('row').some((row) => row.getAttribute('aria-selected') === 'true')).toBe(false);
+
+        fireEvent.click(screen.getByText('Chair'));
+        visualizer.clearAll.mockClear();
+        act(() => room.deselected?.());
+        expect(visualizer.clearAll).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the furni an owner ticked glowing', () => {
+        const visualizer = vi.mocked(chooserSelectionVisualizer);
+
+        render(
+            <ChooserWidgetView
+                items={[furni(1, 'Lamp', 'Bob'), furni(2, 'Chair', 'Bob')]}
+                onClose={() => undefined}
+                pickallFurni
+                selectItem={() => undefined}
+                title="Furni"
+                type="furni"
+            />
+        );
+
+        fireEvent.click(screen.getByText('Lamp'));
+        fireEvent.click(screen.getByText('Chair'));
+        visualizer.clearAll.mockClear();
+        act(() => room.selected?.({ id: 9, category: 100 }));
+        act(() => room.deselected?.());
+
+        expect(visualizer.clearAll).not.toHaveBeenCalled();
+        expect(screen.getAllByRole('row').filter((row) => row.getAttribute('aria-selected') === 'true')).toHaveLength(2);
+    });
+
+    it('finds furni by every word in any order', () => {
+        render(
+            <ChooserWidgetView
+                items={[furni(1, 'Green Dragon Lamp', 'Bob'), furni(2, 'Green Chair', 'Bob')]}
+                onClose={() => undefined}
+                selectItem={() => undefined}
+                title="Furni"
+                type="furni"
+            />
+        );
+
+        fireEvent.change(screen.getByPlaceholderText('Search'), { target: { value: 'lamp green' } });
+        expect(screen.getByText('1 items found')).toBeTruthy();
+        expect(screen.getByText('Green Dragon Lamp')).toBeTruthy();
     });
 });

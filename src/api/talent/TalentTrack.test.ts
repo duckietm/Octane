@@ -4,10 +4,12 @@ import {
     getCurrentTalentTrack,
     getTalentProductImageUrl,
     getTalentTaskAction,
+    getTalentTaskActionKey,
     getTalentTrackProgress,
     hasTaskProgressDisplay,
     type ITalentLevel,
     isTalentPromoVisible,
+    opensTalentTaskDirectly,
     prepareTalentTrack,
     shouldShowTalentLevelUp,
     TALENT_STATE_ACHIEVED,
@@ -43,6 +45,31 @@ describe('TalentTrack', () => {
         expect(getCurrentLevelIndex(levels)).toBe(1);
         expect(getTalentTrackProgress(levels)).toBeCloseTo(0.25 + 0.125);
         expect(getTalentTrackProgress([])).toBe(0);
+    });
+
+    it('shows a finished track on its last level with a full bar', () => {
+        const finished = levels.map((level) => ({ ...level, state: TALENT_STATE_ACHIEVED }));
+
+        expect(getCurrentLevelIndex(finished)).toBe(3);
+        expect(getTalentTrackProgress(finished)).toBe(1);
+    });
+
+    it('starts on the first level while nothing is achieved', () => {
+        expect(getCurrentLevelIndex(levels.map((level) => ({ ...level, state: TALENT_STATE_LOCKED })))).toBe(0);
+    });
+
+    it('gives both room visit tasks the navigator hint', () => {
+        for (const code of ['ACH_RoomEntry1', 'ACH_RoomEntry2']) {
+            expect(getTalentTaskActionKey('citizenship', code, 'link')).toBe('talent.track.task.action.citizenship.ACH_RoomEntry.link');
+        }
+
+        expect(getTalentTaskActionKey('citizenship', 'ACH_AvatarLooks1', 'link')).toBe('talent.track.task.action.citizenship.ACH_AvatarLooks1.link');
+    });
+
+    it('opens only the safety quiz in progress without a dialog', () => {
+        expect(opensTalentTaskDirectly(task(1, TALENT_STATE_IN_PROGRESS, 'ACH_SafetyQuizGraduate1'))).toBe(true);
+        expect(opensTalentTaskDirectly(task(1, TALENT_STATE_ACHIEVED, 'ACH_SafetyQuizGraduate1'))).toBe(false);
+        expect(opensTalentTaskDirectly(task(1, TALENT_STATE_IN_PROGRESS, 'ACH_HabboWayGraduate1'))).toBe(false);
     });
 
     it('maps the task action buttons and progress display', () => {

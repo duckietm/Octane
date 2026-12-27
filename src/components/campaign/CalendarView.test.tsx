@@ -67,6 +67,27 @@ describe('CalendarView (AIR calendar)', () => {
         expect(openPackage).toHaveBeenCalledWith(2, false);
     });
 
+    it('asks the server for the day after the one the data named, and for no day further ahead', () => {
+        const openPackage = vi.fn();
+        render(
+            <CalendarView
+                campaignName="xmas"
+                currentDay={2}
+                dataReceivedAt={Date.now()}
+                numDays={6}
+                missedDays={[]}
+                openedDays={[]}
+                receivedProducts={new Map()}
+                openPackage={openPackage}
+                onClose={() => {}}
+            />
+        );
+
+        for (const day of ['day 5', 'day 5', 'day 4', 'day 4']) fireEvent.click(screen.getByRole('button', { name: day }));
+
+        expect(openPackage.mock.calls).toEqual([[3, false]]);
+    });
+
     it('names the reward of a day opened just now, as AIR does', () => {
         renderCalendar(vi.fn(), new Map([[2, { productName: '50 credits', customImage: '', furnitureClassName: '' }]]));
 

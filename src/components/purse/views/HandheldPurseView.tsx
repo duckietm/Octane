@@ -52,6 +52,8 @@ interface HandheldPurseViewProps {
     settingsLabel: string;
     settingsRows: readonly { link: string; label: string }[];
     onSettingsLink: (link: string) => void;
+    /** A wired cinematic controls the camera: only the settings button is left. */
+    cinematic?: boolean;
 }
 
 /**
@@ -62,10 +64,61 @@ interface HandheldPurseViewProps {
  * stay mounted while folded, so what they listen for is not missed.
  */
 export const HandheldPurseView: FC<PropsWithChildren<HandheldPurseViewProps>> = (props) => {
-    const { balances, short, club, earnings, help, logout, settingsLabel, settingsRows, onSettingsLink, children = null } = props;
+    const { balances, short, club, earnings, help, logout, settingsLabel, settingsRows, onSettingsLink, cinematic = false, children = null } = props;
     const sideOpen = useHandheldHudStore((state) => state.sideOpen);
     const setSideOpen = useHandheldHudStore((state) => state.setSideOpen);
     const [settingsOpen, setSettingsOpen] = useState(false);
+
+    const settingsButton = (
+        <BaseButton
+            type="button"
+            className="octane-handheld-purse__action"
+            data-action="settings"
+            aria-label={settingsLabel}
+            aria-expanded={settingsOpen}
+            onClick={(event) => {
+                event.stopPropagation();
+                setSettingsOpen((value) => !value);
+            }}
+        >
+            <img src={settingsIcon} alt="" />
+        </BaseButton>
+    );
+    const settingsMenu = settingsOpen && (
+        <div className="octane-handheld-purse__settings" role="menu">
+            {settingsRows.map((row) => (
+                <BaseButton
+                    key={row.link}
+                    type="button"
+                    role="menuitem"
+                    className="octane-handheld-purse__settings-row"
+                    onClick={() => {
+                        setSettingsOpen(false);
+                        onSettingsLink(row.link);
+                    }}
+                >
+                    {row.label}
+                </BaseButton>
+            ))}
+        </div>
+    );
+
+    /** The block of the children has the same key in both forms: what is in it stays mounted while a cinematic runs. */
+    if (cinematic) {
+        return (
+            <NativeTextTree>
+                <div className="octane-handheld-purse is-cinematic">
+                    <div className="octane-handheld-purse__panel">
+                        {settingsButton}
+                        {settingsMenu}
+                    </div>
+                    <div key="more" className="octane-handheld-purse__more" hidden>
+                        {children}
+                    </div>
+                </div>
+            </NativeTextTree>
+        );
+    }
 
     return (
         <NativeTextTree>
@@ -125,19 +178,7 @@ export const HandheldPurseView: FC<PropsWithChildren<HandheldPurseViewProps>> = 
                         <BaseButton type="button" className="octane-handheld-purse__action" data-action="help" onClick={help.onClick}>
                             <span>{help.label}</span>
                         </BaseButton>
-                        <BaseButton
-                            type="button"
-                            className="octane-handheld-purse__action"
-                            data-action="settings"
-                            aria-label={settingsLabel}
-                            aria-expanded={settingsOpen}
-                            onClick={(event) => {
-                                event.stopPropagation();
-                                setSettingsOpen((value) => !value);
-                            }}
-                        >
-                            <img src={settingsIcon} alt="" />
-                        </BaseButton>
+                        {settingsButton}
                         <BaseButton
                             type="button"
                             className="octane-handheld-purse__action"
@@ -147,27 +188,10 @@ export const HandheldPurseView: FC<PropsWithChildren<HandheldPurseViewProps>> = 
                         >
                             <img src={logoutIcon} alt="" />
                         </BaseButton>
-                        {settingsOpen && (
-                            <div className="octane-handheld-purse__settings" role="menu">
-                                {settingsRows.map((row) => (
-                                    <BaseButton
-                                        key={row.link}
-                                        type="button"
-                                        role="menuitem"
-                                        className="octane-handheld-purse__settings-row"
-                                        onClick={() => {
-                                            setSettingsOpen(false);
-                                            onSettingsLink(row.link);
-                                        }}
-                                    >
-                                        {row.label}
-                                    </BaseButton>
-                                ))}
-                            </div>
-                        )}
+                        {settingsMenu}
                     </div>
                 )}
-                <div className="octane-handheld-purse__more" hidden={!sideOpen}>
+                <div key="more" className="octane-handheld-purse__more" hidden={!sideOpen}>
                     {children}
                 </div>
             </div>

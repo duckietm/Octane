@@ -111,12 +111,16 @@ describe('HandheldBadgeLeaderboardView', () => {
             totalPages: 3,
             onPrevious: vi.fn(),
             onNext: vi.fn(),
+            onOpenProfile: vi.fn(),
             onClose: vi.fn()
         };
 
         render(<HandheldBadgeLeaderboardView {...props} />);
 
         expect(document.querySelector('[data-rank="1"]')).not.toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: /user1/ }));
+        expect(props.onOpenProfile).toHaveBeenCalledWith(1);
 
         fireEvent.click(screen.getByRole('tab', { name: 'Achievements' }));
         expect(props.onCategory).toHaveBeenCalledWith('achievementLevel');
@@ -145,6 +149,7 @@ describe('HandheldBadgeLeaderboardView', () => {
                 onCategory={vi.fn()}
                 onClose={vi.fn()}
                 onNext={vi.fn()}
+                onOpenProfile={vi.fn()}
                 onPrevious={vi.fn()}
             />
         );

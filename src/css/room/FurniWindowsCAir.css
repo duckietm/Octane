@@ -184,6 +184,11 @@
     font-weight: 700;
 }
 
+/* catalog.purchase.confirmation.dialog.cost: 14 px u_regular. */
+[class*="octane-widget-chest"] .octane-card-content-shell .octane-chest__price-label {
+    font-size: 14px;
+}
+
 /* error_text: bold, 0xc42f3d. */
 [class*="octane-widget-chest"] .octane-card-content-shell .octane-chest__upgrade-error {
     color: #c42f3d;

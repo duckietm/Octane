@@ -1,6 +1,7 @@
 import {
     BadgeInfoEvent,
     GetBadgeInfoComposer,
+    GetResolutionAchievementsMessageComposer,
     GetRoomEngine,
     GetSessionDataManager,
     RoomEngineTriggerWidgetEvent,
@@ -90,6 +91,8 @@ const useFurnitureBadgeDisplayWidgetState = () => {
             null,
             LocalizeText('resolution.failed.title')
         );
+
+        SendMessageComposer(new GetResolutionAchievementsMessageComposer(event.objectId, 0));
     });
 
     useFurniRemovedEvent(objectId !== -1 && category !== -1, (event) => {

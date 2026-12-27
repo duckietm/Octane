@@ -26,7 +26,11 @@ vi.mock('../../../../api', async () => ({
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     SendMessageComposer: (composer: { args: unknown[] }) => h.sent.push(composer)
 }));
-vi.mock('../../../../hooks', () => ({ useFurniPickupGuard: () => ({ confirmIfWebApiBox: h.guard }) }));
+vi.mock('../../../../hooks', () => ({
+    useFurniPickupGuard: () => ({ confirmIfWebApiBox: h.guard }),
+    useObjectDeselectedEvent: () => undefined,
+    useObjectSelectedEvent: () => undefined
+}));
 // The virtual list measures its box, which jsdom does not lay out: draw every row.
 vi.mock('../../../../common/InfiniteScroll', () => ({
     InfiniteScroll: (props: { rows: { key: string }[]; rowRender: (row: never) => ReactNode }) => (

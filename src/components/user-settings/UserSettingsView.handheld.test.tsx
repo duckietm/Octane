@@ -109,6 +109,7 @@ vi.mock('../../common', () => ({
 }));
 
 import { UserSettingsEvent, UserSettingsPrivacyComposer, UserSettingsSoundComposer } from '@octane/renderer';
+import { useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { UserSettingsView } from './UserSettingsView';
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
@@ -325,5 +326,20 @@ describe('Skip custom window warnings', () => {
         expect(box()).toHaveAttribute('aria-checked', 'true');
         fireEvent.click(box());
         expect(mocks.ignoreWarning.mock.calls).toEqual([[false]]);
+    });
+
+    it.each([true, false])('greys the camera choice out while a wired camera controls the view (phone: %s)', (isPhone) => {
+        if (isPhone) phone();
+        openSettings('other');
+
+        const camera = () => screen.getByRole('checkbox', { name: "Don't focus on own avatar" });
+
+        expect(camera()).not.toHaveAttribute('aria-disabled', 'true');
+
+        act(() => useWiredCinematicStore.setState({ controlled: true }));
+        expect(camera()).toHaveAttribute('aria-disabled', 'true');
+
+        act(() => useWiredCinematicStore.setState({ controlled: false }));
+        expect(camera()).not.toHaveAttribute('aria-disabled', 'true');
     });
 });

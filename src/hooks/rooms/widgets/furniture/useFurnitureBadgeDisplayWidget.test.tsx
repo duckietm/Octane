@@ -5,7 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     handlers: new Map<string, (event: unknown) => void>(),
     badgeInfo: null as ((event: unknown) => void) | null,
-    sendMessage: vi.fn()
+    sendMessage: vi.fn(),
+    simpleAlert: vi.fn(),
+    ownerId: 5
 }));
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
@@ -14,14 +16,25 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     GetBadgeInfoComposer: class {
         constructor(public code: string) {}
     },
-    RoomEngineTriggerWidgetEvent: { REQUEST_BADGE_DISPLAY_ENGRAVING: 'badge', REQUEST_ACHIEVEMENT_RESOLUTION_ENGRAVING: 'statue' },
+    GetResolutionAchievementsMessageComposer: class {
+        constructor(
+            public statueId: number,
+            public achievementId: number
+        ) {}
+    },
+    GetSessionDataManager: () => ({ userId: 5 }),
+    RoomEngineTriggerWidgetEvent: {
+        REQUEST_BADGE_DISPLAY_ENGRAVING: 'badge',
+        REQUEST_ACHIEVEMENT_RESOLUTION_ENGRAVING: 'statue',
+        REQUEST_ACHIEVEMENT_RESOLUTION_FAILED: 'failed'
+    },
     StringDataType: class {
         initializeFromRoomObjectModel() {}
         getValue(index: number) {
             return ['', 'ACH_1', 'Henk', '1-1-2026'][index];
         }
     },
-    GetRoomEngine: () => ({ getRoomObject: () => ({ model: {} }) })
+    GetRoomEngine: () => ({ getRoomObject: () => ({ model: { getValue: () => mocks.ownerId } }) })
 }));
 vi.mock('../../../../api', () => ({
     LocalizeBadgeName: (code: string) => `name ${code}`,
@@ -37,7 +50,7 @@ vi.mock('../../../events', () => ({
         mocks.badgeInfo = handler;
     }
 }));
-vi.mock('../../../notification', () => ({ useNotificationActions: () => ({ simpleAlert: vi.fn() }) }));
+vi.mock('../../../notification', () => ({ useNotificationActions: () => ({ simpleAlert: mocks.simpleAlert }) }));
 vi.mock('../../engine', () => ({ useFurniRemovedEvent: () => undefined }));
 
 import { useFurnitureBadgeDisplayWidget } from './useFurnitureBadgeDisplayWidget';
@@ -68,5 +81,19 @@ describe('badge display engraving', () => {
         open('statue');
         expect(result.current.isResolution).toBe(true);
         expect(mocks.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it('tells the owner of a failed statue and lets them choose again, and leaves a visitor alone', () => {
+        renderHook(() => useFurnitureBadgeDisplayWidget());
+
+        mocks.ownerId = 6;
+        open('failed');
+        expect(mocks.simpleAlert).not.toHaveBeenCalled();
+        expect(mocks.sendMessage).not.toHaveBeenCalled();
+
+        mocks.ownerId = 5;
+        open('failed');
+        expect(mocks.simpleAlert).toHaveBeenCalledTimes(1);
+        expect(mocks.sendMessage).toHaveBeenCalledWith(expect.objectContaining({ statueId: 3, achievementId: 0 }));
     });
 });

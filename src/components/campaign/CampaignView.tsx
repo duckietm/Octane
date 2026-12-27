@@ -15,14 +15,15 @@ import { useMessageEvent } from '../../hooks';
 import { CalendarView } from './CalendarView';
 
 /**
- * How long a door waits for its answer. The server answers nothing when it refuses a door (the day is outside the campaign, the campaign is over, the
- * reward is missing, ...): without a limit the calendar ignored every later click until the next login.
+ * How long a door waits for its answer. An Octane server also answers a refused door, an older one does not: without a limit the calendar ignored
+ * every later click until the next login.
  */
 export const CALENDAR_DOOR_ANSWER_MS = 5000;
 
 export const CampaignView: FC = () => {
     const [calendarData, setCalendarData] = useState<CampaignCalendarData>(null);
     const pendingDoorRef = useRef(-1);
+    const pendingAsStaffRef = useRef(false);
     const pendingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
     const clearPendingDoor = () => {
         pendingDoorRef.current = -1;
@@ -33,6 +34,7 @@ export const CampaignView: FC = () => {
     };
     const [receivedProducts, setReceivedProducts] = useState<Map<number, CalendarItem>>(new Map());
     const [isCalendarOpen, setCalendarOpen] = useState(false);
+    const [dataReceivedAt, setDataReceivedAt] = useState(0);
 
     const openPackage = (id: number, asStaff = false) => {
         // One door at a time: the answer names no door, so two quick clicks used to file the first door's prize under
@@ -40,6 +42,7 @@ export const CampaignView: FC = () => {
         if (!calendarData || pendingDoorRef.current !== -1) return;
 
         pendingDoorRef.current = id;
+        pendingAsStaffRef.current = asStaff;
         pendingTimerRef.current = setTimeout(clearPendingDoor, CALENDAR_DOOR_ANSWER_MS);
 
         if (asStaff) {
@@ -55,7 +58,9 @@ export const CampaignView: FC = () => {
         if (!parser) return;
 
         clearPendingDoor();
+        if (calendarData?.campaignName !== parser.calendarData?.campaignName) setReceivedProducts(new Map());
         setCalendarData(parser.calendarData);
+        setDataReceivedAt(Date.now());
     });
 
     useMessageEvent<CampaignCalendarDoorOpenedMessageEvent>(CampaignCalendarDoorOpenedMessageEvent, (event) => {
@@ -64,6 +69,7 @@ export const CampaignView: FC = () => {
         if (!parser) return;
 
         const lastAttempt = pendingDoorRef.current;
+        const openedAsStaff = pendingAsStaffRef.current;
         clearPendingDoor();
 
         if (lastAttempt === -1) return;
@@ -73,6 +79,7 @@ export const CampaignView: FC = () => {
                 const copy = prev.clone();
                 // clone() shares the opened days with the previous state: pushing into it changed that state too.
                 copy.openedDays = [...copy.openedDays, lastAttempt];
+                if (!openedAsStaff) copy.currentDay = Math.max(copy.currentDay, lastAttempt);
 
                 return copy;
             });
@@ -123,8 +130,10 @@ export const CampaignView: FC = () => {
         <NativeTextTree>
             {calendarData && isCalendarOpen && (
                 <CalendarView
+                    key={calendarData.campaignName}
                     campaignName={calendarData.campaignName}
                     currentDay={calendarData.currentDay}
+                    dataReceivedAt={dataReceivedAt}
                     missedDays={calendarData.missedDays}
                     numDays={calendarData.campaignDays}
                     openedDays={calendarData.openedDays}

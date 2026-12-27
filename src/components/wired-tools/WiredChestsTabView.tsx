@@ -1,10 +1,7 @@
 import {
     CHEST_LOG_FILTER_ALL,
-    CHEST_LOG_FILTER_CURRENCY,
-    CHEST_LOG_FILTER_FURNI,
     CHEST_LOG_LIST_ROOM,
     type IWiredChestTransactionRow,
-    RoomControllerLevel,
     WiredChestLockComposer,
     WiredChestRoomLogsComposer,
     WiredChestRoomLogsEvent
@@ -14,14 +11,14 @@ import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { Button, Text } from '../../common';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
-import { useMessageEvent, useNotificationActions, useRoom } from '../../hooks';
+import { useMessageEvent, useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredChestsTab } from './handheld/HandheldWiredRoomTabs';
 import { WiredChestTransactionLogView } from './WiredChestTransactionLogView';
-import { chestTransactionMethodText, summarizeChestTransaction } from './WiredChestTransactions.helpers';
+import { chestLogFilterOptions, chestTransactionMethodText, summarizeChestTransaction } from './WiredChestTransactions.helpers';
+import { WiredChestUserLink } from './WiredChestUserLink';
 
-/** Rows per request. The preview and the detail window share one page size, so one response shape
- * serves both and there is never a question of which request a page belongs to. */
+/** AIR TRANSACTIONS_PREVIEW_AMOUNT. The detail window asks for bigger pages of the same message, so the size tells whose page came in. */
 const PAGE_SIZE = 10;
 
 /** Matches the official tab: the preview refreshes on its own while it is the visible tab. */
@@ -30,14 +27,9 @@ const POLL_MS = 20000;
 /** The official tab greys the lock buttons briefly after a click so a double click cannot fire twice. */
 const LOCK_COOLDOWN_MS = 500;
 
-const FILTERS = [
-    { value: CHEST_LOG_FILTER_ALL, key: 'wiredmenu.chests.room_logs.furni_and_coins', fallback: 'Furni and coins' },
-    { value: CHEST_LOG_FILTER_CURRENCY, key: 'wiredmenu.chests.room_logs.only_coins', fallback: 'Only coins' },
-    { value: CHEST_LOG_FILTER_FURNI, key: 'wiredmenu.chests.room_logs.only_furni', fallback: 'Only furni' }
-];
-
 export const WiredChestsTabView: FC = () => {
     const { roomSession = null } = useRoom('roomSession');
+    const { roomSettings } = useWiredTools('roomSettings');
     const { showConfirm = null } = useNotificationActions();
 
     const [filter, setFilter] = useState(CHEST_LOG_FILTER_ALL);
@@ -56,7 +48,8 @@ export const WiredChestsTabView: FC = () => {
     const detailsOpenRef = useRef(false);
     detailsOpenRef.current = detailsOpen;
 
-    const canManageOwn = !!roomSession && (roomSession.isRoomOwner || roomSession.controllerLevel >= RoomControllerLevel.GUEST);
+    const canManageOwn = roomSettings.canModify;
+    const canReadLog = roomSettings.canInspect;
     const canManageAll = !!roomSession?.isRoomOwner;
 
     const requestPage = useCallback((nextPage: number, nextFilter: number) => {
@@ -82,7 +75,7 @@ export const WiredChestsTabView: FC = () => {
         const parser = event.getParser();
         // The detailed list and every open chest window ask for pages of this message too: only a page of the
         // room's log that this tab asked for is its preview.
-        if (!parser || pendingPages.current <= 0 || parser.listType !== CHEST_LOG_LIST_ROOM) return;
+        if (!parser || pendingPages.current <= 0 || parser.listType !== CHEST_LOG_LIST_ROOM || parser.amount !== PAGE_SIZE) return;
 
         pendingPages.current--;
         setRows(parser.rows);
@@ -110,7 +103,7 @@ export const WiredChestsTabView: FC = () => {
         showConfirm(
             localizeWithFallback(
                 'wiredmenu.chests.chest_control.lock_all.warning.desc',
-                'This locks every chest in the room, including the ones other people own. Wired keeps working - only what people do by hand stops.'
+                'As the room owner, you can lock all chests in the room. Only the owner of the chests will be able to unlock them. Are you sure?'
             ),
             () => sendLock(true, true),
             () => {
@@ -118,7 +111,7 @@ export const WiredChestsTabView: FC = () => {
             },
             null,
             null,
-            localizeWithFallback('wiredmenu.chests.chest_control.lock_all.warning.title', 'Lock every chest')
+            localizeWithFallback('wiredmenu.chests.chest_control.lock_all.warning.title', 'Are you sure?')
         );
     }, [canManageAll, sendLock, showConfirm]);
 
@@ -128,6 +121,7 @@ export const WiredChestsTabView: FC = () => {
     }, [filter, requestPage]);
 
     const previewRows = useMemo(() => (page === 1 ? rows : []), [page, rows]);
+    const filterOptions = chestLogFilterOptions();
     const isHandheld = useIsHandheld();
 
     if (isHandheld)
@@ -136,13 +130,14 @@ export const WiredChestsTabView: FC = () => {
                 <HandheldWiredChestsTab
                     canManageAll={canManageAll}
                     canManageOwn={canManageOwn}
+                    canReadLog={canReadLog}
                     describeRow={(row) => ({
                         method: chestTransactionMethodText(row.method),
                         withdrawn: summarizeChestTransaction(row.withdrawnFurni, row.withdrawnCoins),
                         deposited: summarizeChestTransaction(row.depositedFurni, row.depositedCoins)
                     })}
                     filter={filter}
-                    filterOptions={FILTERS.map((option) => ({ value: String(option.value), label: localizeWithFallback(option.key, option.fallback) }))}
+                    filterOptions={filterOptions.map((option) => ({ value: String(option.value), label: option.label }))}
                     loaded={loaded}
                     lockBusy={lockBusy}
                     rows={previewRows}
@@ -184,7 +179,9 @@ export const WiredChestsTabView: FC = () => {
                             <tr key={row.transactionId} className="border-t border-[#e4e0d5]">
                                 {/* AIR TransactionPreviewTableObject: the method, the user and what each side moved. */}
                                 <td className="px-2 py-1">{chestTransactionMethodText(row.method)}</td>
-                                <td className="px-2 py-1">{row.userName || '-'}</td>
+                                <td className="px-2 py-1">
+                                    <WiredChestUserLink userId={row.userId} userName={row.userName} />
+                                </td>
                                 <td className="px-2 py-1 text-right tabular-nums">{summarizeChestTransaction(row.withdrawnFurni, row.withdrawnCoins)}</td>
                                 <td className="px-2 py-1 text-right tabular-nums">{summarizeChestTransaction(row.depositedFurni, row.depositedCoins)}</td>
                             </tr>
@@ -206,19 +203,23 @@ export const WiredChestsTabView: FC = () => {
                             value={filter}
                             onChange={(event) => setFilter(parseInt(event.target.value, 10))}
                         >
-                            {FILTERS.map((option) => (
+                            {filterOptions.map((option) => (
                                 <option key={option.value} value={option.value}>
-                                    {localizeWithFallback(option.key, option.fallback)}
+                                    {option.label}
                                 </option>
                             ))}
                         </Select>
+                    </div>
+                    {/* AIR title_extra: the tab only previews the log. */}
+                    <div className="text-right text-[12px] text-black/50">
+                        {localizeWithFallback('wiredmenu.chests.room_logs.extra', 'PREVIEW - showing 10 most recent')}
                     </div>
                     <div className="max-h-45 overflow-y-auto border border-[#d1ccbf] rounded">{renderPreviewBody()}</div>
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-[12px] text-[#6b6659] tabular-nums">
                             {localizeWithFallback('wiredmenu.chests.room_logs.total', '%count% transactions', ['count'], [String(totalRows)])}
                         </span>
-                        <Button disabled={!totalRows} variant="secondary" onClick={() => setDetailsOpen(true)}>
+                        <Button disabled={!canReadLog} variant="secondary" onClick={() => setDetailsOpen(true)}>
                             {localizeWithFallback('wiredmenu.chests.room_logs.view_in_detail', 'View in detail')}
                         </Button>
                     </div>
@@ -229,7 +230,7 @@ export const WiredChestsTabView: FC = () => {
                     <div className="text-[12px] text-[#6b6659]">
                         {localizeWithFallback(
                             'wiredmenu.chests.chest_control.hint',
-                            'A locked chest still answers wired - only what people do by hand is blocked, in both directions.'
+                            'Wired cannot use a locked chest, and only its owner can still put things in or take them out.'
                         )}
                     </div>
                     <div className="flex flex-wrap gap-2">

@@ -14,7 +14,7 @@ let picks: number[] = [];
 let baseProps: { save: () => void; validate?: () => boolean; footer?: ReactNode } | null = null;
 const variable = (itemId: number, name: string) => ({ itemId, name, availability: 0, hasValue: true, isReadOnly: false, variableType: 0 });
 const tools = {
-    userVariableDefinitions: [],
+    userVariableDefinitions: [variable(5, 'score')],
     furniVariableDefinitions: [],
     roomVariableDefinitions: [variable(8, 'round')],
     contextVariableDefinitions: [variable(10, 'combo')]
@@ -29,7 +29,9 @@ vi.mock('../../../../api', () => ({
         applySelectionShaderToFurni: vi.fn(),
         applySecondarySelectionShaderToFurni: vi.fn(),
         clearSelectionShaderFromFurni: vi.fn(),
-        clearSecondarySelectionShaderFromFurni: vi.fn()
+        clearSecondarySelectionShaderFromFurni: vi.fn(),
+        setEditingPickList: vi.fn(),
+        showPickLists: vi.fn(() => [])
     }
 }));
 vi.mock('../../../../hooks', () => ({
@@ -101,7 +103,7 @@ describe('custom contract (AIR addon 20)', () => {
 
         expect(setIntParams).toHaveBeenCalledWith([0, 0, 0, 1, -10, 0, 0, 0, 1, -10]);
         expect(setVariableIds).toHaveBeenCalledWith([]);
-        expect(setSourceTypes).toHaveBeenCalledWith({ furni: [100, 101], users: [] });
+        expect(setSourceTypes).toHaveBeenCalledWith({ furni: [100, 101, 200, 200], users: [200, 200] });
         expect(setFurniIds2).toHaveBeenCalledWith([]);
     });
 
@@ -127,6 +129,25 @@ describe('custom contract (AIR addon 20)', () => {
         expect(setIntParams).toHaveBeenCalledWith([1, 1, 0, 3, -10, 1, 0, 1, 1, -20]);
         expect(setVariableIds).toHaveBeenCalledWith(['n', 'ctx:10']);
         expect(setFurniIds2).toHaveBeenCalledWith([21, 22]);
+    });
+
+    it('a payment and a reward read on their own holders keep the variables and the sources', () => {
+        trigger = {
+            intData: [1, 0, 1, 1, 1, 1, 0, 1, 1, 0],
+            stringData: '',
+            variableIds: ['user:5', 'furni:7'],
+            selectedItems2: [21],
+            furniSourceTypes: [100, 101, 200, 101],
+            userSourceTypes: [0, 201]
+        };
+        render(<WiredCustomContractView />);
+
+        expect(setAllowsFurni).toHaveBeenLastCalledWith(1);
+        baseProps.save();
+
+        expect(setIntParams).toHaveBeenLastCalledWith([1, 0, 1, 1, 1, 1, 0, 1, 1, 0]);
+        expect(setVariableIds).toHaveBeenLastCalledWith(['user:5', 'furni:7']);
+        expect(setSourceTypes).toHaveBeenLastCalledWith({ furni: [100, 101, 200, 101], users: [0, 201] });
     });
 
     it('switching an element off greys its furni source and keeps it out of the save', () => {

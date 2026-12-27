@@ -107,6 +107,20 @@ describe('findNodeById', () => {
 });
 
 describe('findFirstNodeByName', () => {
+    it('opens the club page under either of its two known names', () => {
+        const named = (pageName: string) => {
+            const page = { pageName, children: [] } as unknown as ICatalogNode;
+
+            return { page, root: { pageName: 'root', children: [page] } as unknown as ICatalogNode };
+        };
+        const membership = named('hc_membership');
+        const club = named('habbo_club');
+
+        expect(findFirstNodeByName('habbo_club', membership.root)).toBe(membership.page);
+        expect(findFirstNodeByName('hc_membership|habbo_club', membership.root)).toBe(membership.page);
+        expect(findFirstNodeByName('hc_membership|habbo_club', club.root)).toBe(club.page);
+    });
+
     it('takes the first of the names the catalogue has', () => {
         const effects = makeNode({ pageName: 'temp_effects' });
         const root = makeNode({ pageName: 'root', children: [effects] });

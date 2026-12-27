@@ -96,6 +96,11 @@
     font-weight: 700;
 }
 
+.octane-room-promote-edit .octane-room-promote-edit__error {
+    color: #b9322a;
+    font-size: 12px;
+}
+
 .octane-room-promote-edit .octane-card-content-shell :where(input, textarea) {
     color: #000;
     font-size: 12px;

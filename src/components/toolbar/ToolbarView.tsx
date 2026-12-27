@@ -130,13 +130,13 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
         if (isMeExpanded || isProgressionExpanded) CreateLinkEvent('room-tools/collapse');
     }, [isMeExpanded, isProgressionExpanded]);
 
-    // Official ToolbarView.linkReceived: toolbar/memenu toggles the Me menu.
+    // Official ToolbarView.linkReceived: toolbar/memenu toggles the Me menu; /open and /close are the tour's.
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
             linkReceived: (url: string) => {
                 const parts = url.split('/');
 
-                if (parts[1] === 'memenu') setMeExpanded((value) => !value);
+                if (parts[1] === 'memenu') setMeExpanded((value) => (parts[2] === 'open' ? true : parts[2] === 'close' ? false : !value));
 
                 // toolbar/highlight/<catalog|navigator|memenu>: the official hint on that icon.
                 if (parts[1] === 'highlight') highlightToolbarIcon(parts[2]);

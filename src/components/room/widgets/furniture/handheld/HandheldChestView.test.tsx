@@ -3,12 +3,19 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const h = vi.hoisted(() => ({ handlers: new Map<unknown, (event: unknown) => void>(), sent: [] as { name: string; args: unknown[] }[], owner: 1 }));
+const h = vi.hoisted(() => ({
+    handlers: new Map<unknown, (event: unknown) => void>(),
+    sent: [] as { name: string; args: unknown[] }[],
+    owner: 1,
+    className: 'wf_storage_furni',
+    bubble: vi.fn()
+}));
 
 vi.mock('../../../../../api/utils/LocalizeText', () => ({ LocalizeText: (key: string) => key }));
 
 vi.mock('../../../../../hooks', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
+    useNotificationActions: () => ({ showSingleBubble: h.bubble }),
     useMessageEvent: (type: unknown, handler: (event: unknown) => void) => h.handlers.set(type, handler),
     usePurse: () => ({ getCurrencyAmount: () => 1000 })
 }));
@@ -71,7 +78,7 @@ vi.mock('@octane/renderer', async (importOriginal) => {
         GetSessionDataManager: () => ({
             userId: 1,
             getUserDataSnapshot: () => sessionUser,
-            getFloorItemData: () => ({ name: 'Throne', className: 'wf_storage_furni' }),
+            getFloorItemData: () => ({ name: 'Throne', className: h.className }),
             getWallItemData: () => ({ name: 'Poster' })
         }),
         GetRoomEngine: () => ({
@@ -116,6 +123,10 @@ const sheetBar = () => document.querySelector('.octane-handheld-fd-sheet__bar') 
 beforeEach(() => {
     h.sent = [];
     h.owner = 1;
+    h.className = 'wf_storage_furni';
+    h.bubble.mockClear();
+    stuff.is_wired_enabled = '1';
+    stuff.locked = '0';
     act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
 });
 
@@ -201,12 +212,12 @@ describe('wired chest on a phone', () => {
         expect(screen.getByText('240')).toBeInTheDocument();
     });
 
-    it('confirms locking, and hides the owner buttons from somebody else', () => {
+    it('locks at once for the owner, confirms for the room owner, and hides the owner buttons from somebody else', () => {
         render(<FurnitureChestView />);
         openCoins();
 
         fireEvent.click(screen.getByRole('checkbox', { name: 'Lock this chest' }));
-        fireEvent.click(within(screen.getByTestId('handheld-chest-lock')).getByRole('button', { name: 'wiredchests.ready' }));
+        expect(screen.queryByTestId('handheld-chest-lock')).toBeNull();
         expect(h.sent.at(-1)).toEqual({ name: 'ChestSaveOptionsComposer', args: [9, true, false, 500] });
 
         cleanup();
@@ -226,5 +237,97 @@ describe('wired chest on a phone', () => {
 
         expect(screen.queryByTestId('handheld-chest')).toBeNull();
         expect(h.sent.at(-1)).toEqual({ name: 'ChestCloseComposer', args: [9] });
+    });
+
+    it('asks the owner before unlocking', () => {
+        stuff.locked = '1';
+        render(<FurnitureChestView />);
+        openCoins();
+
+        fireEvent.click(screen.getByRole('checkbox', { name: 'Lock this chest' }));
+        const before = h.sent.length;
+        fireEvent.click(within(screen.getByTestId('handheld-chest-lock')).getByRole('button', { name: 'wiredchests.ready' }));
+
+        expect(h.sent).toHaveLength(before + 1);
+        expect(h.sent.at(-1)).toEqual({ name: 'ChestSaveOptionsComposer', args: [9, false, false, 500] });
+    });
+
+    it('buys an upgrade once, says how it went and closes the page', () => {
+        render(<FurnitureChestView />);
+        openCoins();
+        fireEvent.click(screen.getByRole('button', { name: 'wiredchests.upgrade_capacity' }));
+
+        const buy = within(sheetBar()).getByRole('button', { name: 'wiredchests.upgrade.buy' });
+        fireEvent.click(buy);
+        expect(h.sent.at(-1)).toEqual({ name: 'ChestUpgradeCapacityComposer', args: [9, 1] });
+        expect(buy).toBeDisabled();
+
+        fire(R.ChestUpgradeResultEvent, { chestId: 9, successful: true, resultCode: 0 });
+        expect(h.bubble).toHaveBeenLastCalledWith('The capacity of the chest has been upgraded.', 'info');
+        expect(screen.queryByRole('button', { name: 'wiredchests.upgrade.buy' })).toBeNull();
+
+        fire(R.ChestUpgradeResultEvent, { chestId: 9, successful: false, resultCode: 5 });
+        expect(h.bubble).toHaveBeenLastCalledWith('The chest could not be upgraded: Error 5', 'info');
+    });
+
+    it('turns the upgrade of a starter chest off and says why', () => {
+        h.className = 'wf_storage_coins_starter';
+        render(<FurnitureChestView />);
+        openCoins();
+
+        expect(screen.getByRole('button', { name: 'wiredchests.upgrade_capacity' })).toBeDisabled();
+        expect(screen.getByText('A starter chest cannot be upgraded.')).toBeInTheDocument();
+    });
+
+    it.each([true, false])('shows the used count of a normal chest without a capacity field (phone %s)', (phone) => {
+        if (!phone) act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        stuff.is_wired_enabled = '0';
+        render(<FurnitureChestView />);
+        openCoins();
+
+        expect(screen.getByText('Used capacity: 240')).toBeInTheDocument();
+        expect(screen.queryByDisplayValue('500')).toBeNull();
+    });
+
+    it('keeps the amount to withdraw when another furni is chosen', () => {
+        render(<FurnitureChestView />);
+        openFurni();
+        fireEvent.change(screen.getByRole('textbox', { name: 'wiredchests.withdraw' }), { target: { value: '7' } });
+        fireEvent.click(screen.getAllByRole('button', { name: 'Throne' })[1]);
+
+        expect(screen.getByRole('textbox', { name: 'wiredchests.withdraw' })).toHaveValue('7');
+    });
+
+    it('shows every furni again when the search bar goes away', () => {
+        const items = Array.from({ length: 31 }, (_, index) => ({
+            inventoryId: index + 1,
+            wallItem: false,
+            baseItemId: 100 + index,
+            legacyPosterId: '',
+            specialType: 1,
+            stuffData: {}
+        }));
+
+        render(<FurnitureChestView />);
+        fire(R.ChestOpenEvent, { chestId: 9 });
+        fire(R.ChestFurniChunkEvent, { chestId: 9, fragmentNo: 0, totalFragments: 1, items });
+
+        const search = screen.getByRole('searchbox');
+        fireEvent.change(search, { target: { value: 'nothing' } });
+        fireEvent.keyDown(search, { key: 'Enter' });
+        expect(screen.queryAllByRole('button', { name: 'Throne' })).toHaveLength(0);
+
+        fire(R.ChestFurniDeltaEvent, { chestId: 9, removedIds: [1], added: [] });
+        expect(screen.queryByRole('searchbox')).toBeNull();
+        expect(screen.getAllByRole('button', { name: 'Throne' })).toHaveLength(30);
+    });
+
+    it('draws the hotel rules with their links into the wired menu', () => {
+        render(<FurnitureChestView />);
+        openCoins();
+        fireEvent.click(screen.getByRole('button', { name: 'About locking' }));
+
+        const link = within(screen.getByTestId('handheld-chest-lock-info')).getByText('Wired menu');
+        expect(link.getAttribute('href')).toBe('#octane-event:wiredmenu/open/chests');
     });
 });

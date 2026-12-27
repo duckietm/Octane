@@ -12,8 +12,6 @@ const BADGES_BY_RARITY = 1;
 const ACHIEVEMENT_LEVEL = 2;
 
 const RARITY_KEY_BY_TIER: Record<number, string> = {
-    [BadgeRarityTier.COMMON]: 'common',
-    [BadgeRarityTier.UNCOMMON]: 'common',
     [BadgeRarityTier.RARE]: 'rare',
     [BadgeRarityTier.EPIC]: 'epic',
     [BadgeRarityTier.MYTHICAL]: 'mythical',
@@ -29,7 +27,7 @@ const toInt = (value: string | undefined, fallback: number): number => {
 
 /**
  * The arguments of the official `badge_leaderboard/<type>/<rarity>/<page>` link: type 0 is the total, 1 a rarity
- * tier and 2 the achievement level. Anything unknown opens the total, as the official controller does.
+ * tier and 2 the achievement level. Common badges have no list; that and anything unknown opens the total, as the official controller does.
  */
 export const parseBadgeLeaderboardLink = (args: readonly string[]): BadgeLeaderboardLinkTarget => {
     const type = toInt(args[0], TOTAL_BADGES);

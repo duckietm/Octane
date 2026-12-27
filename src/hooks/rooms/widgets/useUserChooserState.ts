@@ -1,6 +1,7 @@
-import { GetRoomEngine, RoomObjectCategory } from '@octane/renderer';
+import { ConfigurationItemStatesEvent, GetRoomEngine, RoomControllerLevel, RoomObjectCategory } from '@octane/renderer';
 import { useState } from 'react';
 import { CanOpenUserChooser, GetRoomSession, RoomObjectItem } from '../../../api';
+import { useMessageEvent } from '../../events';
 import { useUserAddedEvent, useUserRemovedEvent } from '../engine';
 
 /** AIR ChooserItem order (UserChooserWidgetHandler.compareItems): names compared upper-cased. */
@@ -43,6 +44,14 @@ export const useUserChooserState = () => {
                 .sort(compareItems)
         );
     };
+
+    /** AIR UserChooserWidgetHandler: a `:chooser` blocker switched on closes the list for visitors without rights. */
+    useMessageEvent<ConfigurationItemStatesEvent>(ConfigurationItemStatesEvent, (event) => {
+        if (!event.getParser()?.chooserDisabled) return;
+        if ((GetRoomSession()?.controllerLevel ?? 0) >= RoomControllerLevel.GUEST) return;
+
+        onClose();
+    });
 
     useUserAddedEvent(!!items, (event) => {
         const item = buildUserItem(event.id);

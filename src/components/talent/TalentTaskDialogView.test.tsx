@@ -30,7 +30,7 @@ vi.mock('../../common', () => ({
 }));
 
 import { TALENT_STATE_IN_PROGRESS } from '../../api';
-import { TalentTaskDialogView } from './TalentTaskDialogView';
+import { TalentTaskDialogView, TalentTourDialogView } from './TalentTaskDialogView';
 
 afterEach(cleanup);
 
@@ -41,6 +41,22 @@ const task = (badgeCode: string, currentScore: number, totalScore: number) => ({
     state: TALENT_STATE_IN_PROGRESS,
     currentScore,
     totalScore
+});
+
+describe('TalentTourDialogView', () => {
+    it('tells taking and declining the tour apart from closing the dialog', () => {
+        const onClose = vi.fn();
+        const onDecline = vi.fn();
+        const onTakeTour = vi.fn();
+        const { getByRole } = render(<TalentTourDialogView onClose={onClose} onDecline={onDecline} onTakeTour={onTakeTour} />);
+
+        fireEvent.click(getByRole('button', { name: 'No thanks, I would rather explore on my own.' }));
+        fireEvent.click(getByRole('button', { name: 'Ask for a tour' }));
+
+        expect(onDecline).toHaveBeenCalledTimes(1);
+        expect(onTakeTour).toHaveBeenCalledTimes(1);
+        expect(onClose).not.toHaveBeenCalled();
+    });
 });
 
 describe('TalentTaskDialogView', () => {

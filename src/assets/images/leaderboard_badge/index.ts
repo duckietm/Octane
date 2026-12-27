@@ -1,5 +1,4 @@
 export { default as badgeEmblemAchievement } from './badge_emblem_achievement.png';
-export { default as badgeEmblemCommon } from './badge_emblem_common.png';
 export { default as badgeEmblemDefault } from './badge_emblem_default.png';
 export { default as badgeEmblemEpic } from './badge_emblem_epic.png';
 export { default as badgeEmblemLegendary } from './badge_emblem_legendary.png';
@@ -7,7 +6,6 @@ export { default as badgeEmblemMythical } from './badge_emblem_mythical.png';
 export { default as badgeEmblemRare } from './badge_emblem_rare.png';
 export { default as badgeEmblemUnique } from './badge_emblem_unique.png';
 export { default as frameLeaderboardAchievement } from './frame_leaderboard_achievement.png';
-export { default as frameLeaderboardRarityCommon } from './frame_leaderboard_rarity_common.png';
 export { default as frameLeaderboardRarityEpic } from './frame_leaderboard_rarity_epic.png';
 export { default as frameLeaderboardRarityLegendary } from './frame_leaderboard_rarity_legendary.png';
 export { default as frameLeaderboardRarityMythical } from './frame_leaderboard_rarity_mythical.png';

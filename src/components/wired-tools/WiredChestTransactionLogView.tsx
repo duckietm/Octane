@@ -1,7 +1,5 @@
 import {
     CHEST_LOG_FILTER_ALL,
-    CHEST_LOG_FILTER_CURRENCY,
-    CHEST_LOG_FILTER_FURNI,
     CHEST_LOG_LIST_CHEST,
     CHEST_LOG_LIST_ROOM,
     type IWiredChestTransactionRow,
@@ -22,25 +20,22 @@ import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
 import { type WiredChestTransactionDetails, WiredChestTransactionDetailsView } from './WiredChestTransactionDetailsView';
-import { chestTransactionMethodText, lastChestLogPage, summarizeChestTransaction } from './WiredChestTransactions.helpers';
+import { chestLogFilterOptions, chestTransactionMethodText, lastChestLogPage, summarizeChestTransaction } from './WiredChestTransactions.helpers';
+import { WiredChestUserLink } from './WiredChestUserLink';
 import { WiredPagedTable, type WiredTableCell, type WiredTableColumn } from './WiredPagedTable';
 import { NO_PAGE } from './WiredPaging.helpers';
 
-/** Rows per page, the size the chests tab asks for too. */
-export const CHEST_LOG_PAGE_SIZE = 10;
-
-const FILTERS = [
-    { value: CHEST_LOG_FILTER_ALL, key: 'wiredmenu.chests.room_logs.furni_and_coins', fallback: 'Furni and coins' },
-    { value: CHEST_LOG_FILTER_CURRENCY, key: 'wiredmenu.chests.room_logs.only_coins', fallback: 'Only coins' },
-    { value: CHEST_LOG_FILTER_FURNI, key: 'wiredmenu.chests.room_logs.only_furni', fallback: 'Only furni' }
-];
+/** Rows per page (AIR TransactionConfig.PAGE_SIZE); the preview of the chests tab asks for 10. */
+export const CHEST_LOG_PAGE_SIZE = 25;
 
 /**
  * Whether a page of the log answers this window. The list says which log it is: one chest's (and which chest), or
- * the room's. The chests tab of the wired menu and every open chest window ask for pages of the same message.
+ * the room's; the page size sets it apart from the preview of the chests tab. That tab and every open chest window
+ * ask for pages of the same message.
  */
-export const isChestLogPage = (list: { listType: number; listId: number }, chestId: number): boolean =>
-    chestId > 0 ? list.listType === CHEST_LOG_LIST_CHEST && list.listId === chestId : list.listType === CHEST_LOG_LIST_ROOM;
+export const isChestLogPage = (list: { listType: number; listId: number; amount: number }, chestId: number): boolean =>
+    list.amount === CHEST_LOG_PAGE_SIZE &&
+    (chestId > 0 ? list.listType === CHEST_LOG_LIST_CHEST && list.listId === chestId : list.listType === CHEST_LOG_LIST_ROOM);
 
 interface WiredChestTransactionLogViewProps {
     /** The chest whose transactions are listed; zero lists the whole room. */
@@ -103,7 +98,7 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
         pending.current--;
         setRows(parser.rows);
         setPage(parser.page);
-        setPageCount(lastChestLogPage(parser.total, parser.amount || CHEST_LOG_PAGE_SIZE));
+        setPageCount(lastChestLogPage(parser.total, parser.amount));
         setTotalRows(parser.total);
         setListId(parser.listId);
         setScrollResetKey((value) => value + 1);
@@ -147,7 +142,7 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
             case 'timestamp':
                 return { content: row.readableTimestamp || '-' };
             case 'username':
-                return { content: row.userName || '-', title: row.userName };
+                return { content: <WiredChestUserLink userId={row.userId} userName={row.userName} />, title: row.userName };
             case 'withdraws':
                 return { content: summarizeChestTransaction(row.withdrawnFurni, row.withdrawnCoins) };
             case 'deposits':
@@ -177,9 +172,9 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
 
     const roomList = chestId <= 0;
 
-    const filterOptions = FILTERS.map((option) => (
+    const filterOptions = chestLogFilterOptions().map((option) => (
         <option key={option.value} value={option.value}>
-            {localizeWithFallback(option.key, option.fallback)}
+            {option.label}
         </option>
     ));
 
@@ -274,11 +269,7 @@ export const WiredChestTransactionLogView: FC<WiredChestTransactionLogViewProps>
                             <label className="octane-chest-log__filter">
                                 <span>{localizeWithFallback('wiredchests.logs.item_type_filter', 'Filter item type:')}</span>
                                 <Select value={filter} onChange={(event) => setFilter(parseInt(event.target.value, 10))}>
-                                    {FILTERS.map((option) => (
-                                        <option key={option.value} value={option.value}>
-                                            {localizeWithFallback(option.key, option.fallback)}
-                                        </option>
-                                    ))}
+                                    {filterOptions}
                                 </Select>
                             </label>
                             <Button variant="secondary" onClick={() => requests.refresh()}>

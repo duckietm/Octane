@@ -70,10 +70,16 @@ export const findNodeByName = (name: string, node: ICatalogNode | null, rootNode
     return null;
 };
 
+/** Pages catalogues are known to name in two ways, so a link with the one opens the other when only that exists. */
+const PAGE_NAME_ALIASES: Record<string, string | undefined> = { habbo_club: 'hc_membership', hc_membership: 'habbo_club' };
+
 /** `costumes|temp_effects`: the first of these page names the catalogue has, for a page hotels name differently. */
 export const findFirstNodeByName = (names: string, rootNode: ICatalogNode | null): ICatalogNode | null => {
-    for (const name of (names ?? '').split('|')) {
-        const found = findNodeByName(name.trim(), rootNode, rootNode);
+    const wanted = (names ?? '').split('|').map((name) => name.trim());
+    const aliases = wanted.flatMap((name) => PAGE_NAME_ALIASES[name] ?? []);
+
+    for (const name of [...wanted, ...aliases]) {
+        const found = findNodeByName(name, rootNode, rootNode);
 
         if (found) return found;
     }

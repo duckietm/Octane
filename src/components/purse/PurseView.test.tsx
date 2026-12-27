@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -63,7 +63,9 @@ vi.mock('../../hooks', async (importOriginal) => {
     };
 });
 
+import { useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
 import { PurseView } from './PurseView';
+import { HandheldPurseView } from './views/HandheldPurseView';
 
 describe('PurseView (AIR purse_xml / PurseAreaExtension)', () => {
     afterEach(() => {
@@ -75,6 +77,7 @@ describe('PurseView (AIR purse_xml / PurseAreaExtension)', () => {
         mocks.clearToken.mockClear();
         mocks.externalCalls.length = 0;
         mocks.purse = null;
+        act(() => useWiredCinematicStore.getState().reset());
         vi.unstubAllGlobals();
     });
 
@@ -124,6 +127,63 @@ describe('PurseView (AIR purse_xml / PurseAreaExtension)', () => {
         expect(mocks.externalCalls).toEqual([['logout']]);
         expect(fetch).toHaveBeenCalledWith('/api/auth/logout', expect.objectContaining({ method: 'POST', credentials: 'include' }));
         vi.restoreAllMocks();
+    });
+
+    it('keeps only the settings button while a wired cinematic controls the camera', () => {
+        const { container } = render(<PurseView />);
+        const purse = container.querySelector('.octane-purse');
+
+        expect(purse?.closest('.hidden')).toBeNull();
+
+        act(() => useWiredCinematicStore.setState({ controlled: true }));
+
+        expect(container.querySelector('.octane-purse')).toBe(purse);
+        expect(purse?.closest('.hidden')).not.toBeNull();
+
+        const settings = screen.getByRole('button', { name: 'Settings' });
+
+        expect(settings.closest('.hidden')).toBeNull();
+        fireEvent.click(settings);
+        fireEvent.click(screen.getByRole('menuitem', { name: 'Sound settings' }));
+        expect(mocks.links).toEqual(['user-settings/show/audio']);
+
+        act(() => useWiredCinematicStore.setState({ controlled: false }));
+        expect(purse?.closest('.hidden')).toBeNull();
+        expect(screen.getAllByRole('button', { name: 'Settings' })).toHaveLength(1);
+    });
+
+    it('keeps only the settings button of the phone purse as well, with its promos still mounted', () => {
+        const action = { label: 'x', onClick: vi.fn() };
+        const purse = (cinematic: boolean) => (
+            <HandheldPurseView
+                balances={[{ type: -1, amount: 5, onClick: vi.fn() }]}
+                short={false}
+                club={null}
+                earnings={{ ...action, unseen: false }}
+                help={action}
+                logout={action}
+                settingsLabel="Settings"
+                settingsRows={[{ link: 'user-settings/show/audio', label: 'Sound settings' }]}
+                onSettingsLink={(link) => mocks.links.push(link)}
+                cinematic={cinematic}
+            >
+                <input aria-label="promo" />
+            </HandheldPurseView>
+        );
+        const { rerender } = render(purse(false));
+        const promo = screen.getByLabelText('promo');
+
+        rerender(purse(true));
+        expect(screen.getAllByRole('button')).toEqual([screen.getByRole('button', { name: 'Settings' })]);
+        expect(screen.getByLabelText('promo')).toBe(promo);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+        fireEvent.click(screen.getByRole('menuitem', { name: 'Sound settings' }));
+        expect(mocks.links).toEqual(['user-settings/show/audio']);
+
+        rerender(purse(false));
+        expect(screen.getByRole('button', { name: 'Credits: 5' })).toBeInTheDocument();
+        expect(screen.getByLabelText('promo')).toBe(promo);
     });
 
     it('puts each count in a clip box, so a long balance loses its leading digits rather than leaving the row', () => {

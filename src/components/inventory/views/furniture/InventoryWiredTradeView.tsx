@@ -4,6 +4,7 @@ import {
     type ItemDataStructure,
     type IWiredTradeNode,
     type IWiredTradeRule,
+    WIRED_TRADE_NODE_COINS,
     WIRED_TRADE_NODE_FURNI,
     WIRED_TRADE_REQUIREMENT_ANY,
     WIRED_TRADE_REQUIREMENT_ANY_COINS,
@@ -16,11 +17,16 @@ import { type FC, Fragment, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import {
     canOfferToWiredTrade,
+    FURNI_MAIN_FILTER,
     FurniCategory,
+    type FurniMainFilter,
+    filterFurnitureGroupItems,
     type GroupItem,
+    getGroupItemKey,
     groupWiredTradeItems,
     type IWiredTradeSlot,
     isWiredTradePaymentOnly,
+    keptFurniTypeFilter,
     LocalizeText,
     localizeWithFallback,
     ProductImageUtility,
@@ -28,6 +34,7 @@ import {
     wiredTradeTimeLeft
 } from '../../../../api';
 import { tradeItemGroup, tradeItemStackKey } from '../../../../api/inventory/TradeDisplay';
+import { wiredItemTypeName } from '../../../../api/inventory/WiredTradingUtilities';
 import coinsIcon from '../../../../assets/images/catalog/air/currency-credit-big.png';
 import arrowIcon from '../../../../assets/images/inventory/air/trading-arrow-icon.png';
 import lockedIcon from '../../../../assets/images/inventory/air/trading-locked-icon.png';
@@ -50,7 +57,7 @@ import {
     WIRED_TRADING_STATE_CONFIRMING,
     WIRED_TRADING_STATE_COUNTDOWN
 } from '../../../../hooks/inventory/useWiredTrading';
-import { InventoryFurnitureSearchView } from './InventoryFurnitureSearchView';
+import { InventoryCategoryFilterView } from '../InventoryCategoryFilterView';
 import { InventoryItemPlaquesView } from './InventoryItemPlaquesView';
 import { TradeCoinsPopupView, TradeItemPopupView } from './TradeItemPopupView';
 
@@ -130,8 +137,10 @@ export const InventoryWiredTradeView: FC = () => {
         cancel
     } = useWiredTrading();
     const { groupItems = [], setListNeeded } = useInventoryFurni('groupItems', 'setListNeeded');
-    const [filteredGroupItems, setFilteredGroupItems] = useState<GroupItem[]>([]);
-    const [groupItem, setGroupItem] = useState<GroupItem>(null);
+    const [searchValue, setSearchValue] = useState('');
+    const [mainFilter, setMainFilter] = useState<FurniMainFilter>(FURNI_MAIN_FILTER.ALL);
+    const [typeFilter, setTypeFilter] = useState('any');
+    const [selectedKey, setSelectedKey] = useState('');
     const [quantity, setQuantity] = useState(1);
     const [ownSlotKey, setOwnSlotKey] = useState('');
 
@@ -156,6 +165,9 @@ export const InventoryWiredTradeView: FC = () => {
     });
     const canOffer = (group: GroupItem) => !!group && canOfferToWiredTrade(requirementType, giveRules, candidate(group));
 
+    const offerableGroupItems = filterFurnitureGroupItems(groupItems, searchValue, mainFilter, typeFilter).filter(canOffer);
+    const groupItem = offerableGroupItems.find((group) => getGroupItemKey(group) === selectedKey) ?? null;
+
     useEffect(() => {
         setListNeeded(true);
 
@@ -164,7 +176,7 @@ export const InventoryWiredTradeView: FC = () => {
 
     useEffect(() => {
         setQuantity(1);
-    }, [groupItem]);
+    }, [selectedKey]);
 
     // AIR FurniModel.requestSelectedFurniToTrading: the amount is clamped to what the group can still offer.
     const offer = (group: GroupItem, count: number) => {
@@ -244,16 +256,14 @@ export const InventoryWiredTradeView: FC = () => {
             : localizeWithFallback('inventory.wired_trading.requirements.indicator.not_met', 'Requirements not met');
     })();
 
-    const nodeLabel = (node: IWiredTradeNode) =>
-        node.type === WIRED_TRADE_NODE_FURNI
-            ? localizeWithFallback('inventory.wired_trading.node.furni', `${node.amount}x furni`, ['amount'], [String(node.amount)])
-            : localizeWithFallback('inventory.wired_trading.node.coins', `${node.amount}x coins`, ['amount'], [String(node.amount)]);
-
+    /** AIR OfferingNodeView: the furni or the coin, with "5x" before it only above one. */
     const renderNode = (node: IWiredTradeNode, key: string) => (
         <span key={key} className="octane-wired-trade-node">
+            {node.amount > 1 && <span>{node.amount}x</span>}
+            {node.type === WIRED_TRADE_NODE_COINS && <img alt={localizeWithFallback('wiredcontracts.element.type.0', 'Coins')} src={coinsIcon} />}
             {node.type === WIRED_TRADE_NODE_FURNI && !!node.itemType && (
                 <img
-                    alt=""
+                    alt={wiredItemTypeName(node.itemType.isWallItem, node.itemType.typeId, node.itemType.legacyPosterId)}
                     src={ProductImageUtility.getProductImageUrl(
                         node.itemType.isWallItem ? FurnitureType.WALL : FurnitureType.FLOOR,
                         node.itemType.typeId,
@@ -261,7 +271,6 @@ export const InventoryWiredTradeView: FC = () => {
                     )}
                 />
             )}
-            <span>{nodeLabel(node)}</span>
         </span>
     );
 
@@ -350,27 +359,39 @@ export const InventoryWiredTradeView: FC = () => {
         <NativeTextTree>
             <div className="octane-wired-trade">
                 <Column className="octane-wired-trade-inventory" overflow="hidden" gap={1}>
-                    <InventoryFurnitureSearchView groupItems={groupItems} setGroupItems={setFilteredGroupItems} />
+                    <InventoryCategoryFilterView
+                        currentTab="inventory.furni"
+                        mainFilter={mainFilter}
+                        searchValue={searchValue}
+                        typeFilter={typeFilter}
+                        onMainFilterChange={(value) => {
+                            const nextFilter = value as FurniMainFilter;
+
+                            setMainFilter(nextFilter);
+                            setTypeFilter(keptFurniTypeFilter(nextFilter, typeFilter));
+                        }}
+                        onSearchApply={setSearchValue}
+                        onSearchChange={setSearchValue}
+                        onTypeFilterChange={setTypeFilter}
+                    />
                     <Flex column fullHeight gap={2} justifyContent="between" overflow="hidden">
                         <AutoGrid columnCount={3}>
-                            {filteredGroupItems.map((group, index) => {
-                                const offerable = canOffer(group);
+                            {offerableGroupItems.map((group, index) => {
                                 const count = group.getUnlockedCount();
 
                                 return (
                                     <LayoutGridItem
                                         // biome-ignore lint/suspicious/noArrayIndexKey: a stack has no id, its furni and data are not guaranteed unique among the stacks, and the tile keeps no state
                                         key={index}
-                                        className={offerable ? '' : 'opacity-50'}
                                         component="div"
                                         itemActive={groupItem === group}
                                         itemCount={count}
                                         itemImage={group.iconUrl}
                                         itemUniqueNumber={group.stuffData.uniqueNumber}
-                                        onClick={() => offerable && setGroupItem(group)}
+                                        onClick={() => setSelectedKey(getGroupItemKey(group))}
                                         onDoubleClick={() => offer(group, 1)}
                                     >
-                                        {offerable && groupItem === group && canChangeOffer && (
+                                        {groupItem === group && canChangeOffer && (
                                             <Button
                                                 className="bottom-1 inset-e-1 z-5 min-h-0 text-[8px] px-0.5 py-px"
                                                 position="absolute"

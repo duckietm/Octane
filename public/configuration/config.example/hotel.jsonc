@@ -65,6 +65,9 @@
     // Own avatar menu shows an expressions submenu; off: a single wave entry.
     "avatar.expressions_menu.enabled": true,
 
+    // Hides the effects entry in the own avatar menu.
+    "memenu.effects.widget.disabled": false,
+
     // Shows the signs entry in the own avatar menu.
     "avatar.signs.enabled": true,
 
@@ -169,6 +172,9 @@
 
     // The room camera follows the own avatar when it walks off view.
     "room.camera.follow_user": true,
+
+    // Shows the "Advertise room" button at the right to the owner, rights holders and staff of a room without an event; it opens the shop page for room events.
+    "eventinfo.enabled": true,
 
     // Divisor of the camera glide speed; higher is slower and smoother.
     "room.camera.move.speed": 12,
@@ -432,7 +438,7 @@
 
     // Catalog page names that club, gift and pet buttons open (hc.buy_hc, hc.hc_gifts, pets.buy_food...); "a|b" opens the first page that exists.
     "catalog.links": {
-        "hc.buy_hc": "habbo_club",
+        "hc.buy_hc": "hc_membership|habbo_club",
         "hc.hc_gifts": "club_gifts",
         "avatar.costumes": "costumes|temp_effects|temporary_effects",
         "pets.buy_food": "pet_accessories",

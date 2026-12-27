@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { translateWiredMenuLink, wiredMenuTabKey } from './WiredMenuLinks';
 
 describe('WiredMenuLinks', () => {
+    it('takes the tab from a hotel text that has words behind its name', () => {
+        expect(translateWiredMenuLink('wiredmenu/open/settings bewerkingsrechten voor ')).toBe('wired-tools/tab/settings');
+        expect(translateWiredMenuLink('wiredmenu/open/chests ')).toBe('wired-tools/tab/chests');
+    });
+
     it('opens the tools and their tabs', () => {
         expect(translateWiredMenuLink('wiredmenu/open')).toBe('wired-tools/open');
         expect(translateWiredMenuLink('wiredmenu/open/settings')).toBe('wired-tools/tab/settings');

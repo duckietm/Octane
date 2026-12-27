@@ -577,6 +577,7 @@ export class SetObjectDataMessageComposer {
 export class GetSecondsUntilMessageComposer {
     constructor(public readonly timingCode: string) {}
 }
+export class GuideAdvertisementReadMessageComposer {}
 export class GuideSessionIsTypingMessageComposer {
     constructor(public readonly isTyping: boolean) {}
 }
@@ -1630,6 +1631,9 @@ export class RecyclerStatusMessageEvent extends MessageEvent {
 export class GetRoomAdPurchaseInfoComposer extends RecordingComposer {}
 export class PurchaseRoomAdMessageComposer extends RecordingComposer {}
 export class RoomAdPurchaseInfoEvent extends MessageEvent {}
+export class RoomAdErrorEvent extends MessageEvent {}
+export class RoomEventEvent extends MessageEvent {}
+export class RoomEventCancelEvent extends MessageEvent {}
 export class RoomEntryData extends StubClass {}
 
 // Catalog store, queries and effects hook: the events they subscribe to and
@@ -1724,3 +1728,13 @@ export class OctaneToolbarAnimateIconEvent {
         public readonly y: number
     ) {}
 }
+
+export class IsBadgeRequestFulfilledEvent extends MessageEvent {}
+export class GetIsBadgeRequestFulfilledComposer extends RecordingComposer {}
+export class RequestABadgeComposer extends RecordingComposer {}
+export class CollectibleWalletsEvent extends MessageEvent {}
+export class CollectibleMintResultEvent extends MessageEvent {}
+export class ClaimCollectionRewardComposer extends RecordingComposer {}
+export class SelectCollectibleWalletComposer extends RecordingComposer {}
+export class GetCollectibleCollectionsComposer extends RecordingComposer {}
+export class GetCollectibleRewardClaimsComposer extends RecordingComposer {}

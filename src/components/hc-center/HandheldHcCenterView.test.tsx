@@ -16,24 +16,30 @@ const config = vi.hoisted(() => ({
     'catalog.links': { 'hc.buy_hc': 'hc_buy', 'hc.hc_gifts': 'hc_gifts' } as Record<string, unknown>
 }));
 
+const club = vi.hoisted(() => ({ purse: { clubDays: 5, clubPeriods: 0, minutesUntilExpiration: 0 }, sent: [] as unknown[] }));
+
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
+    UserSubscriptionComposer: class {
+        constructor(public product: string) {}
+    },
     ScrGetKickbackInfoMessageComposer: class {},
     ScrSendKickbackInfoMessageEvent: class {}
 }));
 
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../../api')>()),
+    FriendlyTime: { shortFormat: (seconds: number) => `time left ${seconds}` },
     GetConfigurationRecord: (key: string) => (config as Record<string, Record<string, unknown>>)[key] ?? {},
     LocalizeText: (key: string, _names?: string[], values?: string[]) => (values?.length ? `${key}:${values.join(',')}` : key),
-    SendMessageComposer: () => {}
+    SendMessageComposer: (composer: unknown) => club.sent.push(composer)
 }));
 
 vi.mock('../../hooks', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     useInventoryBadges: () => ({ badgeCodes: ['HC1'], activate: () => 1, deactivate: () => {} }),
     useMessageEvent: () => {},
-    usePurse: () => ({ purse: { clubDays: 5, clubPeriods: 0, minutesUntilExpiration: -1 }, clubStatus: 'active' }),
+    usePurse: () => ({ purse: club.purse, clubStatus: 'active' }),
     useSessionInfo: () => ({ userFigure: 'hd-180-1' })
 }));
 
@@ -175,6 +181,21 @@ describe('HcCenterView on a phone', () => {
 
         fireEvent.click(document.querySelector('.octane-handheld-sheet__caption-button.is-close'));
         expect(document.querySelector('.octane-handheld-club')).toBeNull();
+    });
+
+    it.each([
+        [95, 'time left 5700'],
+        [60 * 20, 'time left 72000'],
+        [60 * 24 * 4, 'time left 345600'],
+        [0, 'time left 432000']
+    ])('asks for the subscription on opening and shows %s minutes left as the official client does', (minutes, text) => {
+        club.sent.length = 0;
+        club.purse = { clubDays: 5, clubPeriods: 0, minutesUntilExpiration: minutes };
+        phone();
+        open();
+
+        expect(club.sent).toContainEqual(expect.objectContaining({ product: 'habbo_club' }));
+        expect(document.body.textContent).toContain(text);
     });
 
     it('keeps the desktop window off a phone', () => {

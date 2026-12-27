@@ -1,8 +1,12 @@
+import { CreateLinkEvent } from '@octane/renderer';
 import { type FC, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { HELP_BUBBLE_ANCHORS, type IHelpBubbleRect, localizeWithFallback, placeHelpBubble } from '../../api';
+import { getHelpBubbleAnchors, type IHelpBubbleRect, isMeMenuHelpBubble, localizeWithFallback, placeHelpBubble } from '../../api';
 import { BaseButton } from '../../common/BaseButton';
 import { useHelpBubbles } from '../../hooks';
+import { closeHandheldChatLine } from '../../hooks/handheld/useHandheldChatLine';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { useHandheldHudStore } from '../../state/handheldHudStore';
 
 /** UiHelpBubble: the bubble is 180 px wide; its height follows the text. */
 const BUBBLE_WIDTH = 180;
@@ -10,8 +14,8 @@ const BUBBLE_WIDTH = 180;
 const ANCHOR_WAIT_MS = 3000;
 const ANCHOR_POLL_MS = 250;
 
-const findAnchor = (name: string): HTMLElement => {
-    for (const selector of HELP_BUBBLE_ANCHORS[name] ?? []) {
+const findAnchor = (name: string, isHandheld: boolean): HTMLElement => {
+    for (const selector of getHelpBubbleAnchors(name, isHandheld)) {
         let elements: NodeListOf<HTMLElement>;
 
         try {
@@ -39,10 +43,12 @@ const toRect = (element: HTMLElement): IHelpBubbleRect => {
 /**
  * Official UiHelpBubblesWidget (`ui_help_bubble` + `ui_help_modal`): a pointer bubble next to the
  * element a new user is shown, over a dimmed desktop with a hole at that element. A click on the
- * element, or OK, moves on to the next bubble.
+ * element, or OK, moves on to the next bubble. A bubble at an entry of the Me menu opens that menu and keeps it open
+ * while it shows.
  */
 export const UiHelpBubblesView: FC = () => {
     const { current, isLast, closeBubble, skipBubble } = useHelpBubbles();
+    const isHandheld = useIsHandheld();
     const [anchor, setAnchor] = useState<HTMLElement>(null);
     const [rect, setRect] = useState<IHelpBubbleRect>(null);
     const [bubbleHeight, setBubbleHeight] = useState(90);
@@ -60,27 +66,38 @@ export const UiHelpBubblesView: FC = () => {
 
         if (!current) return;
 
-        const startedAt = Date.now();
+        const inMeMenu = isMeMenuHelpBubble(current.name, isHandheld);
+        let seenAt = Date.now();
         let found: HTMLElement = null;
 
         const poll = () => {
-            if (!found?.isConnected) found = findAnchor(current.name);
+            if (!found?.isConnected) found = findAnchor(current.name, isHandheld);
 
             if (found) {
+                seenAt = Date.now();
                 setAnchor(found);
                 setRect(toRect(found));
                 return;
             }
 
-            if (Date.now() - startedAt >= ANCHOR_WAIT_MS) skipRef.current();
+            if (Date.now() - seenAt >= ANCHOR_WAIT_MS) {
+                skipRef.current();
+                return;
+            }
+
+            if (useHandheldHudStore.getState().chatOpen) closeHandheldChatLine();
+            if (inMeMenu) CreateLinkEvent('toolbar/memenu/open');
         };
 
         poll();
 
         const interval = window.setInterval(poll, ANCHOR_POLL_MS);
 
-        return () => window.clearInterval(interval);
-    }, [current]);
+        return () => {
+            window.clearInterval(interval);
+            if (inMeMenu) CreateLinkEvent('toolbar/memenu/close');
+        };
+    }, [current, isHandheld]);
 
     // _r72b7b7b15a8834: a click on the element itself closes the bubble too.
     useEffect(() => {

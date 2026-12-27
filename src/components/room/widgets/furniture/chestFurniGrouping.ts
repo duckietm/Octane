@@ -1,5 +1,9 @@
 import type { IChestFurniStoredItem } from '@octane/renderer';
 
+/** AIR special types of a stored furni: a poster, named by its number, and a furni with a rarity level. */
+const CHEST_SPECIAL_TYPE_POSTER = 6;
+export const CHEST_SPECIAL_TYPE_RARITY = 19;
+
 /** Matches official {@code FurniChestView.itemTypeKey}. */
 export const chestFurniTypeKey = (item: IChestFurniStoredItem): string => `${item.wallItem ? 1 : 0}-${item.baseItemId}-${item.legacyPosterId ?? ''}`;
 
@@ -7,7 +11,7 @@ export const chestFurniTypeKey = (item: IChestFurniStoredItem): string => `${ite
 export const chestFurniGroupKey = (item: IChestFurniStoredItem): string => {
     if ((item.stuffData?.uniqueNumber ?? 0) > 0) return `ltd-${item.inventoryId}`;
 
-    if (item.specialType === 19) {
+    if (item.specialType === CHEST_SPECIAL_TYPE_RARITY) {
         return `${chestFurniTypeKey(item)}-r${item.stuffData?.rarityLevel ?? 0}`;
     }
 
@@ -55,8 +59,11 @@ export const chestFurniDisplayName = (
     getFloorName: (id: number) => string,
     getWallName: (id: number) => string
 ): string => {
-    if (group.wallItem && group.specialType === 6 && group.legacyPosterId) {
-        return localize(`poster_${group.legacyPosterId}_name`);
+    if (group.wallItem && group.specialType === CHEST_SPECIAL_TYPE_POSTER && group.legacyPosterId) {
+        const key = `poster_${group.legacyPosterId}_name`;
+        const name = localize(key);
+
+        if (name && name !== key) return name;
     }
 
     return group.wallItem ? getWallName(group.baseItemId) : getFloorName(group.baseItemId);

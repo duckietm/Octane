@@ -80,8 +80,8 @@ export const TalentTaskDialogView: FC<TalentTaskDialogViewProps> = ({ trackName,
     );
 };
 
-/** Official `tour_task_progress_dialog`: the guide advertisement task offers a guided tour. */
-export const TalentTourDialogView: FC<{ onClose: () => void; onTakeTour: () => void }> = ({ onClose, onTakeTour }) => (
+/** Official `tour_task_progress_dialog`: the guide advertisement task offers a guided tour. Its X only closes the dialog. */
+export const TalentTourDialogView: FC<{ onClose: () => void; onTakeTour: () => void; onDecline: () => void }> = ({ onClose, onTakeTour, onDecline }) => (
     <NativeTextTree>
         <AirModalDialog
             handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
@@ -112,7 +112,7 @@ export const TalentTourDialogView: FC<{ onClose: () => void; onTakeTour: () => v
                     </div>
                 </div>
             </div>
-            <BaseButton className="octane-talent-dialog__decline" type="button" onClick={onClose}>
+            <BaseButton className="octane-talent-dialog__decline" type="button" onClick={onDecline}>
                 {localizeWithFallback('talent.track.progress.tour.decline', 'No thanks, I would rather explore on my own.')}
             </BaseButton>
         </AirModalDialog>

@@ -4,6 +4,7 @@ import { localizeWithFallback } from '../../../api';
 import { Checkbox } from '../../../common/Checkbox';
 import { Radio } from '../../../common/Radio';
 import { Select } from '../../../common/Select';
+import { WiredChestUserLink } from '../WiredChestUserLink';
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredEmpty, HandheldWiredField, HandheldWiredPair } from './HandheldWiredParts';
 
 export interface HandheldWiredCheckRow {
@@ -311,6 +312,8 @@ export interface HandheldWiredChestsTabProps {
     describeRow: (row: IWiredChestTransactionRow) => { method: string; withdrawn: string; deposited: string };
     totalRows: number;
     onViewDetails: () => void;
+    /** The wired read right: the log may be opened, whether it holds anything or not. */
+    canReadLog: boolean;
     canManageOwn: boolean;
     canManageAll: boolean;
     lockBusy: boolean;
@@ -330,6 +333,7 @@ export const HandheldWiredChestsTab: FC<HandheldWiredChestsTabProps> = (props) =
         describeRow,
         totalRows,
         onViewDetails,
+        canReadLog,
         canManageOwn,
         canManageAll,
         lockBusy,
@@ -352,6 +356,7 @@ export const HandheldWiredChestsTab: FC<HandheldWiredChestsTabProps> = (props) =
                         </option>
                     ))}
                 </Select>
+                <p className="octane-handheld-wired__muted">{localizeWithFallback('wiredmenu.chests.room_logs.extra', 'PREVIEW - showing 10 most recent')}</p>
                 {loaded && !rows.length && (
                     <HandheldWiredEmpty>{localizeWithFallback('wiredmenu.chests.room_logs.empty', 'No transactions yet.')}</HandheldWiredEmpty>
                 )}
@@ -363,7 +368,9 @@ export const HandheldWiredChestsTab: FC<HandheldWiredChestsTabProps> = (props) =
                             <article key={row.transactionId} className="octane-handheld-wired__entry" data-testid="wired-chest-row">
                                 <div className="octane-handheld-wired__entry-title">
                                     <span>{shown.method}</span>
-                                    <span className="octane-handheld-wired__entry-sub">{row.userName || '-'}</span>
+                                    <span className="octane-handheld-wired__entry-sub">
+                                        <WiredChestUserLink userId={row.userId} userName={row.userName} />
+                                    </span>
                                 </div>
                                 <HandheldWiredPair
                                     label={localizeWithFallback('wiredmenu.chests.room_logs.column.withdraws', 'Withdrawals')}
@@ -381,7 +388,7 @@ export const HandheldWiredChestsTab: FC<HandheldWiredChestsTabProps> = (props) =
                     <span className="octane-handheld-wired__muted">
                         {localizeWithFallback('wiredmenu.chests.room_logs.total', '%count% transactions', ['count'], [String(totalRows)])}
                     </span>
-                    <HandheldWiredButton disabled={!totalRows} testId="wired-chests-details" onClick={onViewDetails}>
+                    <HandheldWiredButton disabled={!canReadLog} testId="wired-chests-details" onClick={onViewDetails}>
                         {localizeWithFallback('wiredmenu.chests.room_logs.view_in_detail', 'View in detail')}
                     </HandheldWiredButton>
                 </div>
@@ -390,7 +397,7 @@ export const HandheldWiredChestsTab: FC<HandheldWiredChestsTabProps> = (props) =
                 <p className="octane-handheld-wired__text">
                     {localizeWithFallback(
                         'wiredmenu.chests.chest_control.hint',
-                        'A locked chest still answers wired - only what people do by hand is blocked, in both directions.'
+                        'Wired cannot use a locked chest, and only its owner can still put things in or take them out.'
                     )}
                 </p>
                 <div className="octane-handheld-wired__actions is-stack">

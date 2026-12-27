@@ -1,3 +1,4 @@
+import { CHEST_LOG_FILTER_ALL, CHEST_LOG_FILTER_CURRENCY, CHEST_LOG_FILTER_FURNI } from '@octane/renderer';
 import { localizeWithFallback } from '../../api';
 
 const METHOD_FALLBACKS = ['MANUAL', 'WIRED', 'CONTRACT_PAYMENT', 'CONTRACT_REWARD', 'CONTRACT_TRADE', 'AUTO_WITHDRAW'];
@@ -5,6 +6,20 @@ const METHOD_FALLBACKS = ['MANUAL', 'WIRED', 'CONTRACT_PAYMENT', 'CONTRACT_REWAR
 /** AIR `wired_transactions.type.N`: how the transaction came about. */
 export const chestTransactionMethodText = (method: number): string =>
     localizeWithFallback(`wired_transactions.type.${method}`, METHOD_FALLBACKS[method] ?? String(method));
+
+/** What the log can be narrowed to. The `room_logs.only_*` texts are AIR's amounts ("%amount% furni"), so these borrow plain names. */
+export const chestLogFilterOptions = (): { value: number; label: string }[] => [
+    { value: CHEST_LOG_FILTER_ALL, label: localizeWithFallback('inventory.furni.filter.main.all', 'All') },
+    { value: CHEST_LOG_FILTER_CURRENCY, label: localizeWithFallback('wiredcontracts.element.type.0', 'Coins') },
+    { value: CHEST_LOG_FILTER_FURNI, label: localizeWithFallback('wiredcontracts.element.type.1', 'Furni') }
+];
+
+/**
+ * AIR TransactionOverviewView.itemsInitialize: how many furni of one side its lines do not name (the "+N" tile). Only
+ * a side that falls short counts, though the server flags the transaction as a whole.
+ */
+export const missingTransactionFurni = (incomplete: boolean, furniCount: number, items: { quantity: number }[]): number =>
+    incomplete ? Math.max(0, furniCount - items.reduce((total, item) => total + item.quantity, 0)) : 0;
 
 /**
  * AIR TransactionTableObject.summarize: what one side of a transaction moved. "-" for nothing, else the furni,

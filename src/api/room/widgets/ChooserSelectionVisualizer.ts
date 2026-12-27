@@ -69,14 +69,17 @@ export const chooserSelectionVisualizer = {
 
         const roomObjects = [
             ...roomEngine.getRoomObjects(roomEngine.activeRoomId, RoomObjectCategory.FLOOR),
-            ...roomEngine.getRoomObjects(roomEngine.activeRoomId, RoomObjectCategory.WALL)
+            ...roomEngine.getRoomObjects(roomEngine.activeRoomId, RoomObjectCategory.WALL),
+            ...roomEngine.getRoomObjects(roomEngine.activeRoomId, RoomObjectCategory.UNIT)
         ];
 
         for (const roomObject of roomObjects) {
             const visualization = roomObject.visualization as IRoomObjectSpriteVisualization;
-            if (!visualization) continue;
+            if (!visualization?.sprites) continue;
 
             for (const sprite of visualization.sprites) {
+                if (!sprite.filters?.some((f) => f instanceof ChooserSelectionFilter)) continue;
+
                 sprite.filters = (sprite.filters || []).filter((f) => !(f instanceof ChooserSelectionFilter));
             }
         }

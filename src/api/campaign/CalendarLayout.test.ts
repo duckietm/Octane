@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CalendarItemState } from './CalendarItemState';
-import { getCalendarDayState, getCalendarItemsOnScreen, getCalendarListWidth, getCalendarSpinnerLayout } from './CalendarLayout';
+import { getCalendarDayState, getCalendarItemsOnScreen, getCalendarListWidth, getCalendarSpinnerLayout, mayCalendarDayHaveCome } from './CalendarLayout';
 
 describe('campaign calendar layout (AIR CalendarView / CalendarItem)', () => {
     it('resolves a day as opened, then future, then missed, else available', () => {
@@ -26,5 +26,16 @@ describe('campaign calendar layout (AIR CalendarView / CalendarItem)', () => {
         expect(getCalendarSpinnerLayout(0, 1026)).toEqual({ offset: 412, leftShade: 412, rightShade: 408 });
         expect(getCalendarSpinnerLayout(3, 1026)).toEqual({ offset: 412 - 3 * 206, leftShade: 412, rightShade: 408 });
         expect(getCalendarSpinnerLayout(0, 202)).toEqual({ offset: 0, leftShade: 0, rightShade: 0 });
+    });
+});
+
+describe('mayCalendarDayHaveCome', () => {
+    it('allows the next day at once and one more per day the client stayed open', () => {
+        const day = 24 * 60 * 60 * 1000;
+
+        expect(mayCalendarDayHaveCome(3, 3, 0, 0)).toBe(false);
+        expect(mayCalendarDayHaveCome(4, 3, 0, 1000)).toBe(true);
+        expect(mayCalendarDayHaveCome(5, 3, 0, day - 1)).toBe(false);
+        expect(mayCalendarDayHaveCome(5, 3, 0, day)).toBe(true);
     });
 });

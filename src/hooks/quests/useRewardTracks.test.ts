@@ -91,7 +91,7 @@ describe('useRewardTracks claim result', () => {
 // showing its old progress and prizes.
 describe('useRewardTracks updates', () => {
     const cloneableTrack = (points: number, progress: number) => {
-        const task = { id: 'talk', progressCount: progress };
+        const task = { id: 'talk', actionType: 'BUY_FROM_CATALOGUE', progressCount: progress };
         const track = {
             id: 'intro',
             points,
@@ -121,6 +121,52 @@ describe('useRewardTracks updates', () => {
         expect(shown.task.progressCount).toBe(3);
         expect(track.points).toBe(10);
         expect(track.task.progressCount).toBe(1);
+    });
+
+    it('shows one bubble for each completed task level with the points it earned', async () => {
+        const { RewardTracksMessageEvent, RewardTrackProgressMessageEvent } = await import('@octane/renderer');
+
+        renderHook(() => useRewardTracks());
+
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [cloneableTrack(10, 1)] });
+        await dispatch(RewardTrackProgressMessageEvent, { trackId: 'intro', taskId: 'talk', progressCount: 2, points: 10 });
+        expect(mocks.bubble).not.toHaveBeenCalled();
+
+        await dispatch(RewardTrackProgressMessageEvent, { trackId: 'intro', taskId: 'talk', progressCount: 3, points: 25 });
+        await dispatch(RewardTrackProgressMessageEvent, { trackId: 'intro', taskId: 'talk', progressCount: 4, points: 25 });
+
+        expect(mocks.bubble).toHaveBeenCalledTimes(1);
+        expect(mocks.bubble.mock.calls[0][0]).toContain('+15 points');
+        expect(mocks.bubble.mock.calls[0][2]).toBeTruthy();
+        expect(mocks.bubble.mock.calls[0][3]).toBe('reward_track/open/intro');
+    });
+
+    it('counts the points of two answers in one render apart', async () => {
+        const { RewardTracksMessageEvent, RewardTrackProgressMessageEvent } = await import('@octane/renderer');
+
+        renderHook(() => useRewardTracks());
+
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [cloneableTrack(0, 0)] });
+        await act(async () => {
+            const progress = mocks.handlers.get(RewardTrackProgressMessageEvent);
+
+            progress?.({ getParser: () => ({ trackId: 'intro', taskId: 'talk', progressCount: 1, points: 5 }) });
+            progress?.({ getParser: () => ({ trackId: 'intro', taskId: 'talk', progressCount: 2, points: 12 }) });
+        });
+
+        expect(mocks.bubble.mock.calls.map(([message]) => message)).toEqual([expect.stringContaining('+5 points'), expect.stringContaining('+7 points')]);
+    });
+
+    it('shows no task bubble for a refreshed list or a track that is not loaded', async () => {
+        const { RewardTracksMessageEvent, RewardTrackProgressMessageEvent } = await import('@octane/renderer');
+
+        renderHook(() => useRewardTracks());
+
+        await dispatch(RewardTrackProgressMessageEvent, { trackId: 'intro', taskId: 'talk', progressCount: 3, points: 25 });
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: false, tracks: [cloneableTrack(10, 1)] });
+        await dispatch(RewardTracksMessageEvent, { disabled: false, reload: true, tracks: [cloneableTrack(40, 5)] });
+
+        expect(mocks.bubble).not.toHaveBeenCalled();
     });
 
     it('shows a prize the server already paid as claimed', async () => {

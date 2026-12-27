@@ -1,7 +1,5 @@
 import {
     AddLinkEventTracker,
-    ClaimAllEarningsRewardsComposer,
-    ClaimEarningsRewardComposer,
     EarningsCenterEvent,
     EarningsClaimResultEvent,
     type IEarningsEntry,
@@ -30,6 +28,7 @@ import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent, useNotificationActions, usePurse } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
+import { ALL_EARNINGS, useEarningsClaims } from '../../hooks/purse/useEarningsClaims';
 import { ducketsToClaim, exceedsDucketLimit, hasClaimableEarnings, useEarningsIndicatorStore } from '../../state/earningsIndicatorStore';
 import { HandheldVaultView } from './HandheldVaultView';
 
@@ -159,9 +158,6 @@ const rewardCurrencyType = (reward: IEarningsReward): number | string | null => 
     }
 };
 
-const ALL_CLAIMS = '*';
-const CLAIM_TIMEOUT_MS = 10000;
-
 export const VaultView: FC = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [entries, setEntries] = useState<IEarningsEntry[]>([]);
@@ -184,9 +180,8 @@ export const VaultView: FC = () => {
 
     const categories = visibleEarningCategories(entriesByKey, shownKeys);
 
-    // Claims waiting for their result: a double click, or Claim then Claim all, sent the packet two or three times.
-    const [pendingClaims, setPendingClaims] = useState<ReadonlySet<string>>(new Set());
-    const claimingAll = pendingClaims.has(ALL_CLAIMS);
+    const { pending: pendingClaims, claim: sendClaim, answered: claimsAnswered } = useEarningsClaims();
+    const claimingAll = pendingClaims.has(ALL_EARNINGS);
     const anyClaimable = useMemo(() => entries.some((entry) => entry.enabled && entry.claimable), [entries]) && pendingClaims.size === 0;
     const { showSingleBubble = null, showConfirm = null } = useNotificationActions();
     const { purse = null } = usePurse('purse');
@@ -241,29 +236,32 @@ export const VaultView: FC = () => {
 
     useMessageEvent<EarningsClaimResultEvent>(
         EarningsClaimResultEvent,
-        useCallback((event: EarningsClaimResultEvent) => {
-            const parser = event.getParser();
-            if (!parser) return;
+        useCallback(
+            (event: EarningsClaimResultEvent) => {
+                const parser = event.getParser();
+                if (!parser) return;
 
-            setPendingClaims(new Set());
-            setEntries((prev) => {
-                const next = prev.slice();
+                claimsAnswered(parser.results.map((result) => result.categoryKey));
+                setEntries((prev) => {
+                    const next = prev.slice();
 
-                for (const result of parser.results) {
-                    if (result.hasEntry && result.entry) {
-                        const idx = next.findIndex((e) => e.categoryKey === result.entry.categoryKey);
-                        if (idx >= 0) next[idx] = result.entry;
-                        else next.push(result.entry);
-                    } else if (result.success) {
-                        // No refreshed entry but the claim worked — mark it spent.
-                        const idx = next.findIndex((e) => e.categoryKey === result.categoryKey);
-                        if (idx >= 0) next[idx] = { ...next[idx], claimable: false };
+                    for (const result of parser.results) {
+                        if (result.hasEntry && result.entry) {
+                            const idx = next.findIndex((e) => e.categoryKey === result.entry.categoryKey);
+                            if (idx >= 0) next[idx] = result.entry;
+                            else next.push(result.entry);
+                        } else if (result.success) {
+                            // No refreshed entry but the claim worked — mark it spent.
+                            const idx = next.findIndex((e) => e.categoryKey === result.categoryKey);
+                            if (idx >= 0) next[idx] = { ...next[idx], claimable: false };
+                        }
                     }
-                }
 
-                return next;
-            });
-        }, [])
+                    return next;
+                });
+            },
+            [claimsAnswered]
+        )
     );
 
     useEffect(() => {
@@ -300,19 +298,10 @@ export const VaultView: FC = () => {
         SendMessageComposer(new RequestEarningsCenterComposer());
     }, [isVisible]);
 
-    useEffect(() => {
-        if (!pendingClaims.size) return;
-
-        // A result that never comes must not keep the buttons locked.
-        const timeout = setTimeout(() => setPendingClaims(new Set()), CLAIM_TIMEOUT_MS);
-
-        return () => clearTimeout(timeout);
-    }, [pendingClaims]);
-
     // AIR EarningsView: claiming over the ducket soft limit loses duckets, so that claim is confirmed first.
     const confirmOverLimit = (categoryKey: string, claim: () => void) => {
         const softLimit = GetConfigurationValue<number>('duckets.soft_limit', 0);
-        const current = purse?.activityPoints?.get(0) ?? 0;
+        const current = [...pendingClaims].reduce((total, key) => total + ducketsToClaim(entries, key), purse?.activityPoints?.get(0) ?? 0);
 
         if (!exceedsDucketLimit(ducketsToClaim(entries, categoryKey), current, softLimit)) {
             claim();
@@ -333,17 +322,9 @@ export const VaultView: FC = () => {
         );
     };
 
-    const claimOne = (categoryKey: string) =>
-        confirmOverLimit(categoryKey, () => {
-            setPendingClaims((prev) => new Set(prev).add(categoryKey));
-            SendMessageComposer(new ClaimEarningsRewardComposer(categoryKey));
-        });
+    const claimOne = (categoryKey: string) => confirmOverLimit(categoryKey, () => sendClaim(categoryKey));
 
-    const claimAll = () =>
-        confirmOverLimit(null, () => {
-            setPendingClaims(new Set([ALL_CLAIMS]));
-            SendMessageComposer(new ClaimAllEarningsRewardsComposer());
-        });
+    const claimAll = () => confirmOverLimit(null, () => sendClaim(ALL_EARNINGS));
 
     if (!isVisible) return null;
 

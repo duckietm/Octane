@@ -93,6 +93,31 @@ describe('earnings on a phone', () => {
         expect(screen.getByRole('button', { name: 'Richiedili Tutti' })).toBeDisabled();
     });
 
+    it.each([false, true])('takes a second claim at once and unlocks only the row that was answered (phone: %s)', (phone) => {
+        if (phone) act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'portrait' } }));
+        render(<VaultView />);
+        act(() => h.link?.('habboUI/open/vault'));
+
+        const entry = (categoryKey: string, claimable = true) => ({ categoryKey, enabled: true, claimable, rewards: [] });
+
+        act(() => h.handlers.get(R.EarningsCenterEvent)?.({ getParser: () => ({ entries: [entry('daily_gift'), entry('games')] }) }));
+
+        const claims = () => screen.getAllByRole('button', { name: 'Riscatta' });
+
+        fireEvent.click(claims()[0]);
+        fireEvent.click(claims()[1]);
+        expect(h.sent.filter((name) => name === 'ClaimEarningsRewardComposer')).toHaveLength(1);
+        expect(claims()[1]).toBeDisabled();
+
+        act(() =>
+            h.handlers.get(R.EarningsClaimResultEvent)?.({
+                getParser: () => ({ results: [{ categoryKey: 'daily_gift', success: false, hasEntry: true, entry: entry('daily_gift') }] })
+            })
+        );
+        expect(claims()[0]).toBeEnabled();
+        expect(claims()[1]).toBeDisabled();
+    });
+
     it('claims everything from the bottom bar', () => {
         act(() => useHandheldStore.setState({ layout: { active: true, orientation: 'landscape' } }));
         render(<VaultView />);

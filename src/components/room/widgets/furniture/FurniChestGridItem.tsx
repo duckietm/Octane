@@ -5,7 +5,7 @@ import { LayoutLimitedEditionStyledNumberView, LayoutRarityLevelView, PIXEL_ART_
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
-import type { ChestFurniGroup } from './chestFurniGrouping';
+import { CHEST_SPECIAL_TYPE_RARITY, type ChestFurniGroup } from './chestFurniGrouping';
 
 const BORDER_IDLE = '#cbcbcb';
 const BORDER_HOVER = '#d69586';
@@ -20,7 +20,7 @@ export const FurniChestGridItem: FC<{
     const sample = group.sample;
     const stuff = sample.stuffData;
     const isLtd = (stuff?.uniqueNumber ?? 0) > 0;
-    const isRarity = group.specialType === 19;
+    const isRarity = group.specialType === CHEST_SPECIAL_TYPE_RARITY;
 
     return (
         <NativeTextTree>

@@ -17,6 +17,7 @@ import { createSharedFieldsHook, registerSharedHook } from '@/state/useSharedHoo
 import { CopyToClipboard, getRewardTrackResultText, localizeWithFallback, NotificationAlertType, NotificationBubbleType, SendMessageComposer } from '../../api';
 import FREE_CLAIM_ICON from '../../assets/images/reward-track/free-track.png';
 import PREMIUM_CLAIM_ICON from '../../assets/images/reward-track/premium-track.png';
+import { GetRewardTrackTaskIconUrl } from '../../assets/images/reward-track/tasks';
 import { usePendingWatchdog } from '../collectibles/usePendingWatchdog';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
@@ -64,6 +65,12 @@ const useRewardTracksState = () => {
     useEffect(() => {
         tracksRef.current = tracks;
     }, [tracks]);
+
+    /**
+     * The points of each track as the server last sent them. Progress messages can follow each other before a render,
+     * so the points a task earned are counted from here and not from the rendered tracks.
+     */
+    const pointsRef = useRef(new Map<string, number>());
 
     const requestTracks = useCallback(() => SendMessageComposer(new GetRewardTracksMessageComposer()), []);
 
@@ -134,6 +141,7 @@ const useRewardTracksState = () => {
     useMessageEvent<RewardTracksMessageEvent>(RewardTracksMessageEvent, (event) => {
         const parser = event.getParser();
 
+        pointsRef.current = new Map(parser.disabled ? [] : parser.tracks.map((track) => [track.id, track.points]));
         setDisabled(parser.disabled);
         setTracks(parser.disabled ? [] : parser.tracks);
         setTracksVersion((prevValue) => prevValue + 1);
@@ -194,6 +202,30 @@ const useRewardTracksState = () => {
                 track.points = parser.points;
             })
         );
+
+        const previousPoints = pointsRef.current.get(parser.trackId);
+
+        /** A track that is not loaded has no points to compare with: its list arrives with the total. */
+        if (previousPoints === undefined) return;
+
+        pointsRef.current.set(parser.trackId, parser.points);
+
+        const gained = parser.points - previousPoints;
+        const task = tracksRef.current.find((track) => track.id === parser.trackId)?.getTask(parser.taskId) ?? null;
+
+        if (gained <= 0 || !task || !showSingleBubble) return;
+
+        showSingleBubble(
+            localizeWithFallback(
+                'reward_track.task.notification.completed',
+                `You completed a reward track task!\n\n+${gained} points`,
+                ['points'],
+                [gained.toString()]
+            ),
+            NotificationBubbleType.INFO,
+            GetRewardTrackTaskIconUrl(`${parser.trackId}_${task.id}`) ?? GetRewardTrackTaskIconUrl(task.actionType),
+            `reward_track/open/${parser.trackId}`
+        );
     });
 
     useMessageEvent<RewardTrackPremiumPurchaseResultMessageEvent>(RewardTrackPremiumPurchaseResultMessageEvent, (event) => {
@@ -202,6 +234,8 @@ const useRewardTracksState = () => {
         setPendingPurchase(null);
 
         if (parser.resultCode === 0) {
+            if (pointsRef.current.has(parser.trackId)) pointsRef.current.set(parser.trackId, parser.points);
+
             setTracks((prevValue) => updateTrack(prevValue, parser.trackId, (track) => track.markPremiumPurchased(parser.points)));
 
             if (showSingleBubble) {

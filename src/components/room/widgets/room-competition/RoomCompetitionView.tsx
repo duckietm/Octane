@@ -1,14 +1,30 @@
 import {
     CompetitionEntrySubmitResultEvent,
     CompetitionVotingInfoMessageEvent,
+    CreateLinkEvent,
+    FurnitureFloorAddEvent,
+    FurnitureFloorRemoveEvent,
+    FurnitureWallAddEvent,
+    FurnitureWallRemoveEvent,
     GetGuestRoomResultEvent,
     GetSessionDataManager,
     RoomCompetitionInitMessageComposer,
+    RoomSettingsSavedEvent,
     SubmitRoomToCompetitionMessageComposer,
     VoteForRoomMessageComposer
 } from '@octane/renderer';
-import { type FC, useState } from 'react';
-import { localizeWithFallback, SendMessageComposer } from '../../../../api';
+import { type FC, useEffect, useRef, useState } from 'react';
+import { GetConfigurationValue, localizeWithFallback, SendMessageComposer, VisitDesktop } from '../../../../api';
+import {
+    COMPETITION_SUBMIT_DONE,
+    COMPETITION_SUBMIT_MISSING_FURNI,
+    COMPETITION_SUBMIT_ROOM_TOO_OLD,
+    COMPETITION_VOTE_CAST,
+    type CompetitionLink,
+    getCompetitionLink,
+    plainCompetitionText,
+    splitCompetitionText
+} from '../../../../api/room/roomCompetition';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useMessageEvent, useRoom, useRoomEnterOnce } from '../../../../hooks';
@@ -26,8 +42,11 @@ interface CompetitionState {
 
 const HIDE_KEY = 'octane.roomcompetition.hidden';
 
-// Habbo's texts carry <b>/<u> markup; show them as plain text.
-const plain = (text: string) => (text ?? '').replace(/<[^>]*>/g, '');
+/** Level 0 of the submit packet: only look at the room again. */
+const SUBMIT_LEVEL_REFRESH = 0;
+
+/** Decorating a room changes many furni at once: the server is asked once per second at most. */
+export const COMPETITION_REFRESH_MS = 1000;
 
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
@@ -49,13 +68,39 @@ const hideToday = (mode: CompetitionMode) => {
 
 /** Next submit level for each submit result: rules accepted, ask to submit, confirm. */
 const NEXT_SUBMIT_LEVEL: Record<number, number> = { 6: 1, 1: 2, 2: 3 };
-const SUBMIT_RESULT_DONE = 0;
-const SUBMIT_RESULT_MISSING_FURNI = 3;
 
 export const RoomCompetitionView: FC = () => {
     const [state, setState] = useState<CompetitionState>(null);
     const { roomSession = null } = useRoom('roomSession');
     const isFirstRoomEnter = useRoomEnterOnce();
+    const refreshTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+    const refreshGoal = state?.mode === 'submit' ? state.goalCode : null;
+
+    /** The room changed while the bar says what it still needs: ask how it stands now. */
+    const onRoomChanged = () => {
+        if (refreshGoal === null || refreshTimerRef.current) return;
+
+        refreshTimerRef.current = setTimeout(() => {
+            refreshTimerRef.current = null;
+            SendMessageComposer(new SubmitRoomToCompetitionMessageComposer(refreshGoal, SUBMIT_LEVEL_REFRESH));
+        }, COMPETITION_REFRESH_MS);
+    };
+
+    useMessageEvent<FurnitureFloorAddEvent>(FurnitureFloorAddEvent, onRoomChanged);
+    useMessageEvent<FurnitureFloorRemoveEvent>(FurnitureFloorRemoveEvent, onRoomChanged);
+    useMessageEvent<FurnitureWallAddEvent>(FurnitureWallAddEvent, onRoomChanged);
+    useMessageEvent<FurnitureWallRemoveEvent>(FurnitureWallRemoveEvent, onRoomChanged);
+    useMessageEvent<RoomSettingsSavedEvent>(RoomSettingsSavedEvent, onRoomChanged);
+
+    useEffect(() => {
+        if (refreshGoal === null) return;
+
+        return () => {
+            if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
+
+            refreshTimerRef.current = null;
+        };
+    }, [refreshGoal]);
 
     useMessageEvent<GetGuestRoomResultEvent>(GetGuestRoomResultEvent, (event) => {
         const parser = event.getParser();
@@ -71,7 +116,7 @@ export const RoomCompetitionView: FC = () => {
     useMessageEvent<CompetitionEntrySubmitResultEvent>(CompetitionEntrySubmitResultEvent, (event) => {
         const parser = event.getParser();
 
-        if (!parser || isHiddenToday('submit')) return;
+        if (!parser || parser.result === COMPETITION_SUBMIT_ROOM_TOO_OLD || isHiddenToday('submit')) return;
 
         setState({
             mode: 'submit',
@@ -107,26 +152,29 @@ export const RoomCompetitionView: FC = () => {
             : state.canVote
               ? `roomcompetition.${part}.vote`
               : `roomcompetition.${part}.vote.${state.result}`;
-    const caption = plain(
+    const isVoteCast = state.mode === 'vote' && state.result === COMPETITION_VOTE_CAST;
+    const caption = plainCompetitionText(
         localizeWithFallback(
             textKey('caption'),
-            localizeWithFallback(`roomcompetition.caption.${state.mode}`, competitionName),
+            isVoteCast
+                ? localizeWithFallback('octane.roomcompetition.voted', 'You voted for this room. Thank you!')
+                : localizeWithFallback(`roomcompetition.caption.${state.mode}`, competitionName),
             ['competition_name'],
             [competitionName]
         )
     );
-    const info = plain(localizeWithFallback(textKey('info'), ''));
+    const info = splitCompetitionText(localizeWithFallback(textKey('info'), ''));
+    const link = getCompetitionLink(state.mode, state.result);
     const nextLevel = NEXT_SUBMIT_LEVEL[state.result];
 
     const onAction = () => {
         if (state.mode === 'vote') {
             SendMessageComposer(new VoteForRoomMessageComposer(state.goalCode));
-            setState({ ...state, votesLeft: Math.max(0, state.votesLeft - 1) });
 
             return;
         }
 
-        if (state.result === SUBMIT_RESULT_DONE) {
+        if (state.result === COMPETITION_SUBMIT_DONE) {
             setState(null);
 
             return;
@@ -135,11 +183,25 @@ export const RoomCompetitionView: FC = () => {
         if (nextLevel !== undefined) SendMessageComposer(new SubmitRoomToCompetitionMessageComposer(state.goalCode, nextLevel));
     };
 
-    const showButton = state.mode === 'vote' ? state.canVote && state.votesLeft > 0 : nextLevel !== undefined || state.result === SUBMIT_RESULT_DONE;
+    const showButton = state.mode === 'vote' ? state.canVote && state.votesLeft > 0 : nextLevel !== undefined || state.result === COMPETITION_SUBMIT_DONE;
     const buttonText =
         state.mode === 'vote'
             ? localizeWithFallback('roomcompetition.button.vote', 'Vote')
             : localizeWithFallback(`roomcompetition.button.submit.${state.result}`, 'OK');
+
+    const openLink = (target: CompetitionLink) => {
+        switch (target) {
+            case 'catalog': {
+                const page = GetConfigurationValue<string>(`competition.${state.goalCode}.catalogPage`, '');
+
+                return CreateLinkEvent(page ? `catalog/open/${page}` : 'catalog/open');
+            }
+            case 'talent':
+                return CreateLinkEvent('talent/open/current');
+            case 'hotel':
+                return VisitDesktop();
+        }
+    };
 
     const close = (forToday: boolean) => {
         if (forToday) hideToday(state.mode);
@@ -152,10 +214,28 @@ export const RoomCompetitionView: FC = () => {
                 <div className="flex items-start gap-2">
                     <div className="grow min-w-0">
                         <div className="font-bold text-[13px]">{caption}</div>
-                        {info && <div className="text-[11px] opacity-80 mt-0.5">{info}</div>}
-                        {state.mode === 'submit' && state.result === SUBMIT_RESULT_MISSING_FURNI && state.required.length > 0 && (
+                        {info.length > 0 && (
+                            <div className="text-[11px] opacity-80 mt-0.5">
+                                {info.map((part) =>
+                                    part.linked && link ? (
+                                        <BaseButton
+                                            key={part.start}
+                                            className="inline underline bg-transparent border-0 p-0 text-white cursor-pointer text-[11px]"
+                                            onClick={() => openLink(link)}
+                                        >
+                                            {part.text}
+                                        </BaseButton>
+                                    ) : (
+                                        <span key={part.start}>{part.text}</span>
+                                    )
+                                )}
+                            </div>
+                        )}
+                        {state.mode === 'submit' && state.result === COMPETITION_SUBMIT_MISSING_FURNI && state.required.length > 0 && (
                             <div className="mt-1 text-[11px]">
-                                <div className="opacity-80">{plain(localizeWithFallback('roomcompetition.buttoninfo.submit.3', 'You still need:'))}</div>
+                                <div className="opacity-80">
+                                    {plainCompetitionText(localizeWithFallback('roomcompetition.buttoninfo.submit.3', 'You still need:'))}
+                                </div>
                                 <ul className="mt-0.5">
                                     {state.required.map((furni) => (
                                         <li key={furni.name} className={furni.missing ? 'text-[#ffb3ad]' : 'text-[#a8e6a1]'}>
@@ -169,15 +249,15 @@ export const RoomCompetitionView: FC = () => {
                                 <BaseButton
                                     className="mt-1 underline bg-transparent border-0 p-0 text-white cursor-pointer text-[11px]"
                                     type="button"
-                                    onClick={() => SendMessageComposer(new SubmitRoomToCompetitionMessageComposer(state.goalCode, 0))}
+                                    onClick={() => SendMessageComposer(new SubmitRoomToCompetitionMessageComposer(state.goalCode, SUBMIT_LEVEL_REFRESH))}
                                 >
                                     {localizeWithFallback('generic.refresh', 'Refresh')}
                                 </BaseButton>
                             </div>
                         )}
-                        {state.mode === 'vote' && state.canVote && (
+                        {state.mode === 'vote' && (state.canVote || isVoteCast) && (
                             <div className="text-[11px] opacity-80 mt-0.5">
-                                {plain(
+                                {plainCompetitionText(
                                     localizeWithFallback(
                                         'roomcompetition.buttoninfo.vote',
                                         `${state.votesLeft} votes left for today`,

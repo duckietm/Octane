@@ -7,7 +7,8 @@ import {
     getCalendarRewardName,
     getCalendarSpinnerLayout,
     type ICalendarItem,
-    LocalizeText
+    LocalizeText,
+    mayCalendarDayHaveCome
 } from '../../api';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
@@ -28,6 +29,8 @@ interface CalendarViewProps {
     openedRewards?: Map<number, ICalendarItem>;
     campaignName: string;
     currentDay: number;
+    /** When the calendar data named `currentDay`; a later day may have come since. */
+    dataReceivedAt?: number;
     numDays: number;
     openedDays: number[];
     missedDays: number[];
@@ -45,6 +48,7 @@ export const CalendarView: FC<CalendarViewProps> = (props) => {
         onClose = null,
         campaignName = null,
         currentDay = 0,
+        dataReceivedAt = null,
         numDays = 0,
         missedDays = [],
         openedDays = [],
@@ -89,10 +93,20 @@ export const CalendarView: FC<CalendarViewProps> = (props) => {
         if (day >= 0 && day < numDays) setSelectedDay(day);
     };
 
+    const canOpen = (day: number) => {
+        const state = getDayState(day);
+
+        if (state === CalendarItemState.STATE_LOCKED_AVAILABLE) return true;
+
+        return (
+            state === CalendarItemState.STATE_LOCKED_FUTURE && dataReceivedAt !== null && mayCalendarDayHaveCome(day, currentDay, dataReceivedAt, Date.now())
+        );
+    };
+
     const onClickItem = (day: number) => {
         if (day !== selectedDay) return select(day);
 
-        if (selectedState === CalendarItemState.STATE_LOCKED_AVAILABLE) openPackage(day, false);
+        if (canOpen(day)) openPackage(day, false);
     };
 
     const forceOpen = () => {
@@ -110,6 +124,7 @@ export const CalendarView: FC<CalendarViewProps> = (props) => {
         return (
             <HandheldCalendarView
                 body={body}
+                canOpen={canOpen(selectedDay)}
                 days={Array.from({ length: numDays }, (_, day) => ({
                     day,
                     state: getDayState(day),

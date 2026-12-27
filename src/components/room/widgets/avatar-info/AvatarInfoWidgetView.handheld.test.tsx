@@ -705,7 +705,7 @@ describe('phone drawer: players', () => {
     it('gives the player their own menu: looks, actions, dances, signs', () => {
         select(own());
 
-        expect(actionNames()).toEqual(['Profile', 'Change looks', 'Actions', 'Dance', 'Signs', 'Custom nickname', 'Badge leaderboard']);
+        expect(actionNames()).toEqual(['Profile', 'Change looks', 'Actions', 'Dance', 'Effects', 'Signs', 'Custom nickname', 'Badge leaderboard']);
 
         tap('Dance');
         tap('Pogo Mogo');
@@ -722,6 +722,13 @@ describe('phone drawer: players', () => {
         select(own());
         tap('Change looks');
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('avatar-editor/show');
+
+        select(null);
+        select(own());
+        tap('Effects');
+        expect(mocks.avatarInfo).toBeNull();
+        expect(screen.getByRole('region', { name: 'Effects' })).toBeInTheDocument();
+        expect(screen.getByText(/No active effects/)).toBeInTheDocument();
     });
 });
 

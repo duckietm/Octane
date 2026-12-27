@@ -1,9 +1,12 @@
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
-import { WiredFurniType, WiredSelectionVisualizer } from '../../../../api';
+import { type FC, useEffect, useState } from 'react';
+import { WiredFurniType } from '../../../../api';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
+import { useWiredDualPicks } from '../../../../hooks/wired/useWiredDualPicks';
+import { useWiredReferenceHolder } from '../../../../hooks/wired/useWiredReferenceHolder';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
 import { FURNI_SOURCES, sortWiredSourceOptions, type WiredSourceOption } from '../WiredSourcesSelector';
+import { WIRED_VALUE_TARGET_FURNI } from '../WiredValueOrVariableField';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import {
     chestAmountParams,
@@ -13,6 +16,7 @@ import {
     WiredConditionChestAmountSections
 } from './WiredConditionChestHasItemsView';
 
+const SOURCE_TRIGGER = 0;
 const SOURCE_SELECTED = 100;
 const SOURCE_SECONDARY_SELECTED = 101;
 
@@ -27,12 +31,10 @@ const CHEST_SOURCES: WiredSourceOption[] = sortWiredSourceOptions(
     'furni'
 );
 
-type SelectionMode = 'types' | 'chests';
-
 /**
  * Chest Has Item Types (46), AIR `class_4118` on ChestHasAmount: the same comparison and value-or-variable amount as
  * Chest Has Items, furni slot 0 the item types (first picks, `sources.furni.title.item_types`) and slot 1 the chests
- * (second picks, `sources.furni.title.chests`).
+ * (second picks, `sources.furni.title.chests`), furni slot 2 and user slot 0 the holder the amount's variable is read on.
  */
 export const WiredConditionChestHasItemTypeView: FC = () => {
     const {
@@ -50,114 +52,32 @@ export const WiredConditionChestHasItemTypeView: FC = () => {
     const [literalValid, setLiteralValid] = useState(true);
     const [typeSource, setTypeSource] = useState(SOURCE_SELECTED);
     const [chestSource, setChestSource] = useState(SOURCE_SECONDARY_SELECTED);
-    const [typeIds, setTypeIds] = useState<number[]>([]);
-    const [chestIds, setChestIds] = useState<number[]>([]);
-    const [selectionMode, setSelectionMode] = useState<SelectionMode>('types');
-    const highlightedIds = useRef<number[]>([]);
-
-    const syncHighlights = useCallback((nextTypeIds: number[], nextChestIds: number[]) => {
-        if (highlightedIds.current.length) {
-            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlightedIds.current);
-            WiredSelectionVisualizer.clearSecondarySelectionShaderFromFurni(highlightedIds.current);
-        }
-
-        const chestSet = new Set(nextChestIds);
-        const typeOnlyIds = nextTypeIds.filter((id) => !chestSet.has(id));
-
-        if (typeOnlyIds.length) WiredSelectionVisualizer.applySelectionShaderToFurni(typeOnlyIds);
-        if (nextChestIds.length) WiredSelectionVisualizer.applySecondarySelectionShaderToFurni(nextChestIds);
-
-        highlightedIds.current = Array.from(new Set([...nextTypeIds, ...nextChestIds]));
-    }, []);
-
-    const switchSelection = useCallback(
-        (next: SelectionMode) => {
-            if (next === 'types' && typeSource !== SOURCE_SELECTED) return;
-            if (next === 'chests' && chestSource !== SOURCE_SECONDARY_SELECTED) return;
-
-            const nextTypeIds = selectionMode === 'types' ? [...furniIds] : [...typeIds];
-            const nextChestIds = selectionMode === 'chests' ? [...furniIds] : [...chestIds];
-
-            setTypeIds(nextTypeIds);
-            setChestIds(nextChestIds);
-            setSelectionMode(next);
-            setFurniIds([...(next === 'types' ? nextTypeIds : nextChestIds)]);
-        },
-        [selectionMode, furniIds, typeSource, chestSource, typeIds, chestIds, setFurniIds]
+    const reference = useWiredReferenceHolder(trigger, 2, 0, SOURCE_TRIGGER);
+    const referencePicks = state.target === WIRED_VALUE_TARGET_FURNI ? reference.furniSource : -1;
+    const picks = useWiredDualPicks(
+        { trigger, furniIds, setFurniIds, setFurniIds2, setAllowsFurni },
+        [typeSource, referencePicks].includes(SOURCE_SELECTED),
+        [chestSource, referencePicks].includes(SOURCE_SECONDARY_SELECTED)
     );
 
     useEffect(() => {
         if (!trigger) return;
 
         const slots = trigger.furniSourceTypes ?? [];
-        const nextTypeIds = [...(trigger.selectedItems ?? [])];
-        const nextChestIds = [...(trigger.selectedItems2 ?? [])];
 
         setState(readChestAmountState(trigger.intData ?? [], trigger.variableIds, trigger.stringData ?? ''));
         setTypeSource(slots.length >= 1 ? slots[0] : SOURCE_SELECTED);
         setChestSource(slots.length >= 2 ? (slots[1] === SOURCE_SELECTED ? SOURCE_SECONDARY_SELECTED : slots[1]) : SOURCE_SECONDARY_SELECTED);
-        setTypeIds(nextTypeIds);
-        setChestIds(nextChestIds);
-        setSelectionMode('types');
-        setFurniIds([...nextTypeIds]);
-    }, [trigger, setFurniIds]);
-
-    useEffect(() => {
-        if (selectionMode === 'types') setTypeIds(furniIds);
-        else setChestIds(furniIds);
-    }, [furniIds, selectionMode]);
-
-    useEffect(() => {
-        syncHighlights(typeIds, chestIds);
-    }, [typeIds, chestIds, syncHighlights]);
-
-    useEffect(() => {
-        const canEditTypes = typeSource === SOURCE_SELECTED;
-        const canEditChests = chestSource === SOURCE_SECONDARY_SELECTED;
-
-        if (selectionMode === 'types' && !canEditTypes && canEditChests) {
-            switchSelection('chests');
-            return;
-        }
-
-        if (selectionMode === 'chests' && !canEditChests && canEditTypes) {
-            switchSelection('types');
-            return;
-        }
-
-        const canEditCurrent = selectionMode === 'types' ? canEditTypes : canEditChests;
-
-        setAllowsFurni(canEditCurrent ? WiredFurniType.STUFF_SELECTION_OPTION_BY_ID : WiredFurniType.STUFF_SELECTION_OPTION_NONE);
-    }, [selectionMode, typeSource, chestSource, switchSelection, setAllowsFurni]);
-
-    useEffect(() => {
-        return () => {
-            if (!highlightedIds.current.length) return;
-
-            WiredSelectionVisualizer.clearSelectionShaderFromFurni(highlightedIds.current);
-            WiredSelectionVisualizer.clearSecondarySelectionShaderFromFurni(highlightedIds.current);
-            highlightedIds.current = [];
-        };
-    }, []);
+    }, [trigger]);
 
     const save = () => {
-        const nextTypeIds = selectionMode === 'types' ? [...furniIds] : [...typeIds];
-        const nextChestIds = selectionMode === 'chests' ? [...furniIds] : [...chestIds];
         const { intParams, variableIds } = chestAmountParams(state);
-
-        setTypeIds(nextTypeIds);
-        setChestIds(nextChestIds);
-
-        if (selectionMode === 'chests') {
-            setSelectionMode('types');
-            setFurniIds([...nextTypeIds]);
-        }
 
         setIntParams(intParams);
         setStringParam('');
         setVariableIds(variableIds);
-        setSourceTypes({ furni: [typeSource, chestSource], users: [] });
-        setFurniIds2(chestSource === SOURCE_SECONDARY_SELECTED ? nextChestIds.filter((id) => id > 0) : []);
+        setSourceTypes({ furni: [typeSource, chestSource, reference.furniSource], users: [reference.userSource] });
+        picks.commit();
     };
 
     const selectionLimit = trigger?.maximumItemSelectionCount ?? 0;
@@ -177,29 +97,34 @@ export const WiredConditionChestHasItemTypeView: FC = () => {
                             options={FURNI_SOURCES}
                             value={typeSource}
                             selectionKind="primary"
-                            selectionActive={selectionMode === 'types'}
-                            selectionCount={typeIds.length}
+                            selectionActive={picks.active === 'primary'}
+                            selectionCount={picks.primaryIds.length}
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[SOURCE_SELECTED]}
                             onChange={setTypeSource}
-                            onSelectionActivate={() => switchSelection('types')}
+                            onSelectionActivate={() => picks.activate('primary')}
                         />
                         <WiredFurniSelectionSourceRow
                             title="wiredfurni.params.sources.furni.title.chests"
                             options={CHEST_SOURCES}
                             value={chestSource}
                             selectionKind="secondary"
-                            selectionActive={selectionMode === 'chests'}
-                            selectionCount={chestIds.length}
+                            selectionActive={picks.active === 'secondary'}
+                            selectionCount={picks.secondaryIds.length}
                             selectionLimit={selectionLimit}
                             selectionEnabledValues={[SOURCE_SECONDARY_SELECTED]}
                             onChange={(value) => setChestSource(value === SOURCE_SELECTED ? SOURCE_SECONDARY_SELECTED : value)}
-                            onSelectionActivate={() => switchSelection('chests')}
+                            onSelectionActivate={() => picks.activate('secondary')}
                         />
                     </div>
                 }
             >
-                <WiredConditionChestAmountSections state={state} onChange={setState} onValidityChange={setLiteralValid} />
+                <WiredConditionChestAmountSections
+                    holderSource={{ ...reference, picks }}
+                    state={state}
+                    onChange={setState}
+                    onValidityChange={setLiteralValid}
+                />
             </WiredConditionBaseView>
         </NativeTextTree>
     );

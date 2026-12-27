@@ -6,11 +6,13 @@ import {
     PetLevelNotificationEvent,
     RecyclerFinishedMessageEvent,
     WiredRewardResultMessageEvent,
-    WiredTransactionFailEvent
+    WiredTransactionFailEvent,
+    WiredTransactionSuccessEvent
 } from '@octane/renderer';
 import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { NotificationAlertType, NotificationBubbleType } from '../../api';
+import { WIRED_TRANSACTION_FAIL_ICON, WIRED_TRANSACTION_SUCCESS_ICON } from '../../api/inventory/WiredTradingUtilities';
 import { useHotelStatusNotifications } from './useHotelStatusNotifications';
 import { usePetNotifications } from './usePetNotifications';
 import { useRecyclerNotifications } from './useRecyclerNotifications';
@@ -78,9 +80,23 @@ describe('the notification families split out of useNotification', () => {
         emit(WiredTransactionFailEvent, { failureReason: 3 });
         emit(WiredRewardResultMessageEvent, { reason: 1 });
 
-        expect(showSingleBubble).toHaveBeenCalledWith('wired_transactions.notification.fail', NotificationBubbleType.INFO);
+        expect(showSingleBubble).toHaveBeenCalledWith('wired_transactions.notification.fail', NotificationBubbleType.INFO, WIRED_TRANSACTION_FAIL_ICON);
         expect(simpleAlert).toHaveBeenCalledTimes(1);
         expect(simpleAlert.mock.calls[0][1]).toBe(NotificationAlertType.DEFAULT);
+    });
+
+    it('shows a finished wired transaction with the successful picture', () => {
+        const emit = listen();
+        const showSingleBubble = vi.fn();
+
+        renderHook(() => useWiredTransactionNotifications(vi.fn(), showSingleBubble));
+        emit(WiredTransactionSuccessEvent, { successType: 3, reward: null });
+
+        expect(showSingleBubble.mock.calls[0].slice(0, 3)).toEqual([
+            'wired_transactions.notification.success.3',
+            NotificationBubbleType.INFO,
+            WIRED_TRANSACTION_SUCCESS_ICON
+        ]);
     });
 
     it('shows a pet level up as a bubble, with no image when the engine has none', async () => {

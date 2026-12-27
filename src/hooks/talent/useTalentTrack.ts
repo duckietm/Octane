@@ -4,6 +4,7 @@ import {
     GetTalentTrackLevelMessageComposer,
     GroupInformationComposer,
     GroupInformationEvent,
+    GuideAdvertisementReadMessageComposer,
     type ILinkEventTracker,
     PerkAllowancesMessageEvent,
     PerkEnum,
@@ -24,6 +25,7 @@ import {
     type ITalentReward,
     type ITalentTask,
     type ITalentTrack,
+    opensTalentTaskDirectly,
     prepareTalentTrack,
     SendMessageComposer,
     shouldShowTalentLevelUp,
@@ -213,9 +215,24 @@ export const useTalentTrack = () => {
         }
     };
 
+    const selectTask = (task: ITalentTask | null) => {
+        if (task && opensTalentTaskDirectly(task)) {
+            runTaskAction(task);
+            return;
+        }
+
+        setSelectedTask(task);
+    };
+
+    /** onDeclineTour: turning the tour down has read the advertisement too, which is what the task asks for. */
+    const declineTour = () => {
+        SendMessageComposer(new GuideAdvertisementReadMessageComposer());
+        closeTrack();
+    };
+
     /** onTakeTour: the guide advertisement task asks a guide for a tour. */
     const takeTour = () => {
-        closeTrack();
+        declineTour();
         CreateLinkEvent('help/tour');
     };
 
@@ -223,10 +240,11 @@ export const useTalentTrack = () => {
         track,
         closeTrack,
         selectedTask,
-        selectTask: setSelectedTask,
+        selectTask,
         isTourTask: (task: ITalentTask) => task?.badgeCode === TALENT_TASK_GUIDE_ADVERTISEMENT,
         runTaskAction,
         takeTour,
+        declineTour,
         levelUp,
         closeLevelUp: () => setLevelUp(null),
         citizenshipPopup,
