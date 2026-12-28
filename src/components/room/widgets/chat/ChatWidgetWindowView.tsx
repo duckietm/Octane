@@ -149,14 +149,9 @@ export const ChatWidgetWindowView: FC = () => {
                         )}
                         {!hideBalloons && (
                             <div className="bubble-container relative inline-flex items-start">
-                                {chat.style === 0 && (
-                                    <div
-                                        className="absolute -top-px left-px w-7.5 h-[calc(100%-0.5px)] rounded-[7px] z-1"
-                                        style={{ backgroundColor: chat.color }}
-                                    />
-                                )}
+                                {chat.style === 0 && chat.color && <div className="octane-chat-tint" style={{ backgroundColor: chat.color }} />}
                                 <div
-                                    className={`chat-bubble bubble-${chat.style} type-${chat.chatType} relative z-1 wrap-break-word text-[14px]`}
+                                    className={`chat-bubble bubble-${chat.style}${chat.style === 0 && chat.color ? ' is-tinted' : ''} type-${chat.chatType} relative z-1 wrap-break-word text-[14px]`}
                                     style={{ maxWidth: '100%' }}
                                 >
                                     <div className="user-container flex items-center justify-center h-full max-h-6 overflow-hidden">

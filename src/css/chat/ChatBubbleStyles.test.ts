@@ -42,11 +42,10 @@ const NFT_STYLES = [
 ];
 
 describe('the official NFT chat styles', () => {
-    it.each(NFT_STYLES)('style %i has its bubble rule, its picker picture and its art', (styleId) => {
+    it.each(NFT_STYLES)('style %i has its bubble rule and its art', (styleId) => {
         const picture = `url\\(["']@/assets/images/chat/chatbubbles/bubble_${styleId}\\.png["']\\);`;
 
         expect(css).toMatch(new RegExp(`\\n {8}&\\.bubble-${styleId} \\{\\n\\s+border-image-source: ${picture}`));
-        expect(css).toMatch(new RegExp(`\\n {4}&\\.bubble-${styleId} \\{\\n\\s+background-image: ${picture}`));
         expect(art(`bubble_${styleId}.png`)).toBe(true);
         expect(art(`bubble_${styleId}_pointer.png`)).toBe(true);
     });
@@ -58,5 +57,24 @@ describe('the official NFT chat styles', () => {
 
         expect(free.filter((styleId) => NFT_STYLES.includes(styleId))).toEqual([]);
         expect(ResolveChatStyleIds(styles, { ...access, ownedPurchasableStyleIds: [1025] })).toContain(1025);
+    });
+});
+
+const NOTICE_STYLES = [200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252];
+
+describe("the bubbles drawn with AIR's own pictures", () => {
+    it('has every picture the stylesheet names', () => {
+        const named = [...css.matchAll(/chatbubbles\/(bubble_[^"')]+)/g)].map((match) => match[1]);
+
+        expect(named.length).toBeGreaterThan(100);
+        expect(named.filter((name) => !art(name))).toEqual([]);
+    });
+
+    it.each(NOTICE_STYLES)('notice %i is drawn with a picture and an icon', (styleId) => {
+        expect(css).toMatch(
+            new RegExp(
+                `&\\.bubble-${styleId} \\{\\n\\s+border-image-source: url\\([^)]+/bubble_\\d+\\.png["']\\);\\n\\s+&::before \\{\\n\\s+background-image: url\\([^)]+/bubble_\\d+_icon\\.png`
+            )
+        );
     });
 });

@@ -41,3 +41,19 @@ export const measureBubbleVisualOffsets = (element: HTMLElement): BubbleVisualOf
 
     return { top: Math.max(0, top), bottom: Math.max(0, bottom) };
 };
+
+/** AIR's staff bubble: its star has one picture for a single line of text and another for more. */
+export const STAFF_CHAT_STYLE = 23;
+
+/** Marks a bubble whose text takes more than one line (`data-multiline`), for the art that depends on it. */
+export const markMultiline = (element: HTMLElement): void => {
+    const content = element.querySelector<HTMLElement>('.chat-content');
+    const view = element.ownerDocument?.defaultView;
+
+    if (!content || !view) return;
+
+    const style = view.getComputedStyle(content);
+    const textHeight = content.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
+
+    element.toggleAttribute('data-multiline', textHeight > (parseFloat(style.fontSize) || 12) * 1.9);
+};

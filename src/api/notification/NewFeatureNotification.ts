@@ -12,6 +12,9 @@
  *   notifications.new_feature.color.<key>            the border colour, "#686661" by default
  *   notifications.new_feature.internal_link.<key>    the link "open" follows (else the external link)
  *   notifications.new_feature.external_link.<key>
+ *   notifications.new_feature.auto_open_condition.<key>
+ *                                                    "not_claimed:<claim id>": opens the link by itself after 5 s in the
+ *                                                    hotel view while the player has not claimed that product
  *
  * and the text `notifications.new_feature.<key>.desc`. AIR keeps no "seen" flag: "cancel" closes it until
  * the next login, and a reward track condition hides it for good once that track is complete.
@@ -33,6 +36,13 @@ export const NEW_FEATURE_BG_COLOR_NORMAL = '#686661';
  */
 export const NEW_FEATURE_CONDITION_WAIT_MS = 2000 + 3 * 2000;
 export const NEW_FEATURE_CONDITION_REWARD_TRACK_INCOMPLETE = 'reward_track_incomplete';
+
+/** NewFeatureNotification.AUTO_OPEN_CONDITION_NOT_CLAIMED and AUTO_OPEN_DELAY_MS. */
+export const NEW_FEATURE_AUTO_OPEN_NOT_CLAIMED = 'not_claimed';
+export const NEW_FEATURE_AUTO_OPEN_DELAY_MS = 5000;
+
+/** onClaimProductResult(): 0 (claimed) and 1 (already claimed) stop the automatic opening. */
+export const isNewFeatureClaimDone = (result: number): boolean => result === 0 || result === 1;
 
 export enum NewFeatureConditionState {
     UNAVAILABLE = -1,
@@ -95,6 +105,13 @@ export const getNewFeatureConditionState = (condition: string, tracks: ReadonlyA
     }
 
     return NewFeatureConditionState.VISIBLE;
+};
+
+/** NewFeatureNotification.initializeAutoOpen(): the claim that must still be open for the link to open by itself. */
+export const getNewFeatureAutoOpenClaimId = (condition: string): string => {
+    const parts = (condition ?? '').split(':');
+
+    return parts.length === 2 && parts[0] === NEW_FEATURE_AUTO_OPEN_NOT_CLAIMED ? parts[1] : '';
 };
 
 /** Whether the notification has to wait for the server's seconds until its expiry / countdown time. */

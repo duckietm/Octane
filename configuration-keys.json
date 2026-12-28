@@ -398,7 +398,8 @@
         {"key":"notifications.new_feature.type.rewardtrack_intro","comment":"Style of this notification: normal, promo or countdown.","value":"promo"},
         {"key":"notifications.new_feature.condition.rewardtrack_intro","comment":"Shown only while \"reward_track_incomplete:<track>\" holds; empty: always.","value":"reward_track_incomplete:introduction"},
         {"key":"notifications.new_feature.image.rewardtrack_intro","comment":"Picture of this notification: a bundled asset name or an address.","value":"reward_track_small_icon"},
-        {"key":"notifications.new_feature.internal_link.rewardtrack_intro","comment":"Client link the notification's open button follows.","value":"reward_track/open/introduction"}
+        {"key":"notifications.new_feature.internal_link.rewardtrack_intro","comment":"Client link the notification's open button follows.","value":"reward_track/open/introduction"},
+        {"key":"notifications.new_feature.auto_open_condition.rewardtrack_intro","comment":"\"not_claimed:<claim id>\" follows the link by itself after 5 seconds in the hotel view while the player has not claimed that product; empty: never.","value":""}
     ],
     "logging": [
         {"title":"Logging and performance","about":"Console logging, frame rate and the error window."},

@@ -1,6 +1,21 @@
 .bubble-container {
     transition: top 0.15s linear;
 
+    /* The speaker's colour behind the left part of the normal bubble (ChatWidgetMessageView). */
+    .octane-chat-tint {
+        position: absolute;
+        top: -1px;
+        left: 1px;
+        z-index: 1;
+        width: 29px;
+        height: 100%;
+        border-radius: 5px;
+    }
+
+    &[data-multiline] .chat-bubble.bubble-23::before {
+        background-image: url("@/assets/images/chat/chatbubbles/bubble_23_emblem_multiline.png");
+    }
+
     .chat-bubble {
         border-image-slice: 17 6 6 29 fill;
         border-image-width: 17px 6px 6px 29px;
@@ -49,6 +64,11 @@
                 background: url("@/assets/images/chat/chatbubbles/bubble_0_1_33_34_pointer.png");
                 bottom: -5px;
             }
+
+            /* AIR tints the left part with the speaker's shirt colour (.octane-chat-tint, under the bubble). */
+            &.is-tinted {
+                border-image-source: url("@/assets/images/chat/chatbubbles/bubble_0_tint.png");
+            }
         }
 
         &.bubble-1 {
@@ -59,8 +79,9 @@
                 border-image-source: url("@/assets/images/chat/chatbubbles/bubble_soundboard.png");
             }
 
-            border-image-slice: 18 6 6 29 fill;
-            border-image-width: 18px 6px 6px 29px;
+            border-image-slice: 18 22 6 28 fill;
+            border-image-width: 18px 22px 6px 28px;
+            min-width: 51px;
             border-image-outset: 3px 0px 0px 0px;
 
             .user-container {
@@ -100,6 +121,10 @@
                 background: url("@/assets/images/chat/chatbubbles/bubble_2_31_pointer.png");
                 height: 7px;
             }
+        }
+
+        &.bubble-31 {
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_31.png");
         }
 
         &.bubble-3 {
@@ -150,6 +175,7 @@
             border-image-outset: 5px 0px 0px 0px;
 
             .chat-content {
+                margin-left: 25px;
                 color: #fff;
             }
 
@@ -180,8 +206,9 @@
         &.bubble-10 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_10.png");
 
-            border-image-slice: 29 18 8 37 fill;
-            border-image-width: 29px 18px 8px 37px;
+            border-image-slice: 29 23 8 34 fill;
+            border-image-width: 29px 23px 8px 34px;
+            min-width: 46px;
             border-image-outset: 12px 7px 1px 5px;
 
             .chat-content {
@@ -215,6 +242,10 @@
 
         &.bubble-13 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_13.png");
+
+            .chat-content {
+                color: #fff;
+            }
 
             .pointer {
                 background: url("@/assets/images/chat/chatbubbles/bubble_13_pointer.png");
@@ -254,7 +285,6 @@
 
             .pointer {
                 background: url("@/assets/images/chat/chatbubbles/bubble_16_pointer.png");
-                height: 8px;
             }
         }
 
@@ -315,15 +345,18 @@
             }
 
             .pointer {
-                background: url("@/assets/images/chat/chatbubbles/bubble_19_20_pointer.png");
+                background: url("@/assets/images/chat/chatbubbles/bubble_20_pointer.png");
+                width: 8px;
+                height: 8px;
             }
         }
 
         &.bubble-21 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_21.png");
 
-            border-image-slice: 20 6 12 24 fill;
-            border-image-width: 20px 6px 12px 24px;
+            border-image-slice: 22 20 14 32 fill;
+            border-image-width: 22px 20px 14px 32px;
+            min-width: 48px;
             border-image-outset: 13px 2px 1px 3px;
 
             .chat-content {
@@ -345,6 +378,7 @@
 
             .chat-content {
                 margin-left: 20px;
+                color: #330000;
             }
 
             .pointer {
@@ -354,21 +388,47 @@
 
         &.bubble-23 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_23.png");
+            border-image-slice: 15 14 15 39 fill;
+            border-image-width: 15px 14px 15px 39px;
+            border-image-outset: 2px 0 0 3px;
+            min-width: 51px;
+            min-height: 29px;
 
-            border-image-slice: 16 6 7 32 fill;
-            border-image-width: 16px 6px 7px 32px;
-            border-image-outset: 5px 0px 0px 3px;
+            /* The gold star is a picture of its own over the bubble; more than one line of text has its own version. */
+            &::before {
+                content: "";
+                position: absolute;
+                left: -3px;
+                top: -2px;
+                width: 31px;
+                height: 31px;
+                background: url("@/assets/images/chat/chatbubbles/bubble_23_emblem.png") no-repeat;
+            }
+
+            .user-container .user-image {
+                top: -14px;
+                left: -9.25px;
+            }
+
+            .chat-content {
+                margin-left: 28px;
+                padding: 7px 15px 9px 4px;
+                min-height: 29px;
+            }
 
             .pointer {
-                background: url("@/assets/images/chat/chatbubbles/bubble_23_37_pointer.png");
+                background: url("@/assets/images/chat/chatbubbles/bubble_23_pointer.png");
+                height: 7px;
+                bottom: -1px;
             }
         }
 
         &.bubble-24 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_24.png");
 
-            border-image-slice: 23 8 6 40 fill;
-            border-image-width: 23px 8px 6px 40px;
+            border-image-slice: 22 20 7 40 fill;
+            border-image-width: 22px 20px 7px 40px;
+            min-width: 55px;
             border-image-outset: 6px 0px 0px 6px;
 
             .chat-content {
@@ -403,13 +463,13 @@
         &.bubble-26 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_26.png");
 
-            border-image-slice: 16 9 8 29 fill;
-            border-image-width: 16px 9px 8px 29px;
+            border-image-slice: 16 20 9 30 fill;
+            border-image-width: 16px 20px 9px 30px;
+            min-width: 49px;
             border-image-outset: 2px 2px 2px 0px;
 
             .chat-content {
-                color: #c59432;
-                text-shadow: 1px 1px rgba(0, 0, 0, 0.3);
+                color: #cc9933;
             }
 
             .pointer {
@@ -422,12 +482,13 @@
         &.bubble-27 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_27.png");
 
-            border-image-slice: 25 6 5 36 fill;
-            border-image-width: 25px 6px 5px 36px;
+            border-image-slice: 24 21 6 36 fill;
+            border-image-width: 24px 21px 6px 36px;
+            min-width: 53px;
             border-image-outset: 8px 0px 0px 5px;
 
             .chat-content {
-                margin-left: 30px;
+                margin-left: 29px;
                 color: #fff;
             }
 
@@ -439,12 +500,13 @@
         &.bubble-28 {
             border-image-source: url("@/assets/images/chat/chatbubbles/bubble_28.png");
 
-            border-image-slice: 16 7 7 27 fill;
-            border-image-width: 16px 7px 7px 27px;
+            border-image-slice: 17 21 6 29 fill;
+            border-image-width: 17px 21px 6px 29px;
+            min-width: 51px;
             border-image-outset: 3px 0px 0px 0px;
 
             .chat-content {
-                margin-left: 25px;
+                margin-left: 24px;
             }
 
             .pointer {
@@ -459,6 +521,10 @@
             border-image-width: 10px 7px 15px 31px;
             border-image-outset: 2px 0px 0px 1px;
 
+            .chat-content {
+                margin-left: 30px;
+            }
+
             .pointer {
                 background: url("@/assets/images/chat/chatbubbles/bubble_29_pointer.png");
                 bottom: -4px;
@@ -470,6 +536,10 @@
 
             .user-container {
                 display: none;
+            }
+
+            .chat-content {
+                color: #031a26;
             }
 
             .pointer {
@@ -487,6 +557,7 @@
 
             .pointer {
                 background: url("@/assets/images/chat/chatbubbles/bubble_32_pointer.png");
+                bottom: -4px;
             }
         }
 
@@ -502,7 +573,9 @@
             }
 
             .chat-content {
-                margin-left: 35px;
+                margin-left: 34px;
+                padding: 2px 10px 4px 4px;
+                min-height: 20px;
             }
 
             &::before {
@@ -521,10 +594,11 @@
         }
 
         &.bubble-34 {
-            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_33_34.png");
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_34.png");
 
-            border-image-slice: 7 6 6 39 fill;
-            border-image-width: 7px 6px 6px 39px;
+            border-image-slice: 7 24 14 38 fill;
+            border-image-width: 7px 24px 14px 38px;
+            min-width: 63px;
             border-image-outset: 2px 0px 0px 0px;
 
             &.type-1 {
@@ -543,7 +617,9 @@
             }
 
             .chat-content {
-                margin-left: 35px;
+                margin-left: 34px;
+                padding: 2px 10px 4px 4px;
+                min-height: 20px;
             }
 
             &::before {
@@ -552,7 +628,7 @@
                 width: 19px;
                 height: 19px;
                 left: 9px;
-                top: 2px;
+                top: calc(50% - 10.5px);
                 background: url("@/assets/images/chat/chatbubbles/bubble_34_extra.png");
             }
 
@@ -821,6 +897,45 @@
             }
         }
 
+        /* AIR system styles 120 and 121 (snowstorm_red/blue). */
+        &.bubble-120,
+        &.bubble-121 {
+            border-image-slice: 29 18 5 34 fill;
+            border-image-width: 29px 18px 5px 34px;
+            border-image-outset: 8px 3px 2px 2px;
+            min-width: 48px;
+
+            .user-container .user-image {
+                top: -11px;
+                left: -7.25px;
+            }
+
+            .chat-content {
+                margin-left: 28px;
+                padding: 10px 10px 5px 4px;
+            }
+
+            .pointer {
+                bottom: -7px;
+            }
+        }
+
+        &.bubble-120 {
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_120.png");
+
+            .pointer {
+                background: url("@/assets/images/chat/chatbubbles/bubble_120_pointer.png");
+            }
+        }
+
+        &.bubble-121 {
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_121.png");
+
+            .pointer {
+                background: url("@/assets/images/chat/chatbubbles/bubble_121_pointer.png");
+            }
+        }
+
         /* AIR system styles 130-133 (wired_team_red/blue/yellow/green): the server puts them on the chat of a
            user in a Wired team. Art is the AIR chat_bubble_base (59x27) with a team flag 8px left of and 3px
            above the body; 9slice point 42,20 as in the AIR regpoints, face at 21,15, text from x 36. */
@@ -869,6 +984,7 @@
             }
         }
 
+        /* The wired notices (AIR notification_* styles): the 63x22 picture with the icon in the middle of its left part; text one size up (17 beside 12). */
         &.bubble-200,
         &.bubble-201,
         &.bubble-202,
@@ -888,414 +1004,212 @@
         &.bubble-250,
         &.bubble-251,
         &.bubble-252 {
-            border: 1px solid #000;
-            border-radius: 6px;
-            background: #dbdbdb;
-            overflow: visible;
+            border-image-slice: 7 24 14 38 fill;
+            border-image-width: 7px 24px 14px 38px;
+            border-image-outset: 0;
+            min-width: 63px;
 
             &::before {
                 content: "";
                 position: absolute;
-                inset: 0 auto 0 0;
-                width: 35px;
-                border-radius: 5px 0 0 5px;
-                background: var(--notification-color);
-                box-shadow: inset -1px 0 0 var(--notification-divider);
-                z-index: 0;
+                left: 9px;
+                top: 0;
+                bottom: 0;
+                width: 19px;
+                background: center no-repeat;
             }
 
-            &.type-1 {
-                .message {
-                    font-style: unset;
-                    color: #000;
-                }
-            }
-
-            .user-container {
-                display: none;
-            }
-
-            .username {
+            .user-container,
+            .username,
+            .pointer {
                 display: none;
             }
 
             .chat-content {
-                position: relative;
-                z-index: 1;
                 margin-left: 36px;
-                padding-left: 7px;
-                color: #000;
-            }
-
-            .pointer {
-                display: none;
+                padding: 4px 10px 4px 4px;
+                min-height: 22px;
             }
         }
 
         &.bubble-200 {
-            --notification-color: #d43535;
-            --notification-divider: #a82424;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_200.png");
 
-            &::after {
-                content: "!";
-                position: absolute;
-                left: 9px;
-                top: 50%;
-                width: 16px;
-                height: 16px;
-                transform: translateY(-50%);
-                border-radius: 50%;
-                background: #fff;
-                color: #a82424;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 12px;
-                line-height: 1;
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_200_icon.png");
             }
         }
 
         &.bubble-201 {
-            --notification-color: #35ff24;
-            --notification-divider: #349f00;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_201.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 8px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_34_extra.png");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_201_icon.png");
             }
         }
 
         &.bubble-202 {
-            --notification-color: #3879e3;
-            --notification-divider: #1b5ac2;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_202.png");
 
-            &::after {
-                content: "!";
-                position: absolute;
-                left: 9px;
-                top: 50%;
-                width: 16px;
-                height: 16px;
-                transform: translateY(-50%);
-                border-radius: 50%;
-                background: #fff;
-                color: #1b5ac2;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 12px;
-                line-height: 1;
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_200_icon.png");
             }
         }
 
         &.bubble-210 {
-            --notification-color: #d43535;
-            --notification-divider: #a82424;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_200.png");
 
-            &::after {
-                content: "!";
-                position: absolute;
-                left: 9px;
-                top: 50%;
-                width: 16px;
-                height: 16px;
-                transform: translateY(-50%);
-                border-radius: 50%;
-                background: #fff;
-                color: #a82424;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 12px;
-                line-height: 1;
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_210_icon.png");
             }
         }
 
         &.bubble-211 {
-            --notification-color: #3879e3;
-            --notification-divider: #1b5ac2;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_202.png");
 
-            &::after {
-                content: "i";
-                position: absolute;
-                left: 9px;
-                top: 50%;
-                width: 16px;
-                height: 16px;
-                transform: translateY(-50%);
-                border-radius: 50%;
-                background: #fff;
-                color: #1b5ac2;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                font-size: 11px;
-                line-height: 1;
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_211_icon.png");
             }
         }
 
         &.bubble-212 {
-            --notification-color: #e3883f;
-            --notification-divider: #c7691d;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_212.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 6px;
-                top: 50%;
-                width: 22px;
-                height: 20px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='20' viewBox='0 0 22 20'%3E%3Cpath d='M11 2L20 18H2Z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M11 6V12' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='15' r='1.3' fill='white'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_212_icon.png");
             }
         }
 
         &.bubble-220 {
-            --notification-color: #af3131;
-            --notification-divider: #872525;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_200.png");
 
-            &::after {
-                content: "\2715";
-                position: absolute;
-                left: 9px;
-                top: 50%;
-                transform: translateY(-54%);
-                color: #fff;
-                font-size: 16px;
-                font-weight: 700;
-                line-height: 1;
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_220_icon.png");
             }
         }
 
         &.bubble-221 {
-            --notification-color: #af3131;
-            --notification-divider: #872525;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_200.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='white'/%3E%3Cpath d='M6 6L12 12M12 6L6 12' stroke='%23af3131' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_221_icon.png");
             }
         }
 
         &.bubble-222 {
-            --notification-color: #009c6c;
-            --notification-divider: #005e42;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_222.png");
 
-            &::after {
-                content: "\2713";
-                position: absolute;
-                left: 10px;
-                top: 50%;
-                transform: translateY(-55%);
-                color: #fff;
-                font-size: 16px;
-                font-weight: 700;
-                line-height: 1;
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_222_icon.png");
             }
         }
 
         &.bubble-223 {
-            --notification-color: #009c6c;
-            --notification-divider: #005e42;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_222.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='white'/%3E%3Cpath d='M5 9.2L7.6 11.8L13 6.4' stroke='%23009c6c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_223_icon.png");
             }
         }
 
         &.bubble-224 {
-            --notification-color: #ab47ff;
-            --notification-divider: #7f00e9;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_224.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 6px;
-                top: 50%;
-                width: 20px;
-                height: 20px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ctext x='10' y='10.5' text-anchor='middle' dominant-baseline='middle' font-size='15.5' font-weight='900' font-family='Arial, sans-serif' fill='white' stroke='white' stroke-width='0.55' paint-order='stroke fill'%3E%3F%3C/text%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_224_icon.png");
             }
         }
 
         &.bubble-225 {
-            --notification-color: #ab47ff;
-            --notification-divider: #7f00e9;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_224.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='white'/%3E%3Ctext x='9' y='9.4' text-anchor='middle' dominant-baseline='middle' font-size='12.5' font-weight='900' font-family='Arial, sans-serif' fill='%23ab47ff' stroke='%23ab47ff' stroke-width='0.45' paint-order='stroke fill'%3E%3F%3C/text%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_225_icon.png");
             }
         }
 
         &.bubble-226 {
-            --notification-color: #009c6c;
-            --notification-divider: #005e42;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_226.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M9 4.5V12' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M6.3 7.4L9 4.7L11.7 7.4' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_226_icon.png");
             }
         }
 
         &.bubble-227 {
-            --notification-color: #009c6c;
-            --notification-divider: #005e42;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_226.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='white'/%3E%3Cpath d='M9 4.5V12' stroke='%23009c6c' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M6.3 7.4L9 4.7L11.7 7.4' stroke='%23009c6c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_227_icon.png");
             }
         }
 
         &.bubble-228 {
-            --notification-color: #af3131;
-            --notification-divider: #872525;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_228.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M9 5.8V13.2' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M6.3 10.3L9 13L11.7 10.3' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_228_icon.png");
             }
         }
 
         &.bubble-229 {
-            --notification-color: #af3131;
-            --notification-divider: #872525;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_228.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 7px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background:
-                    center / contain no-repeat
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='8' fill='white'/%3E%3Cpath d='M9 5.8V13.2' stroke='%23af3131' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M6.3 10.3L9 13L11.7 10.3' stroke='%23af3131' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_229_icon.png");
             }
         }
 
-        &.bubble-250,
-        &.bubble-251 {
-            --notification-color: #2d2d2d;
-            --notification-divider: #0f0f0f;
+        &.bubble-250 {
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_250.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 8px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_skull_extra.png");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_250_icon.png");
             }
         }
 
         &.bubble-251 {
-            background: #8b8b8b;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_251.png");
 
-            .chat-content {
-                color: #fff;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_250_icon.png");
             }
         }
 
         &.bubble-252 {
-            --notification-color: #b4b4b4;
-            --notification-divider: #6b6b6b;
+            border-image-source: url("@/assets/images/chat/chatbubbles/bubble_252.png");
 
-            &::after {
-                content: "";
-                position: absolute;
-                left: 8px;
-                top: 50%;
-                width: 18px;
-                height: 18px;
-                transform: translateY(-50%);
-                background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_252_extra.png");
-                z-index: 1;
+            &::before {
+                background-image: url("@/assets/images/chat/chatbubbles/bubble_252_icon.png");
+            }
+        }
+
+        /* AIR regpoints fontSize 17 (the wired notices and the frank bubble) beside the 12 of a player's bubble. */
+        &.bubble-33,
+        &.bubble-34,
+        &.bubble-200,
+        &.bubble-201,
+        &.bubble-202,
+        &.bubble-210,
+        &.bubble-211,
+        &.bubble-212,
+        &.bubble-220,
+        &.bubble-221,
+        &.bubble-222,
+        &.bubble-223,
+        &.bubble-224,
+        &.bubble-225,
+        &.bubble-226,
+        &.bubble-227,
+        &.bubble-228,
+        &.bubble-229,
+        &.bubble-250,
+        &.bubble-251,
+        &.bubble-252 {
+            .chat-content,
+            .username,
+            .message {
+                font-size: calc(var(--chat-text-size, 12px) * 17 / 12) !important;
             }
         }
 
@@ -1325,14 +1239,16 @@
             }
 
             .chat-content {
-                margin-left: 30px;
+                margin-left: 29px;
                 padding: 5px 10px 6px 4px;
                 min-height: 27px;
                 color: #183b43;
+                font-size: calc(var(--chat-text-size, 12px) * 13 / 12) !important;
             }
 
             .message {
                 color: #183b43;
+                font-size: calc(var(--chat-text-size, 12px) * 13 / 12) !important;
             }
         }
 
@@ -2070,6 +1986,7 @@
             min-height: 32px;
 
             .chat-content {
+                margin-left: 22px;
                 padding: 7px 9px 9px 4px;
                 min-height: 32px;
             }
@@ -2078,7 +1995,7 @@
                 background: url("@/assets/images/chat/chatbubbles/bubble_1028_pointer.png");
                 width: 11px;
                 height: 9px;
-                bottom: -6px;
+                bottom: -5px;
             }
         }
 
@@ -2092,7 +2009,7 @@
             min-height: 29px;
 
             .chat-content {
-                margin-left: 30px;
+                margin-left: 29px;
                 padding: 6px 12px 7px 4px;
                 min-height: 29px;
             }
@@ -2101,7 +2018,7 @@
                 background: url("@/assets/images/chat/chatbubbles/bubble_10000_pointer.png");
                 width: 9px;
                 height: 6px;
-                bottom: -5px;
+                bottom: -6px;
             }
         }
 
@@ -2115,7 +2032,7 @@
             min-height: 29px;
 
             .chat-content {
-                margin-left: 31px;
+                margin-left: 28px;
                 padding: 6px 14px 7px 4px;
                 min-height: 29px;
             }
@@ -2124,7 +2041,7 @@
                 background: url("@/assets/images/chat/chatbubbles/bubble_10001_pointer.png");
                 width: 9px;
                 height: 6px;
-                bottom: -5px;
+                bottom: -6px;
             }
         }
 
@@ -2157,703 +2074,6 @@
             line-height: 1;
             color: #000;
             min-height: 25px;
-        }
-    }
-}
-
-.chat-bubble-icon {
-    background-repeat: no-repeat;
-    background-position: center;
-
-    &.bubble-0 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_0.png");
-    }
-
-    &.bubble-1 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1.png");
-        height: 25px;
-    }
-
-    &.bubble-2,
-    &.bubble-31 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_2.png");
-    }
-
-    &.bubble-3 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_3.png");
-    }
-
-    &.bubble-4 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_4.png");
-    }
-
-    &.bubble-5 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_5.png");
-    }
-
-    &.bubble-6 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_6.png");
-    }
-
-    &.bubble-7 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_7.png");
-    }
-
-    &.bubble-8 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_8.png");
-    }
-
-    &.bubble-9 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_9.png");
-    }
-
-    &.bubble-10 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_10.png");
-    }
-
-    &.bubble-11 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_11.png");
-    }
-
-    &.bubble-12 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_12.png");
-    }
-
-    &.bubble-13 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_13.png");
-    }
-
-    &.bubble-14 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_14.png");
-    }
-
-    &.bubble-15 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_15.png");
-    }
-
-    &.bubble-16 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_16.png");
-    }
-
-    &.bubble-17 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_17.png");
-    }
-
-    &.bubble-18 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_18.png");
-    }
-
-    &.bubble-19 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_19.png");
-    }
-
-    &.bubble-20 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_20.png");
-    }
-
-    &.bubble-21 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_21.png");
-    }
-
-    &.bubble-22 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_22.png");
-    }
-
-    &.bubble-23 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_23.png");
-    }
-
-    &.bubble-24 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_24.png");
-    }
-
-    &.bubble-25 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_25.png");
-    }
-
-    &.bubble-26 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_26.png");
-    }
-
-    &.bubble-27 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_27.png");
-    }
-
-    &.bubble-28 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_28.png");
-    }
-
-    &.bubble-29 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_29.png");
-    }
-
-    &.bubble-30 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_30.png");
-    }
-
-    &.bubble-32 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_32.png");
-    }
-
-    &.bubble-33 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_33_34.png");
-
-        &::before {
-            content: " ";
-            position: absolute;
-            width: 19px;
-            height: 19px;
-            left: 11px;
-            top: 10px;
-            background: url("@/assets/images/chat/chatbubbles/bubble_33_extra.png");
-        }
-    }
-
-    &.bubble-34 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_33_34.png");
-
-        &::before {
-            content: " ";
-            position: absolute;
-            width: 19px;
-            height: 19px;
-            left: 11px;
-            top: 10px;
-            background: url("@/assets/images/chat/chatbubbles/bubble_34_extra.png");
-        }
-    }
-
-    &.bubble-35 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_35.png");
-    }
-
-    &.bubble-36 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_36.png");
-
-        &::before {
-            content: " ";
-            position: absolute;
-            width: 13px;
-            height: 18px;
-            left: 13px;
-            top: 10px;
-            background: url("@/assets/images/chat/chatbubbles/bubble_36_extra.png");
-        }
-    }
-
-    &.bubble-37 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_35.png");
-    }
-
-    &.bubble-38 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_38.png");
-
-        &::before {
-            content: " ";
-            position: absolute;
-            width: 19px;
-            height: 19px;
-            left: 11px;
-            top: 10px;
-            background: url("@/assets/images/chat/chatbubbles/bubble_38_extra.png");
-        }
-    }
-
-    &.bubble-39 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_39.png");
-    }
-
-    &.bubble-40 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_40.png");
-    }
-
-    &.bubble-41 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_41.png");
-    }
-
-    &.bubble-42 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_42.png");
-    }
-
-    &.bubble-43 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_43.png");
-    }
-
-    &.bubble-44 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_44.png");
-    }
-
-    &.bubble-45 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_45.png");
-    }
-
-    &.bubble-46 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_46.png");
-    }
-
-    &.bubble-47 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_47.png");
-    }
-
-    &.bubble-48 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_48.png");
-    }
-
-    &.bubble-49 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_49.png");
-    }
-
-    &.bubble-50 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_50.png");
-    }
-
-    &.bubble-51 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_51.png");
-    }
-
-    &.bubble-52 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_52.png");
-    }
-
-    &.bubble-53 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_53.png");
-    }
-
-    &.bubble-200 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_200.png");
-
-        &::before {
-            content: "!";
-            position: absolute;
-            left: 12px;
-            top: 10px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #fff;
-            color: #a82424;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1;
-        }
-    }
-
-    &.bubble-201 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_201.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_34_extra.png");
-        }
-    }
-
-    &.bubble-202 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_202.png");
-
-        &::before {
-            content: "!";
-            position: absolute;
-            left: 12px;
-            top: 10px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #fff;
-            color: #1b5ac2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1;
-        }
-    }
-
-    &.bubble-210 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_200.png");
-
-        &::before {
-            content: "!";
-            position: absolute;
-            left: 12px;
-            top: 10px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #fff;
-            color: #a82424;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 700;
-            line-height: 1;
-        }
-    }
-
-    &.bubble-211 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_202.png");
-
-        &::before {
-            content: "i";
-            position: absolute;
-            left: 12px;
-            top: 10px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #fff;
-            color: #1b5ac2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 1;
-        }
-    }
-
-    &.bubble-212 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_212.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 9px;
-            top: 7px;
-            width: 20px;
-            height: 18px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='18' viewBox='0 0 20 18'%3E%3Cpath d='M10 2L18 16H2Z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M10 5.6V10.8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='13.4' r='1.2' fill='white'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-220 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_220.png");
-
-        &::before {
-            content: "\2715";
-            position: absolute;
-            left: 12px;
-            top: 9px;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1;
-        }
-    }
-
-    &.bubble-221 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_220.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3Cpath d='M5.3 5.3L10.7 10.7M10.7 5.3L5.3 10.7' stroke='%23af3131' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-222 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_222.png");
-
-        &::before {
-            content: "\2713";
-            position: absolute;
-            left: 12px;
-            top: 8px;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1;
-        }
-    }
-
-    &.bubble-223 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_222.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3Cpath d='M4.6 8.2L7 10.6L11.6 6' stroke='%23009c6c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-224 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_224.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 6px;
-            width: 20px;
-            height: 20px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ctext x='10' y='10.5' text-anchor='middle' dominant-baseline='middle' font-size='15.5' font-weight='900' font-family='Arial, sans-serif' fill='white' stroke='white' stroke-width='0.55' paint-order='stroke fill'%3E%3F%3C/text%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-225 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_224.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3Ctext x='8' y='8.3' text-anchor='middle' dominant-baseline='middle' font-size='11.2' font-weight='900' font-family='Arial, sans-serif' fill='%23ab47ff' stroke='%23ab47ff' stroke-width='0.4' paint-order='stroke fill'%3E%3F%3C/text%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-226 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_226.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.3V10.8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5.8 6.6L8 4.4L10.2 6.6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-227 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_226.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3Cpath d='M8 4.3V10.8' stroke='%23009c6c' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5.8 6.6L8 4.4L10.2 6.6' stroke='%23009c6c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-228 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_228.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 5.2V11.7' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5.8 9.5L8 11.7L10.2 9.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-229 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_228.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background:
-                center / contain no-repeat
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='white'/%3E%3Cpath d='M8 5.2V11.7' stroke='%23af3131' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5.8 9.5L8 11.7L10.2 9.5' stroke='%23af3131' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
-        }
-    }
-
-    &.bubble-253 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_253.png");
-    }
-
-    &.bubble-1000 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1000.png");
-    }
-
-    &.bubble-1001 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1001.png");
-    }
-
-    &.bubble-1002 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1002.png");
-    }
-
-    &.bubble-1003 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1003.png");
-    }
-
-    &.bubble-1004 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1004.png");
-    }
-
-    &.bubble-1005 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1005.png");
-    }
-
-    &.bubble-1006 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1006.png");
-    }
-
-    &.bubble-1007 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1007.png");
-    }
-
-    &.bubble-1010 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1010.png");
-    }
-
-    &.bubble-1011 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1011.png");
-    }
-
-    &.bubble-1012 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1012.png");
-    }
-
-    &.bubble-1013 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1013.png");
-    }
-
-    &.bubble-1014 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1014.png");
-    }
-
-    &.bubble-1015 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1015.png");
-    }
-
-    &.bubble-1016 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1016.png");
-    }
-
-    &.bubble-1017 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1017.png");
-    }
-
-    &.bubble-1018 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1018.png");
-    }
-
-    &.bubble-1019 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1019.png");
-    }
-
-    &.bubble-1020 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1020.png");
-    }
-
-    &.bubble-1021 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1021.png");
-    }
-
-    &.bubble-1022 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1022.png");
-    }
-
-    &.bubble-1023 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1023.png");
-    }
-
-    &.bubble-1024 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1024.png");
-    }
-
-    &.bubble-1025 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1025.png");
-    }
-
-    &.bubble-1026 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1026.png");
-    }
-
-    &.bubble-1027 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1027.png");
-    }
-
-    &.bubble-1028 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_1028.png");
-    }
-
-    &.bubble-10000 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_10000.png");
-    }
-
-    &.bubble-10001 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_10001.png");
-    }
-
-    &.bubble-250 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_250.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_skull_extra.png");
-        }
-    }
-
-    &.bubble-251 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_251.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_skull_extra.png");
-        }
-    }
-
-    &.bubble-252 {
-        background-image: url("@/assets/images/chat/chatbubbles/bubble_252.png");
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 10px;
-            top: 8px;
-            width: 16px;
-            height: 16px;
-            background: center / contain no-repeat url("@/assets/images/chat/chatbubbles/bubble_252_extra.png");
         }
     }
 }

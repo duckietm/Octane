@@ -859,6 +859,10 @@ An exception is one line above the code, with the real reason, never "needed" or
   Between two rooms floor tiles sweep over the picture (`LivecamCurtainView`, `api/livecam/LivecamCurtain.ts`): the old
   room is left once they cover it, and they open when the new room's furniture is in (`useLivecamRoomReady`).
   Nothing in it takes the pointer. Server side: `polaris.hotel.livecam`, table `livecam_rooms`, `hotel.livecam.*`.
+- Chat bubbles (`src/css/chat/Chats.css`): the pictures in `src/assets/images/chat/chatbubbles` are AIR's `style_*_chat_bubble_*` art and
+  the numbers its regpoints (slice, margins, colour, pointer, text size). Style 0 with a known shirt colour is `.is-tinted` (picture
+  `bubble_0_tint.png` over `.octane-chat-tint`); the staff star has a second picture for more than one line (`data-multiline`, set by
+  `markMultiline`). 38 keeps our border (AIR's has a gap); 18, 39-53 and the soundboard bubble are our own.
 - Renderer-SDK mock for Vitest: `src/octane-renderer.mock.ts`
   (aliased over `@octane/renderer` via `vitest.config.mts`).
   Hosts the explicit `OctaneLogger` mock, the `mockEventDispatcher` /

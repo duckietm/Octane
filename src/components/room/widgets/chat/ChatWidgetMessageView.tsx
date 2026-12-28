@@ -11,7 +11,7 @@ import { useOnClickChat } from '../../../../hooks';
 import { useUserDataSnapshot } from '../../../../hooks/session/useSessionSnapshots';
 import { CHAT_TEXT_SIZE_EVENT, CHAT_TEXT_SIZE_PIXELS, type ChatTextSize, getStoredChatTextSize } from '../chat-input/chatTextSize';
 import { ChatNativeContent } from './ChatNativeContent';
-import { measureBubbleVisualOffsets } from './chatBubbleMetrics';
+import { markMultiline, measureBubbleVisualOffsets, STAFF_CHAT_STYLE } from './chatBubbleMetrics';
 import { highlightMentions } from './highlightMentions';
 
 const twoDigits = (value: number): string => value.toString().padStart(2, '0');
@@ -93,6 +93,8 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
         const element = elementRef.current;
         if (!element) return;
 
+        if (chat.styleId === STAFF_CHAT_STYLE) markMultiline(element);
+
         if (inHistory) {
             setIsVisible(true);
             return;
@@ -165,6 +167,8 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
         if (!element || inHistory || typeof ResizeObserver === 'undefined') return;
 
         const observer = new ResizeObserver(() => {
+            if (chat.styleId === STAFF_CHAT_STYLE) markMultiline(element);
+
             const { offsetWidth: width, offsetHeight: height } = element;
 
             if (width === chat.width && height === chat.height) return;
@@ -193,6 +197,7 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
         };
     }, [chat]);
 
+    const isTinted = chat.styleId === 0 && !!chat.color;
     const speechIndicatorColor = getSpeechIndicatorColor(chat.speechIndicatorColor);
     const messageClassName = `message wrap-break-word${chat.type === 2 ? ' font-bold' : ''}`;
 
@@ -209,11 +214,9 @@ const ChatWidgetMessageViewBase: FC<ChatWidgetMessageViewProps> = ({
                 else GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT);
             }}
         >
-            {chat.styleId === 0 && (
-                <div className="absolute -top-px left-px w-7.5 h-[calc(100%-0.5px)] rounded-[7px] z-1" style={{ backgroundColor: chat.color }} />
-            )}
+            {isTinted && <div className="octane-chat-tint" style={{ backgroundColor: chat.color }} />}
             <div
-                className={`chat-bubble bubble-${chat.styleId}${chat.soundboard ? ' is-soundboard' : ''}${isAside ? ' is-aside' : ''}${isClipped ? ' is-clipped' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-6.5`}
+                className={`chat-bubble bubble-${chat.styleId}${isTinted ? ' is-tinted' : ''}${chat.soundboard ? ' is-soundboard' : ''}${isAside ? ' is-aside' : ''}${isClipped ? ' is-clipped' : ''} type-${chat.type} ${getBubbleWidth} relative z-1 wrap-break-word min-h-6.5`}
             >
                 {speechIndicatorColor && (
                     // Wired speech visibility (AIR SpeechVisibilityIndicator): only some users see this message.

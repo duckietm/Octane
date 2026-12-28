@@ -66,3 +66,25 @@ describe('chat bubble time', () => {
         expect(container.querySelector('.chat-bubble-time')).toBeNull();
     });
 });
+
+describe("the normal bubble in the speaker's colour", () => {
+    afterEach(cleanup);
+
+    const show = (styleId: number, color: string | null) => {
+        const chat = new ChatBubbleMessage(1, 1, 42, 'hello', 'hello', 'tester', { x: 100, y: 100 }, 0, styleId, null, color);
+
+        return render(<ChatWidgetMessageView chat={chat} makeRoom={vi.fn()} bubbleWidth={RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL} />).container;
+    };
+
+    it('tints the left part when the colour is known', () => {
+        const container = show(0, '#d2342a');
+
+        expect(container.querySelector<HTMLElement>('.octane-chat-tint')?.style.backgroundColor).toBe('rgb(210, 52, 42)');
+        expect(container.querySelector('.chat-bubble')?.classList.contains('is-tinted')).toBe(true);
+    });
+
+    it('stays grey without a colour, and no other bubble is tinted', () => {
+        expect(show(0, null).querySelector('.octane-chat-tint, .is-tinted')).toBeNull();
+        expect(show(4, '#d2342a').querySelector('.octane-chat-tint, .is-tinted')).toBeNull();
+    });
+});
