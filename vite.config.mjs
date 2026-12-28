@@ -179,6 +179,12 @@ process.stdout.write(`[vite] OCTANE_SINGLE_BUNDLE = ${octaneSingleBundle ? '1' :
 // numbers the CI budget checks; the treemap is for finding out what is in them.
 const octaneAnalyze = process.env.OCTANE_ANALYZE === '1';
 
+/**
+ * Assets that stay files of their own instead of data URIs in the startup CSS: fonts, the chat bubbles sold in the shop
+ * (style 1000 and up) and the art of the wired themes. Each is fetched only when it is shown.
+ */
+const NEVER_INLINED = /\.(woff2?|ttf|otf)$|\/chatbubbles\/bubble_1\d{3}[_.]|\/images\/wired\/themes\//;
+
 export default defineConfig({
     base: process.env.VITE_BASE || './',
     plugins: [
@@ -272,7 +278,7 @@ export default defineConfig({
         // Only tiny icons inline; bigger artwork as base64 in the JS chunks slows every cold boot.
         // Fonts never inline: a font split by unicode range has many small files, and inlined they
         // would all land in the startup CSS instead of being fetched only for the characters shown.
-        assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+        assetsInlineLimit: (file) => (NEVER_INLINED.test(file) ? false : undefined),
         chunkSizeWarningLimit: 200000,
         manifest: true,
         rollupOptions: {
