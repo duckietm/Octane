@@ -10,6 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import {
     FURNI_SOURCES,
     getServerSlotSources,
@@ -142,7 +143,7 @@ export const CinematicMergedSource: FC<CinematicMergedSourceProps> = (props) => 
                                             type="button"
                                             onClick={() => onIsUserChange(button.user)}
                                         >
-                                            <img alt={button.key} src={button.icon} />
+                                            <WiredIcon alt={button.key} src={button.icon} />
                                         </BaseButton>
                                     </Hint>
                                 );

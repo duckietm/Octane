@@ -8,8 +8,8 @@ import { GetRenderer, GetRoomEngine, OctaneRectangle, TextureUtils } from '@octa
  *
  * generateTexture.frame is in the room master's local pixels. Map the
  * viewfinder from CSS into that space: canvas.width / resolution is the
- * logical renderer size (not the backing-store scale), then invert the
- * master's world transform when it is not identity.
+ * logical renderer size (not the backing-store scale), then take it
+ * into the master's own space.
  *
  * Pass explicit width/height (AIR 320×320 / 110×110) so a subpixel CSS
  * rect cannot resize and clear the 2D canvas.
@@ -40,20 +40,17 @@ const getViewfinderState = (target: HTMLCanvasElement): ViewfinderState => {
     return state;
 };
 
+/** Through `toLocal`, which works the transform out anew: `worldTransform` still holds the snapshot's after a photo. */
 const toMasterLocal = (
-    master: { worldTransform?: { applyInverse?: (point: { x: number; y: number }) => { x: number; y: number } } },
+    master: { toLocal?: (point: { x: number; y: number }) => { x: number; y: number } },
     screenX: number,
     screenY: number
 ): { x: number; y: number } => {
-    const inverse = master?.worldTransform?.applyInverse;
+    if (typeof master.toLocal !== 'function') return { x: screenX, y: screenY };
 
-    if (typeof inverse === 'function') {
-        const point = inverse.call(master.worldTransform, { x: screenX, y: screenY });
+    const point = master.toLocal({ x: screenX, y: screenY });
 
-        return { x: point.x, y: point.y };
-    }
-
-    return { x: screenX, y: screenY };
+    return { x: point.x, y: point.y };
 };
 
 export const getViewfinderRoomFrame = (target: HTMLCanvasElement | null, width?: number, height?: number): InstanceType<typeof OctaneRectangle> | null => {

@@ -48,7 +48,8 @@ vi.mock('../../api', () => ({
     normalizeWiredStyle: (value: string) => value,
     WIRED_STYLE_DEFAULT: '',
     WIRED_STYLE_OPTIONS: ['illumina', 'volter'],
-    wiredStyleTitle: (value: string) => value
+    wiredDefaultStyle: () => 'midnight',
+    wiredStyleName: (value: string) => ({ key: value, fallback: value })
 }));
 
 vi.mock('../../common', () => ({

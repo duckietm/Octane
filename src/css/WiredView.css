@@ -1505,6 +1505,9 @@
 }
 
 .octane-wired.octane-wired--style-volter {
+    /* The card draws its running text (a select's value too) in this colour. */
+    --octane-card-text: #fff;
+
     /* container colour 0x3d3d3d, ruler 0x232323, text white, source box 0x181818, mini button 0x333333, menu item 0x626262 */
     border-color: #232323 !important;
     box-shadow: inset 0 0 0 1px #4a4a4a !important;
@@ -1534,6 +1537,10 @@
     label,
     .text-black,
     .text-black\/60,
+    .text-\[\#18181b\],
+    .text-\[\#418db0\],
+    .text-\[\#376275\],
+    .text-\[\#6b7280\],
     .text-\[\#000000\] {
         color: #fff !important;
         text-shadow: none;
@@ -1596,6 +1603,15 @@
 
     .octane-wired__menu-list {
         background: #626262;
+    }
+
+    .bg-white,
+    .bg-light,
+    .bg-muted,
+    .bg-card-grid-item,
+    .bg-gray-50,
+    .octane-wired__placeholder-preview {
+        --octane-card-text: #111;
     }
 
     .octane-wired__menu-item {

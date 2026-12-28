@@ -107,6 +107,19 @@ describe('variable add-ons send their variables as variable ids (AIR readVariabl
         expect(setVariableIds).toHaveBeenLastCalledWith(['user:5']);
     });
 
+    it('variable placeholder: the text display stays on for a built-in variable that names its values', () => {
+        trigger = { stringData: 'day', intData: [0, -10, 1], variableIds: ['-1005'] };
+        render(<WiredExtraTextOutputVariableView />);
+        baseProps.save();
+        expect(setIntParams.mock.lastCall?.[0][2]).toBe(1);
+
+        cleanup();
+        trigger = { stringData: 'pos', intData: [0, 1, 1], variableIds: ['-234'] };
+        render(<WiredExtraTextOutputVariableView />);
+        baseProps.save();
+        expect(setIntParams.mock.lastCall?.[0][2]).toBe(0);
+    });
+
     it('variable capturer: the name as the string, the context variable as its id', () => {
         trigger = { stringData: '10\tanswer', intData: [0] };
         render(<WiredExtraTextInputVariableView />);

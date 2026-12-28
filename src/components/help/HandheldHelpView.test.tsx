@@ -250,6 +250,27 @@ describe('the phone report flow', () => {
         expect(lastReport(setActiveReport, {})).toMatchObject({ message: 'this is long enough', currentStep: 4 });
     });
 
+    it('asks who reports something unlawful, and only then goes on', () => {
+        const setActiveReport = vi.fn();
+
+        state.cfhCategories = [{ name: 'unlawful_activity', topics: [{ id: 40 }] }];
+        state.help = {
+            activeReport: { ...blank, reportType: 1, currentStep: 3, cfhCategory: 0, cfhTopic: 40, message: 'this is long enough' },
+            setActiveReport
+        };
+        render(<HelpView />);
+
+        const next = screen.getByTestId('help-step-next') as HTMLButtonElement;
+
+        fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Test 1' } });
+        fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), { target: { value: 'test@example.com' } });
+        expect(next.disabled).toBe(true);
+
+        fireEvent.click(screen.getByRole('checkbox'));
+        fireEvent.click(next);
+        expect(lastReport(setActiveReport, {})).toMatchObject({ reporter: { name: 'Test 1', email: 'test@example.com', confirmed: true }, currentStep: 4 });
+    });
+
     it('sends the same call for help from the summary', () => {
         const setActiveReport = vi.fn();
 

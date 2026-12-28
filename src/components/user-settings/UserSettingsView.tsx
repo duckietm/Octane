@@ -18,7 +18,16 @@ import {
 } from '@octane/renderer';
 import { type FC, type ReactNode, useCallback, useEffect, useId, useState } from 'react';
 import { useUserChatPreferencesStore } from '@/state/userChatPreferences';
-import { DispatchMainEvent, DispatchUiEvent, GetConfigurationValue, getAccessToken, localizeWithFallback, SendMessageComposer } from '../../api';
+import {
+    CHAT_MODE_OWN_FREE_FLOW,
+    CHAT_OWN_NORMAL,
+    DispatchMainEvent,
+    DispatchUiEvent,
+    GetConfigurationValue,
+    getAccessToken,
+    localizeWithFallback,
+    SendMessageComposer
+} from '../../api';
 import { HANDHELD_TOUCH_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindow } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -504,15 +513,14 @@ export const UserSettingsView: FC = () => {
                             <span>{localizeWithFallback('toolbar.chat.settings.mode', 'Chat mode')}</span>
                             <Select
                                 aria-label={localizeWithFallback('toolbar.chat.settings.mode', 'Chat mode')}
-                                value={
-                                    userSettings.chatMode === RoomChatSettings.CHAT_MODE_LINE_BY_LINE
-                                        ? RoomChatSettings.CHAT_MODE_LINE_BY_LINE
-                                        : RoomChatSettings.CHAT_MODE_FREE_FLOW
-                                }
+                                value={userSettings.chatMode}
                                 onChange={(event) => processAction('chat_mode', Number(event.target.value))}
                             >
                                 <option value={RoomChatSettings.CHAT_MODE_FREE_FLOW}>
                                     {localizeWithFallback('toolbar.chat.settings.room_default', 'Room default')}
+                                </option>
+                                <option value={CHAT_MODE_OWN_FREE_FLOW}>
+                                    {localizeWithFallback('navigator.roomsettings.chat.mode.free.flow', 'Free flow')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_MODE_LINE_BY_LINE}>
                                     {localizeWithFallback('navigator.roomsettings.chat.mode.line.by.line', 'Line by line')}
@@ -528,6 +536,9 @@ export const UserSettingsView: FC = () => {
                             >
                                 <option value={RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL}>
                                     {localizeWithFallback('toolbar.chat.settings.room_default', 'Room default')}
+                                </option>
+                                <option value={CHAT_OWN_NORMAL}>
+                                    {localizeWithFallback('navigator.roomsettings.chat.bubbles.width.normal', 'Normal chat bubbles')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN}>
                                     {localizeWithFallback('navigator.roomsettings.chat.bubbles.width.thin', 'Thin chat bubbles')}
@@ -546,6 +557,9 @@ export const UserSettingsView: FC = () => {
                             >
                                 <option value={RoomChatSettings.CHAT_SCROLL_SPEED_NORMAL}>
                                     {localizeWithFallback('toolbar.chat.settings.room_default', 'Room default')}
+                                </option>
+                                <option value={CHAT_OWN_NORMAL}>
+                                    {localizeWithFallback('navigator.roomsettings.chat.speed.normal', 'Scroll up normally')}
                                 </option>
                                 <option value={RoomChatSettings.CHAT_SCROLL_SPEED_SLOW}>
                                     {localizeWithFallback('navigator.roomsettings.chat.speed.slow', 'Scroll up slowly')}

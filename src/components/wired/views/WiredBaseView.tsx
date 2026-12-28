@@ -11,7 +11,7 @@ import {
     WiredSelectorDefinition,
     WiredVariableDefinition
 } from '@octane/renderer';
-import { type CSSProperties, type FC, type PropsWithChildren, type ReactNode, useEffect, useEffectEvent, useState } from 'react';
+import { type CSSProperties, type FC, type PropsWithChildren, type ReactNode, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import {
     CreateLinkEvent,
     GetWebApiDocsUrl,
@@ -35,6 +35,7 @@ import {
 import { HANDHELD_ENLARGE_FRAME_SCALE, HANDHELD_TOUCH_FRAME_SCALE } from '../../../api/handheld/handheldWindowFit';
 import { getSimpleAlertCount } from '../../../api/notification/SimpleAlertCounter';
 import { isAdvancedAlwaysVisible, isUsingAdvancedSettings, opensOnConditionQuantifier } from '../../../api/wired/WiredAdvancedSettings';
+import { isWiredTheme, wiredThemeClassName, wiredThemeVariables } from '../../../api/wired/WiredThemes';
 import wiredTypeIconAction from '../../../assets/images/wired/type/icon_action.png';
 import wiredTypeIconAddon from '../../../assets/images/wired/type/icon_addon.png';
 import wiredTypeIconCondition from '../../../assets/images/wired/type/icon_condition.png';
@@ -45,12 +46,17 @@ import wiredBgLeft from '../../../assets/images/wired/wired_bg_left.png';
 import wiredBgRight from '../../../assets/images/wired/wired_bg_right.png';
 import { Button, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView, Text } from '../../../common';
 import { BaseButton } from '../../../common/BaseButton';
+import { NativeTextSkinContext } from '../../../common/native-text/NativeTextSkinContext';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
+import { PopupThemeContext } from '../../../common/PopupTheme';
 import { useNotificationActions, useWired, useWiredTools } from '../../../hooks';
 import { useIsHandheld } from '../../../hooks/handheld/useHandheldLayout';
 import { useHandheldRoomPickStore } from '../../../state/handheldRoomPickStore';
 import { HandheldWiredEditorView, HandheldWiredPickButton } from './HandheldWiredEditorView';
 import { WiredFurniSelectorView } from './WiredFurniSelectorView';
+import { WiredHolidayHeader } from './WiredHolidayHeader';
+import { WiredSkinContext } from './WiredSkinContext';
+import { WIRED_THEME_ART } from './WiredThemeArt';
 import { finalizeWiredVariablePickers } from './WiredVariablePickerHistory';
 
 export interface WiredBaseViewProps {
@@ -178,6 +184,11 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     // Official determineActiveWiredStyle(): the proto furni force their own look, the rest wear the user's pick.
     const wiredStyle = resolveWiredStyle(accountPreferences?.wiredStyle, furniClassName);
     const styleTokens = WIRED_STYLE_TOKENS[wiredStyle];
+    const bannerArt = WIRED_THEME_ART[wiredStyle];
+    const popupTheme = useMemo(
+        () => (isWiredTheme(wiredStyle) ? { className: wiredThemeClassName(wiredStyle), style: wiredThemeVariables(wiredStyle) as CSSProperties } : null),
+        [wiredStyle]
+    );
     const WIRED_CARD_WIDTH = Math.round(styleTokens.frameWidth * (widthModifier > 0 ? widthModifier : 1));
     const notify = (key: string, fallback: string) => showSingleBubble?.(localizeWithFallback(key, fallback), NotificationBubbleType.INFO);
     const headerButton: WiredHeaderButtonMode | null = (() => {
@@ -556,130 +567,155 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     }
 
     return (
-        <NativeTextTree>
-            <OctaneCardView
-                handheldPeek={handheldPeek}
-                handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
-                handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
-                className={`octane-wired ${wiredStyleClassName(wiredStyle)} ${allowScrolling ? 'octane-wired--scrolling' : ''} max-h-[calc(100vh-16px)]`}
-                theme="primary-slim"
-                uniqueKey="octane-wired"
-                isResizable={false}
-                style={resolvedCardStyle}
-            >
-                <OctaneCardHeaderView classNames={['octane-wired__header']} headerText={LocalizeText('wiredfurni.title')} onCloseClick={onClose}>
-                    <div ref={setMenuElement} className="octane-wired__menu">
-                        {/* The header is the drag handle; it ignores presses on buttons, so the trigger and the items are buttons. */}
-                        <Menu.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-                            <Menu.Trigger
-                                aria-label={localizeWithFallback('wiredfurni.params.menu', 'Menu')}
-                                className="octane-wired__menu-toggle"
-                                title={localizeWithFallback('wiredfurni.params.menu', 'Menu')}
-                            >
-                                &#8801;
-                            </Menu.Trigger>
-                            {/* Rendered inside the menu wrapper, not the body, so the window's scoped css still applies. */}
-                            <Menu.Portal container={menuElement}>
-                                <Menu.Positioner align="end" className="octane-wired__menu-positioner" side="bottom" sideOffset={2}>
-                                    <Menu.Popup className="octane-wired__menu-list">
-                                        {menuItems.map((item, index) =>
-                                            item ? (
-                                                item.checked === undefined ? (
-                                                    <Menu.Item
-                                                        key={item.id}
-                                                        className="octane-wired__menu-item"
-                                                        disabled={item.disabled}
-                                                        nativeButton
-                                                        render={<BaseButton type="button" />}
-                                                        title={item.tooltip}
-                                                        onClick={() => item.onClick()}
-                                                    >
-                                                        <span>{item.label}</span>
-                                                    </Menu.Item>
-                                                ) : (
-                                                    <Menu.CheckboxItem
-                                                        key={item.id}
-                                                        checked={item.checked}
-                                                        className="octane-wired__menu-item"
-                                                        closeOnClick={false}
-                                                        disabled={item.disabled}
-                                                        nativeButton
-                                                        render={<BaseButton type="button" />}
-                                                        title={item.tooltip}
-                                                        onCheckedChange={() => item.onClick()}
-                                                    >
-                                                        <span className="octane-wired__menu-check">{item.checked ? '\u2611' : '\u2610'}</span>
-                                                        <span>{item.label}</span>
-                                                    </Menu.CheckboxItem>
-                                                )
-                                            ) : (
-                                                // biome-ignore lint/suspicious/noArrayIndexKey: a spacer is a null entry of the menu list; its place between two groups is all it has
-                                                <div key={`spacer-${index}`} className="octane-wired__menu-spacer" />
-                                            )
-                                        )}
-                                    </Menu.Popup>
-                                </Menu.Positioner>
-                            </Menu.Portal>
-                        </Menu.Root>
-                    </div>
-                </OctaneCardHeaderView>
-                <OctaneCardContentView classNames={['octane-wired__content']} gap={0}>
-                    <div className="octane-wired__section octane-wired__summary">
-                        {/* Only the Illumina wired frame carries the banner (illumina_light_frame_wired's wired_header_bg). */}
-                        {!styleTokens.isVolter && (
-                            <>
-                                <img className="octane-wired__summary-bg octane-wired__summary-bg--left" src={wiredBgLeft} alt="" />
-                                <img className="octane-wired__summary-bg octane-wired__summary-bg--right" src={wiredBgRight} alt="" />
-                            </>
-                        )}
-                        <div className="octane-wired__summary-copy">
-                            {styleTokens.isVolter ? (
-                                // VolterHeaderPreset: the type icon and the whole name on one line.
-                                <div className="octane-wired__summary-line">
-                                    {trigger && holderKind(trigger) && (
-                                        <img className="octane-wired__summary-icon" src={WIRED_TYPE_ICONS[holderKind(trigger)]} alt="" />
-                                    )}
-                                    <Text bold className="octane-wired__summary-title">
-                                        {wiredName}
-                                    </Text>
+        <WiredSkinContext value={wiredStyle}>
+            <NativeTextSkinContext value={wiredStyle}>
+                <PopupThemeContext value={popupTheme}>
+                    <NativeTextTree>
+                        <OctaneCardView
+                            handheldPeek={handheldPeek}
+                            handheldScale={HANDHELD_TOUCH_FRAME_SCALE}
+                            handheldMaxScale={HANDHELD_ENLARGE_FRAME_SCALE}
+                            className={`octane-wired ${wiredStyleClassName(wiredStyle)} ${allowScrolling ? 'octane-wired--scrolling' : ''} max-h-[calc(100vh-16px)]`}
+                            theme="primary-slim"
+                            uniqueKey="octane-wired"
+                            isResizable={false}
+                            style={resolvedCardStyle}
+                        >
+                            <OctaneCardHeaderView classNames={['octane-wired__header']} headerText={LocalizeText('wiredfurni.title')} onCloseClick={onClose}>
+                                <div ref={setMenuElement} className="octane-wired__menu">
+                                    {/* The header is the drag handle; it ignores presses on buttons, so the trigger and the items are buttons. */}
+                                    <Menu.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+                                        <Menu.Trigger
+                                            aria-label={localizeWithFallback('wiredfurni.params.menu', 'Menu')}
+                                            className="octane-wired__menu-toggle"
+                                            title={localizeWithFallback('wiredfurni.params.menu', 'Menu')}
+                                        >
+                                            &#8801;
+                                        </Menu.Trigger>
+                                        {/* Rendered inside the menu wrapper, not the body, so the window's scoped css still applies. */}
+                                        <Menu.Portal container={menuElement}>
+                                            <Menu.Positioner align="end" className="octane-wired__menu-positioner" side="bottom" sideOffset={2}>
+                                                <Menu.Popup className="octane-wired__menu-list">
+                                                    {menuItems.map((item, index) =>
+                                                        item ? (
+                                                            item.checked === undefined ? (
+                                                                <Menu.Item
+                                                                    key={item.id}
+                                                                    className="octane-wired__menu-item"
+                                                                    disabled={item.disabled}
+                                                                    nativeButton
+                                                                    render={<BaseButton type="button" />}
+                                                                    title={item.tooltip}
+                                                                    onClick={() => item.onClick()}
+                                                                >
+                                                                    <span>{item.label}</span>
+                                                                </Menu.Item>
+                                                            ) : (
+                                                                <Menu.CheckboxItem
+                                                                    key={item.id}
+                                                                    checked={item.checked}
+                                                                    className="octane-wired__menu-item"
+                                                                    closeOnClick={false}
+                                                                    disabled={item.disabled}
+                                                                    nativeButton
+                                                                    render={<BaseButton type="button" />}
+                                                                    title={item.tooltip}
+                                                                    onCheckedChange={() => item.onClick()}
+                                                                >
+                                                                    <span className="octane-wired__menu-check">{item.checked ? '\u2611' : '\u2610'}</span>
+                                                                    <span>{item.label}</span>
+                                                                </Menu.CheckboxItem>
+                                                            )
+                                                        ) : (
+                                                            // biome-ignore lint/suspicious/noArrayIndexKey: a spacer is a null entry of the menu list; its place between two groups is all it has
+                                                            <div key={`spacer-${index}`} className="octane-wired__menu-spacer" />
+                                                        )
+                                                    )}
+                                                </Menu.Popup>
+                                            </Menu.Positioner>
+                                        </Menu.Portal>
+                                    </Menu.Root>
                                 </div>
-                            ) : (
-                                <>
-                                    {!!splitWiredName(wiredName).kind && <span className="octane-wired__summary-kind">{splitWiredName(wiredName).kind}</span>}
-                                    <Text bold className="octane-wired__summary-title">
-                                        {splitWiredName(wiredName).title}
-                                    </Text>
-                                </>
-                            )}
-                            {headerButton && (
-                                <BaseButton className="octane-wired__header-button" type="button" onClick={onHeaderButton}>
-                                    {localizeWithFallback(WIRED_HEADER_BUTTON_KEYS[headerButton].key, WIRED_HEADER_BUTTON_KEYS[headerButton].fallback)}
-                                </BaseButton>
-                            )}
-                        </div>
-                        {!!headerOption && <div className="octane-wired__header-option">{headerOption}</div>}
-                    </div>
-                    <div className="octane-wired__body">
-                        {/* The sections; the proto styles draw them inside an inner border (InnerBorderFramePreset). */}
-                        <div className="octane-wired__sections">{renderSections()}</div>
-                        <div className="octane-wired__divider octane-wired__divider--actions" />
-                        <div className="flex items-center gap-3 octane-wired__actions">
-                            <Button
-                                disabled={!roomSettings.canModify}
-                                fullWidth
-                                variant="secondary"
-                                classNames={['octane-wired__button', 'octane-wired__button--primary']}
-                                onClick={() => onSave(false)}
-                            >
-                                {LocalizeText('wiredfurni.ready')}
-                            </Button>
-                            <Button fullWidth variant="secondary" classNames={['octane-wired__button', 'octane-wired__button--secondary']} onClick={onClose}>
-                                {LocalizeText('cancel')}
-                            </Button>
-                        </div>
-                    </div>
-                </OctaneCardContentView>
-            </OctaneCardView>
-        </NativeTextTree>
+                            </OctaneCardHeaderView>
+                            <OctaneCardContentView classNames={['octane-wired__content']} gap={0}>
+                                <div className="octane-wired__section octane-wired__summary">
+                                    {/* Only the Illumina wired frame carries the banner (illumina_light_frame_wired's wired_header_bg). */}
+                                    {!styleTokens.isVolter && (
+                                        <>
+                                            <img
+                                                className="octane-wired__summary-bg octane-wired__summary-bg--left"
+                                                src={bannerArt?.left ?? wiredBgLeft}
+                                                alt=""
+                                            />
+                                            <img
+                                                className="octane-wired__summary-bg octane-wired__summary-bg--right"
+                                                src={bannerArt?.right ?? wiredBgRight}
+                                                alt=""
+                                            />
+                                        </>
+                                    )}
+                                    {wiredStyle === 'holidays' && <WiredHolidayHeader hasSelector={!!headerOption} />}
+                                    <div className="octane-wired__summary-copy">
+                                        {styleTokens.isVolter ? (
+                                            // VolterHeaderPreset: the type icon and the whole name on one line.
+                                            <div className="octane-wired__summary-line">
+                                                {trigger && holderKind(trigger) && (
+                                                    <img className="octane-wired__summary-icon" src={WIRED_TYPE_ICONS[holderKind(trigger)]} alt="" />
+                                                )}
+                                                <Text bold className="octane-wired__summary-title">
+                                                    {wiredName}
+                                                </Text>
+                                            </div>
+                                        ) : (
+                                            <>
+                                                {!!splitWiredName(wiredName).kind && (
+                                                    <span className="octane-wired__summary-kind">{splitWiredName(wiredName).kind}</span>
+                                                )}
+                                                <Text bold className="octane-wired__summary-title">
+                                                    {splitWiredName(wiredName).title}
+                                                </Text>
+                                            </>
+                                        )}
+                                        {headerButton && (
+                                            <BaseButton className="octane-wired__header-button" type="button" onClick={onHeaderButton}>
+                                                {localizeWithFallback(
+                                                    WIRED_HEADER_BUTTON_KEYS[headerButton].key,
+                                                    WIRED_HEADER_BUTTON_KEYS[headerButton].fallback
+                                                )}
+                                            </BaseButton>
+                                        )}
+                                    </div>
+                                    {!!headerOption && <div className="octane-wired__header-option">{headerOption}</div>}
+                                </div>
+                                <div className="octane-wired__body">
+                                    {/* The sections; the proto styles draw them inside an inner border (InnerBorderFramePreset). */}
+                                    <div className="octane-wired__sections">{renderSections()}</div>
+                                    <div className="octane-wired__divider octane-wired__divider--actions" />
+                                    <div className="flex items-center gap-3 octane-wired__actions">
+                                        <Button
+                                            disabled={!roomSettings.canModify}
+                                            fullWidth
+                                            variant="secondary"
+                                            classNames={['octane-wired__button', 'octane-wired__button--primary']}
+                                            onClick={() => onSave(false)}
+                                        >
+                                            {LocalizeText('wiredfurni.ready')}
+                                        </Button>
+                                        <Button
+                                            fullWidth
+                                            variant="secondary"
+                                            classNames={['octane-wired__button', 'octane-wired__button--secondary']}
+                                            onClick={onClose}
+                                        >
+                                            {LocalizeText('cancel')}
+                                        </Button>
+                                    </div>
+                                </div>
+                            </OctaneCardContentView>
+                        </OctaneCardView>
+                    </NativeTextTree>
+                </PopupThemeContext>
+            </NativeTextSkinContext>
+        </WiredSkinContext>
     );
 };

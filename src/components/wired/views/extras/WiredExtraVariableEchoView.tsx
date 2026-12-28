@@ -10,6 +10,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
+import { WiredIcon } from '../WiredIcon';
 import { fromWiredVariableId, toWiredVariableId, wiredVariableIdTarget } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
@@ -244,7 +245,7 @@ export const WiredExtraVariableEchoView: FC = () => {
                                     className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${sourceTargetType === button.key ? 'is-active' : ''}`}
                                     onClick={() => handleTargetTypeChange(button.key)}
                                 >
-                                    <img src={button.icon} alt={button.key} />
+                                    <WiredIcon src={button.icon} alt={button.key} />
                                 </BaseButton>
                             ))}
                         </div>

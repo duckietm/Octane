@@ -49,6 +49,7 @@ import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
+import { WiredIcon } from '../WiredIcon';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -350,7 +351,7 @@ export const WiredExtraVariableFxView: FC<WiredExtraVariableFxViewProps> = (prop
                         patchTokens({ overrideMinToken: '', overrideMaxToken: '' });
                     }}
                 >
-                    <img alt="" src={option.icon} />
+                    <WiredIcon alt="" src={option.icon} />
                 </BaseButton>
             ))}
         </fieldset>

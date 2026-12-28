@@ -10,6 +10,7 @@ import { CollapsibleSection } from '../../../../common/CollapsibleSection';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
+import { WiredIcon } from '../WiredIcon';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdTarget } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
@@ -275,7 +276,7 @@ export const WiredTriggerVariableChangedView: FC = () => {
                                             setVariableToken('');
                                         }}
                                     >
-                                        <img src={button.icon} alt={button.key} />
+                                        <WiredIcon src={button.icon} alt={button.key} />
                                     </BaseButton>
                                 ))}
                             </div>

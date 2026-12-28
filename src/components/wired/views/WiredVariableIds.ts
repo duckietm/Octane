@@ -53,6 +53,7 @@ const HABBO_INTERNAL_VARIABLE_IDS: Record<WiredVariablePickerTarget, Record<stri
         '@projectile.animation.position.y': '-2104',
         '@projectile.animation.position.altitude': '-2105',
         '@projectile.animation.is_travelling': '-2106',
+        '@projectile.animation.position': '-2107',
         '~background_color.hue': '~100',
         '~background_color.saturation': '~101',
         '~background_color.lightness': '~102',
@@ -103,6 +104,8 @@ const HABBO_INTERNAL_VARIABLE_IDS: Record<WiredVariablePickerTarget, Record<stri
         '@is_muted': '-243',
         '@is_trading': '-244',
         '@habbicon': '-245',
+        '@is_camera_controlled': '-246',
+        '@wired_effect': '-247',
         '@favourite_group_id': '-250',
         '@dance': '-260',
         '@sign': '-261',
@@ -292,3 +295,26 @@ export const wiredVariableIdList = (...ids: string[]): string[] => {
 
     return ids.slice(0, length).map((id) => id || WIRED_VARIABLE_ID_NONE);
 };
+
+/** The built-in variables that name their values: type, gender, direction, team, dance, weekday, month, ... */
+const NAMED_VALUE_VARIABLE_IDS = new Set([
+    '-129',
+    '-205',
+    '-206',
+    '-232',
+    '-238',
+    '-239',
+    '-260',
+    '-266',
+    '-284',
+    '-1005',
+    '-1009',
+    '-450',
+    '-460',
+    '-464',
+    '~120'
+]);
+
+/** Whether a text can show the name of this built-in variable's value ("Friday") instead of its number. */
+export const wiredVariableNamesValues = (target: WiredVariablePickerTarget, token: string): boolean =>
+    token.startsWith(INTERNAL_TOKEN_PREFIX) && NAMED_VALUE_VARIABLE_IDS.has(toWiredVariableId(target, token));

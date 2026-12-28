@@ -21,6 +21,7 @@ import { NumberInput } from '../../../../common/NumberInput';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { sortWiredSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
 import { WiredSelectorBaseView } from './WiredSelectorBaseView';
 
@@ -392,7 +393,7 @@ export const WiredNeighborhoodSelectorView: FC = () => {
                                         className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${isUser === button.isUser ? 'is-active' : ''}`}
                                         onClick={() => setIsUser(button.isUser)}
                                     >
-                                        <img src={button.icon} alt={button.key} />
+                                        <WiredIcon src={button.icon} alt={button.key} />
                                     </BaseButton>
                                 ))}
                             </div>

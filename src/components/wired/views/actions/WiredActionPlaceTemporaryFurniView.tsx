@@ -11,6 +11,7 @@ import { Radio } from '../../../../common/Radio';
 import { Hint } from '../../../../common/Tooltip';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { sortWiredSourceOptions, useAvailableUserSources } from '../WiredSourcesSelector';
 import {
     customVariablePickerEntries,
@@ -175,7 +176,7 @@ export const WiredActionPlaceTemporaryFurniView: FC = () => {
                         className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${isUser === button.isUser ? 'is-active' : ''}`}
                         onClick={() => onChange(button.isUser)}
                     >
-                        <img src={button.icon} alt={button.key} />
+                        <WiredIcon src={button.icon} alt={button.key} />
                     </BaseButton>
                 </Hint>
             ))}

@@ -126,6 +126,7 @@ import './css/user-settings/UserSettingsView.css';
 import './css/vault/VaultView.css';
 import './css/widgets/FurnitureWidgets.css';
 import './css/WiredView.css';
+import './css/WiredThemes.css';
 import './css/wired/WiredMessageEditor.css';
 import './css/wired/WiredTraxSound.css';
 import './css/wired-tools/WiredTable.css';

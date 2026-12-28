@@ -153,6 +153,7 @@ const INTERNAL_VARIABLES: Record<'user' | 'furni' | 'global' | 'context', IInter
         createInternalMeta('@owner_id', false, true),
         // A presence flag with no value (Give / Remove Variable on floor furni); only Has Variable reads it.
         createInternalMeta('@can_move_freely', false, false),
+        createInternalMeta('@projectile.animation.position', false, true),
         createInternalMeta('@projectile.animation.position.x', false, true),
         createInternalMeta('@projectile.animation.position.y', false, true),
         createInternalMeta('@projectile.animation.position.altitude', false, true),
@@ -175,6 +176,8 @@ const INTERNAL_VARIABLES: Record<'user' | 'furni' | 'global' | 'context', IInter
         createInternalMeta('@is_trading', false, true),
         createInternalMeta('@is_frozen', false, true),
         createInternalMeta('@effect_id', false, true),
+        createInternalMeta('@wired_effect', true, true),
+        createInternalMeta('@is_camera_controlled', false, true),
         createInternalMeta('@team_score', false, true),
         createInternalMeta('@team_color', false, true),
         createInternalMeta('@team_type', false, true),

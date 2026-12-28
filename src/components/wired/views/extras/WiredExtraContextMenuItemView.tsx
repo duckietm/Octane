@@ -36,6 +36,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
 import { Hint } from '../../../../common/Tooltip';
 import { useWired, useWiredTools } from '../../../../hooks';
+import { WiredIcon } from '../WiredIcon';
 import { fromWiredVariableId } from '../WiredVariableIds';
 import {
     buildWiredVariablePickerEntries,
@@ -212,7 +213,7 @@ export const WiredExtraContextMenuItemView: FC = () => {
                                     data-testid={`wired-context-menu-type-${type.value}`}
                                     onClick={() => setMenuType(type.value)}
                                 >
-                                    <img alt="" src={type.icon} />
+                                    <WiredIcon alt="" src={type.icon} />
                                 </BaseButton>
                             ))}
                         </fieldset>

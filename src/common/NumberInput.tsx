@@ -1,6 +1,7 @@
 import { NumberField } from '@base-ui/react/number-field';
 import { type InputHTMLAttributes, type MouseEvent as ReactMouseEvent, type Ref, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { usePopupTheme } from './PopupTheme';
 
 export interface NumberChangeEvent {
     target: { value: string; valueAsNumber: number; name?: string };
@@ -66,6 +67,10 @@ interface StepperRect {
  */
 const NumberSteppers = ({ input, onEnter, onLeave }: { input: HTMLInputElement; onEnter: () => void; onLeave: () => void }) => {
     const [rect, setRect] = useState<StepperRect | null>(null);
+    const popupTheme = usePopupTheme(
+        'octane-number-steppers',
+        rect ? { top: rect.top, left: rect.left, width: STEPPER_WIDTH, height: rect.height } : undefined
+    );
 
     useLayoutEffect(() => {
         const measure = () => {
@@ -89,8 +94,7 @@ const NumberSteppers = ({ input, onEnter, onLeave }: { input: HTMLInputElement; 
     return createPortal(
         // biome-ignore lint/a11y/noStaticElementInteractions: the frame of the two stepper buttons: it keeps the caret in the field while one is pressed and tells the field the pointer is over them
         <span
-            className="octane-number-steppers"
-            style={{ top: rect.top, left: rect.left, width: STEPPER_WIDTH, height: rect.height }}
+            {...popupTheme}
             // Keeps the focus (and the caret) in the input while a stepper is pressed.
             onMouseDown={(event: ReactMouseEvent) => event.preventDefault()}
             onMouseEnter={onEnter}

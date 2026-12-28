@@ -21,6 +21,7 @@ import { Slider, Text } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
+import { WiredIcon } from '../WiredIcon';
 
 interface WiredActionDelaySectionProps {
     /** The delay as sent: pulses, or a negative number of milliseconds in precise mode. */
@@ -108,7 +109,7 @@ export const WiredActionDelaySection: FC<WiredActionDelaySectionProps> = ({ valu
                                 className="octane-wired__delay-mode-button"
                                 onClick={() => setMenuOpen((open) => !open)}
                             >
-                                <img src={precise ? delayPreciseIcon : delayStandardIcon} alt="" />
+                                <WiredIcon src={precise ? delayPreciseIcon : delayStandardIcon} alt="" />
                             </BaseButton>
                         </Hint>
                         {menuOpen && (

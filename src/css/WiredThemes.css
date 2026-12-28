@@ -1,0 +1,577 @@
+/*
+ * The colour themes of the Illumina wired window (api/wired/WiredThemes.ts). The window keeps the Illumina shapes and
+ * measures of WiredView.css; these rules put the theme's colours and pictures on them. Lists that open outside the window
+ * (selects, the variable picker) get the same class and variables handed on (common/PopupTheme.ts, WiredSkinContext.ts).
+ */
+.octane-wired--theme-dark {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/dark/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/dark/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/dark/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/dark/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/dark/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/dark/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/dark/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/dark/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/dark/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/dark/button-pressed.png");
+}
+
+.octane-wired--theme-midnight,
+.octane-wired--theme-holidays {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/midnight/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/midnight/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/midnight/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/midnight/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/midnight/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/midnight/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/midnight/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/midnight/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/midnight/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/midnight/button-pressed.png");
+}
+
+.octane-wired--theme-twilight {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/twilight/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/twilight/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/twilight/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/twilight/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/twilight/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/twilight/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/twilight/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/twilight/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/twilight/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/twilight/button-pressed.png");
+}
+
+.octane-wired--theme-forest {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/forest/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/forest/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/forest/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/forest/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/forest/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/forest/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/forest/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/forest/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/forest/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/forest/button-pressed.png");
+}
+
+.octane-wired--theme-rose {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/rose/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/rose/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/rose/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/rose/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/rose/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/rose/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/rose/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/rose/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/rose/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/rose/button-pressed.png");
+}
+
+.octane-wired--theme-frost {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/frost/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/frost/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/frost/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/frost/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/frost/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/frost/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/frost/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/frost/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/frost/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/frost/button-pressed.png");
+}
+
+.octane-wired--theme-crimson {
+    --wired-theme-checkbox-image: url("@/assets/images/wired/themes/crimson/checkbox.png");
+    --wired-theme-radio-image: url("@/assets/images/wired/themes/crimson/radio.png");
+    --wired-theme-close-image: url("@/assets/images/wired/themes/crimson/close.png");
+    --wired-theme-menu-image: url("@/assets/images/wired/themes/crimson/menu.png");
+    --wired-theme-slider-thumb-image: url("@/assets/images/wired/themes/crimson/slider-thumb.png");
+    --wired-theme-scroll-thumb-image: url("@/assets/images/wired/themes/crimson/scroll-thumb.png");
+    --wired-theme-scroll-track-image: url("@/assets/images/wired/themes/crimson/scroll-track.png");
+    --wired-theme-button-image: url("@/assets/images/wired/themes/crimson/button.png");
+    --wired-theme-button-hover-image: url("@/assets/images/wired/themes/crimson/button-hover.png");
+    --wired-theme-button-pressed-image: url("@/assets/images/wired/themes/crimson/button-pressed.png");
+}
+
+/* On a dark theme every text is white, over the tints of the palette (set inline on the window and its lists). */
+.octane-wired--dark {
+    --wired-theme-ink: #fff !important;
+    --wired-theme-title: #fff !important;
+    --wired-theme-soft: #fff !important;
+    --wired-theme-row-text: #fff !important;
+    --wired-soft-text: #fff !important;
+}
+
+.octane-card-shell.octane-wired.octane-wired--themed {
+    --octane-card-text: var(--wired-theme-ink);
+
+    border-color: var(--wired-theme-ruler) !important;
+    box-shadow: inset 0 0 0 1px var(--wired-theme-ruler-light) !important;
+    color: var(--wired-theme-ink);
+}
+
+.octane-wired.octane-wired--themed {
+    .octane-wired__header .octane-card-title {
+        color: var(--wired-theme-ink) !important;
+        text-shadow: none;
+    }
+
+    .octane-wired__header .octane-card-close-button,
+    .octane-wired__menu-toggle {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+        border: 0;
+        border-radius: 0;
+        background: var(--wired-theme-close-image) 0 0 / 72px 20px no-repeat;
+        box-shadow: none;
+        color: transparent;
+        image-rendering: pixelated;
+    }
+
+    .octane-wired__menu-toggle {
+        background-image: var(--wired-theme-menu-image);
+        font-size: 0;
+    }
+
+    .octane-wired__header .octane-card-close-button:hover,
+    .octane-wired__menu-toggle:hover {
+        background-position: -52px 0;
+    }
+
+    .octane-wired__header .octane-card-close-button:active,
+    .octane-wired__menu-toggle:active {
+        background-position: -26px 0;
+    }
+
+    .octane-wired__header .octane-card-close-button::before,
+    .octane-wired__header .octane-card-close-button::after {
+        content: none;
+    }
+
+    .octane-wired__summary {
+        background: var(--wired-theme-banner);
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-wired__summary-bg {
+        top: 0;
+        transform: none;
+        opacity: 1;
+    }
+
+    .octane-wired__summary-bg--left {
+        left: 0;
+    }
+
+    .octane-wired__summary-bg--right {
+        right: 0;
+        left: auto;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .octane-wired__summary-kind,
+    .octane-wired__summary-title {
+        color: var(--wired-theme-title) !important;
+        text-shadow: none;
+    }
+
+    .octane-wired__summary-kind {
+        color: var(--wired-theme-ink) !important;
+    }
+
+    .octane-wired__divider,
+    hr {
+        box-shadow: 0 1px 0 var(--wired-theme-ruler-light);
+    }
+
+    .octane-wired__advanced-toggle,
+    .octane-wired__picker-label,
+    .form-check-label,
+    label,
+    .text-black,
+    .text-dark,
+    .text-primary,
+    .text-\[\#000000\],
+    .text-\[\#18181b\],
+    .text-\[\#418db0\],
+    .text-\[\#376275\] {
+        color: var(--wired-theme-ink) !important;
+        text-shadow: none;
+    }
+
+    .text-muted,
+    [class*="text-black/"],
+    .text-\[\#777\],
+    .text-\[\#6b7280\],
+    .octane-wired-ui-config__help,
+    .text-\[\#6b6659\],
+    .octane-wired__projectile-chevron {
+        color: var(--wired-theme-soft) !important;
+    }
+
+    .text-\[\#ad3434\],
+    .text-\[\#c0392b\],
+    .text-\[\#cc0000\] {
+        color: var(--wired-red-text) !important;
+    }
+
+    .form-check-input[type="checkbox"],
+    .octane-checkbox,
+    input[type="checkbox"] {
+        width: 19px;
+        min-width: 19px;
+        height: 20px;
+        border: 0;
+        border-radius: 0;
+        background: var(--wired-theme-checkbox-image) 0 -23px / 19px 43px no-repeat;
+        box-shadow: none;
+        image-rendering: pixelated;
+    }
+
+    .form-check-input[type="checkbox"]:checked,
+    .octane-checkbox[data-checked],
+    input[type="checkbox"]:checked {
+        background-position: 0 0;
+    }
+
+    .form-check-input[type="checkbox"]:checked::before,
+    .form-check-input[type="checkbox"]:checked::after,
+    .octane-checkbox[data-checked]::before,
+    .octane-checkbox[data-checked]::after,
+    input[type="checkbox"]:checked::before,
+    input[type="checkbox"]:checked::after {
+        content: none;
+    }
+
+    .form-check-input[type="radio"],
+    .octane-radio,
+    input[type="radio"] {
+        width: 11px;
+        min-width: 11px;
+        height: 12px;
+        margin: 3px 4px;
+        border: 0;
+        border-radius: 0;
+        background: var(--wired-theme-radio-image) 0 0 / 11px 24px no-repeat;
+        box-shadow: none;
+        image-rendering: pixelated;
+    }
+
+    .form-check-input[type="radio"]:checked,
+    .octane-radio[data-checked],
+    input[type="radio"]:checked {
+        background-position: 0 -12px;
+    }
+
+    .form-control,
+    .form-select,
+    select,
+    .octane-select-trigger,
+    input[type="text"],
+    input[type="number"],
+    .octane-number-input,
+    textarea,
+    .octane-wired__vpicker-input-region,
+    .octane-wired__value-input {
+        border-color: var(--wired-theme-panel-edge) !important;
+        background-color: var(--wired-theme-field) !important;
+        color: var(--wired-theme-ink) !important;
+        box-shadow: inset 0 0 0 1px var(--wired-theme-line) !important;
+    }
+
+    .octane-wired__body :where(input, textarea) {
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-wired__vpicker-input-region .octane-wired__vpicker-input,
+    .octane-wired__value-input input {
+        background: transparent !important;
+        color: var(--wired-theme-ink) !important;
+        box-shadow: none !important;
+    }
+
+    .octane-wired__value-input.is-invalid,
+    .octane-wired__number-input.is-invalid,
+    .octane-wired__delay-input.is-invalid {
+        background: var(--wired-invalid-background) !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--wired-theme-muted);
+        opacity: 1;
+    }
+
+    .octane-wired__vpicker-collapsed .octane-wired__vpicker-input-region::after {
+        border-top-color: var(--wired-theme-arrow);
+    }
+
+    .octane-wired__button,
+    .octane-wired__picker-button,
+    .octane-wired__selection-toggle,
+    .octane-wired__delay-mode-button,
+    .octane-wired__header-button,
+    .octane-slider-button {
+        border: 1px solid transparent !important;
+        border-image: var(--wired-theme-button-image) 8 4 8 6 fill / 8px 4px 8px 6px !important;
+        background: none !important;
+        box-shadow: none !important;
+        color: var(--wired-theme-ink) !important;
+        text-shadow: none;
+        image-rendering: pixelated;
+    }
+
+    .octane-wired__button:hover,
+    .octane-wired__picker-button:hover,
+    .octane-wired__selection-toggle:hover,
+    .octane-wired__delay-mode-button:hover,
+    .octane-wired__header-button:hover,
+    .octane-slider-button:hover {
+        border-image-source: var(--wired-theme-button-hover-image) !important;
+        filter: none;
+    }
+
+    .octane-wired__button:active,
+    .octane-wired__picker-button:active,
+    .octane-wired__selection-toggle:active,
+    .octane-wired__delay-mode-button:active,
+    .octane-wired__header-button:active,
+    .octane-slider-button:active {
+        border-image-source: var(--wired-theme-button-pressed-image) !important;
+    }
+
+    .octane-wired__selection-toggle.is-active {
+        border-color: var(--wired-theme-ruler) !important;
+        border-image-source: none !important;
+        background: var(--wired-theme-selected) !important;
+    }
+
+    .octane-wired__menu-list,
+    .octane-wired__delay-mode-menu {
+        border-color: var(--wired-theme-menu-edge);
+        background: var(--wired-theme-menu);
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-wired__menu-item {
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-wired__menu-item:hover:not(:disabled),
+    .octane-wired__menu-item[data-highlighted]:not([data-disabled]),
+    .octane-wired__delay-mode-menu button.is-active,
+    .octane-wired__delay-mode-menu button:hover {
+        background: var(--wired-theme-menu-hover);
+    }
+
+    .octane-wired__menu-item:disabled,
+    .octane-wired__menu-item[data-disabled] {
+        color: var(--wired-theme-muted);
+        opacity: 0.6;
+    }
+
+    .octane-wired__menu-spacer {
+        background: var(--wired-theme-line);
+    }
+
+    .bg-white,
+    .bg-light,
+    .bg-muted,
+    .bg-card-grid-item,
+    .bg-gray-50,
+    [class*="bg-black/"],
+    .octane-wired__placeholder-preview,
+    .octane-wired__placeholder-preview:hover,
+    .octane-wired__placeholder-preview.is-copied,
+    .octane-wired__levelup-subvariable-token {
+        border-color: var(--wired-theme-panel-edge) !important;
+        background: var(--wired-theme-panel) !important;
+        color: var(--wired-theme-ink) !important;
+    }
+
+    .octane-wired__placeholder-preview:hover,
+    .octane-wired__placeholder-preview.is-copied {
+        border-color: var(--wired-theme-glow) !important;
+    }
+
+    .border,
+    [class*="border-["] {
+        border-color: var(--wired-theme-line) !important;
+    }
+
+    .octane-slider .track {
+        border-color: var(--wired-theme-panel-edge);
+        box-shadow: none;
+    }
+
+    .octane-slider .track.track-0 {
+        background: var(--wired-theme-glow);
+    }
+
+    .octane-slider .track.track-1 {
+        background: var(--wired-theme-field);
+    }
+
+    .octane-slider .thumb {
+        width: 12px;
+        height: 17px;
+        border: 0;
+        border-radius: 0;
+        background: var(--wired-theme-slider-thumb-image) 0 0 / 12px 17px no-repeat;
+        box-shadow: none;
+        image-rendering: pixelated;
+    }
+
+    .octane-hdropdown {
+        border-color: var(--wired-theme-panel-edge);
+        background: var(--wired-theme-field);
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-hdropdown-arrow {
+        border-top-color: var(--wired-theme-arrow);
+    }
+
+    .octane-wired__value-input-error,
+    .octane-wired__value-input-error::after {
+        border-color: var(--wired-theme-panel-edge);
+        background: var(--wired-invalid-background);
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-wired__vpicker-expanded,
+    .octane-wired__vpicker-list.is-sublist {
+        border-color: var(--wired-theme-panel-edge);
+        background: var(--wired-theme-field);
+        box-shadow: none;
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-wired__value-popup {
+        background: var(--wired-theme-body);
+    }
+
+    .octane-wired__value-popup-source {
+        color: var(--wired-theme-soft);
+    }
+
+    .octane-wired__vpicker-search .octane-wired__vpicker-input-region {
+        border-color: var(--wired-theme-line) !important;
+        box-shadow: none !important;
+    }
+
+    .octane-wired__vpicker-content {
+        background: var(--wired-theme-field);
+    }
+
+    .octane-wired__vpicker-node-name {
+        color: var(--wired-theme-row-text);
+    }
+
+    .octane-wired__vpicker-node-arrow {
+        border-left-color: var(--wired-theme-arrow);
+    }
+
+    .octane-wired__vpicker-empty {
+        color: var(--wired-theme-ink);
+    }
+}
+
+/* Dark line icons on a dark field: shown light. */
+.octane-wired.octane-wired--dark .octane-wired__reference-icon {
+    filter: brightness(0) invert(0.85);
+}
+
+/* Lists portalled out of the window. */
+.octane-popup--themed.octane-select-popup {
+    border-color: var(--wired-theme-panel-edge);
+    background: var(--wired-theme-field);
+    color: var(--wired-theme-ink);
+
+    .octane-select-item[data-selected] {
+        background: var(--wired-theme-selected);
+    }
+
+    .octane-select-item[data-highlighted] {
+        background: var(--wired-theme-list-hover);
+        color: var(--wired-theme-ink);
+    }
+
+    .octane-select-group-label {
+        color: var(--wired-theme-soft);
+    }
+}
+
+.octane-popup--themed.octane-hdropdown-column {
+    border-color: var(--wired-theme-panel-edge);
+    background: var(--wired-theme-field);
+    color: var(--wired-theme-ink);
+
+    .octane-hdropdown-row {
+        background: var(--wired-theme-stripe);
+    }
+
+    .octane-hdropdown-row.is-odd {
+        background: var(--wired-theme-row);
+    }
+
+    .octane-hdropdown-row.is-selected {
+        background: var(--wired-theme-selected);
+    }
+
+    .octane-hdropdown-row[data-highlighted],
+    .octane-hdropdown-row[data-popup-open] {
+        background: var(--wired-theme-hover);
+    }
+
+    .octane-hdropdown-branch {
+        border-left-color: var(--wired-theme-arrow);
+    }
+}
+
+.octane-popup--themed.octane-number-steppers {
+    border-left-color: var(--wired-theme-line);
+    background: var(--wired-theme-button);
+
+    .octane-number-step:hover {
+        background: var(--wired-theme-hover);
+    }
+
+    .octane-number-step--up::before {
+        border-bottom-color: var(--wired-theme-arrow);
+    }
+
+    .octane-number-step--down::before {
+        border-top-color: var(--wired-theme-arrow);
+    }
+}
+
+/* The winter header draws its own scene over the banner, under the name in cream and ice blue. */
+.octane-wired.octane-wired--theme-holidays {
+    .octane-wired__summary-bg {
+        display: none;
+    }
+
+    .octane-wired__summary-kind {
+        color: #ffdb91 !important;
+    }
+
+    .octane-wired__summary-title {
+        color: #c3e7fb !important;
+    }
+}
+
+.octane-wired__holiday-header {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+}

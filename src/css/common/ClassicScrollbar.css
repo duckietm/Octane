@@ -310,3 +310,53 @@
 .has-air-scrollbar[data-scrollable="false"]::-webkit-scrollbar-button:single-button:vertical:increment {
     background-image: url("../../assets/images/habbo-skin/slices/scroll-down-3-disabled.png");
 }
+
+/* The theme's own 9 px scrollbar, in the window and in its lists; over the classic one of the interface. */
+.octane-wired.octane-wired--themed::-webkit-scrollbar,
+.octane-wired.octane-wired--themed *::-webkit-scrollbar,
+.octane-popup--themed.octane-popup--themed::-webkit-scrollbar,
+.octane-popup--themed.octane-popup--themed *::-webkit-scrollbar {
+    width: 9px !important;
+}
+
+.octane-wired.octane-wired--themed::-webkit-scrollbar-button:single-button:vertical:decrement,
+.octane-wired.octane-wired--themed *::-webkit-scrollbar-button:single-button:vertical:decrement,
+.octane-popup--themed.octane-popup--themed::-webkit-scrollbar-button:single-button:vertical:decrement,
+.octane-popup--themed.octane-popup--themed *::-webkit-scrollbar-button:single-button:vertical:decrement {
+    display: none !important;
+    height: 0 !important;
+}
+
+.octane-wired.octane-wired--themed::-webkit-scrollbar-button:single-button:vertical:increment,
+.octane-wired.octane-wired--themed *::-webkit-scrollbar-button:single-button:vertical:increment,
+.octane-popup--themed.octane-popup--themed::-webkit-scrollbar-button:single-button:vertical:increment,
+.octane-popup--themed.octane-popup--themed *::-webkit-scrollbar-button:single-button:vertical:increment {
+    display: none !important;
+    height: 0 !important;
+}
+
+.octane-wired.octane-wired--themed::-webkit-scrollbar-track:vertical,
+.octane-wired.octane-wired--themed *::-webkit-scrollbar-track:vertical,
+.octane-popup--themed.octane-popup--themed::-webkit-scrollbar-track:vertical,
+.octane-popup--themed.octane-popup--themed *::-webkit-scrollbar-track:vertical {
+    border: 3px solid transparent !important;
+    border-image: var(--wired-theme-scroll-track-image) 3 fill / 3px !important;
+    background-image: none !important;
+}
+
+.octane-wired.octane-wired--themed::-webkit-scrollbar-thumb:vertical,
+.octane-wired.octane-wired--themed *::-webkit-scrollbar-thumb:vertical,
+.octane-popup--themed.octane-popup--themed::-webkit-scrollbar-thumb:vertical,
+.octane-popup--themed.octane-popup--themed *::-webkit-scrollbar-thumb:vertical {
+    border: 4px solid transparent !important;
+    border-image: var(--wired-theme-scroll-thumb-image) 4 fill / 4px !important;
+    background-image: none !important;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .octane-wired.octane-wired--themed,
+    .octane-wired.octane-wired--themed *,
+    .octane-popup--themed.octane-popup--themed {
+        scrollbar-color: var(--wired-theme-button) var(--wired-theme-field) !important;
+    }
+}

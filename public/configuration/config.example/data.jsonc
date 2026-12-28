@@ -386,6 +386,214 @@
             "isAmbassadorOnly": true
         },
         {
+            "styleId": 1000,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1001,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1002,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1003,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1004,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1005,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1006,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1007,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1010,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1011,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1012,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1013,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1014,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1015,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1016,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1017,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1018,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1019,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1020,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1021,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1022,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1023,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1024,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1025,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1026,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
+            "styleId": 1027,
+            "minRank": 0,
+            "isSystemStyle": false,
+            "isHcOnly": false,
+            "isAmbassadorOnly": false,
+            "isPurchasable": true
+        },
+        {
             "styleId": 1028,
             "minRank": 0,
             "isSystemStyle": false,

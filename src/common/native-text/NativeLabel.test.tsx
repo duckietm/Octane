@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BaseButton } from '../BaseButton';
 import { Text } from '../Text';
 import { NativeLabel } from './NativeLabel';
+import { NativeTextSkinContext } from './NativeTextSkinContext';
 import { nativeTextChildren } from './nativeTextChildren';
 import { forceNativeTextEnabled } from './nativeTextEnabled';
 
@@ -48,6 +49,18 @@ describe('NativeLabel', () => {
         cleanup();
         forceNativeTextEnabled(null);
         vi.restoreAllMocks();
+    });
+
+    it('is drawn again in its new colour when the window around it changes its look', () => {
+        const style = vi.spyOn(window, 'getComputedStyle').mockReturnValue(computed({ color: 'rgb(0, 0, 0)' }));
+        const label = <NativeLabel text="Navigator" />;
+        const { rerender } = render(<NativeTextSkinContext value="illumina">{label}</NativeTextSkinContext>);
+
+        expect(screen.getByTestId('native').dataset.font).toBe('Ubuntu 12 bold 0');
+
+        style.mockReturnValue(computed());
+        rerender(<NativeTextSkinContext value="twilight">{label}</NativeTextSkinContext>);
+        expect(screen.getByTestId('native').dataset.font).toBe('Ubuntu 12 bold ffffff');
     });
 
     it('draws the text in the font its CSS resolves to', () => {
