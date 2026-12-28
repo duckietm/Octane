@@ -39,6 +39,7 @@ export * from './RoomEventRules';
 export * from './RoomObjectItem';
 export * from './resolveChatBubbleWidth';
 export * from './resolveChatMode';
+export * from './SpecialSystemChat';
 export * from './TeleportRelink';
 export * from './UseProductItem';
 export * from './VoteValue';

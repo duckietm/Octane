@@ -11,12 +11,18 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@octane/renderer', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    CallForHelpMessageComposer: class {},
+    CallForHelpMessageComposer: class {
+        args: unknown[];
+
+        constructor(...args: unknown[]) {
+            this.args = args;
+        }
+    },
     GetSessionDataManager: () => ({ userId: 1, ignoreUser: mocks.ignoreUser, isUserIgnored: mocks.isUserIgnored })
 }));
 vi.mock('../../../hooks', () => ({
     useHelp: () => ({ activeReport: mocks.report, setActiveReport: vi.fn(), sendReport: mocks.sendReport }),
-    useModTools: () => ({ cfhCategories: [] })
+    useModTools: () => ({ cfhCategories: [{ name: 'unlawful_activity' }, { name: 'scamming' }] })
 }));
 vi.mock('../../../hooks/handheld/useHandheldLayout', () => ({ useIsHandheld: () => false }));
 
@@ -42,6 +48,28 @@ describe('sending a report', () => {
 
         expect(mocks.sendReport).toHaveBeenCalledTimes(1);
         expect(mocks.ignoreUser.mock.calls).toEqual([[42]]);
+    });
+
+    it('sends who reports with an unlawful-activity report only', () => {
+        const reporter = { name: 'Test 1', email: 'test@example.com', confirmed: true };
+
+        for (const cfhCategory of [0, 1]) {
+            mocks.report = {
+                reportType: ReportType.BULLY,
+                reportedUserId: 42,
+                cfhCategory,
+                cfhTopic: 40,
+                roomId: 1,
+                message: 'Test 1',
+                reportedChats: [],
+                reporter
+            };
+            render(<ReportSummaryView />);
+            fireEvent.click(screen.getByRole('button'));
+            cleanup();
+        }
+
+        expect(mocks.sendReport.mock.calls.map(([composer]) => composer.args.slice(5))).toEqual([['Test 1', 'test@example.com'], []]);
     });
 
     it('does not ignore somebody who may harm themselves, somebody already ignored, or nobody in particular', () => {

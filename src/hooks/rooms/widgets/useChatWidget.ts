@@ -30,7 +30,8 @@ import {
     loadEmojiShortcodes,
     PlaySound,
     RoomChatFormatter,
-    resolveChatMode
+    resolveChatMode,
+    specialSystemChatText
 } from '../../../api';
 import { getStoredChatTextSize } from '../../../components/room/widgets/chat-input/chatTextSize';
 import { SoundboardRoomMessageEvent } from '../../../events';
@@ -191,6 +192,10 @@ const useChatWidgetState = () => {
         // The unit is in the room but its user data is not (yet): there is no one to put the bubble on.
         if (!userData) return;
 
+        const specialText = event.chatType === RoomSessionChatEvent.CHAT_TYPE_SPECIAL_SYSTEM ? specialSystemChatText(event.extraParam) : null;
+
+        if (event.chatType === RoomSessionChatEvent.CHAT_TYPE_SPECIAL_SYSTEM && specialText === null) return;
+
         let username = '';
         let avatarColor = 0;
         const imageUrl: string = null;
@@ -224,6 +229,10 @@ const useChatWidgetState = () => {
         }
 
         switch (chatType) {
+            case RoomSessionChatEvent.CHAT_TYPE_SPECIAL_SYSTEM:
+                text = specialText;
+                styleId = SystemChatStyleEnum.GENERIC;
+                break;
             case RoomSessionChatEvent.CHAT_TYPE_RESPECT:
                 text = LocalizeText('widgets.chatbubble.respect', ['username'], [username]);
 
@@ -281,7 +290,8 @@ const useChatWidgetState = () => {
         const outgoingTranslation = isTranslatableChatType && userData.webID === ownUserId ? consumeOutgoingTranslation(text) : null;
         const originalText = outgoingTranslation?.originalText || text;
         const isBotLine = userType === RoomObjectType.BOT || userType === RoomObjectType.RENTABLE_BOT;
-        const formattedText = RoomChatFormatter(originalText, isBotLine || isNotificationChatStyle(styleId), isLightTextChatStyle(styleId));
+        const plainFormattedText = RoomChatFormatter(originalText, isBotLine || isNotificationChatStyle(styleId), isLightTextChatStyle(styleId));
+        const formattedText = specialText === null ? plainFormattedText : `<strong>${plainFormattedText}</strong>`;
         const color = avatarColor && (`#${avatarColor.toString(16).padStart(6, '0')}` || null);
 
         const chatMessage = new ChatBubbleMessage(

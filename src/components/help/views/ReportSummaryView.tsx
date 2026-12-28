@@ -7,7 +7,7 @@ import {
     GetSessionDataManager
 } from '@octane/renderer';
 import type { FC } from 'react';
-import { ChatEntryPlainText, CreateLinkEvent, GoToDesktop, LocalizeText, localizeWithFallback, ReportType } from '../../../api';
+import { ChatEntryPlainText, CreateLinkEvent, GoToDesktop, LocalizeText, localizeWithFallback, ReportType, reporterContactFields } from '../../../api';
 import { Button, Text } from '../../../common';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { useHelp, useModTools } from '../../../hooks';
@@ -33,6 +33,7 @@ export const ReportSummaryView: FC = () => {
 
     const submitReport = () => {
         const chats: (string | number)[] = [];
+        const contact = reporterContactFields(activeReport.reporter, cfhCategories[activeReport.cfhCategory]?.name);
 
         switch (activeReport.reportType) {
             case ReportType.BULLY:
@@ -44,7 +45,9 @@ export const ReportSummaryView: FC = () => {
                     chats.push(entry.webId, ChatEntryPlainText(entry));
                 });
 
-                sendReport(new CallForHelpMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, reportedRoomId, chats));
+                sendReport(
+                    new CallForHelpMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, reportedRoomId, chats, ...contact)
+                );
                 break;
             }
             case ReportType.IM:
@@ -52,11 +55,17 @@ export const ReportSummaryView: FC = () => {
                     chats.push(entry.webId, ChatEntryPlainText(entry));
                 });
 
-                sendReport(new CallForHelpFromIMMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, chats));
+                sendReport(new CallForHelpFromIMMessageComposer(activeReport.message, activeReport.cfhTopic, activeReport.reportedUserId, chats, ...contact));
                 break;
             case ReportType.THREAD:
                 sendReport(
-                    new CallForHelpFromForumThreadMessageComposer(activeReport.groupId, activeReport.threadId, activeReport.cfhTopic, activeReport.message)
+                    new CallForHelpFromForumThreadMessageComposer(
+                        activeReport.groupId,
+                        activeReport.threadId,
+                        activeReport.cfhTopic,
+                        activeReport.message,
+                        ...contact
+                    )
                 );
                 break;
             case ReportType.MESSAGE:
@@ -66,7 +75,8 @@ export const ReportSummaryView: FC = () => {
                         activeReport.threadId,
                         activeReport.messageId,
                         activeReport.cfhTopic,
-                        activeReport.message
+                        activeReport.message,
+                        ...contact
                     )
                 );
                 break;
@@ -77,7 +87,8 @@ export const ReportSummaryView: FC = () => {
                         activeReport.roomId,
                         activeReport.reportedUserId,
                         activeReport.cfhTopic,
-                        activeReport.roomObjectId
+                        activeReport.roomObjectId,
+                        ...contact
                     )
                 );
                 break;
@@ -113,7 +124,11 @@ export const ReportSummaryView: FC = () => {
                                   .join(' · ')
                             : ''
                     ],
-                    [localizeWithFallback('octane.handheld.help.summary.message', 'In your words'), activeReport.message ?? '']
+                    [localizeWithFallback('octane.handheld.help.summary.message', 'In your words'), activeReport.message ?? ''],
+                    [
+                        localizeWithFallback('octane.handheld.help.summary.reporter', 'Your details'),
+                        reporterContactFields(activeReport.reporter, category?.name).join(' · ')
+                    ]
                 ]}
                 onSubmit={submitReport}
             />

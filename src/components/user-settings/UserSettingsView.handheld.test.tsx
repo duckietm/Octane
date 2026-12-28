@@ -110,6 +110,7 @@ vi.mock('../../common', () => ({
 
 import { UserSettingsEvent, UserSettingsPrivacyComposer, UserSettingsSoundComposer } from '@octane/renderer';
 import { useWiredCinematicStore } from '../../hooks/wired/wiredCinematicStore';
+import { selectOption } from '../../test-utils/selectOption';
 import { UserSettingsView } from './UserSettingsView';
 
 const phone = (orientation: 'portrait' | 'landscape' = 'portrait') => act(() => useHandheldStore.setState({ layout: { active: true, orientation } }));
@@ -223,6 +224,18 @@ describe('UserSettingsView on a phone', () => {
 });
 
 describe('UserSettingsView on the desktop', () => {
+    it('offers free flow and normal as own choices beside the room default', () => {
+        openSettings('chat');
+
+        selectOption(screen.getByRole('combobox', { name: 'Chat mode' }), 'Free flow');
+        selectOption(screen.getByRole('combobox', { name: 'Bubble width' }), 'Normal chat bubbles');
+        selectOption(screen.getByRole('combobox', { name: 'Scroll speed' }), 'Scroll up normally');
+
+        const composer = mocks.send.mock.calls.at(-1)[0] as { a: number; b: number; c: number };
+
+        expect([composer.a, composer.b, composer.c]).toEqual([2, 3, 3]);
+    });
+
     it('keeps the AIR window, scaled by the window and with Back as its last button', () => {
         openSettings('chat');
 

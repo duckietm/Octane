@@ -25,11 +25,18 @@ vi.mock('@octane/renderer', async (importOriginal) => ({
     GetRoomEngine: () => ({ getRoomObject: () => ({ id: 1, model: { getValue: () => '' } }) }),
     GetGuestRoomResultEvent: class {},
     RoomChatSettingsEvent: class {},
-    RoomSessionChatEvent: { CHAT_EVENT: 'chat', CHAT_TYPE_SPEAK: 0, CHAT_TYPE_WHISPER: 1, CHAT_TYPE_SHOUT: 2, CHAT_TYPE_RESPECT: 3 },
+    RoomSessionChatEvent: {
+        CHAT_EVENT: 'chat',
+        CHAT_TYPE_SPEAK: 0,
+        CHAT_TYPE_WHISPER: 1,
+        CHAT_TYPE_SHOUT: 2,
+        CHAT_TYPE_RESPECT: 3,
+        CHAT_TYPE_SPECIAL_SYSTEM: 12
+    },
     RoomUserData: class {
         constructor(public roomIndex: number) {}
     },
-    SystemChatStyleEnum: { BOT: 2 }
+    SystemChatStyleEnum: { BOT: 2, GENERIC: 1 }
 }));
 vi.mock('../../events', () => ({
     useMessageEvent: () => undefined,
@@ -111,6 +118,21 @@ describe('room chat order', () => {
         });
 
         expect(result.current.chatMessages.map((message) => /<b>|<strong>|font-weight/.test(message.formattedText))).toEqual([false, true]);
+    });
+
+    it('fills in the text of a special system message and shows nothing for a number without one', () => {
+        h.users.set(1, user(1, 'figure'));
+        h.images.set('figure', h.deferred());
+        const { result } = renderHook(() => useChatWidget());
+
+        act(() => {
+            h.handlers.get('chat')({ ...say(1, ''), chatType: 12, extraParam: 67 });
+            h.handlers.get('chat')({ ...say(1, ''), chatType: 12, extraParam: 1 });
+        });
+
+        expect(result.current.chatMessages.map((message) => [message.formattedText, message.styleId])).toEqual([
+            ['<strong>6666666...  77777777777777...</strong>', 1]
+        ]);
     });
 
     it('lets a bot speak in its own bubble, with the bot bubble as default', () => {

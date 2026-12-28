@@ -739,11 +739,40 @@
     resize: none;
 }
 
+:root[data-handheld] .octane-handheld-help__contact {
+    display: grid;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld="landscape"] .octane-handheld-help__contact {
+    grid-template-columns: 1fr 1fr;
+}
+
+:root[data-handheld] .octane-handheld-help__field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    padding: 0 var(--hh-space-3);
+    border: 1px solid var(--hh-air-border);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: var(--hh-font);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-help__field::placeholder {
+    color: var(--hh-air-text-muted);
+    opacity: 1;
+}
+
 :root[data-handheld="landscape"] .octane-handheld-help__textarea {
     min-height: 120px;
 }
 
-:root[data-handheld] .octane-handheld-help__textarea:focus {
+:root[data-handheld] :is(.octane-handheld-help__textarea, .octane-handheld-help__field):focus {
     border-color: var(--hh-air-blue);
     outline: var(--hh-focus-on-paper);
     outline-offset: 0;

@@ -1,5 +1,5 @@
 import type { FC, ReactNode } from 'react';
-import { LocalizeText, localizeWithFallback } from '../../../api';
+import { type IReporterContact, LocalizeText, localizeWithFallback } from '../../../api';
 import { isSendableReportMessage, REPORT_MESSAGE_MAX_LENGTH } from '../../../api/help/ReportMessage';
 import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
@@ -8,6 +8,7 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../common/Radio';
 import { ToggleButton } from '../../../common/ToggleButton';
 import { HandheldHelpButton, HandheldHelpChevron, HandheldHelpPage } from '../HandheldHelpParts';
+import { ReporterContactFields } from './ReporterContactFields';
 
 /** A head in a round frame, as the user rows show it. */
 const Head: FC<{ figure: string }> = ({ figure }) => (
@@ -243,14 +244,29 @@ export const HandheldSelectTopicView: FC<HandheldSelectTopicViewProps> = (props)
 
 interface HandheldDescribeReportViewProps {
     message: string;
+    description: string;
     minimum: number;
+    /** Who reports, for the unlawful category; null for every other. */
+    reporter: IReporterContact | null;
+    canSubmit: boolean;
     onMessage: (message: string) => void;
+    onReporter: (reporter: IReporterContact) => void;
     onBack: () => void;
     onSubmit: () => void;
 }
 
 /** In your own words: a 16 px text box and how many letters are still needed. */
-export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = ({ message, minimum, onMessage, onBack, onSubmit }) => {
+export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = ({
+    message,
+    description,
+    minimum,
+    reporter,
+    canSubmit,
+    onMessage,
+    onReporter,
+    onBack,
+    onSubmit
+}) => {
     // Counted without the blanks around it, as the emulator counts it.
     const length = message.trim().length;
     const enough = length >= minimum && isSendableReportMessage(message);
@@ -258,13 +274,13 @@ export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = (
     return (
         <NativeTextTree>
             <HandheldHelpPage
-                actions={<StepBar nextDisabled={!enough} nextLabel={LocalizeText('help.emergency.main.submit.button')} onBack={onBack} onNext={onSubmit} />}
-                lead={LocalizeText('help.cfh.input.text')}
+                actions={<StepBar nextDisabled={!canSubmit} nextLabel={LocalizeText('help.emergency.main.submit.button')} onBack={onBack} onNext={onSubmit} />}
+                lead={description}
                 testId="help-report-describe"
                 title={LocalizeText('help.emergency.chat_report.subtitle')}
             >
                 <textarea
-                    aria-label={LocalizeText('help.cfh.input.text')}
+                    aria-label={description}
                     className="octane-handheld-help__textarea"
                     maxLength={REPORT_MESSAGE_MAX_LENGTH}
                     value={message}
@@ -280,6 +296,15 @@ export const HandheldDescribeReportView: FC<HandheldDescribeReportViewProps> = (
                               [String(minimum), String(length)]
                           )}
                 </p>
+                {reporter && (
+                    <ReporterContactFields
+                        checkClassName="octane-handheld-help__check"
+                        className="octane-handheld-help__contact"
+                        contact={reporter}
+                        fieldClassName="octane-handheld-help__field"
+                        onChange={onReporter}
+                    />
+                )}
             </HandheldHelpPage>
         </NativeTextTree>
     );
