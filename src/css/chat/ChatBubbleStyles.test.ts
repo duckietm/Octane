@@ -36,3 +36,27 @@ describe('chat bubble styles 253, 1028, 10000 and 10001', () => {
         expect(styles.some((style) => style.styleId === 253)).toBe(false);
     });
 });
+
+const NFT_STYLES = [
+    1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027
+];
+
+describe('the official NFT chat styles', () => {
+    it.each(NFT_STYLES)('style %i has its bubble rule, its picker picture and its art', (styleId) => {
+        const picture = `url\\(["']@/assets/images/chat/chatbubbles/bubble_${styleId}\\.png["']\\);`;
+
+        expect(css).toMatch(new RegExp(`\\n {8}&\\.bubble-${styleId} \\{\\n\\s+border-image-source: ${picture}`));
+        expect(css).toMatch(new RegExp(`\\n {4}&\\.bubble-${styleId} \\{\\n\\s+background-image: ${picture}`));
+        expect(art(`bubble_${styleId}.png`)).toBe(true);
+        expect(art(`bubble_${styleId}_pointer.png`)).toBe(true);
+    });
+
+    it('offers them only to accounts that own them', () => {
+        const styles = (defaults as Record<string, unknown>)['chat.styles'] as ChatStyleConfigEntry[];
+        const access = { hasSecurity: () => false, canUseSystemStyles: false, disabledStyleIds: [], isClubMember: true, isAmbassador: false };
+        const free = ResolveChatStyleIds(styles, { ...access, ownedPurchasableStyleIds: [] });
+
+        expect(free.filter((styleId) => NFT_STYLES.includes(styleId))).toEqual([]);
+        expect(ResolveChatStyleIds(styles, { ...access, ownedPurchasableStyleIds: [1025] })).toContain(1025);
+    });
+});
