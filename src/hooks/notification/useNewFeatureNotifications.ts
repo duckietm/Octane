@@ -1,9 +1,19 @@
-import { CreateLinkEvent, GetSecondsUntilMessageComposer, SecondsUntilMessageEvent } from '@octane/renderer';
+import {
+    ClaimProductResultEvent,
+    CreateLinkEvent,
+    GetHasClaimedProductComposer,
+    GetSecondsUntilMessageComposer,
+    HasClaimedProductEvent,
+    SecondsUntilMessageEvent
+} from '@octane/renderer';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
     getActiveNewFeatureKeys,
+    getNewFeatureAutoOpenClaimId,
     getNewFeatureConditionState,
     getNewFeaturePendingTimes,
+    isNewFeatureClaimDone,
+    NEW_FEATURE_AUTO_OPEN_DELAY_MS,
     NEW_FEATURE_CONDITION_WAIT_MS,
     NEW_FEATURE_TYPE_COUNTDOWN,
     NEW_FEATURE_TYPE_NORMAL,
@@ -18,6 +28,7 @@ import { OpenUrl } from '../../api/octane/OpenUrl';
 import { SendMessageComposer } from '../../api/octane/SendMessageComposer';
 import { useMessageEvent } from '../events';
 import { useRewardTracks } from '../quests/useRewardTracks';
+import { useRoom } from '../rooms/useRoom';
 
 export interface NewFeatureNotificationEntry {
     config: NewFeatureNotificationConfig;
@@ -30,6 +41,9 @@ export interface NewFeatureNotificationEntry {
     countdownReceivedAt: number;
     /** cancel_link_region: shown from the start except on the promo layout, which shows it after "open". */
     cancelVisible: boolean;
+    /** The claim whose "not claimed" answer lets the link open by itself; empty once it opened or never does. */
+    autoOpenClaimId: string;
+    autoOpenReady: boolean;
 }
 
 const KNOWN_TYPES = [NEW_FEATURE_TYPE_NORMAL, NEW_FEATURE_TYPE_PROMO, NEW_FEATURE_TYPE_COUNTDOWN];
@@ -51,6 +65,7 @@ export const readNewFeatureConfigurationProperty: NewFeaturePropertyReader = (ke
  */
 export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = readNewFeatureConfigurationProperty) => {
     const { tracks = [] } = useRewardTracks('tracks');
+    const { roomSession = null } = useRoom('roomSession');
     const [entries, setEntries] = useState<NewFeatureNotificationEntry[]>([]);
     const tracksRef = useRef(tracks);
     const pendingKeysRef = useRef<string[]>([]);
@@ -86,6 +101,7 @@ export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = 
             if (!KNOWN_TYPES.includes(config.type)) return;
 
             const pending = getNewFeaturePendingTimes(config);
+            const autoOpenClaimId = getNewFeatureAutoOpenClaimId(property(`notifications.new_feature.auto_open_condition.${key}`));
 
             setEntries((previous) => [
                 ...previous.filter((entry) => entry.config.key !== key),
@@ -95,13 +111,17 @@ export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = 
                     countdownPending: pending.countdown,
                     countdownSeconds: 0,
                     countdownReceivedAt: 0,
-                    cancelVisible: config.type !== NEW_FEATURE_TYPE_PROMO
+                    cancelVisible: config.type !== NEW_FEATURE_TYPE_PROMO,
+                    autoOpenClaimId,
+                    autoOpenReady: false
                 }
             ]);
 
             if (pending.expiry) SendMessageComposer(new GetSecondsUntilMessageComposer(config.expiry));
 
             if (pending.countdown) SendMessageComposer(new GetSecondsUntilMessageComposer(config.countDownTo));
+
+            if (autoOpenClaimId) SendMessageComposer(new GetHasClaimedProductComposer(autoOpenClaimId));
         };
 
         // Keys whose reward track is not known yet: checked again whenever the tracks change, until the wait is over.
@@ -169,13 +189,45 @@ export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = 
         });
     });
 
+    /** onHasClaimedProductResponse(): "not claimed" lets the link open by itself, "claimed" stops it for good. */
+    useMessageEvent<HasClaimedProductEvent>(HasClaimedProductEvent, (event) => {
+        const { claimId, claimed } = event.getParser();
+
+        setEntries((previous) =>
+            previous.map((entry) =>
+                entry.autoOpenClaimId && entry.autoOpenClaimId === claimId
+                    ? { ...entry, autoOpenClaimId: claimed ? '' : claimId, autoOpenReady: !claimed }
+                    : entry
+            )
+        );
+    });
+
+    /** onClaimProductResult(): the bubble with the outcome is useOfficialNotices' part. */
+    useMessageEvent<ClaimProductResultEvent>(ClaimProductResultEvent, (event) => {
+        const { claimId, result } = event.getParser();
+
+        if (!isNewFeatureClaimDone(result)) return;
+
+        setEntries((previous) =>
+            previous.map((entry) =>
+                entry.autoOpenClaimId && entry.autoOpenClaimId === claimId ? { ...entry, autoOpenClaimId: '', autoOpenReady: false } : entry
+            )
+        );
+    });
+
     /** cancel_link / cancel_link_region. */
     const dismiss = useCallback((key: string) => setEntries((previous) => previous.filter((entry) => entry.config.key !== key)), []);
 
     /** open_button / main_region: the internal link, else the external one; the cancel link shows from then on. */
     const open = useCallback(
         (key: string) => {
-            setEntries((previous) => previous.map((entry) => (entry.config.key === key && !entry.cancelVisible ? { ...entry, cancelVisible: true } : entry)));
+            setEntries((previous) =>
+                previous.map((entry) =>
+                    entry.config.key === key && (!entry.cancelVisible || entry.autoOpenClaimId)
+                        ? { ...entry, cancelVisible: true, autoOpenClaimId: '', autoOpenReady: false }
+                        : entry
+                )
+            );
 
             const internalLink = property(`notifications.new_feature.internal_link.${key}`);
 
@@ -193,6 +245,16 @@ export const useNewFeatureNotifications = (property: NewFeaturePropertyReader = 
     );
 
     const visible = entries.filter((entry) => !entry.expiryPending && !entry.countdownPending);
+    const autoOpenKey = roomSession ? '' : (visible.find((entry) => entry.autoOpenReady)?.config.key ?? '');
+
+    /** onToolbarStateChanged(): the 5 s only run in the hotel view and start again when the player comes back to it. */
+    useEffect(() => {
+        if (!autoOpenKey) return;
+
+        const timer = setTimeout(() => open(autoOpenKey), NEW_FEATURE_AUTO_OPEN_DELAY_MS);
+
+        return () => clearTimeout(timer);
+    }, [autoOpenKey, open]);
 
     return { notifications: visible, dismiss, open };
 };

@@ -1,5 +1,7 @@
+/* @vitest-environment jsdom */
+
 import { describe, expect, it } from 'vitest';
-import { getBorderImageOutsetEdges } from './chatBubbleMetrics';
+import { getBorderImageOutsetEdges, markMultiline } from './chatBubbleMetrics';
 
 describe('getBorderImageOutsetEdges', () => {
     it('reads the top and bottom edges of a four value outset', () => {
@@ -22,5 +24,29 @@ describe('getBorderImageOutsetEdges', () => {
     it('falls back to no offset for an empty or missing value', () => {
         expect(getBorderImageOutsetEdges('')).toEqual({ top: 0, bottom: 0 });
         expect(getBorderImageOutsetEdges(undefined as unknown as string)).toEqual({ top: 0, bottom: 0 });
+    });
+});
+
+describe('markMultiline', () => {
+    const bubble = (height: number): HTMLElement => {
+        const element = document.createElement('div');
+
+        element.innerHTML = '<div class="chat-content" style="padding: 7px 15px 9px 4px; font-size: 14px"></div>';
+        Object.defineProperty(element.firstElementChild, 'clientHeight', { value: height });
+
+        return element;
+    };
+
+    it('marks a bubble with more than one line of text and clears the mark again', () => {
+        const element = bubble(50);
+
+        markMultiline(element);
+        expect(element.hasAttribute('data-multiline')).toBe(true);
+
+        const single = bubble(33);
+
+        single.setAttribute('data-multiline', '');
+        markMultiline(single);
+        expect(single.hasAttribute('data-multiline')).toBe(false);
     });
 });

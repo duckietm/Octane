@@ -6,9 +6,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mockEventDispatcher } from '../../octane-renderer.mock';
 import { useNewFeatureNotifications } from './useNewFeatureNotifications';
 
-const mocks = vi.hoisted(() => ({ tracks: [] as { id: string; complete: boolean }[] }));
+const mocks = vi.hoisted(() => ({
+    tracks: [] as { id: string; complete: boolean }[],
+    roomSession: null as { roomId: number } | null
+}));
 
 vi.mock('../quests/useRewardTracks', () => ({ useRewardTracks: () => ({ tracks: mocks.tracks }) }));
+vi.mock('../rooms/useRoom', () => ({ useRoom: () => ({ roomSession: mocks.roomSession }) }));
 
 const PROPERTIES: Record<string, string> = {
     'notifications.new_feature.active': 'rewardtrack_intro',
@@ -27,6 +31,7 @@ beforeEach(() => {
     vi.useFakeTimers();
     properties = PROPERTIES;
     mocks.tracks = [];
+    mocks.roomSession = null;
 });
 
 afterEach(() => {
@@ -123,5 +128,62 @@ describe('useNewFeatureNotifications', () => {
 
         act(() => vi.advanceTimersByTime(2000));
         expect(result.current.notifications).toHaveLength(0);
+    });
+
+    describe('auto_open_condition', () => {
+        const dispatch = (type: string, parser: object) => act(() => mockEventDispatcher.dispatchEvent({ type, getParser: () => parser } as never));
+        const hasClaimed = (claimId: string, claimed: boolean) => dispatch('HasClaimedProductEvent', { claimId, claimed });
+        const claimResult = (claimId: string, result: number) => dispatch('ClaimProductResultEvent', { claimId, result });
+
+        beforeEach(() => {
+            properties = {
+                'notifications.new_feature.active': 'chests',
+                'notifications.new_feature.internal_link.chests': 'special_items_display/chests',
+                'notifications.new_feature.auto_open_condition.chests': 'not_claimed:chests_starter'
+            };
+        });
+
+        it('opens the link once, after 5 s in the hotel view', () => {
+            mocks.roomSession = { roomId: 1 };
+            const { result, rerender } = renderHook(() => useNewFeatureNotifications(property));
+
+            expect(result.current.notifications).toHaveLength(1);
+            hasClaimed('chests_starter', false);
+            act(() => vi.advanceTimersByTime(20000));
+            expect(CreateLinkEvent).not.toHaveBeenCalled();
+
+            mocks.roomSession = null;
+            rerender();
+            act(() => vi.advanceTimersByTime(4999));
+            expect(CreateLinkEvent).not.toHaveBeenCalled();
+            act(() => vi.advanceTimersByTime(20000));
+            expect(CreateLinkEvent).toHaveBeenCalledTimes(1);
+            expect(CreateLinkEvent).toHaveBeenCalledWith('special_items_display/chests');
+        });
+
+        it('never opens for who has claimed, and keeps the card', () => {
+            const { result } = renderHook(() => useNewFeatureNotifications(property));
+
+            hasClaimed('chests_starter', true);
+            hasClaimed('chests_starter', false);
+            act(() => vi.advanceTimersByTime(20000));
+            expect(CreateLinkEvent).not.toHaveBeenCalled();
+            expect(result.current.notifications).toHaveLength(1);
+        });
+
+        it.each([
+            [0, 0],
+            [1, 0],
+            [2, 1],
+            [3, 1],
+            [4, 1]
+        ])('claim result %i leaves %i automatic openings', (outcome, openings) => {
+            renderHook(() => useNewFeatureNotifications(property));
+
+            hasClaimed('chests_starter', false);
+            claimResult('chests_starter', outcome);
+            act(() => vi.advanceTimersByTime(5000));
+            expect(CreateLinkEvent).toHaveBeenCalledTimes(openings);
+        });
     });
 });
