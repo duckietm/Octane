@@ -9,6 +9,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { sortWiredSourceOptions, useAvailableUserSources, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 
@@ -135,7 +136,7 @@ export const WiredActionMoveAsGroupView: FC = () => {
                                             className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${targetIsUser === button.isUser ? 'is-active' : ''}`}
                                             onClick={() => setTargetIsUser(button.isUser)}
                                         >
-                                            <img src={button.icon} alt={button.key} />
+                                            <WiredIcon src={button.icon} alt={button.key} />
                                         </BaseButton>
                                     </Hint>
                                 ))}

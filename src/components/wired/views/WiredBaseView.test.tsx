@@ -325,7 +325,22 @@ describe('WiredBaseView styles', () => {
         mocks.wired.trigger = original;
     };
 
-    it('opens in Illumina by default, 240 wide, with the split header', () => {
+    it.each([
+        ['2026-06-01T12:00:00Z', 'midnight'],
+        ['2026-12-24T12:00:00Z', 'holidays']
+    ])('opens a box of someone without a pick on %s in %s', (now, theme) => {
+        vi.useFakeTimers({ now: new Date(now), toFake: ['Date'] });
+
+        try {
+            renderAction();
+            expect(screen.getByTestId('wired-window')).toHaveClass('octane-wired--style-illumina', `octane-wired--theme-${theme}`);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('opens in the picked Light look, 240 wide, with the split header', () => {
+        mocks.wiredStyle = 'illumina';
         renderAction();
 
         const window = screen.getByTestId('wired-window');

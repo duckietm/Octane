@@ -12,6 +12,8 @@ import { BaseButton } from '../../../common/BaseButton';
 import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
+import { WiredIcon } from './WiredIcon';
+import { useWiredSkin, wiredPortalProps } from './WiredSkinContext';
 import { WiredVariablePicker } from './WiredVariablePicker';
 import { flattenWiredVariablePickerEntries, type IWiredVariablePickerEntry, type WiredVariablePickerTarget } from './WiredVariablePickerData';
 
@@ -93,7 +95,7 @@ export const WiredVariableTargetButtons: FC<{
                     className={`octane-wired__give-var-target octane-wired__give-var-target--${target} ${value === target ? 'is-active' : ''}`}
                     onClick={() => onChange(target)}
                 >
-                    <img src={WIRED_VALUE_TARGET_ICONS[target]} alt={target} />
+                    <WiredIcon src={WIRED_VALUE_TARGET_ICONS[target]} alt={target} />
                 </BaseButton>
             </Hint>
         ))}
@@ -141,6 +143,7 @@ export const isWiredSameHolderEligible = (primaryTarget: WiredVariablePickerTarg
     (primaryTarget === 'furni' || primaryTarget === 'user') && primaryTarget === target;
 
 export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (props) => {
+    const skin = useWiredSkin();
     const {
         label,
         isVariable,
@@ -285,7 +288,7 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
                     />
                     {showTargetIndicator && (
                         <span className="octane-wired__value-input-target" title={LocalizeText(`wiredfurni.params.sourcetype.${TARGET_TYPE_NAMES[target]}`)}>
-                            <img
+                            <WiredIcon
                                 alt={target}
                                 draggable={false}
                                 src={WIRED_VALUE_TARGET_ICONS[target]}
@@ -302,7 +305,7 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
                             type="button"
                             onClick={toggle}
                         >
-                            <img alt="" draggable={false} src={variableReferenceIcon} />
+                            <img alt="" className="octane-wired__reference-icon" draggable={false} src={variableReferenceIcon} />
                         </BaseButton>
                     </Hint>
                     {showError && (
@@ -314,7 +317,7 @@ export const WiredValueOrVariableInput: FC<WiredValueOrVariableInputProps> = (pr
                 {open &&
                     portalTarget &&
                     createPortal(
-                        <div className="octane-wired octane-wired__variable-picker-portal">
+                        <div {...wiredPortalProps(skin)}>
                             <div
                                 ref={popupRef}
                                 aria-label={label}

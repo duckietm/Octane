@@ -12,8 +12,9 @@ import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { CLICKED_USER_SOURCE_VALUE, REACHED_USER_SOURCE_VALUE, WiredSourcesSelector } from '../WiredSourcesSelector';
-import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
+import { fromWiredVariableId, toWiredVariableId, wiredVariableIdList, wiredVariableNamesValues } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
 import {
     buildWiredVariablePickerEntries,
@@ -196,7 +197,7 @@ export const WiredExtraTextOutputVariableView: FC = () => {
         return targetDefinitions.find((definition) => definition.itemId === itemId) ?? null;
     }, [targetDefinitions, variableToken]);
 
-    const canUseTextDisplay = !!selectedCustomDefinition?.isTextConnected;
+    const canUseTextDisplay = !!selectedCustomDefinition?.isTextConnected || wiredVariableNamesValues(targetType, variableToken);
     // A stored custom variable whose definition has not arrived yet: keep its saved display mode.
     const definitionPending = isCustomVariableToken(variableToken) && !selectedCustomDefinition;
     const textDisplayAllowed = canUseTextDisplay || definitionPending;
@@ -380,7 +381,7 @@ export const WiredExtraTextOutputVariableView: FC = () => {
                                     className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${targetType === button.key ? 'is-active' : ''}`}
                                     onClick={() => handleTargetChange(button.key)}
                                 >
-                                    <img src={button.icon} alt={button.key} />
+                                    <WiredIcon src={button.icon} alt={button.key} />
                                 </BaseButton>
                             ))}
                         </div>

@@ -12,6 +12,7 @@ import { Radio } from '../../../../common/Radio';
 import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, type WiredSourceOption } from '../WiredSourcesSelector';
 import { normalizeWiredValueTarget, variableTokenFromId, WiredValueOrVariableField, wiredValueTargetKey } from '../WiredValueOrVariableField';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
@@ -318,7 +319,7 @@ export const WiredConditionVariableAgeMatchView: FC = () => {
                                     className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${targetType === button.key ? 'is-active' : ''}`}
                                     onClick={() => handleTargetChange(button.key)}
                                 >
-                                    <img src={button.icon} alt={button.key} />
+                                    <WiredIcon src={button.icon} alt={button.key} />
                                 </BaseButton>
                             ))}
                         </div>

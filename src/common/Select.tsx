@@ -2,6 +2,7 @@ import { Select as BaseSelect } from '@base-ui/react/select';
 import { Children, type CSSProperties, type FC, Fragment, isValidElement, type ReactElement, type ReactNode, useState } from 'react';
 import { nativeTextChildren } from './native-text/nativeTextChildren';
 import { isNativeTextEnabled } from './native-text/nativeTextEnabled';
+import { usePopupTheme } from './PopupTheme';
 
 export interface SelectChangeEvent {
     target: { value: string; name?: string };
@@ -96,6 +97,7 @@ const makeEvent = (value: string, name?: string): SelectChangeEvent => ({
  */
 export const Select: FC<SelectProps> = (props) => {
     const { value, defaultValue, onChange, children, className, style, disabled, id, name, title, ...aria } = props;
+    const popupTheme = usePopupTheme('octane-select-popup');
     const entries: SelectEntry[] = [];
 
     collect(children, entries);
@@ -157,7 +159,7 @@ export const Select: FC<SelectProps> = (props) => {
             </BaseSelect.Trigger>
             <BaseSelect.Portal>
                 <BaseSelect.Positioner alignItemWithTrigger={false} className="octane-select-positioner" sideOffset={2}>
-                    <BaseSelect.Popup className="octane-select-popup">
+                    <BaseSelect.Popup {...popupTheme}>
                         <BaseSelect.List className="octane-select-list">
                             {entries.map((entry, index) =>
                                 isGroup(entry) ? (

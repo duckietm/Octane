@@ -20,6 +20,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../../common/Radio';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import {
     CLICKED_USER_SOURCE,
     FURNI_SOURCES,
@@ -470,7 +471,7 @@ export const WiredConditionVariableValueMatchView: FC = () => {
                                     className={`octane-wired__give-var-target octane-wired__give-var-target--${button.key} ${targetType === button.key ? 'is-active' : ''}`}
                                     onClick={() => handleTargetChange(button.key)}
                                 >
-                                    <img src={button.icon} alt={button.key} />
+                                    <WiredIcon src={button.icon} alt={button.key} />
                                 </BaseButton>
                             ))}
                         </div>

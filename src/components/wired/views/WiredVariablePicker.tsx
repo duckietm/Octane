@@ -1,6 +1,7 @@
 import { type CSSProperties, type FC, type KeyboardEvent, type MouseEvent, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GetRoomSession, LocalizeText } from '../../../api';
+import { isWiredTheme } from '../../../api/wired/WiredThemes';
 import cancelSearchIcon from '../../../assets/images/wired/var/ar_picker_cancel_search.png';
 import allIcon from '../../../assets/images/wired/var/var_picker_all.png';
 import internalIcon from '../../../assets/images/wired/var/var_picker_internal.png';
@@ -11,6 +12,8 @@ import userMadeIcon from '../../../assets/images/wired/var/var_picker_usermade.p
 import { BaseButton } from '../../../common/BaseButton';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
+import { WiredIcon } from './WiredIcon';
+import { useWiredSkin, wiredPortalProps } from './WiredSkinContext';
 import {
     buildWiredVariableNodes,
     canSelectWiredVariableNode,
@@ -79,17 +82,27 @@ const TAB_COLORS = {
     hover: { border: '#efefef', shadow: '#cccccc', blend: 0.5 },
     none: { border: '#fafafa', shadow: '#dddddd', blend: 0.4 }
 };
+/** The same states in a themed window (TabButtonView.updateColoring with a palette). */
+const THEMED_TAB_COLORS = {
+    active: { border: 'var(--wired-theme-selected)', shadow: 'var(--wired-theme-glow)', blend: 1 },
+    hover: { border: 'var(--wired-theme-hover)', shadow: 'var(--wired-theme-shadow)', blend: 1 },
+    none: { border: 'var(--wired-theme-button)', shadow: 'var(--wired-theme-shadow)', blend: 0.72 }
+};
 
 /** VariableNodeView.as:156-160, 218-232: hover and alternating row backgrounds. */
 const NODE_HOVER_BG = '#e0e0e0';
 const NODE_MODE1_BG = '#efefef';
 const NODE_MODE2_BG = '#fafafa';
+const THEMED_NODE_HOVER_BG = 'var(--wired-theme-selected)';
+const THEMED_NODE_MODE1_BG = 'var(--wired-theme-stripe)';
+const THEMED_NODE_MODE2_BG = 'var(--wired-theme-row)';
 /** VariableNodeView.as:198-199: disabled nodes draw name and arrow at 0.55. */
 const NODE_DISABLED_BLEND = 0.55;
 /** VariableNodeListView.as:11-13. */
 const MAX_LIST_HEIGHT = 300;
 // AIR's list scrollbar is 9px; the rows here make room for the interface's classic 17px one.
 const SCROLLBAR_WIDTH = 17;
+const THEMED_SCROLLBAR_WIDTH = 9;
 /** VariableNodeListView.as:70: an empty list is 10px high. */
 const EMPTY_LIST_HEIGHT = 10;
 /*
@@ -186,9 +199,13 @@ interface INodeListProps {
 /** VariableNodeListView + VariableNodeView: one list level; hovering a node with children opens its sub-list beside it. */
 const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, position, onSelect }) => {
     const [hover, setHover] = useState<{ index: number; left: number; top: number } | null>(null);
+    const themed = isWiredTheme(useWiredSkin());
+    const [hoverBackground, firstBackground, secondBackground] = themed
+        ? [THEMED_NODE_HOVER_BG, THEMED_NODE_MODE1_BG, THEMED_NODE_MODE2_BG]
+        : [NODE_HOVER_BG, NODE_MODE1_BG, NODE_MODE2_BG];
     const height = listHeight(nodes.length);
     // VariableNodeListView.as:52-66, 74-77: rows are the list width less the scrollbar, and 3px less inside a sub-list.
-    const scrollbarWidth = nodes.length * NODE_HEIGHT > MAX_LIST_HEIGHT ? SCROLLBAR_WIDTH : 0;
+    const scrollbarWidth = nodes.length * NODE_HEIGHT > MAX_LIST_HEIGHT ? (themed ? THEMED_SCROLLBAR_WIDTH : SCROLLBAR_WIDTH) : 0;
     const rowWidth = width - scrollbarWidth - (isRoot ? ROOT_ROW_GUTTER : 3);
     const hoveredNode = hover ? nodes[hover.index] : null;
 
@@ -243,7 +260,7 @@ const WiredVariableNodeList: FC<INodeListProps> = ({ nodes, width, isRoot, posit
                             style={{
                                 width: rowWidth,
                                 height: NODE_HEIGHT,
-                                background: hovered ? NODE_HOVER_BG : index % 2 === 0 ? NODE_MODE1_BG : NODE_MODE2_BG
+                                background: hovered ? hoverBackground : index % 2 === 0 ? firstBackground : secondBackground
                             }}
                             onMouseEnter={(event) => hoverNode(index, event.currentTarget)}
                             onClick={(event: MouseEvent<HTMLDivElement>) => {
@@ -288,6 +305,8 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
         placeholder = LocalizeText('wiredfurni.variable_picker.search'),
         emptyText = LocalizeText('wiredfurni.variable_picker.empty')
     } = props;
+    const skin = useWiredSkin();
+    const tabColors = isWiredTheme(skin) ? THEMED_TAB_COLORS : TAB_COLORS;
     const containerRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -509,7 +528,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
             />
             {isExpanded && text.length > 0 && (
                 <BaseButton aria-label="cancel" className="octane-wired__vpicker-cancel" type="button" onClick={onCancelSearch}>
-                    <img alt="" src={cancelSearchIcon} />
+                    <WiredIcon alt="" src={cancelSearchIcon} />
                 </BaseButton>
             )}
         </div>
@@ -519,7 +538,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
         <>
             <div className="octane-wired__vpicker-tabs">
                 {TAB_BUTTONS.map((tab, index) => {
-                    const colors = tab.id === tabId ? TAB_COLORS.active : hoveredTab === tab.id ? TAB_COLORS.hover : TAB_COLORS.none;
+                    const colors = tab.id === tabId ? tabColors.active : hoveredTab === tab.id ? tabColors.hover : tabColors.none;
 
                     return (
                         <Hint key={tab.id} content={LocalizeText(tab.tooltip)}>
@@ -533,7 +552,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
                                 onMouseEnter={() => setHoveredTab(tab.id)}
                                 onMouseLeave={() => setHoveredTab(null)}
                             >
-                                <img alt={LocalizeText(tab.tooltip)} src={tab.icon} style={{ opacity: colors.blend }} />
+                                <WiredIcon alt={LocalizeText(tab.tooltip)} src={tab.icon} style={{ opacity: colors.blend }} />
                             </BaseButton>
                         </Hint>
                     );
@@ -571,7 +590,7 @@ export const WiredVariablePicker: FC<WiredVariablePickerProps> = (props) => {
                     panelRect &&
                     portalTarget &&
                     createPortal(
-                        <div className="octane-wired octane-wired__variable-picker-portal">
+                        <div {...wiredPortalProps(skin)}>
                             <div
                                 ref={panelRef}
                                 className="octane-wired__vpicker-expanded"

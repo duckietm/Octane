@@ -13,6 +13,7 @@ import { Select } from '../../../../common/Select';
 import { useWired, useWiredTools } from '../../../../hooks';
 import { OctaneInput } from '../../../../layout';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources, type WiredSourceOption } from '../WiredSourcesSelector';
 import { readWiredVariableToken, toWiredVariableId, wiredVariableIdList } from '../WiredVariableIds';
 import { WiredVariablePicker } from '../WiredVariablePicker';
@@ -253,7 +254,7 @@ export const WiredExtraMovementCurveView: FC = () => {
                                             type="button"
                                             onClick={() => chooseTarget(button.key)}
                                         >
-                                            <img alt={button.key} src={button.icon} />
+                                            <WiredIcon alt={button.key} src={button.icon} />
                                         </BaseButton>
                                     ))}
                                 </div>

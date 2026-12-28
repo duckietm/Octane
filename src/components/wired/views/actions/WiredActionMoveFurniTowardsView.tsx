@@ -10,6 +10,7 @@ import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../../common/Tooltip';
 import { useWired } from '../../../../hooks';
 import { WiredFurniSelectionSourceRow } from '../WiredFurniSelectionSourceRow';
+import { WiredIcon } from '../WiredIcon';
 import { slotFurniSource, slotUserSource } from '../WiredSourceSlots';
 import { sortWiredSourceOptions, useAvailableUserSources, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -101,7 +102,7 @@ export const WiredActionMoveFurniTowardsView: FC = () => {
                                                 type="button"
                                                 onClick={() => setTargetIsUser(button.isUser)}
                                             >
-                                                <img alt={button.key} src={button.icon} />
+                                                <WiredIcon alt={button.key} src={button.icon} />
                                             </BaseButton>
                                         </Hint>
                                     ))}

@@ -1,16 +1,18 @@
+import { isWiredTheme, WIRED_THEME_NAMES, WIRED_THEMES, type WiredThemeName, wiredThemeClassName, wiredThemeVariables } from './WiredThemes';
+
 /**
- * The looks a wired box window can wear (official uibuilder/styles). The wired menu offers "default",
- * illumina and volter; "default" is stored as "" and means illumina. Three prototype furni force a
- * coloured Volter look of their own, whatever the user picked.
+ * The looks a wired box window can wear (official uibuilder/styles). The wired menu offers "default", illumina
+ * ("Light"), volter and the colour themes of illumina; "default" is stored as "" and means midnight, or the winter
+ * header in the holiday season. Three prototype furni force a coloured Volter look of their own.
  */
 export const WIRED_STYLE_DEFAULT = '';
-export const WIRED_STYLE_OPTIONS = ['illumina', 'volter'] as const;
+export const WIRED_STYLE_OPTIONS = ['illumina', 'volter', ...WIRED_THEME_NAMES] as const;
 
-/** What the user picked, as the server stores it: "" (default), "illumina" or "volter". */
+/** What the user picked, as the server stores it: "" (default) or one of the options. */
 export type WiredStyleName = '' | (typeof WIRED_STYLE_OPTIONS)[number];
 
 /** Every look a window can end up in. Ubuntu exists officially too, but only for the trade editor. */
-export type WiredStyleSkin = 'illumina' | 'volter' | 'volter_yellow' | 'volter_blue' | 'volter_green';
+export type WiredStyleSkin = 'illumina' | 'volter' | 'volter_yellow' | 'volter_blue' | 'volter_green' | WiredThemeName;
 
 /** Official determineActiveWiredStyle(): these furni classes always open in their own colours. */
 export const WIRED_FORCED_STYLES: Readonly<Record<string, WiredStyleSkin>> = {
@@ -49,7 +51,7 @@ const VOLTER_PROTO = {
     textColor: '#222222',
     yellowTextColor: '#ffffaa',
     warningTextColor: '#b45f06',
-    splitterColor: '#222222',
+    splitterColor: '#232323',
     frameWidth: 256,
     sectionSpacing: 4,
     sectionLeftRightMargin: 5,
@@ -59,7 +61,7 @@ const VOLTER_PROTO = {
 };
 
 /** Colour for colour from the AIR style classes and their wired_style_*.xml templates. */
-export const WIRED_STYLE_TOKENS: Readonly<Record<WiredStyleSkin, WiredStyleTokens>> = {
+const OFFICIAL_STYLE_TOKENS: Readonly<Record<Exclude<WiredStyleSkin, WiredThemeName>, WiredStyleTokens>> = {
     illumina: {
         frameColor: '#e2e2e2',
         backgroundColor: '#e2e2e2',
@@ -123,21 +125,53 @@ export const WIRED_STYLE_TOKENS: Readonly<Record<WiredStyleSkin, WiredStyleToken
     }
 };
 
+/** A theme keeps the measures of illumina and brings its own colours. */
+const themeTokens = (name: WiredThemeName): WiredStyleTokens => {
+    const colors = WIRED_THEMES[name];
+
+    return {
+        ...OFFICIAL_STYLE_TOKENS.illumina,
+        frameColor: colors.body,
+        backgroundColor: colors.body,
+        advancedBackgroundColor: colors.base,
+        invalidInputBackgroundColor: colors.dark ? '#86343d' : '#ffc6c9',
+        textColor: colors.ink,
+        softTextColor: colors.soft,
+        yellowTextColor: colors.dark ? '#f2da68' : '#727514',
+        redTextColor: colors.dark ? '#ff888b' : '#ed3033',
+        warningTextColor: colors.dark ? '#ffbd70' : '#b45f06',
+        splitterColor: colors.ruler
+    };
+};
+
+export const WIRED_STYLE_TOKENS: Readonly<Record<WiredStyleSkin, WiredStyleTokens>> = {
+    ...OFFICIAL_STYLE_TOKENS,
+    ...(Object.fromEntries(WIRED_THEME_NAMES.map((name) => [name, themeTokens(name)])) as Record<WiredThemeName, WiredStyleTokens>)
+};
+
 /** A stored preference as the menu knows it; anything else (our old "default", "ubuntu", ...) is the default. */
 export const normalizeWiredStyle = (value: unknown): WiredStyleName =>
     typeof value === 'string' && (WIRED_STYLE_OPTIONS as readonly string[]).includes(value) ? (value as WiredStyleName) : WIRED_STYLE_DEFAULT;
 
-/** The look a box opens in: forced by its furni class, else the user's pick, else illumina. */
-export const resolveWiredStyle = (preference: unknown, className?: string | null): WiredStyleSkin => {
+/** Official holidaySeason: December up to and including 6 January (UTC). */
+export const isWiredHolidaySeason = (date: Date): boolean => date.getUTCMonth() === 11 || (date.getUTCMonth() === 0 && date.getUTCDate() <= 6);
+
+/** Official STYLE_DEFAULT: the look on this day for who never picked one. */
+export const wiredDefaultStyle = (date: Date = new Date()): WiredThemeName => (isWiredHolidaySeason(date) ? 'holidays' : 'midnight');
+
+/** The look a box opens in: forced by its furni class, else the user's pick, else the default of the day. */
+export const resolveWiredStyle = (preference: unknown, className?: string | null, date?: Date): WiredStyleSkin => {
     const forced = className ? WIRED_FORCED_STYLES[className] : undefined;
 
     if (forced) return forced;
 
-    return normalizeWiredStyle(preference) || 'illumina';
+    return normalizeWiredStyle(preference) || wiredDefaultStyle(date);
 };
 
 /** The class the window carries so the stylesheet can pick the skin: `octane-wired--style-volter`. */
 export const wiredStyleClassName = (skin: WiredStyleSkin): string => {
+    if (isWiredTheme(skin)) return `octane-wired--style-illumina octane-wired--themed ${wiredThemeClassName(skin)}`;
+
     const tokens = WIRED_STYLE_TOKENS[skin] ?? WIRED_STYLE_TOKENS.illumina;
     const classes = [`octane-wired--style-${WIRED_STYLE_TOKENS[skin] ? skin : 'illumina'}`];
 
@@ -152,6 +186,7 @@ export const wiredStyleVariables = (skin: WiredStyleSkin): Record<string, string
     const tokens = WIRED_STYLE_TOKENS[skin] ?? WIRED_STYLE_TOKENS.illumina;
 
     return {
+        ...(isWiredTheme(skin) ? wiredThemeVariables(skin) : {}),
         '--wired-frame': tokens.frameColor,
         '--wired-background': tokens.backgroundColor,
         '--wired-advanced-background': tokens.advancedBackgroundColor,
@@ -168,10 +203,9 @@ export const wiredStyleVariables = (skin: WiredStyleSkin): Record<string, string
     };
 };
 
-/** "volter_blue" shown the way the official picker shows it (Util.snakeToTitle): "Volter Blue". */
-export const wiredStyleTitle = (value: string): string =>
-    value
-        .split('_')
-        .filter(Boolean)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ');
+/** The name of a look in the menu: its text key and the English name; illumina is officially called "Light". */
+export const wiredStyleName = (style: Exclude<WiredStyleName, ''>): { key: string; fallback: string } => {
+    const name = style === 'illumina' ? 'light' : style;
+
+    return { key: `wiredmenu.settings.preferences.wired_style.${name}`, fallback: name.charAt(0).toUpperCase() + name.slice(1) };
+};

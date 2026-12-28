@@ -1,9 +1,10 @@
-import { type CSSProperties, type DetailedHTMLProps, type FC, type HTMLAttributes, memo, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, type DetailedHTMLProps, type FC, type HTMLAttributes, memo, useContext, useLayoutEffect, useRef, useState } from 'react';
 import { HANDHELD_FIXED_FRAME_SELECTOR, handheldVolterSize } from '../../api/handheld/handheldTextSize';
 import { isHandheldActive } from '../../state/handheldStore';
 import { fitNativeText } from './fitNativeText';
 import { loadNativeFont, measureNativeText, peekNativeFont } from './NativeFont';
 import { NativeText } from './NativeText';
+import { NativeTextSkinContext } from './NativeTextSkinContext';
 import { isNativeTextEnabled } from './nativeTextEnabled';
 import { type CssNativeFont, resolveCssNativeFont } from './resolveCssNativeFont';
 
@@ -78,11 +79,12 @@ const countLines = (host: HTMLElement) => new Set(Array.from(host.getClientRects
  */
 const NativeLabelView: FC<NativeLabelProps> = ({ text, stateKey }) => {
     const hostRef = useRef<HTMLElement>(null);
+    const skin = useContext(NativeTextSkinContext);
     const [measurement, setMeasurement] = useState<Measurement | null>(null);
     const [resizeTick, setResizeTick] = useState(0);
     // Phone layout: the size a small Volter label is drawn at instead of its CSS one (see handheldVolterSize); 0 when it keeps it.
     const [handheldSize, setHandheldSize] = useState<number | null>(null);
-    const key = `${text}\u0000${String(stateKey)}\u0000${resizeTick}\u0000${handheldSize}`;
+    const key = `${text}\u0000${String(stateKey)}\u0000${skin}\u0000${resizeTick}\u0000${handheldSize}`;
     const current = measurement?.key === key ? measurement : null;
 
     useLayoutEffect(() => {

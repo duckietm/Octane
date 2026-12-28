@@ -1,5 +1,6 @@
 import { Menu } from '@base-ui/react/menu';
 import { type FC, type ReactNode, useRef, useState } from 'react';
+import { usePopupTheme } from './PopupTheme';
 
 /** One row of a {@link HierarchicalDropdown}: a choice (`value`), or a branch that opens a column of `children`. */
 export interface IHierarchicalDropdownOption {
@@ -60,6 +61,7 @@ export const HierarchicalDropdown: FC<HierarchicalDropdownProps> = (props) => {
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [open, setOpen] = useState(false);
     const [columnWidth, setColumnWidth] = useState(MIN_COLUMN_WIDTH);
+    const popupTheme = usePopupTheme('octane-hdropdown-column', { width: columnWidth });
     const path = findHierarchicalDropdownPath(options, value);
 
     const onOpenChange = (next: boolean) => {
@@ -88,9 +90,7 @@ export const HierarchicalDropdown: FC<HierarchicalDropdownProps> = (props) => {
                         </Menu.SubmenuTrigger>
                         <Menu.Portal>
                             <Menu.Positioner align="start" alignOffset={-2} className="octane-hdropdown-positioner" side="inline-end" sideOffset={2}>
-                                <Menu.Popup className="octane-hdropdown-column" style={{ width: columnWidth }}>
-                                    {rows(option.children, [...above, option])}
-                                </Menu.Popup>
+                                <Menu.Popup {...popupTheme}>{rows(option.children, [...above, option])}</Menu.Popup>
                             </Menu.Positioner>
                         </Menu.Portal>
                     </Menu.SubmenuRoot>
@@ -125,9 +125,7 @@ export const HierarchicalDropdown: FC<HierarchicalDropdownProps> = (props) => {
             </Menu.Trigger>
             <Menu.Portal>
                 <Menu.Positioner align="start" className="octane-hdropdown-positioner" side="bottom" sideOffset={0}>
-                    <Menu.Popup className="octane-hdropdown-column" style={{ width: columnWidth }}>
-                        {rows(options, [])}
-                    </Menu.Popup>
+                    <Menu.Popup {...popupTheme}>{rows(options, [])}</Menu.Popup>
                 </Menu.Positioner>
             </Menu.Portal>
         </Menu.Root>

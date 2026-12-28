@@ -7,7 +7,9 @@ import {
     normalizeWiredStyle,
     WIRED_STYLE_DEFAULT,
     WIRED_STYLE_OPTIONS,
-    wiredStyleTitle
+    type WiredStyleName,
+    wiredDefaultStyle,
+    wiredStyleName
 } from '../../api';
 import { NotificationConfirmItem } from '../../api/notification/NotificationConfirmItem';
 import { buildTimezoneOptions } from '../../api/wired/WiredTimezones';
@@ -18,6 +20,16 @@ import { Select } from '../../common/Select';
 import { useNotificationActions, useRoom, useWiredTools } from '../../hooks';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { type HandheldWiredCheckRow, HandheldWiredSettingsTab } from './handheld/HandheldWiredRoomTabs';
+
+const WIRED_STYLE_CHOICES: readonly WiredStyleName[] = [WIRED_STYLE_DEFAULT, ...WIRED_STYLE_OPTIONS];
+
+/** "Default (Midnight)", or the name of a look. */
+const styleLabel = (style: WiredStyleName): string => {
+    const { key, fallback } = wiredStyleName(style || wiredDefaultStyle());
+    const name = localizeWithFallback(key, fallback);
+
+    return style ? name : localizeWithFallback('wiredmenu.settings.preferences.wired_style.default', 'Default (%name%)', ['name'], [name]);
+};
 
 const WIRED_ACCESS_EVERYONE = 1;
 const WIRED_ACCESS_USERS_WITH_RIGHTS = 2;
@@ -222,17 +234,9 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                 timezoneDisabled={!roomSettings.isLoaded || !canManageSettings}
                 timezoneOptions={timezoneOptions.map((zone) => ({ value: zone, label: zone === serverTimeZone ? `${zone} (hotel)` : zone }))}
                 wiredStyle={accountPreferences.wiredStyle}
-                wiredStyleOptions={[WIRED_STYLE_DEFAULT, ...WIRED_STYLE_OPTIONS].map((style) => ({
+                wiredStyleOptions={WIRED_STYLE_CHOICES.map((style) => ({
                     value: style,
-                    label:
-                        style === WIRED_STYLE_DEFAULT
-                            ? localizeWithFallback(
-                                  'wiredmenu.settings.preferences.wired_style.default',
-                                  'Default (%name%)',
-                                  ['name'],
-                                  [wiredStyleTitle('illumina')]
-                              )
-                            : wiredStyleTitle(style)
+                    label: styleLabel(style)
                 }))}
                 onOpenSelfDonation={showSelfDonation ? onOpenSelfDonation : null}
                 onReload={reloadRoomState}
@@ -342,17 +346,10 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                                 value={accountPreferences.wiredStyle}
                                 onChange={(event) => updateAccountPreferences({ wiredStyle: normalizeWiredStyle(event.target.value) })}
                             >
-                                {/* Official: "Default (Illumina)" first, stored as "", then the selectable styles. */}
-                                {[WIRED_STYLE_DEFAULT, ...WIRED_STYLE_OPTIONS].map((style) => (
+                                {/* Official: "Default (Midnight)" first, or "(Holidays)" in season, stored as ""; then the selectable styles. */}
+                                {WIRED_STYLE_CHOICES.map((style) => (
                                     <option key={style || 'default'} value={style}>
-                                        {style === WIRED_STYLE_DEFAULT
-                                            ? localizeWithFallback(
-                                                  'wiredmenu.settings.preferences.wired_style.default',
-                                                  'Default (%name%)',
-                                                  ['name'],
-                                                  [wiredStyleTitle('illumina')]
-                                              )
-                                            : wiredStyleTitle(style)}
+                                        {styleLabel(style)}
                                     </option>
                                 ))}
                             </Select>

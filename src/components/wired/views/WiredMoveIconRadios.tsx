@@ -16,6 +16,7 @@ import { Text } from '../../../common';
 import { Checkbox } from '../../../common/Checkbox';
 import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Radio } from '../../../common/Radio';
+import { WiredIcon } from './WiredIcon';
 
 /** The official wired setup assets `move_0` .. `move_7` (one per room direction). */
 export const WIRED_MOVE_ICONS: readonly string[] = [iconMove0, iconMove1, iconMove2, iconMove3, iconMove4, iconMove5, iconMove6, iconMove7];
@@ -46,7 +47,7 @@ interface WiredIconRadioGroupProps {
 
 const OptionContent: FC<{ option: WiredIconRadioOption }> = ({ option }) => (
     <NativeTextTree>
-        {option.icon && <img alt="" className="h-auto w-auto object-contain" draggable={false} src={option.icon} />}
+        {option.icon && <WiredIcon alt="" className="h-auto w-auto object-contain" draggable={false} src={option.icon} />}
         {option.label !== undefined && option.label !== null && <Text>{option.label}</Text>}
     </NativeTextTree>
 );

@@ -14,6 +14,7 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
 import { Select } from '../../../../common/Select';
 import { useWired } from '../../../../hooks';
+import { WiredIcon } from '../WiredIcon';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
 const UNCONFIGURED = -1;
@@ -81,7 +82,7 @@ export const WiredTriggerClickContextMenuView: FC = () => {
                                     data-testid={`wired-click-context-menu-type-${type.value}`}
                                     onClick={() => changeMenuType(type.value)}
                                 >
-                                    <img alt="" src={type.icon} />
+                                    <WiredIcon alt="" src={type.icon} />
                                 </BaseButton>
                             ))}
                         </fieldset>
