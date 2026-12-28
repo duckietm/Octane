@@ -148,7 +148,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                     <p className="octane-handheld-profile__meta">
                                         {metaLabel('extendedprofile.last.login')}{' '}
                                         {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) =>
-                                            FriendlyTime.format(seconds, '.ago', 2)
+                                            FriendlyTime.format(seconds, '.ago')
                                         )}
                                     </p>
                                     {showScore && (
@@ -319,7 +319,7 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                 </p>
                                 <p className="octane-extended-profile__meta">
                                     <HtmlContent html={LocalizeText('extendedprofile.last.login').replace(/%\w+%/g, '').trim()} policy="text" />{' '}
-                                    {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) => FriendlyTime.format(seconds, '.ago', 2))}
+                                    {formatProfileValue(userProfile.secondsSinceLastVisit, profileHidden, (seconds) => FriendlyTime.format(seconds, '.ago'))}
                                 </p>
                                 {showScore && (
                                     <p className="octane-extended-profile__meta octane-extended-profile__meta--strong">

@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_LAYOUT } from '../../api/handheld/handheldLayout';
+import { FriendlyTime } from '../../api/utils/FriendlyTime';
 import { useHandheldStore } from '../../state/handheldStore';
 import { useProfileCustomizeStore } from '../../state/profileCustomizeStore';
 
@@ -182,6 +183,15 @@ describe('UserProfileView on a phone, own profile', () => {
             'octane-handheld-profile__main',
             'octane-handheld-profile__card is-friends'
         ]);
+    });
+
+    it('counts on in minutes up to three hours, as the official profile does', async () => {
+        const written = vi.spyOn(FriendlyTime, 'getLocalization').mockImplementation((key, amount) => `${key} ${amount}`);
+
+        await show({ secondsSinceLastVisit: 170 * 60 });
+        expect(document.querySelector('.octane-handheld-profile')?.textContent).toContain('friendlytime.minutes.ago 170');
+
+        written.mockRestore();
     });
 
     it('keeps our customisation: accent, window background, banner, and the avatar in its picture with its pose', async () => {
