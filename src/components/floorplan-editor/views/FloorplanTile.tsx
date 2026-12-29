@@ -15,13 +15,14 @@ type Props = {
     westH?: number;
 };
 
-const HEIGHT_LIFT = TILE_SIZE / 8;
+/** How far one step of height lifts a tile. */
+export const HEIGHT_LIFT = TILE_SIZE / 8;
 
-const diamondPoints = (row: number, col: number, h: number): string => {
+const diamondPoints = (row: number, col: number, h: number, size = 1): string => {
     const [cx, cyBase] = tileToScreen(row, col);
     const cy = cyBase - h * HEIGHT_LIFT;
-    const half = TILE_SIZE / 2;
-    const quarter = TILE_SIZE / 4;
+    const half = (TILE_SIZE / 2) * size;
+    const quarter = (TILE_SIZE / 4) * size;
     return `${cx},${cy - quarter} ${cx + half},${cy} ${cx},${cy + quarter} ${cx - half},${cy}`;
 };
 
@@ -80,17 +81,20 @@ const FloorplanTileImpl: FC<Props> = ({ row, col, tile, selected, isDoor, southH
                     <polygon data-testid="tile-south-wall" points={southWallPoints(cx, cy, southDrop)} fill={southFill} stroke="#222" strokeWidth={0.5} />
                 )}
                 {westFill && <polygon data-testid="tile-west-wall" points={westWallPoints(cx, cy, westDrop)} fill={westFill} stroke="#222" strokeWidth={0.5} />}
-                <polygon data-row={row} data-col={col} points={points} fill={fill} stroke="#222" strokeWidth={0.5} />
-                {tile.occupied && (
-                    <polygon
-                        data-testid="occupied-marker"
-                        points={points}
-                        fill="rgba(249, 115, 22, 0.40)"
-                        stroke="#f97316"
-                        strokeWidth={1}
-                        strokeDasharray="2 2"
-                        pointerEvents="none"
-                    />
+                <polygon
+                    data-testid={isDoor ? 'door-marker' : tile.occupied ? 'occupied-tile' : undefined}
+                    data-row={row}
+                    data-col={col}
+                    points={points}
+                    fill={isDoor ? '#ffffff' : fill}
+                    stroke="#222"
+                    strokeWidth={0.5}
+                />
+                {isDoor && (
+                    <g pointerEvents="none">
+                        <polygon points={diamondPoints(row, col, tile.h, 0.62)} fill="#6691da" />
+                        <polygon points={diamondPoints(row, col, tile.h, 0.36)} fill="#0048c2" />
+                    </g>
                 )}
                 {selected && (
                     <polygon
@@ -102,17 +106,6 @@ const FloorplanTileImpl: FC<Props> = ({ row, col, tile, selected, isDoor, southH
                         stroke="#fff"
                         strokeWidth={2}
                         strokeDasharray="3 2"
-                    />
-                )}
-                {isDoor && (
-                    <polygon
-                        data-testid="door-marker"
-                        data-row={row}
-                        data-col={col}
-                        points={points}
-                        fill="rgba(255,255,255,0.85)"
-                        stroke="#000"
-                        strokeWidth={1}
                     />
                 )}
             </g>

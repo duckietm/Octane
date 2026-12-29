@@ -476,6 +476,12 @@
     // Turns on collectibles (the hub and the editor's collectible looks); the server must allow them too.
     "collectibles.enabled": true,
 
+    // Activity point type of emeralds; keep it equal to the server setting hotel.collectibles.currency.emerald.
+    "collectibles.currency.emerald": 1001,
+
+    // Activity point type of silver; keep it equal to the server setting hotel.collectibles.currency.silver.
+    "collectibles.currency.silver": 1000,
+
     // Shows the shop tab of the collectibles hub.
     "nft.shop.enabled": true,
 

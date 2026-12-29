@@ -11,6 +11,7 @@ import {
     bonusTimer,
     canMint,
     canTransfer,
+    chatStyleEasterEggName,
     collectibleProductName,
     collectionClaimState,
     collectionPreview,
@@ -19,6 +20,7 @@ import {
     filterCollectibleGroups,
     groupCollectibles,
     groupShopOffers,
+    mintableKey,
     rarityColor,
     sortCollections,
     visibleCollectiblesTabs,
@@ -85,6 +87,9 @@ describe('collectibles helpers', () => {
         expect(collectionPreview(open)).toMatchObject({ kind: 'reward', claimable: true });
         expect(collectionClaimState(open, { bonus: false, reward: true }).rewardClaimable).toBe(false);
 
+        expect(collectionPreview(open)).toMatchObject({ waiting: false });
+        expect(collectionPreview(open, { bonus: false, reward: true })).toMatchObject({ kind: 'reward', claimable: true, waiting: true });
+
         const claimed = collection('toys', [1, 1], { rewardItem: product('trophy'), rewardClaim: claim(1, 1, 1) });
 
         expect(collectionPreview(claimed)).toEqual({ kind: 'collection' });
@@ -92,6 +97,16 @@ describe('collectibles helpers', () => {
         const locked = collection('toys', [1, 0], { bonusItem: product('star'), bonusClaim: claim(1) });
 
         expect(collectionPreview(locked)).toMatchObject({ kind: 'bonus', claimable: false });
+    });
+
+    it('names the chat bubble on the picks that have a name', () => {
+        expect(chatStyleEasterEggName(1)).toBe('');
+        expect(chatStyleEasterEggName(7)).toBe('Evil Frank');
+        expect(chatStyleEasterEggName(100)).toBe('Bobba filtered');
+    });
+
+    it('tells a floor and a wall item with the same number apart', () => {
+        expect(mintableKey({ itemType: 's', itemTypeId: 5 })).not.toBe(mintableKey({ itemType: 'i', itemTypeId: 5 }));
     });
 
     it('runs the bonus timer down to its end', () => {

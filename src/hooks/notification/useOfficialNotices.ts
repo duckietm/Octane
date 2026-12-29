@@ -11,8 +11,12 @@ import {
 } from '@octane/renderer';
 import { NotificationAlertType, NotificationBubbleType } from '../../api';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
+import wiredErrorIcon from '../../assets/images/wiredtools/icon_wired_error.png';
 import { useMessageEvent } from '../events';
 import { resolveWiredClickSettingsUpdate, useWiredClickSettingsStore } from '../wired/wiredClickSettingsStore';
+
+const variableChangeFailedText = () =>
+    localizeWithFallback('wiredmenu.variable_management_detail.notification.modification_failed', 'Variable modification failed');
 
 type SimpleAlert = (message: string, type?: string, clickUrl?: string, clickUrlText?: string, title?: string) => void;
 type ShowSingleBubble = (message: string, type: string, imageUrl?: string) => void;
@@ -22,7 +26,7 @@ type ShowSingleBubble = (message: string, type: string, imageUrl?: string) => vo
  * - a pet scratch refused because the account is too young: an alert with both ages;
  * - new messages on the sticky notes of a room the player owns: a bubble with the room and the count;
  * - the outcome of any claimed product: a bubble, when the hotel has a text for that outcome;
- * - the wired menu refusing an action that is the variable owner's alone: a bubble;
+ * - the wired menu refusing an action that is the variable owner's alone, or a variable change that failed: a bubble;
  * - a room's wired click settings changing (who is clicked through, who is walked behind): a bubble, or for a
  *   wired editor the staying switch that lets them ignore the settings.
  */
@@ -60,11 +64,18 @@ export const useOfficialNotices = (simpleAlert: SimpleAlert, showSingleBubble: S
     useMessageEvent<WiredMenuErrorEvent>(WiredMenuErrorEvent, (event) => {
         const errorCode = event.getParser()?.errorCode;
 
+        if (errorCode === WiredMenuErrorParser.CHANGE_REFUSED) {
+            showSingleBubble(variableChangeFailedText(), NotificationBubbleType.INFO, wiredErrorIcon);
+
+            return;
+        }
+
         if (errorCode !== WiredMenuErrorParser.NOT_VARIABLE_OWNER) return;
 
         showSingleBubble(
             localizeWithFallback(`wiredmenu.error_message.${errorCode}`, 'Only the owner of this variable can perform this action.'),
-            NotificationBubbleType.INFO
+            NotificationBubbleType.INFO,
+            wiredErrorIcon
         );
     });
 
@@ -72,10 +83,7 @@ export const useOfficialNotices = (simpleAlert: SimpleAlert, showSingleBubble: S
     useMessageEvent<WiredPermanentVariableResultEvent>(WiredPermanentVariableResultEvent, (event) => {
         if (event.getParser()?.success) return;
 
-        showSingleBubble(
-            localizeWithFallback('wiredmenu.variable_management_detail.notification.modification_failed', 'Variable modification failed'),
-            NotificationBubbleType.INFO
-        );
+        showSingleBubble(variableChangeFailedText(), NotificationBubbleType.INFO, wiredErrorIcon);
     });
 
     useMessageEvent<PetRespectFailedEvent>(PetRespectFailedEvent, (event) => {

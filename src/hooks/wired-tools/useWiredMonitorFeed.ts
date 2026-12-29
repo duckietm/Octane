@@ -31,6 +31,7 @@ export const useWiredMonitorFeed = ({
     const setMonitorSnapshot = useWiredCreatorToolsUiStore((s) => s.setMonitorSnapshot);
     const setMonitorRoomStats = useWiredCreatorToolsUiStore((s) => s.setMonitorRoomStats);
     const setMonitorErrorLogs = useWiredCreatorToolsUiStore((s) => s.setMonitorErrorLogs);
+    const resetMonitorSnapshot = useWiredCreatorToolsUiStore((s) => s.resetMonitorSnapshot);
     const monitorRequestGateRef = useRef<ReturnType<typeof createPacketCooldownGate> | null>(null);
 
     if (!monitorRequestGateRef.current) {
@@ -86,12 +87,13 @@ export const useWiredMonitorFeed = ({
     useEffect(() => {
         if (!isVisible || activeTab !== 'monitor' || !roomSession?.roomId) return;
 
+        resetMonitorSnapshot();
         requestMonitorSnapshot();
 
         const interval = window.setInterval(requestMonitorSnapshot, WIRED_MONITOR_POLL_MS);
 
         return () => window.clearInterval(interval);
-    }, [isVisible, activeTab, roomSession?.roomId, requestMonitorSnapshot]);
+    }, [isVisible, activeTab, roomSession?.roomId, requestMonitorSnapshot, resetMonitorSnapshot]);
 
     // AIR WiredMenuMonitorTab.requestData(): the room stats (1957) and error list (1132) requests go out every POLL_MONITOR_MS.
     useEffect(() => {

@@ -39,6 +39,17 @@ export const resolveMonitorErrorInfo = (type: string | null, errorId: number | u
     };
 };
 
+/**
+ * AIR's picture of the monitor: Frank panics when the room is heavy, when its usage or its furni are no longer in the
+ * green, or when any error happened. The limits on variables do not count.
+ */
+export const isMonitorInTrouble = (snapshot: MonitorSnapshot, counters: MonitorCounters): boolean =>
+    snapshot.isHeavy ||
+    wiredMonitorColor(snapshot.usageCurrentWindow, snapshot.usageLimitPerWindow, WIRED_MONITOR_THRESHOLDS.usage) !== WIRED_MONITOR_COLOR.GREEN ||
+    wiredMonitorColor(counters.floorCount, counters.floorLimit, WIRED_MONITOR_THRESHOLDS.furni) !== WIRED_MONITOR_COLOR.GREEN ||
+    wiredMonitorColor(counters.wallCount, counters.wallLimit, WIRED_MONITOR_THRESHOLDS.furni) !== WIRED_MONITOR_COLOR.GREEN ||
+    snapshot.errors.some((error) => error.amount > 0);
+
 /** The statistics lines: the official ones (with their colour, amount and limit), then ours. */
 export const buildMonitorStats = (monitorSnapshot: MonitorSnapshot, counters: MonitorCounters, hasRoom: boolean): MonitorStat[] => {
     // Official statistics lines: localized HTML with the colour, amount and limit (WiredMenuMonitorTab).

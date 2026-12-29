@@ -1,10 +1,9 @@
-import { type FC, useEffect, useRef } from 'react';
+import { type FC, useState } from 'react';
 import { localizeWithFallback } from '../../../api';
-import { NumberInput } from '../../../common/NumberInput';
-import { Select } from '../../../common/Select';
-import { ToggleButton } from '../../../common/ToggleButton';
+import { WiredGiveVariableForm } from '../WiredGiveVariableForm';
 import type { WiredVariableHolderPanelViewProps } from '../WiredVariableHolderPanelView';
-import { HandheldWiredButton, HandheldWiredCard, HandheldWiredEmpty, HandheldWiredField, HandheldWiredPage } from './HandheldWiredParts';
+import { HandheldWiredButton, HandheldWiredCard, HandheldWiredEmpty, HandheldWiredPage } from './HandheldWiredParts';
+import { HandheldWiredVariableRows } from './HandheldWiredVariableRows';
 
 /**
  * A holder of a variable on a phone (opened by "Manage" in the variable management): a page beside the holders on
@@ -18,27 +17,17 @@ export const HandheldWiredHolderPanel: FC<WiredVariableHolderPanelViewProps> = (
         warningText,
         onRefresh,
         onClose,
+        onHelp,
         preview,
         infoLines,
         variablesTitle,
-        entries,
+        objectKey,
+        rows,
         selectedId,
         onSelect,
-        canEdit,
-        editingId,
-        editingValue,
-        onBeginEdit,
-        onEditingValueChange,
-        onEditBlur,
-        onEditKeyDown,
-        onCommitEdit,
-        isGiveOpen,
-        onToggleGive,
-        giveOptions,
-        giveSelectedId,
-        onGiveSelect,
-        giveValue,
-        onGiveValueChange,
+        onChangeValue,
+        isLoading = false,
+        giveVariables,
         canGive,
         onGive,
         canRemove,
@@ -47,21 +36,19 @@ export const HandheldWiredHolderPanel: FC<WiredVariableHolderPanelViewProps> = (
         extraActions = null,
         uniqueKey = 'wired-variable-management-entry'
     } = props;
-    const selectedGiveOption = giveOptions.find((option) => option.id === giveSelectedId) ?? null;
-    const giveForm = useRef<HTMLDivElement>(null);
-
-    // The form opens under the list, next to the sticky bar: bring it into view.
-    useEffect(() => {
-        if (isGiveOpen) giveForm.current?.scrollIntoView?.({ block: 'nearest' });
-    }, [isGiveOpen]);
+    const [givingTo, setGivingTo] = useState('');
+    const isGiveOpen = canGive && givingTo === objectKey;
 
     return (
         <HandheldWiredPage
             side
             actions={
-                <HandheldWiredButton testId="wired-holder-refresh" onClick={onRefresh}>
-                    {localizeWithFallback('wiredmenu.list_view.refresh', 'Refresh')}
-                </HandheldWiredButton>
+                <>
+                    {!!onHelp && <HandheldWiredButton onClick={onHelp}>{localizeWithFallback('generic.help', 'Help')}</HandheldWiredButton>}
+                    <HandheldWiredButton testId="wired-holder-refresh" onClick={onRefresh}>
+                        {localizeWithFallback('wiredmenu.list_view.refresh', 'Refresh')}
+                    </HandheldWiredButton>
+                </>
             }
             title={title}
             uniqueKey={uniqueKey}
@@ -83,107 +70,24 @@ export const HandheldWiredHolderPanel: FC<WiredVariableHolderPanelViewProps> = (
             </HandheldWiredCard>
             {status}
             <HandheldWiredCard title={variablesTitle}>
-                {!entries.length && (
-                    <HandheldWiredEmpty>
-                        {localizeWithFallback('octane.wired_tools.no_variables_currently_assigned', 'No variables currently assigned')}
-                    </HandheldWiredEmpty>
+                {isLoading && !rows.length ? (
+                    <HandheldWiredEmpty>{localizeWithFallback('wiredmenu.title.loading', 'Loading...')}</HandheldWiredEmpty>
+                ) : (
+                    <HandheldWiredVariableRows objectKey={objectKey} rows={rows} selectedId={selectedId} onChangeValue={onChangeValue} onSelect={onSelect} />
                 )}
-                <div className="octane-handheld-wired__rows">
-                    {entries.map((entry) => {
-                        const isSelected = selectedId === entry.id;
-                        const isEditing = editingId === entry.id;
-                        const isEditable = canEdit && !entry.isReadOnly && entry.hasValue;
-
-                        if (isEditing)
-                            return (
-                                <div key={entry.id} className="octane-handheld-wired__row is-editing" data-testid={`wired-holder-variable-${entry.id}`}>
-                                    <span className="octane-handheld-wired__row-key">{entry.name}</span>
-                                    <div className="octane-handheld-wired__editor">
-                                        <NumberInput
-                                            autoFocus
-                                            aria-label={entry.name}
-                                            steppers={false}
-                                            value={editingValue}
-                                            onChange={(event) => onEditingValueChange(event.target.value)}
-                                            onKeyDownCapture={onEditKeyDown}
-                                        />
-                                        {!!onCommitEdit && (
-                                            <HandheldWiredButton testId="wired-holder-save" tone="primary" onClick={onCommitEdit}>
-                                                {localizeWithFallback('generic.save', 'Save')}
-                                            </HandheldWiredButton>
-                                        )}
-                                        <HandheldWiredButton testId="wired-holder-cancel" onClick={onEditBlur}>
-                                            {localizeWithFallback('generic.cancel', 'Cancel')}
-                                        </HandheldWiredButton>
-                                    </div>
-                                </div>
-                            );
-
-                        return (
-                            <ToggleButton
-                                key={entry.id}
-                                className={`octane-handheld-wired__row${isSelected ? ' is-selected' : ''}${isEditable ? ' is-editable' : ''}`}
-                                data-testid={`wired-holder-variable-${entry.id}`}
-                                pressed={isSelected}
-                                onClick={() => {
-                                    // A tap selects the variable; a second tap on the selected one opens its value.
-                                    if (isSelected && isEditable) onBeginEdit(entry);
-                                    else onSelect(entry.id);
-                                }}
-                            >
-                                <span className="octane-handheld-wired__row-key">
-                                    {entry.name}
-                                    {!!entry.availability && <span className="octane-handheld-wired__row-note">{entry.availability}</span>}
-                                </span>
-                                <span className="octane-handheld-wired__row-value">{entry.hasValue ? (entry.value ?? 0) : '/'}</span>
-                            </ToggleButton>
-                        );
-                    })}
-                </div>
-                {!!selectedId &&
-                    canEdit &&
-                    entries.some((entry) => entry.id === selectedId && entry.hasValue && !entry.isReadOnly) &&
-                    editingId !== selectedId && (
-                        <p className="octane-handheld-wired__muted">
-                            {localizeWithFallback('octane.handheld.wired_tools.tap_to_edit', 'Tap the selected variable again to change its value.')}
-                        </p>
-                    )}
             </HandheldWiredCard>
             {extraActions}
-            {isGiveOpen && (
-                <div ref={giveForm} className="octane-handheld-wired__give">
-                    <HandheldWiredCard className="is-form" title={localizeWithFallback('wiredmenu.inspection.add', 'Give variable')}>
-                        <HandheldWiredField label={localizeWithFallback('wiredmenu.inspection.select_variable', 'Variable:')}>
-                            <Select value={selectedGiveOption?.id ?? ''} onChange={(event) => onGiveSelect(event.target.value)}>
-                                {!giveOptions.length && (
-                                    <option value="">{localizeWithFallback('octane.wired_tools.no_variables_available', 'No variables available')}</option>
-                                )}
-                                {giveOptions.map((option) => (
-                                    <option key={option.id} value={option.id}>
-                                        {option.name}
-                                    </option>
-                                ))}
-                            </Select>
-                        </HandheldWiredField>
-                        <HandheldWiredField label={localizeWithFallback('wiredmenu.inspection.select_value', 'Value:')}>
-                            <NumberInput
-                                disabled={!selectedGiveOption?.hasValue}
-                                steppers={false}
-                                value={giveValue}
-                                onChange={(event) => onGiveValueChange(event.target.value)}
-                            />
-                        </HandheldWiredField>
-                        <HandheldWiredButton disabled={!canGive || !selectedGiveOption} testId="wired-holder-give-create" tone="primary" onClick={onGive}>
-                            {localizeWithFallback('wiredmenu.inspection.create', 'Create')}
-                        </HandheldWiredButton>
-                    </HandheldWiredCard>
-                </div>
-            )}
+            {isGiveOpen && <WiredGiveVariableForm variables={giveVariables} onClose={() => setGivingTo('')} onGive={onGive} />}
             <div className="octane-handheld-wired__bar is-sticky">
                 <HandheldWiredButton disabled={!canRemove} testId="wired-holder-remove" onClick={onRemove}>
                     {localizeWithFallback('wiredmenu.inspection.delete', 'Remove variable')}
                 </HandheldWiredButton>
-                <HandheldWiredButton disabled={!canGive} pressed={isGiveOpen} testId="wired-holder-give" onClick={onToggleGive}>
+                <HandheldWiredButton
+                    disabled={!canGive}
+                    pressed={isGiveOpen}
+                    testId="wired-holder-give"
+                    onClick={() => setGivingTo(isGiveOpen ? '' : objectKey)}
+                >
                     {localizeWithFallback('wiredmenu.inspection.add', 'Give variable')}
                 </HandheldWiredButton>
             </div>

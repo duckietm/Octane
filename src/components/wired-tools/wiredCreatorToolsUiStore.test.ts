@@ -2,83 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createEmptyMonitorSnapshot } from './WiredCreatorTools.helpers';
 import { useWiredCreatorToolsUiStore } from './wiredCreatorToolsUiStore';
 
-const INITIAL = {
-    isVisible: false,
-    activeTab: 'monitor' as const,
-    inspectionType: 'furni' as const,
-    variablesType: 'furni' as const,
-    isMonitorHistoryOpen: false,
-    isMonitorInfoOpen: false,
-    isInspectionGiveOpen: false,
-    isVariableManageOpen: false,
-    isManagedGiveOpen: false,
-    isRoomLogsOpen: false,
-    isSelfDonationOpen: false,
-    monitorHistorySeverityFilter: 'ALL' as const,
-    monitorHistoryTypeFilter: 'ALL',
-    monitorSnapshot: createEmptyMonitorSnapshot(),
-    selectedFurni: null,
-    selectedFurniLiveState: null,
-    selectedUser: null,
-    selectedUserLiveState: null,
-    selectedUserActionVersion: 0,
-    isVariableHighlightActive: false,
-    variableHighlightOverlays: [],
-    editingVariable: null,
-    editingValue: '',
-    editingManagedHolderVariableId: 0,
-    editingManagedHolderValue: '',
-    selectedInspectionVariableKeys: { furni: '', user: '', global: '' },
-    selectedVariableKeys: { furni: '', user: '', global: '', context: '' },
-    inspectionGiveVariableItemId: 0,
-    inspectionGiveValue: '0',
-    selectedManagedVariableEntry: null,
-    selectedManagedHolderVariableId: 0,
-    managedGiveVariableItemId: 0,
-    managedGiveValue: '0'
-};
+const INITIAL = useWiredCreatorToolsUiStore.getInitialState();
+const store = () => useWiredCreatorToolsUiStore.getState();
 
 describe('useWiredCreatorToolsUiStore', () => {
     beforeEach(() => {
-        useWiredCreatorToolsUiStore.setState(INITIAL);
-    });
-
-    it('exposes the documented defaults', () => {
-        const state = useWiredCreatorToolsUiStore.getState();
-
-        expect(state.isVisible).toBe(false);
-        expect(state.activeTab).toBe('monitor');
-        expect(state.inspectionType).toBe('furni');
-        expect(state.variablesType).toBe('furni');
-        expect(state.isMonitorHistoryOpen).toBe(false);
-        expect(state.isMonitorInfoOpen).toBe(false);
-        expect(state.isInspectionGiveOpen).toBe(false);
-        expect(state.isVariableManageOpen).toBe(false);
-        expect(state.isManagedGiveOpen).toBe(false);
-        expect(state.monitorHistorySeverityFilter).toBe('ALL');
-        expect(state.monitorHistoryTypeFilter).toBe('ALL');
-        expect(state.isRoomLogsOpen).toBe(false);
-        expect(state.isSelfDonationOpen).toBe(false);
-        expect(state.monitorSnapshot).toEqual(createEmptyMonitorSnapshot());
-        expect(state.selectedFurni).toBeNull();
-        expect(state.selectedFurniLiveState).toBeNull();
-        expect(state.selectedUser).toBeNull();
-        expect(state.selectedUserLiveState).toBeNull();
-        expect(state.selectedUserActionVersion).toBe(0);
-        expect(state.isVariableHighlightActive).toBe(false);
-        expect(state.variableHighlightOverlays).toEqual([]);
-        expect(state.editingVariable).toBeNull();
-        expect(state.editingValue).toBe('');
-        expect(state.editingManagedHolderVariableId).toBe(0);
-        expect(state.editingManagedHolderValue).toBe('');
-        expect(state.selectedInspectionVariableKeys).toEqual({ furni: '', user: '', global: '' });
-        expect(state.selectedVariableKeys).toEqual({ furni: '', user: '', global: '', context: '' });
-        expect(state.inspectionGiveVariableItemId).toBe(0);
-        expect(state.inspectionGiveValue).toBe('0');
-        expect(state.selectedManagedVariableEntry).toBeNull();
-        expect(state.selectedManagedHolderVariableId).toBe(0);
-        expect(state.managedGiveVariableItemId).toBe(0);
-        expect(state.managedGiveValue).toBe('0');
+        useWiredCreatorToolsUiStore.setState({ ...INITIAL, monitorSnapshot: createEmptyMonitorSnapshot() }, true);
     });
 
     describe('setIsVisible', () => {
@@ -131,24 +60,6 @@ describe('useWiredCreatorToolsUiStore', () => {
             useWiredCreatorToolsUiStore.getState().setIsMonitorInfoOpen(true);
             expect(useWiredCreatorToolsUiStore.getState().isMonitorInfoOpen).toBe(true);
         });
-
-        it('setIsInspectionGiveOpen accepts a functional updater', () => {
-            useWiredCreatorToolsUiStore.getState().setIsInspectionGiveOpen((prev) => !prev);
-            expect(useWiredCreatorToolsUiStore.getState().isInspectionGiveOpen).toBe(true);
-
-            useWiredCreatorToolsUiStore.getState().setIsInspectionGiveOpen((prev) => !prev);
-            expect(useWiredCreatorToolsUiStore.getState().isInspectionGiveOpen).toBe(false);
-        });
-
-        it('setIsVariableManageOpen takes a direct boolean', () => {
-            useWiredCreatorToolsUiStore.getState().setIsVariableManageOpen(true);
-            expect(useWiredCreatorToolsUiStore.getState().isVariableManageOpen).toBe(true);
-        });
-
-        it('setIsManagedGiveOpen accepts a functional updater', () => {
-            useWiredCreatorToolsUiStore.getState().setIsManagedGiveOpen((prev) => !prev);
-            expect(useWiredCreatorToolsUiStore.getState().isManagedGiveOpen).toBe(true);
-        });
     });
 
     describe('monitor history filters', () => {
@@ -169,10 +80,46 @@ describe('useWiredCreatorToolsUiStore', () => {
         });
     });
 
-    describe('variable manage UI', () => {
-        it('setIsRoomLogsOpen takes a direct boolean', () => {
-            useWiredCreatorToolsUiStore.getState().setIsRoomLogsOpen(true);
-            expect(useWiredCreatorToolsUiStore.getState().isRoomLogsOpen).toBe(true);
+    describe('the windows beside the menu', () => {
+        const variable = { variableId: '1:5', name: 'score', hasValue: true, type: 'user' as const, isPersisted: true };
+        const holder = { type: 'user' as const, entityId: 7, entityName: 'Test 1', categoryLabel: 'Habbo', isPersisted: true };
+
+        it('counts every request, so an open window starts again and comes to the front', () => {
+            store().openRoomLogs();
+            store().openRoomLogs();
+            expect(store()).toMatchObject({ isRoomLogsOpen: true, roomLogsRequest: 2 });
+
+            store().closeRoomLogs();
+            expect(store().isRoomLogsOpen).toBe(false);
+
+            store().openManagedVariable(variable);
+            store().openManagedVariable(variable);
+            expect(store()).toMatchObject({ managedVariable: variable, managedVariableRequest: 2 });
+
+            store().openManagedHolder(holder);
+            expect(store()).toMatchObject({ managedHolder: holder, managedHolderRequest: 1 });
+        });
+
+        it('stay when the menu closes and go when the room is left', () => {
+            store().setIsVisible(true);
+            store().openRoomLogs();
+            store().openManagedVariable(variable);
+            store().openManagedHolder(holder);
+            store().setIsVisible(false);
+            expect(store()).toMatchObject({ isRoomLogsOpen: true, managedVariable: variable, managedHolder: holder });
+
+            store().setIsVisible(true);
+            store().setKeepSelected(true);
+            store().setIsVariableHighlightActive(true);
+            store().leaveRoom();
+            expect(store()).toMatchObject({
+                isVisible: false,
+                isRoomLogsOpen: false,
+                managedVariable: null,
+                managedHolder: null,
+                keepSelected: false,
+                isVariableHighlightActive: false
+            });
         });
     });
 
@@ -273,17 +220,6 @@ describe('useWiredCreatorToolsUiStore', () => {
             category: 10,
             info: { id: 42, name: 'sofa', description: '', image: null } as never
         };
-        const userSelection = {
-            kind: 'user' as const,
-            roomIndex: 7,
-            name: 'simoleo',
-            figure: 'hd-180-1.lg-3023-110',
-            gender: 'M',
-            userId: 99,
-            level: 12,
-            posture: 'std'
-        } as never;
-
         it('setSelectedFurni stores the picked furni selection', () => {
             useWiredCreatorToolsUiStore.getState().setSelectedFurni(furniSelection);
 
@@ -297,29 +233,13 @@ describe('useWiredCreatorToolsUiStore', () => {
             expect(useWiredCreatorToolsUiStore.getState().selectedFurni).toBeNull();
         });
 
-        it('setSelectedFurniLiveState accepts a functional updater', () => {
-            const initial = { positionX: 1, positionY: 2, altitude: 3, rotation: 4, state: 5 };
-            useWiredCreatorToolsUiStore.getState().setSelectedFurniLiveState(initial);
+        it('another type starts with nothing selected; the same type keeps it', () => {
+            store().setSelectedFurni(furniSelection);
+            store().setInspectionType('furni');
+            expect(store().selectedFurni).toEqual(furniSelection);
 
-            useWiredCreatorToolsUiStore.getState().setSelectedFurniLiveState((prev) => (prev ? { ...prev, state: prev.state + 1 } : null));
-
-            expect(useWiredCreatorToolsUiStore.getState().selectedFurniLiveState).toEqual({ ...initial, state: 6 });
-        });
-
-        it('setSelectedUser + setSelectedUserLiveState write the user selection / live state', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedUser(userSelection);
-            useWiredCreatorToolsUiStore.getState().setSelectedUserLiveState({ positionX: 5, positionY: 6, altitude: 0, direction: 2 });
-
-            expect(useWiredCreatorToolsUiStore.getState().selectedUser).toEqual(userSelection);
-            expect(useWiredCreatorToolsUiStore.getState().selectedUserLiveState).toEqual({ positionX: 5, positionY: 6, altitude: 0, direction: 2 });
-        });
-
-        it('setSelectedUserActionVersion bumps the monotonic counter via functional updater', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedUserActionVersion((prev) => prev + 1);
-            useWiredCreatorToolsUiStore.getState().setSelectedUserActionVersion((prev) => prev + 1);
-            useWiredCreatorToolsUiStore.getState().setSelectedUserActionVersion((prev) => prev + 1);
-
-            expect(useWiredCreatorToolsUiStore.getState().selectedUserActionVersion).toBe(3);
+            store().setInspectionType('user');
+            expect(store().selectedFurni).toBeNull();
         });
 
         it('the selection persists across the panel close/reopen lifecycle', () => {
@@ -365,51 +285,7 @@ describe('useWiredCreatorToolsUiStore', () => {
         });
     });
 
-    describe('inline editor', () => {
-        it('setEditingVariable + setEditingValue track the in-flight edit', () => {
-            useWiredCreatorToolsUiStore.getState().setEditingVariable('@state');
-            useWiredCreatorToolsUiStore.getState().setEditingValue('3');
-
-            expect(useWiredCreatorToolsUiStore.getState().editingVariable).toBe('@state');
-            expect(useWiredCreatorToolsUiStore.getState().editingValue).toBe('3');
-        });
-
-        it('setEditingVariable(null) clears the edit (commit / cancel path)', () => {
-            useWiredCreatorToolsUiStore.getState().setEditingVariable('@state');
-            useWiredCreatorToolsUiStore.getState().setEditingValue('3');
-
-            useWiredCreatorToolsUiStore.getState().setEditingVariable(null);
-            useWiredCreatorToolsUiStore.getState().setEditingValue('');
-
-            expect(useWiredCreatorToolsUiStore.getState().editingVariable).toBeNull();
-            expect(useWiredCreatorToolsUiStore.getState().editingValue).toBe('');
-        });
-
-        it('managed-holder editor pair uses 0 as "no row being edited"', () => {
-            useWiredCreatorToolsUiStore.getState().setEditingManagedHolderVariableId(42);
-            useWiredCreatorToolsUiStore.getState().setEditingManagedHolderValue('15');
-
-            expect(useWiredCreatorToolsUiStore.getState().editingManagedHolderVariableId).toBe(42);
-            expect(useWiredCreatorToolsUiStore.getState().editingManagedHolderValue).toBe('15');
-
-            // Reset path used after commit / on blur.
-            useWiredCreatorToolsUiStore.getState().setEditingManagedHolderVariableId(0);
-            useWiredCreatorToolsUiStore.getState().setEditingManagedHolderValue('');
-
-            expect(useWiredCreatorToolsUiStore.getState().editingManagedHolderVariableId).toBe(0);
-            expect(useWiredCreatorToolsUiStore.getState().editingManagedHolderValue).toBe('');
-        });
-    });
-
     describe('variable-key records', () => {
-        it('setSelectedInspectionVariableKeys accepts the updater shape used by give/remove handlers', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedInspectionVariableKeys((prev) => ({ ...prev, furni: '@state' }));
-            expect(useWiredCreatorToolsUiStore.getState().selectedInspectionVariableKeys).toEqual({ furni: '@state', user: '', global: '' });
-
-            useWiredCreatorToolsUiStore.getState().setSelectedInspectionVariableKeys((prev) => ({ ...prev, user: 'username' }));
-            expect(useWiredCreatorToolsUiStore.getState().selectedInspectionVariableKeys).toEqual({ furni: '@state', user: 'username', global: '' });
-        });
-
         it('setSelectedVariableKeys preserves untouched keys when patching a single type', () => {
             useWiredCreatorToolsUiStore.getState().setSelectedVariableKeys((prev) => ({ ...prev, furni: '@state', user: 'level' }));
             useWiredCreatorToolsUiStore.getState().setSelectedVariableKeys((prev) => ({ ...prev, context: 'hotel.uptime' }));
@@ -436,86 +312,11 @@ describe('useWiredCreatorToolsUiStore', () => {
 
         it('variable-key records persist across the panel close/reopen lifecycle', () => {
             useWiredCreatorToolsUiStore.getState().setSelectedVariableKeys((prev) => ({ ...prev, furni: '@state' }));
-            useWiredCreatorToolsUiStore.getState().setSelectedInspectionVariableKeys((prev) => ({ ...prev, user: 'level' }));
 
             useWiredCreatorToolsUiStore.getState().setIsVisible(false);
             useWiredCreatorToolsUiStore.getState().setIsVisible(true);
 
             expect(useWiredCreatorToolsUiStore.getState().selectedVariableKeys.furni).toBe('@state');
-            expect(useWiredCreatorToolsUiStore.getState().selectedInspectionVariableKeys.user).toBe('level');
-        });
-    });
-
-    describe('inspection give pickers', () => {
-        it('setInspectionGiveVariableItemId / setInspectionGiveValue write the picker pair', () => {
-            useWiredCreatorToolsUiStore.getState().setInspectionGiveVariableItemId(42);
-            useWiredCreatorToolsUiStore.getState().setInspectionGiveValue('150');
-
-            expect(useWiredCreatorToolsUiStore.getState().inspectionGiveVariableItemId).toBe(42);
-            expect(useWiredCreatorToolsUiStore.getState().inspectionGiveValue).toBe('150');
-        });
-
-        it('reset path uses 0 / "0" as the sentinel-empty pair (post-action and target-change paths)', () => {
-            useWiredCreatorToolsUiStore.getState().setInspectionGiveVariableItemId(42);
-            useWiredCreatorToolsUiStore.getState().setInspectionGiveValue('150');
-
-            useWiredCreatorToolsUiStore.getState().setInspectionGiveVariableItemId(0);
-            useWiredCreatorToolsUiStore.getState().setInspectionGiveValue('0');
-
-            expect(useWiredCreatorToolsUiStore.getState().inspectionGiveVariableItemId).toBe(0);
-            expect(useWiredCreatorToolsUiStore.getState().inspectionGiveValue).toBe('0');
-        });
-    });
-
-    describe('managed holder give pickers', () => {
-        const entry = { entityId: 7, entityName: 'fountain', categoryLabel: 'Furni', value: '12' } as never;
-
-        it('setSelectedManagedVariableEntry writes the picked entry; null clears (reset path)', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedVariableEntry(entry);
-            expect(useWiredCreatorToolsUiStore.getState().selectedManagedVariableEntry).toEqual(entry);
-
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedVariableEntry(null);
-            expect(useWiredCreatorToolsUiStore.getState().selectedManagedVariableEntry).toBeNull();
-        });
-
-        it('the holder + give picker chain writes through cleanly', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedHolderVariableId(11);
-            useWiredCreatorToolsUiStore.getState().setManagedGiveVariableItemId(33);
-            useWiredCreatorToolsUiStore.getState().setManagedGiveValue('75');
-
-            const state = useWiredCreatorToolsUiStore.getState();
-            expect(state.selectedManagedHolderVariableId).toBe(11);
-            expect(state.managedGiveVariableItemId).toBe(33);
-            expect(state.managedGiveValue).toBe('75');
-        });
-
-        it('post-give-action reset returns the give-side back to its 0 / "0" sentinels', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedHolderVariableId(11);
-            useWiredCreatorToolsUiStore.getState().setManagedGiveVariableItemId(33);
-            useWiredCreatorToolsUiStore.getState().setManagedGiveValue('75');
-
-            // Matches the post-action path at WiredCreatorToolsView.tsx:2400-2402:
-            //   setSelectedManagedHolderVariableId(newId);
-            //   setManagedGiveValue('0');
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedHolderVariableId(99);
-            useWiredCreatorToolsUiStore.getState().setManagedGiveValue('0');
-
-            expect(useWiredCreatorToolsUiStore.getState().selectedManagedHolderVariableId).toBe(99);
-            expect(useWiredCreatorToolsUiStore.getState().managedGiveValue).toBe('0');
-        });
-
-        it('the managed picker chain persists across the panel close/reopen lifecycle', () => {
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedVariableEntry(entry);
-            useWiredCreatorToolsUiStore.getState().setSelectedManagedHolderVariableId(11);
-            useWiredCreatorToolsUiStore.getState().setManagedGiveVariableItemId(33);
-
-            useWiredCreatorToolsUiStore.getState().setIsVisible(false);
-            useWiredCreatorToolsUiStore.getState().setIsVisible(true);
-
-            const state = useWiredCreatorToolsUiStore.getState();
-            expect(state.selectedManagedVariableEntry).toEqual(entry);
-            expect(state.selectedManagedHolderVariableId).toBe(11);
-            expect(state.managedGiveVariableItemId).toBe(33);
         });
     });
 });

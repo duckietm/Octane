@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Capture handlers registered by useMessageEvent / useOctaneEvent so we can fire fake events.
+const simpleAlert = vi.fn();
 const messageHandlers = new Map<unknown, (event: unknown) => void>();
 const octaneHandlers = new Map<unknown, (event: unknown) => void>();
 
@@ -12,7 +13,8 @@ vi.mock('../../hooks', async () => {
         },
         useOctaneEvent: (eventType: unknown, handler: (event: unknown) => void) => {
             octaneHandlers.set(eventType, handler);
-        }
+        },
+        useNotificationActions: () => ({ simpleAlert })
     };
 });
 
@@ -41,6 +43,7 @@ import {
     RoomVisualizationSettingsEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@octane/renderer';
+import { useHandheldStore } from '../../state/handheldStore';
 import { FloorplanEditorView } from './FloorplanEditorView';
 
 // The Button component in this codebase renders as a <div> (via Base), not <button>.
@@ -270,6 +273,64 @@ describe('FloorplanEditorView container', () => {
             expect(container.querySelector('[data-testid="floorplan-view-switch"]')).toBeNull();
         } finally {
             window.localStorage.removeItem('octane.floorplan.preview3d');
+        }
+    });
+
+    const click = (testId: string) => fireEvent.click(document.querySelector(`[data-testid="${testId}"]`) as HTMLElement);
+    const sent = () => sendMessageComposer.mock.calls.map((call: unknown[]) => call[0]);
+
+    it('sends a plan typed as text the way the server reads it, and keeps the text window open', async () => {
+        await openEditor();
+        act(() => messageHandlers.get(FloorHeightMapEvent)({ getParser: () => ({ model: '00', wallHeight: -1 }) }));
+        fireEvent.click(findByExactText('floor.plan.editor.import.export'));
+        fireEvent.change(document.querySelector('textarea') as HTMLTextAreaElement, { target: { value: '00\n000\n' } });
+        sendMessageComposer.mockClear();
+        click('import-save');
+
+        const composer = sendMessageComposer.mock.calls[0][0];
+
+        expect(composer).toBeInstanceOf(UpdateFloorPropertiesMessageComposer);
+        expect(composer.tilemap).toBe('00x\r000');
+        expect(composer.wallHeight).toBe(-1);
+        expect(document.querySelector('textarea')).toBeTruthy();
+    });
+
+    it('asks the room for its door and its furni again when the changes are undone', async () => {
+        await openEditor();
+        act(() => messageHandlers.get(FloorHeightMapEvent)({ getParser: () => ({ model: '00', wallHeight: 0 }) }));
+        sendMessageComposer.mockClear();
+        fireEvent.click(findByExactText('floor.plan.editor.reload'));
+
+        expect(sent().some((composer) => composer instanceof GetRoomEntryTileMessageComposer)).toBe(true);
+        expect(sent().some((composer) => composer instanceof GetOccupiedTilesMessageComposer)).toBe(true);
+    });
+
+    it('has the sheet with its three pages on a phone', async () => {
+        document.documentElement.setAttribute('data-handheld', 'portrait');
+        useHandheldStore.setState({ layout: { ...useHandheldStore.getState().layout, active: true } });
+
+        try {
+            await openEditor();
+            act(() => messageHandlers.get(FloorHeightMapEvent)({ getParser: () => ({ model: '00', wallHeight: 3 }) }));
+
+            const tabs = Array.from(document.querySelectorAll('.octane-handheld-sheet__tab'));
+
+            expect(tabs).toHaveLength(3);
+            fireEvent.click(tabs[1]);
+            expect(document.querySelector('[data-testid="wall-height-badge"]')?.textContent).toBe('4');
+            click('floorplan-auto-pickup');
+            sendMessageComposer.mockClear();
+            click('floorplan-save');
+            expect(sendMessageComposer.mock.calls[0][0]).toMatchObject({ tilemap: '00', wallHeight: 3, autoPickup: true });
+
+            fireEvent.click(tabs[2]);
+            fireEvent.change(document.querySelector('textarea') as HTMLTextAreaElement, { target: { value: '00\n00' } });
+            click('import-load');
+            click('floorplan-save');
+            expect(sendMessageComposer.mock.calls[1][0].tilemap).toBe('00\r00');
+        } finally {
+            document.documentElement.removeAttribute('data-handheld');
+            useHandheldStore.setState({ layout: { ...useHandheldStore.getState().layout, active: false } });
         }
     });
 });

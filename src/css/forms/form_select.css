@@ -76,6 +76,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* A Volter glyph starts one pixel left of its text box: room for it inside the clip. */
+    margin-left: -1px;
+    padding-left: 1px;
 }
 
 .octane-select-sizer {

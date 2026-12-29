@@ -26,6 +26,7 @@ export const CollectiblesInfoTabView: FC = () => {
                     policy="text"
                     render={<div className="octane-collectibles-info-text" />}
                 />
+                <div aria-hidden="true" className="octane-collectibles-info-cabinet" />
             </div>
         </NativeTextTree>
     );

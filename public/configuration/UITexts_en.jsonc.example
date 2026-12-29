@@ -1979,7 +1979,7 @@
     // octane.floorplan_editor
     // ------------------------------------------------------------------------
     "octane.floorplan_editor.apply_brush_to_all_tiles": "Apply brush to all tiles",
-    "octane.floorplan_editor.area_total_walkable_tiles": "Area: %total% (%walkable% tiles)",
+    "octane.floorplan_editor.area_tiles": "Area: %total% tiles",
     "octane.floorplan_editor.brush_height": "Brush height",
     "octane.floorplan_editor.brush_height_h": "Brush height %h%",
     "octane.floorplan_editor.brush_height_selected_h": "Brush height %selected_h%",
@@ -2005,8 +2005,7 @@
     "octane.floorplan_editor.rotate_left": "Rotate left",
     "octane.floorplan_editor.rotate_right": "Rotate right",
     "octane.floorplan_editor.set_height": "Set height",
-    "octane.floorplan_editor.thicker": "Thicker",
-    "octane.floorplan_editor.thinner": "Thinner",
+    "octane.floorplan_editor.size_limit": "You have reached the largest floor plan: %side% by %side% tiles.",
     "octane.floorplan_editor.undo_ctrl_z": "Undo (Ctrl+Z)",
     "octane.floorplan_editor.view_from_the_other_side": "View from the other side",
     "octane.floorplan_editor.wall_height": "Wall height",

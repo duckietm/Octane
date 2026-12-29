@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import tile0 from '../../../assets/images/floorplaneditor/preview/tile_preview_0.png';
 import tile1 from '../../../assets/images/floorplaneditor/preview/tile_preview_1.png';
 import tile2 from '../../../assets/images/floorplaneditor/preview/tile_preview_2.png';
@@ -50,6 +50,7 @@ const loadTileImages = (): Promise<HTMLImageElement[]> => {
  */
 export const FloorplanAirPreview: FC<{ state: FloorplanState }> = ({ state }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const scrollRef = useRef<HTMLDivElement>(null);
     const [images, setImages] = useState<HTMLImageElement[] | null>(null);
     const layout = useMemo(() => layoutAirPreview(state.tiles, state.door), [state.tiles, state.door]);
 
@@ -83,9 +84,19 @@ export const FloorplanAirPreview: FC<{ state: FloorplanState }> = ({ state }) =>
         }
     }, [images, layout]);
 
+    /** AIR opens the preview of a big room on its middle. */
+    useLayoutEffect(() => {
+        const box = scrollRef.current;
+
+        if (!box || !layout.width || !layout.height) return;
+
+        box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+        box.scrollTop = (box.scrollHeight - box.clientHeight) / 2;
+    }, [layout.width, layout.height]);
+
     return (
         <NativeTextTree>
-            <div className="fp-air-preview" data-testid="floorplan-preview-2d">
+            <div ref={scrollRef} className="fp-air-preview" data-testid="floorplan-preview-2d">
                 <canvas ref={canvasRef} className="fp-air-preview-canvas" data-tiles={layout.tiles.length} />
             </div>
         </NativeTextTree>

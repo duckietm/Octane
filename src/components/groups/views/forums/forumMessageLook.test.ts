@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { forumMessageBlocks, forumMessageLook, newForumMessageIds } from './forumMessageLook';
+import { forumDetailParts } from './forumDetailParts';
+import { forumMessageBlocks, forumMessageLook, forumTextRuns, newForumMessageIds } from './forumMessageLook';
 
 describe('forumMessageLook', () => {
     it('draws a read visible message white', () => {
@@ -67,5 +68,44 @@ describe('forumMessageBlocks', () => {
         expect(forumMessageBlocks('a\nb\r\nc <b>bold</b> 1 > 0')).toEqual([{ quote: false, lines: ['a', 'b', 'c <b>bold</b> 1 > 0'] }]);
         expect(forumMessageBlocks('')).toEqual([]);
         expect(forumMessageBlocks('\n \n')).toEqual([]);
+    });
+});
+
+describe('forumTextRuns', () => {
+    /** Each run as its text between the signs of its look. */
+    const read = (line: string) =>
+        forumTextRuns(line).map(({ text, bold, italic, underline }) => `${bold ? 'b' : ''}${italic ? 'i' : ''}${underline ? 'u' : ''}|${text}`);
+
+    it('draws *bold* and _italic_ with a space on both sides, inside each other too', () => {
+        expect(read('a *b* c')).toEqual(['|a  ', 'b|b', '|  c']);
+        expect(read('_x_')).toEqual(['| ', 'i|x', '| ']);
+        expect(read('*a _b_*')).toEqual(['| ', 'b|a  ', 'bi|b', 'b| ', '| ']);
+        expect(read('2 * 3 = 6')).toEqual(['|2 * 3 = 6']);
+    });
+
+    it('underlines a @name at the start or after a space, without its sign', () => {
+        expect(read('@Alba hi @Bram')).toEqual(['u|Alba', '| hi ', 'u|Bram']);
+        expect(read('mail a@b.c')).toEqual(['|mail a@b.c']);
+    });
+
+    it('keeps a sign behind a backslash as typed', () => {
+        expect(read('\\*no* \\@name')).toEqual(['|*no* @name']);
+        expect(read('a \\ b')).toEqual(['|a \\ b']);
+        expect(read('<b>x</b>')).toEqual(['|<b>x</b>']);
+    });
+});
+
+describe('forumDetailParts', () => {
+    it('splits a line into plain text and the links to the profiles', () => {
+        expect(
+            forumDetailParts('By <a href="event:friendbar/user/Alba">Alba</a> 1 day ago, <b>last</b> by <a href="event:friendbar/user/A.B-c">A.B-c</a>')
+        ).toEqual([
+            { text: 'By ', link: null },
+            { text: 'Alba', link: 'friendbar/user/Alba' },
+            { text: ' 1 day ago, last by ', link: null },
+            { text: 'A.B-c', link: 'friendbar/user/A.B-c' }
+        ]);
+        expect(forumDetailParts('plain')).toEqual([{ text: 'plain', link: null }]);
+        expect(forumDetailParts('')).toEqual([]);
     });
 });

@@ -19,10 +19,10 @@ describe('reducer — PAINT_TILE', () => {
         expect(next.tiles[0][0]).toEqual({ h: 0, blocked: true });
     });
 
-    it('clamps h to 0..26', () => {
+    it('clamps h to 0..29', () => {
         const start = stateWith(blockedTilemap(1, 1));
         const next = reducer(start, { type: 'PAINT_TILE', row: 0, col: 0, h: 99, source: 'local' });
-        expect(next.tiles[0][0].h).toBe(26);
+        expect(next.tiles[0][0].h).toBe(29);
     });
 
     it('grows the grid to fit out-of-bounds rows/cols', () => {
@@ -34,11 +34,29 @@ describe('reducer — PAINT_TILE', () => {
         expect(next.tiles[0][0]).toEqual({ h: 0, blocked: true });
     });
 
-    it('caps growth at MAX_NUM_TILE_PER_AXIS', () => {
+    it('draws up to the last tile of the largest plan and nothing outside it', () => {
         const start = stateWith(blockedTilemap(1, 1));
-        const next = reducer(start, { type: 'PAINT_TILE', row: 99, col: 99, h: 0, source: 'local' });
-        expect(next.tiles).toHaveLength(64);
-        expect(next.tiles[0]).toHaveLength(64);
+
+        expect(reducer(start, { type: 'PAINT_TILE', row: 63, col: 63, h: 0, source: 'local' }).tiles).toHaveLength(64);
+
+        for (const [row, col] of [
+            [64, 3],
+            [3, 64],
+            [-1, 3],
+            [3, -1]
+        ])
+            expect(reducer(start, { type: 'PAINT_TILE', row, col, h: 0, source: 'local' })).toBe(start);
+    });
+
+    it('takes one new tile at most in the first row and the first column together', () => {
+        const start = stateWith(blockedTilemap(3, 3));
+        const door = reducer(start, { type: 'PAINT_TILE', row: 1, col: 0, h: 0, source: 'local' });
+
+        expect(door.tiles[1][0].blocked).toBe(false);
+        expect(reducer(door, { type: 'PAINT_TILE', row: 0, col: 2, h: 0, source: 'local' })).toBe(door);
+        expect(reducer(door, { type: 'PAINT_TILE', row: 2, col: 0, h: 0, source: 'local' })).toBe(door);
+        expect(reducer(door, { type: 'PAINT_TILE', row: 1, col: 0, h: 4, source: 'local' }).tiles[1][0].h).toBe(4);
+        expect(reducer(door, { type: 'PAINT_TILE', row: 1, col: 1, h: 0, source: 'local' }).tiles[1][1].blocked).toBe(false);
     });
 
     it('returns the same reference if no change (idempotent painting)', () => {
@@ -76,10 +94,10 @@ describe('reducer — ADJUST_HEIGHT', () => {
         expect(next.tiles[0][0]).toEqual({ h: 4, blocked: false });
     });
 
-    it('clamps at 26 going up', () => {
-        const start = stateWith([[{ h: 26, blocked: false }]]);
+    it('clamps at 29 going up', () => {
+        const start = stateWith([[{ h: 29, blocked: false }]]);
         const next = reducer(start, { type: 'ADJUST_HEIGHT', row: 0, col: 0, delta: 1, source: 'local' });
-        expect(next.tiles[0][0].h).toBe(26);
+        expect(next.tiles[0][0].h).toBe(29);
     });
 
     it('clamps at 0 going down', () => {
@@ -132,15 +150,23 @@ describe('reducer — SET_OCCUPIED_TILES', () => {
 });
 
 describe('reducer — SET_DOOR', () => {
-    it('updates door position', () => {
-        const next = reducer(initialState, { type: 'SET_DOOR', x: 3, y: 4, source: 'local' });
-        expect(next.door).toEqual({ x: 3, y: 4, dir: 2 });
+    const plan = () => stateWith([[{ h: 0, blocked: true }], [{ h: 0, blocked: false }]]);
+
+    it('puts the door on a tile and keeps its direction', () => {
+        const start = { ...plan(), door: { x: 0, y: 0, dir: 5 as const } };
+
+        expect(reducer(start, { type: 'SET_DOOR', x: 0, y: 1, source: 'local' }).door).toEqual({ x: 0, y: 1, dir: 5 });
     });
 
-    it('preserves door direction', () => {
-        const start = { ...initialState, door: { x: 0, y: 0, dir: 5 as const } };
-        const next = reducer(start, { type: 'SET_DOOR', x: 1, y: 1, source: 'local' });
-        expect(next.door).toEqual({ x: 1, y: 1, dir: 5 });
+    it('takes no door drawn where there is no tile', () => {
+        const start = { ...plan(), door: { x: 0, y: 1, dir: 2 as const } };
+
+        expect(reducer(start, { type: 'SET_DOOR', x: 0, y: 0, source: 'local' })).toBe(start);
+        expect(reducer(start, { type: 'SET_DOOR', x: 3, y: 4, source: 'local' })).toBe(start);
+    });
+
+    it("takes the server's door before the plan arrived", () => {
+        expect(reducer(initialState, { type: 'SET_DOOR', x: 3, y: 4, source: 'remote' }).door).toEqual({ x: 3, y: 4, dir: 2 });
     });
 });
 
@@ -207,7 +233,7 @@ describe('reducer — selection', () => {
         expect(next.selection.has(`${MAX_NUM_TILE_PER_AXIS - 1},${MAX_NUM_TILE_PER_AXIS - 1}`)).toBe(true);
     });
 
-    it('SELECT_ALL + APPLY_BRUSH_TO_SELECTION SET fills empty cells inside the room shape', () => {
+    it('SELECT_ALL + APPLY_BRUSH_TO_SELECTION SET changes the tiles that are there and leaves the full first row and column alone', () => {
         const start = stateWith([
             [
                 { h: 0, blocked: false },
@@ -222,8 +248,8 @@ describe('reducer — selection', () => {
         const selected = reducer(armed, { type: 'SELECT_ALL' });
         const next = reducer(selected, { type: 'APPLY_BRUSH_TO_SELECTION', source: 'local' });
         expect(next.tiles[0][0]).toEqual({ h: 2, blocked: false });
-        expect(next.tiles[0][1]).toEqual({ h: 2, blocked: false });
-        expect(next.tiles[1][0]).toEqual({ h: 2, blocked: false });
+        expect(next.tiles[0][1].blocked).toBe(true);
+        expect(next.tiles[1][0].blocked).toBe(true);
         expect(next.tiles[1][1]).toEqual({ h: 2, blocked: false });
     });
 
@@ -333,23 +359,11 @@ describe('reducer — selection', () => {
     });
 
     it('APPLY_BRUSH_TO_SELECTION SET paints into blocked / empty cells (build-from-scratch UX)', () => {
-        const start = stateWith([
-            [
-                { h: 0, blocked: true },
-                { h: 0, blocked: true }
-            ],
-            [
-                { h: 0, blocked: true },
-                { h: 0, blocked: true }
-            ]
-        ]);
-        const armed = reducer(start, { type: 'BRUSH_SET', action: 'SET', h: 2 });
-        const selected = reducer(armed, { type: 'SELECT_RECT', from: [0, 0], to: [1, 1] });
+        const armed = reducer(stateWith(blockedTilemap(3, 3)), { type: 'BRUSH_SET', action: 'SET', h: 2 });
+        const selected = reducer(armed, { type: 'SELECT_RECT', from: [1, 1], to: [2, 2] });
         const next = reducer(selected, { type: 'APPLY_BRUSH_TO_SELECTION', source: 'local' });
-        expect(next.tiles[0][0]).toEqual({ h: 2, blocked: false });
-        expect(next.tiles[0][1]).toEqual({ h: 2, blocked: false });
-        expect(next.tiles[1][0]).toEqual({ h: 2, blocked: false });
-        expect(next.tiles[1][1]).toEqual({ h: 2, blocked: false });
+
+        expect(next.tiles[1].slice(1).concat(next.tiles[2].slice(1))).toEqual(Array.from({ length: 4 }, () => ({ h: 2, blocked: false })));
         expect(next.selection.size).toBe(0);
     });
 

@@ -1979,7 +1979,7 @@
     // octane.floorplan_editor
     // ------------------------------------------------------------------------
     "octane.floorplan_editor.apply_brush_to_all_tiles": "Pinsel auf alle Felder anwenden",
-    "octane.floorplan_editor.area_total_walkable_tiles": "Fläche: %total% (%walkable% Felder)",
+    "octane.floorplan_editor.area_tiles": "Fläche: %total% Felder",
     "octane.floorplan_editor.brush_height": "Pinselhöhe",
     "octane.floorplan_editor.brush_height_h": "Pinselhöhe %h%",
     "octane.floorplan_editor.brush_height_selected_h": "Pinselhöhe %selected_h%",
@@ -2005,8 +2005,7 @@
     "octane.floorplan_editor.rotate_left": "Nach links drehen",
     "octane.floorplan_editor.rotate_right": "Nach rechts drehen",
     "octane.floorplan_editor.set_height": "Höhe festlegen",
-    "octane.floorplan_editor.thicker": "Dicker",
-    "octane.floorplan_editor.thinner": "Dünner",
+    "octane.floorplan_editor.size_limit": "Du hast den größten Grundriss erreicht: %side% mal %side% Felder.",
     "octane.floorplan_editor.undo_ctrl_z": "Rückgängig (Strg+Z)",
     "octane.floorplan_editor.view_from_the_other_side": "Ansicht von der anderen Seite",
     "octane.floorplan_editor.wall_height": "Wandhöhe",

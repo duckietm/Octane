@@ -1,467 +1,137 @@
 import {
     FigureUpdateEvent,
     FurnitureFloorAddEvent,
-    FurnitureFloorUpdateEvent,
     FurnitureWallUpdateEvent,
     GetRoomEngine,
-    GetSessionDataManager,
     type IRoomSession,
-    RoomControllerLevel,
+    type IRoomUserData,
     RoomObjectCategory,
     RoomObjectType,
-    RoomObjectVariable,
-    RoomUnitDanceEvent,
-    RoomUnitEffectEvent,
-    RoomUnitExpressionEvent,
-    RoomUnitHandItemEvent,
-    RoomUnitInfoEvent,
-    RoomUnitStatusEvent,
-    WiredFurniRuntimeStateEvent
+    RoomUnitInfoEvent
 } from '@octane/renderer';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AvatarInfoUtilities } from '../../api';
-import { WIRED_INSPECTION_REFRESH_MS } from '../../components/wired-tools/WiredCreatorTools.constants';
-import type {
-    InspectionElementType,
-    InspectionFurniLiveState,
-    InspectionUserLiveState,
-    WiredToolsTab
-} from '../../components/wired-tools/WiredCreatorTools.types';
+import type { InspectionUserSelection, ParsedWallLocation } from '../../components/wired-tools/WiredCreatorTools.types';
+import { parseWallLocation } from '../../components/wired-tools/WiredInspectionRows.helpers';
 import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredCreatorToolsUiStore';
 import { useMessageEvent } from '../events';
 import { useObjectSelectedEvent } from '../rooms/engine/useObjectSelectedEvent';
 
-// The store builds its setters once and never replaces them: taking them here keeps them out of every render
-// and out of every dependency list.
-const { setSelectedFurni, setSelectedFurniLiveState, setSelectedUser, setSelectedUserLiveState, setSelectedUserActionVersion } =
-    useWiredCreatorToolsUiStore.getState();
+const { setSelectedFurni, setSelectedUser, setInspectionType, setKeepSelected } = useWiredCreatorToolsUiStore.getState();
+
+const USER_KINDS: Record<number, InspectionUserSelection['kind']> = {
+    [RoomObjectType.USER]: 'user',
+    [RoomObjectType.BOT]: 'bot',
+    [RoomObjectType.RENTABLE_BOT]: 'rentable_bot',
+    [RoomObjectType.PET]: 'pet'
+};
+
+const toUserSelection = (roomIndex: number, userData: IRoomUserData): InspectionUserSelection | null => {
+    const kind = USER_KINDS[userData.type];
+
+    if (!kind) return null;
+
+    return { kind, roomIndex, name: userData.name, figure: userData.figure, userId: userData.webID, ...(kind === 'pet' ? { posture: 'std' } : {}) };
+};
 
 export interface WiredInspectionSelectionOptions {
     roomSession: IRoomSession | null;
-    isVisible: boolean;
-    activeTab: WiredToolsTab;
-    inspectionType: InspectionElementType;
-    /** "Keep selected": a click in the room does not change what is inspected. */
-    keepSelected: boolean;
+    /** The inspection tab is on screen: only then does a click in the room pick something. */
+    isViewing: boolean;
 }
 
 /**
- * What the inspection tab of the Wired creator tools looks at: the furni or user picked in the room (or through a
- * wiredmenu link), kept fresh from the room engine and the packets that change it (moves, state, figure, dance,
- * effect, hand item, expression, mute), plus the furni's server-side gravity.
+ * What the inspection tab of the Wired creator tools looks at: the furni or user picked in the room, or through a
+ * link, which also pins it. Its look is kept fresh (a recolour, a new figure, a wall item that moved); its variables
+ * come from the server.
  */
-export const useWiredInspectionSelection = ({ roomSession, isVisible, activeTab, inspectionType, keepSelected }: WiredInspectionSelectionOptions) => {
+export const useWiredInspectionSelection = ({ roomSession, isViewing }: WiredInspectionSelectionOptions) => {
+    const inspectionType = useWiredCreatorToolsUiStore((s) => s.inspectionType);
     const selectedFurni = useWiredCreatorToolsUiStore((s) => s.selectedFurni);
     const selectedUser = useWiredCreatorToolsUiStore((s) => s.selectedUser);
-    const selectedUserActionVersion = useWiredCreatorToolsUiStore((s) => s.selectedUserActionVersion);
-    const [selectedFurniRuntimeState, setSelectedFurniRuntimeState] = useState<{
-        itemId: number;
-        key: string;
-        value: number;
-        supported: boolean;
-    }>(null);
-    const [furniInternalRevision, setFurniInternalRevision] = useState(0);
-    const getFurniLiveState = useCallback(
-        (objectId: number, category: number): InspectionFurniLiveState => {
-            if (!roomSession) return null;
+    const keepSelected = useWiredCreatorToolsUiStore((s) => s.keepSelected);
+    const [previewRevision, setPreviewRevision] = useState(0);
+    const [wallRevision, setWallRevision] = useState(0);
 
-            const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, objectId, category);
+    const selectFurni = useCallback((objectId: number, category: number) => {
+        const info = AvatarInfoUtilities.getFurniInfo(objectId, category);
 
-            if (!roomObject) return null;
+        if (info) setSelectedFurni({ objectId, category, info });
+    }, []);
 
-            const location = roomObject.getLocation();
-            const rawRotation = Math.round(roomObject.getDirection().x / 45);
+    const selectUser = useCallback(
+        (roomIndex: number) => {
+            const userData = roomSession?.userDataManager.getUserDataByIndex(roomIndex);
+            const selection = userData ? toUserSelection(roomIndex, userData) : null;
 
-            return {
-                positionX: Math.round(location?.x ?? 0),
-                positionY: Math.round(location?.y ?? 0),
-                altitude: Math.round(Number(location?.z ?? 0) * 100),
-                rotation: ((rawRotation % 8) + 8) % 8,
-                state: Number(roomObject.getState(0) ?? 0)
-            };
+            if (selection) setSelectedUser(selection);
         },
         [roomSession]
     );
 
-    const getUserLiveState = useCallback(
-        (roomIndex: number): InspectionUserLiveState => {
-            if (!roomSession) return null;
-
-            const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, roomIndex, RoomObjectCategory.UNIT);
-
-            if (!roomObject) return null;
-
-            const location = roomObject.getLocation();
-            const rawDirection = Math.round(roomObject.getDirection().x / 45);
-
-            return {
-                positionX: Math.round(location?.x ?? 0),
-                positionY: Math.round(location?.y ?? 0),
-                altitude: Math.round(Number(location?.z ?? 0) * 100),
-                direction: ((rawDirection % 8) + 8) % 8
-            };
+    const inspectFurni = useCallback(
+        (objectId: number, category: number) => {
+            setInspectionType('furni');
+            selectFurni(objectId, category);
+            setKeepSelected(true);
         },
-        [roomSession]
+        [selectFurni]
     );
 
-    const refreshSelectedUser = useCallback(
-        (roomIndex: number = selectedUser?.roomIndex) => {
-            if (roomIndex === null || roomIndex === undefined || !roomSession) return;
-
-            const userData = roomSession.userDataManager.getUserDataByIndex(roomIndex);
-
-            if (!userData) return;
-
-            const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, roomIndex, RoomObjectCategory.UNIT);
-            const gender = String(userData.sex || roomObject?.model.getValue<string>(RoomObjectVariable.GENDER) || 'U').toUpperCase();
-            const isOwnUser = userData.webID === GetSessionDataManager().userId;
-            const roomOwnerLevel = isOwnUser
-                ? roomSession.controllerLevel
-                : Number(roomObject?.model.getValue<number>(RoomObjectVariable.FIGURE_FLAT_CONTROL) ?? 0);
-            const hasRights = roomOwnerLevel >= RoomControllerLevel.GUEST;
-            const isOwner = (isOwnUser && roomSession.isRoomOwner) || roomOwnerLevel >= RoomControllerLevel.ROOM_OWNER;
-            const roomEntryMethod = userData.roomEntryMethod || 'unknown';
-            const roomEntryTeleportId = Number(userData.roomEntryTeleportId ?? 0);
-
-            switch (userData.type) {
-                case RoomObjectType.USER: {
-                    const info = AvatarInfoUtilities.getUserInfo(RoomObjectCategory.UNIT, userData);
-
-                    if (!info) return;
-
-                    setSelectedUser({
-                        kind: 'user',
-                        roomIndex,
-                        name: info.name,
-                        figure: info.figure,
-                        gender,
-                        userId: info.webID,
-                        level: isOwnUser ? info.roomControllerLevel : info.targetRoomControllerLevel,
-                        achievementScore: info.achievementScore,
-                        isHC: isOwnUser && GetSessionDataManager().clubLevel > 0,
-                        hasRights,
-                        isOwner,
-                        favouriteGroupId: info.groupId,
-                        roomEntryMethod,
-                        roomEntryTeleportId
-                    });
-                    break;
-                }
-                case RoomObjectType.BOT: {
-                    const info = AvatarInfoUtilities.getBotInfo(RoomObjectCategory.UNIT, userData);
-
-                    if (!info) return;
-
-                    setSelectedUser({
-                        kind: 'bot',
-                        roomIndex,
-                        name: info.name,
-                        figure: info.figure,
-                        gender,
-                        userId: info.webID,
-                        level: 0,
-                        achievementScore: 0,
-                        isHC: false,
-                        hasRights: false,
-                        isOwner: false,
-                        favouriteGroupId: 0,
-                        roomEntryMethod,
-                        roomEntryTeleportId
-                    });
-                    break;
-                }
-                case RoomObjectType.RENTABLE_BOT: {
-                    const info = AvatarInfoUtilities.getRentableBotInfo(RoomObjectCategory.UNIT, userData);
-
-                    if (!info) return;
-
-                    setSelectedUser({
-                        kind: 'rentable_bot',
-                        roomIndex,
-                        name: info.name,
-                        figure: info.figure,
-                        gender,
-                        userId: info.webID,
-                        level: 0,
-                        achievementScore: 0,
-                        isHC: false,
-                        hasRights: false,
-                        isOwner: false,
-                        favouriteGroupId: 0,
-                        roomEntryMethod,
-                        roomEntryTeleportId
-                    });
-                    break;
-                }
-                case RoomObjectType.PET:
-                    setSelectedUser({
-                        kind: 'pet',
-                        roomIndex,
-                        name: userData.name,
-                        figure: userData.figure,
-                        gender,
-                        userId: userData.webID,
-                        level: Number(userData.petLevel ?? 0),
-                        achievementScore: 0,
-                        isHC: false,
-                        hasRights: false,
-                        isOwner: false,
-                        favouriteGroupId: 0,
-                        roomEntryMethod,
-                        roomEntryTeleportId,
-                        posture: 'std'
-                    });
-                    break;
-            }
-
-            setSelectedUserLiveState(getUserLiveState(roomIndex));
+    const inspectUser = useCallback(
+        (roomIndex: number) => {
+            setInspectionType('user');
+            selectUser(roomIndex);
+            setKeepSelected(true);
         },
-        [getUserLiveState, roomSession, selectedUser?.roomIndex]
-    );
-
-    const refreshSelectedFurni = useCallback(
-        (objectId: number = selectedFurni?.objectId, category: number = selectedFurni?.category) => {
-            if (!objectId && objectId !== 0) return;
-
-            const info = AvatarInfoUtilities.getFurniInfo(objectId, category);
-
-            if (!info) return;
-
-            setSelectedFurni({
-                objectId,
-                category,
-                info
-            });
-
-            setSelectedFurniLiveState(getFurniLiveState(objectId, category));
-        },
-        [getFurniLiveState, selectedFurni?.category, selectedFurni?.objectId]
+        [selectUser]
     );
 
     useObjectSelectedEvent((event) => {
-        if (keepSelected || !roomSession) return;
+        if (!isViewing || !roomSession) return;
+        if (keepSelected && (selectedFurni || selectedUser)) return;
 
-        if (inspectionType === 'furni' && (event.category === RoomObjectCategory.FLOOR || event.category === RoomObjectCategory.WALL)) {
-            refreshSelectedFurni(event.id, event.category);
+        if (inspectionType === 'furni' && (event.category === RoomObjectCategory.FLOOR || event.category === RoomObjectCategory.WALL))
+            selectFurni(event.id, event.category);
 
-            return;
-        }
-
-        if (inspectionType !== 'user' || event.category !== RoomObjectCategory.UNIT) return;
-
-        refreshSelectedUser(event.id);
+        if (inspectionType === 'user' && event.category === RoomObjectCategory.UNIT) selectUser(event.id);
     });
 
-    useMessageEvent<WiredFurniRuntimeStateEvent>(WiredFurniRuntimeStateEvent, (event) => {
-        const parser = event.getParser();
-
-        if (parser.key !== '@gravity' || parser.itemId !== selectedFurni?.objectId) return;
-
-        setSelectedFurniRuntimeState({
-            itemId: parser.itemId,
-            key: parser.key,
-            value: parser.value,
-            supported: parser.supported
-        });
-    });
-
-    useMessageEvent<FurnitureFloorUpdateEvent>(FurnitureFloorUpdateEvent, (event) => {
-        if (!selectedFurni) return;
-
-        const parser = event.getParser();
-
-        if (parser.item.itemId !== selectedFurni.objectId) return;
-
-        refreshSelectedFurni(selectedFurni.objectId, selectedFurni.category);
-    });
-
-    // A recolor re-adds the furni with another type: look at the new room object.
     useMessageEvent<FurnitureFloorAddEvent>(FurnitureFloorAddEvent, (event) => {
-        if (!selectedFurni || selectedFurni.category !== RoomObjectCategory.FLOOR) return;
-
+        if (selectedFurni?.category !== RoomObjectCategory.FLOOR) return;
         if (event.getParser()?.item?.itemId !== selectedFurni.objectId) return;
 
-        refreshSelectedFurni(selectedFurni.objectId, selectedFurni.category);
-        setFurniInternalRevision((previousValue) => previousValue + 1);
-    });
-
-    useMessageEvent<FurnitureFloorUpdateEvent>(FurnitureFloorUpdateEvent, () => {
-        if (inspectionType !== 'user' || !selectedUser) return;
-
-        setSelectedUserActionVersion((previousValue) => previousValue + 1);
+        selectFurni(selectedFurni.objectId, selectedFurni.category);
+        setPreviewRevision((revision) => revision + 1);
     });
 
     useMessageEvent<FurnitureWallUpdateEvent>(FurnitureWallUpdateEvent, (event) => {
-        if (!selectedFurni || selectedFurni.category !== RoomObjectCategory.WALL) return;
+        if (selectedFurni?.category !== RoomObjectCategory.WALL) return;
+        if (event.getParser()?.item?.itemId !== selectedFurni.objectId) return;
 
-        const parser = event.getParser();
-
-        if (parser.item.itemId !== selectedFurni.objectId) return;
-
-        refreshSelectedFurni(selectedFurni.objectId, selectedFurni.category);
-    });
-
-    useMessageEvent<RoomUnitStatusEvent>(RoomUnitStatusEvent, (event) => {
-        if (!selectedUser) return;
-
-        const parser = event.getParser();
-
-        if (!parser?.statuses?.some((status) => status.id === selectedUser.roomIndex)) return;
-
-        setSelectedUserLiveState(getUserLiveState(selectedUser.roomIndex));
-        setSelectedUserActionVersion((previousValue) => previousValue + 1);
+        setWallRevision((revision) => revision + 1);
     });
 
     useMessageEvent<RoomUnitInfoEvent>(RoomUnitInfoEvent, (event) => {
-        if (!selectedUser) return;
-
-        const parser = event.getParser();
-
-        if (parser.unitId !== selectedUser.roomIndex) return;
-
-        refreshSelectedUser(selectedUser.roomIndex);
+        if (selectedUser && event.getParser().unitId === selectedUser.roomIndex) selectUser(selectedUser.roomIndex);
     });
 
     useMessageEvent<FigureUpdateEvent>(FigureUpdateEvent, () => {
-        if (selectedUser?.kind !== 'user' || !roomSession) return;
-
-        if (selectedUser.roomIndex !== roomSession.ownRoomIndex) return;
-
-        refreshSelectedUser(selectedUser.roomIndex);
+        if (selectedUser?.kind === 'user' && selectedUser.roomIndex === roomSession?.ownRoomIndex) selectUser(selectedUser.roomIndex);
     });
 
-    useMessageEvent<RoomUnitDanceEvent>(RoomUnitDanceEvent, (event) => {
-        if (!selectedUser) return;
+    const wallLocation = useMemo((): ParsedWallLocation | null => {
+        if (!roomSession || selectedFurni?.category !== RoomObjectCategory.WALL) return null;
 
-        if (event.getParser().unitId !== selectedUser.roomIndex) return;
+        const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, selectedFurni.objectId, RoomObjectCategory.WALL);
+        const wallGeometry = GetRoomEngine().getLegacyWallGeometry(roomSession.roomId);
 
-        setSelectedUserActionVersion((previousValue) => previousValue + 1);
-    });
+        if (!roomObject || !wallGeometry) return null;
 
-    useMessageEvent<RoomUnitEffectEvent>(RoomUnitEffectEvent, (event) => {
-        if (!selectedUser) return;
+        const angle = (((Math.round(roomObject.getDirection().x / 45) % 8) + 8) % 8) * 45;
 
-        if (event.getParser().unitId !== selectedUser.roomIndex) return;
+        return parseWallLocation(wallGeometry.getOldLocationString(roomObject.getLocation(), angle));
+    }, [roomSession, selectedFurni, wallRevision]);
 
-        setSelectedUserActionVersion((previousValue) => previousValue + 1);
-    });
-
-    useMessageEvent<RoomUnitHandItemEvent>(RoomUnitHandItemEvent, (event) => {
-        if (!selectedUser) return;
-
-        if (event.getParser().unitId !== selectedUser.roomIndex) return;
-
-        setSelectedUserActionVersion((previousValue) => previousValue + 1);
-    });
-
-    useMessageEvent<RoomUnitExpressionEvent>(RoomUnitExpressionEvent, (event) => {
-        if (!selectedUser) return;
-
-        if (event.getParser().unitId !== selectedUser.roomIndex) return;
-
-        setSelectedUserActionVersion((previousValue) => previousValue + 1);
-    });
-
-    useEffect(() => {
-        if (!isVisible || inspectionType !== 'user' || !selectedUser || !roomSession) return;
-
-        let lastMutedValue = Number(
-            GetRoomEngine()
-                .getRoomObject(roomSession.roomId, selectedUser.roomIndex, RoomObjectCategory.UNIT)
-                ?.model.getValue<number>(RoomObjectVariable.FIGURE_IS_MUTED) ?? 0
-        );
-
-        const interval = window.setInterval(() => {
-            const currentMutedValue = Number(
-                GetRoomEngine()
-                    .getRoomObject(roomSession.roomId, selectedUser.roomIndex, RoomObjectCategory.UNIT)
-                    ?.model.getValue<number>(RoomObjectVariable.FIGURE_IS_MUTED) ?? 0
-            );
-
-            if (currentMutedValue === lastMutedValue) return;
-
-            lastMutedValue = currentMutedValue;
-
-            setSelectedUserActionVersion((previousValue) => previousValue + 1);
-        }, WIRED_INSPECTION_REFRESH_MS);
-
-        return () => window.clearInterval(interval);
-    }, [isVisible, inspectionType, selectedUser, roomSession]);
-
-    const [selectedRoomObject, setSelectedRoomObject] = useState<ReturnType<ReturnType<typeof GetRoomEngine>['getRoomObject']> | null>(null);
-    const [selectedUserRoomObject, setSelectedUserRoomObject] = useState<ReturnType<ReturnType<typeof GetRoomEngine>['getRoomObject']> | null>(null);
-
-    useEffect(() => {
-        setSelectedRoomObject(
-            roomSession && selectedFurni ? GetRoomEngine().getRoomObject(roomSession.roomId, selectedFurni.objectId, selectedFurni.category) : null
-        );
-    }, [roomSession, selectedFurni, furniInternalRevision]);
-
-    useEffect(() => {
-        setSelectedUserRoomObject(
-            roomSession && selectedUser ? GetRoomEngine().getRoomObject(roomSession.roomId, selectedUser.roomIndex, RoomObjectCategory.UNIT) : null
-        );
-    }, [roomSession, selectedUser, selectedUserActionVersion]);
-
-    useEffect(() => {
-        if (!isVisible || activeTab !== 'inspection') return;
-
-        const refreshInspectionState = () => {
-            if (inspectionType === 'furni' && selectedFurni) {
-                const nextLiveState = getFurniLiveState(selectedFurni.objectId, selectedFurni.category);
-
-                setSelectedFurniLiveState((previousValue) => {
-                    if (
-                        previousValue?.positionX === nextLiveState?.positionX &&
-                        previousValue?.positionY === nextLiveState?.positionY &&
-                        previousValue?.altitude === nextLiveState?.altitude &&
-                        previousValue?.rotation === nextLiveState?.rotation &&
-                        previousValue?.state === nextLiveState?.state
-                    )
-                        return previousValue;
-
-                    return nextLiveState;
-                });
-
-                return;
-            }
-
-            if (inspectionType === 'user' && selectedUser) {
-                const nextLiveState = getUserLiveState(selectedUser.roomIndex);
-
-                setSelectedUserLiveState((previousValue) => {
-                    if (
-                        previousValue?.positionX === nextLiveState?.positionX &&
-                        previousValue?.positionY === nextLiveState?.positionY &&
-                        previousValue?.altitude === nextLiveState?.altitude &&
-                        previousValue?.direction === nextLiveState?.direction
-                    )
-                        return previousValue;
-
-                    return nextLiveState;
-                });
-
-                setSelectedUserActionVersion((previousValue) => previousValue + 1);
-            }
-        };
-
-        refreshInspectionState();
-
-        const interval = window.setInterval(refreshInspectionState, WIRED_INSPECTION_REFRESH_MS);
-
-        return () => window.clearInterval(interval);
-    }, [isVisible, activeTab, inspectionType, selectedFurni, selectedUser, getFurniLiveState, getUserLiveState]);
-
-    return {
-        getFurniLiveState,
-        getUserLiveState,
-        refreshSelectedFurni,
-        refreshSelectedUser,
-        selectedFurniRuntimeState,
-        setSelectedFurniRuntimeState,
-        furniInternalRevision,
-        setFurniInternalRevision,
-        selectedRoomObject,
-        selectedUserRoomObject
-    };
+    return { inspectionType, selectedFurni, selectedUser, keepSelected, previewRevision, wallLocation, inspectFurni, inspectUser };
 };

@@ -2,6 +2,7 @@ import { type FC, useMemo } from 'react';
 import {
     GetConfigurationList,
     GetConfigurationValue,
+    isWiredStylePickerEnabled,
     LocalizeText,
     localizeWithFallback,
     normalizeWiredStyle,
@@ -234,7 +235,7 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                 timezoneDisabled={!roomSettings.isLoaded || !canManageSettings}
                 timezoneOptions={timezoneOptions.map((zone) => ({ value: zone, label: zone === serverTimeZone ? `${zone} (hotel)` : zone }))}
                 wiredStyle={accountPreferences.wiredStyle}
-                wiredStyleOptions={WIRED_STYLE_CHOICES.map((style) => ({
+                wiredStyleOptions={(isWiredStylePickerEnabled() ? WIRED_STYLE_CHOICES : []).map((style) => ({
                     value: style,
                     label: styleLabel(style)
                 }))}
@@ -339,21 +340,23 @@ export const WiredToolsSettingsTabView: FC<WiredToolsSettingsTabViewProps> = ({ 
                             />
                             <span>{localizeWithFallback('wiredmenu.settings.preferences.show_all_errors', 'Show all system notifications')}</span>
                         </label>
-                        <label className="flex items-center gap-2 text-[12px] text-[#222]">
-                            <span>{localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}</span>
-                            <Select
-                                className="form-select form-select-sm"
-                                value={accountPreferences.wiredStyle}
-                                onChange={(event) => updateAccountPreferences({ wiredStyle: normalizeWiredStyle(event.target.value) })}
-                            >
-                                {/* Official: "Default (Midnight)" first, or "(Holidays)" in season, stored as ""; then the selectable styles. */}
-                                {WIRED_STYLE_CHOICES.map((style) => (
-                                    <option key={style || 'default'} value={style}>
-                                        {styleLabel(style)}
-                                    </option>
-                                ))}
-                            </Select>
-                        </label>
+                        {isWiredStylePickerEnabled() && (
+                            <label className="flex items-center gap-2 text-[12px] text-[#222]">
+                                <span>{localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}</span>
+                                <Select
+                                    className="form-select form-select-sm"
+                                    value={accountPreferences.wiredStyle}
+                                    onChange={(event) => updateAccountPreferences({ wiredStyle: normalizeWiredStyle(event.target.value) })}
+                                >
+                                    {/* Official: "Default (Midnight)" first, or "(Holidays)" in season, stored as ""; then the selectable styles. */}
+                                    {WIRED_STYLE_CHOICES.map((style) => (
+                                        <option key={style || 'default'} value={style}>
+                                            {styleLabel(style)}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </label>
+                        )}
                     </div>
                 </div>
                 {showSelfDonation && (

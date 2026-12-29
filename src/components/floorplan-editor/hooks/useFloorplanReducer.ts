@@ -1,4 +1,5 @@
-import { type Dispatch, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { type Dispatch, useCallback, useMemo, useRef, useState } from 'react';
+import { serializeTilemap } from '../state/encoding';
 import { initialState, reducer } from '../state/reducer';
 import type { EntryDir, FloorplanAction, FloorplanState, ThicknessLevel } from '../state/types';
 
@@ -15,75 +16,93 @@ type Api = {
     state: FloorplanState;
     dispatch: Dispatch<FloorplanAction>;
     loadFromServer: (s: ServerFloorSettings) => void;
+    /** Everything drawn between the two is one step for undo. */
+    beginStroke: () => void;
+    endStroke: () => void;
     undo: () => void;
     redo: () => void;
     canUndo: boolean;
     canRedo: boolean;
 };
 
-const isNonHistoryAction = (action: FloorplanAction): boolean => {
-    switch (action.type) {
-        case 'BRUSH_SET':
-        case 'SELECT_ALL':
-        case 'CLEAR_SELECTION':
-        case 'SELECT_RECT':
-        case 'SQUARE_SELECT_TOGGLE':
-        case 'SET_PICK_UP_BLOCKING':
-            return true;
-        default:
-            return false;
-    }
-};
-
 const isRemoteAction = (action: FloorplanAction): boolean => {
-    if (action.type === 'APPLY_REMOTE_DIFF' || action.type === 'APPLY_REMOTE_SNAPSHOT') return true;
+    if (action.type === 'APPLY_REMOTE_DIFF' || action.type === 'APPLY_REMOTE_SNAPSHOT' || action.type === 'SET_OCCUPIED_TILES') return true;
     return 'source' in action && action.source === 'remote';
 };
+
+/** Whether the plan itself differs: the tool in hand, a selection or the furni marks are nothing to undo. */
+const isPlanChanged = (a: FloorplanState, b: FloorplanState): boolean =>
+    a.door !== b.door ||
+    a.thickness !== b.thickness ||
+    a.wallHeight !== b.wallHeight ||
+    (a.tiles !== b.tiles && serializeTilemap(a.tiles) !== serializeTilemap(b.tiles));
 
 const HISTORY_LIMIT = 100;
 
 export const useFloorplanReducer = (): Api => {
-    const [state, dispatch] = useReducer(reducer, initialState);
+    const [state, setState] = useState<FloorplanState>(initialState);
 
     const pastRef = useRef<FloorplanState[]>([]);
     const futureRef = useRef<FloorplanState[]>([]);
+    const strokeRef = useRef<{ stepped: boolean } | null>(null);
+    /** A drag of the wall height slider is one step too, though it has no stroke of its own. */
+    const lastStepRef = useRef<FloorplanAction['type'] | null>(null);
     const [canUndo, setCanUndo] = useState(false);
     const [canRedo, setCanRedo] = useState(false);
+    /** Always the newest state, also for several actions between two renders. */
     const stateRef = useRef<FloorplanState>(state);
-
-    useEffect(() => {
-        stateRef.current = state;
-    }, [state]);
 
     const refreshCanFlags = useCallback(() => {
         setCanUndo(pastRef.current.length > 0);
         setCanRedo(futureRef.current.length > 0);
     }, []);
 
-    const wrappedDispatch = useCallback<Dispatch<FloorplanAction>>(
+    const apply = useCallback((action: FloorplanAction) => {
+        stateRef.current = reducer(stateRef.current, action);
+        setState(stateRef.current);
+    }, []);
+
+    const dispatch = useCallback<Dispatch<FloorplanAction>>(
         (action) => {
-            if (isNonHistoryAction(action) || isRemoteAction(action)) {
-                dispatch(action);
-                return;
-            }
+            const previous = stateRef.current;
 
-            pastRef.current.push(stateRef.current);
+            apply(action);
 
-            if (pastRef.current.length > HISTORY_LIMIT) pastRef.current.shift();
+            if (isRemoteAction(action) || !isPlanChanged(previous, stateRef.current)) return;
 
+            const stroke = strokeRef.current;
+            const continues = stroke ? stroke.stepped : action.type === 'SET_WALL_HEIGHT' && lastStepRef.current === 'SET_WALL_HEIGHT';
+
+            if (stroke) stroke.stepped = true;
+
+            lastStepRef.current = action.type;
             futureRef.current = [];
 
-            dispatch(action);
+            if (!continues) {
+                pastRef.current.push(previous);
+
+                if (pastRef.current.length > HISTORY_LIMIT) pastRef.current.shift();
+            }
+
             refreshCanFlags();
         },
-        [refreshCanFlags]
+        [apply, refreshCanFlags]
     );
+
+    const beginStroke = useCallback(() => {
+        strokeRef.current = { stepped: false };
+    }, []);
+
+    const endStroke = useCallback(() => {
+        strokeRef.current = null;
+    }, []);
 
     const loadFromServer = useCallback(
         (s: ServerFloorSettings) => {
             pastRef.current = [];
             futureRef.current = [];
-            dispatch({
+            lastStepRef.current = null;
+            apply({
                 type: 'IMPORT_STRING',
                 raw: s.tilemap,
                 door: { x: s.entryPoint[0], y: s.entryPoint[1], dir: ((s.entryPointDir | 0) & 7) as EntryDir },
@@ -93,69 +112,35 @@ export const useFloorplanReducer = (): Api => {
             });
             refreshCanFlags();
         },
-        [refreshCanFlags]
+        [apply, refreshCanFlags]
     );
 
-    const undo = useCallback(() => {
-        const previous = pastRef.current.pop();
+    const step = useCallback(
+        (from: FloorplanState[], to: FloorplanState[]) => {
+            const target = from.pop();
 
-        if (!previous) return;
+            if (!target) return;
 
-        futureRef.current.push(stateRef.current);
-        dispatch({
-            type: 'APPLY_REMOTE_SNAPSHOT',
-            raw: serializeTilesForSnapshot(previous.tiles),
-            door: previous.door,
-            thickness: previous.thickness,
-            wallHeight: previous.wallHeight,
-            seq: previous.seq
-        });
-        refreshCanFlags();
-    }, [refreshCanFlags]);
+            to.push(stateRef.current);
+            lastStepRef.current = null;
+            apply({
+                type: 'APPLY_REMOTE_SNAPSHOT',
+                raw: serializeTilemap(target.tiles),
+                door: target.door,
+                thickness: target.thickness,
+                wallHeight: target.wallHeight,
+                seq: target.seq
+            });
+            refreshCanFlags();
+        },
+        [apply, refreshCanFlags]
+    );
 
-    const redo = useCallback(() => {
-        const next = futureRef.current.pop();
-
-        if (!next) return;
-
-        pastRef.current.push(stateRef.current);
-        dispatch({
-            type: 'APPLY_REMOTE_SNAPSHOT',
-            raw: serializeTilesForSnapshot(next.tiles),
-            door: next.door,
-            thickness: next.thickness,
-            wallHeight: next.wallHeight,
-            seq: next.seq
-        });
-        refreshCanFlags();
-    }, [refreshCanFlags]);
+    const undo = useCallback(() => step(pastRef.current, futureRef.current), [step]);
+    const redo = useCallback(() => step(futureRef.current, pastRef.current), [step]);
 
     return useMemo(
-        () => ({
-            state,
-            dispatch: wrappedDispatch,
-            loadFromServer,
-            undo,
-            redo,
-            canUndo,
-            canRedo
-        }),
-        [state, wrappedDispatch, loadFromServer, undo, redo, canUndo, canRedo]
+        () => ({ state, dispatch, loadFromServer, beginStroke, endStroke, undo, redo, canUndo, canRedo }),
+        [state, dispatch, loadFromServer, beginStroke, endStroke, undo, redo, canUndo, canRedo]
     );
-};
-
-const serializeTilesForSnapshot = (tiles: { h: number; blocked: boolean }[][]): string => {
-    if (!tiles || tiles.length === 0) return '';
-    const scheme = 'x0123456789abcdefghijklmnopq';
-    return tiles
-        .map((row) =>
-            row
-                .map((tile) => {
-                    if (tile.blocked) return 'x';
-                    const h = Number.isFinite(tile.h) ? Math.max(0, Math.min(scheme.length - 2, tile.h)) : 0;
-                    return scheme.charAt(h + 1);
-                })
-                .join('')
-        )
-        .join('\r');
 };

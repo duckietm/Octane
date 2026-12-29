@@ -1,17 +1,20 @@
-import { type IWiredVariableHolder, WiredVariableHoldersPageComposer, WiredVariableHoldersPageEvent } from '@octane/renderer';
+import { type IWiredVariableData, type IWiredVariableHolder, WiredVariableHoldersPageComposer, WiredVariableHoldersPageEvent } from '@octane/renderer';
 import { useEffect, useRef, useState } from 'react';
 import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { GetUserProfile } from '../../api/user/GetUserProfile';
+import { raiseWindow } from '../../common/draggable-window/DraggableWindow';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { useMessageEvent } from '../../hooks';
 import { useWiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
-import type { VariableManageEntry, VariablesElementType } from './WiredCreatorTools.types';
+import type { ManagedHolder, VariablesElementType } from './WiredCreatorTools.types';
 import { calculateLastPage, NO_PAGE } from './WiredPaging.helpers';
 import { HOLDER_TYPE_FURNI, HOLDER_TYPE_ROOM, HOLDER_TYPE_USER, type WiredHolderDescription, WiredVariableOwnersPanel } from './WiredVariableOwnersPanel';
 
 export type { WiredHolderDescription };
 /** @public */
 export { HOLDER_TYPE_FURNI, HOLDER_TYPE_ROOM, HOLDER_TYPE_USER };
+
+const WINDOW_KEY = 'wired-variable-management';
 
 /** Holders per page, as the official overview shows them. */
 export const WIRED_VARIABLE_OWNERS_PAGE_SIZE = 50;
@@ -47,13 +50,18 @@ interface HoldersPage {
 }
 
 export interface WiredVariableOwnersViewProps {
+    /** Counts how often the window was asked for: each time it lists page 1 and comes on top. */
+    request?: number;
     variableId: string;
     variableName: string;
+    /** The catalogue's variable, for the text its values are connected to. */
+    variable?: IWiredVariableData | null;
+    isPersisted?: boolean;
     variablesType: VariablesElementType;
     hasValue: boolean;
     /** The room's own knowledge of a holder (Habbo / Bot / Pet, floor / wall furni), when it is in the room. */
     describeHolder: (entityType: number, entityId: number, entityName: string) => WiredHolderDescription;
-    onManage: (entry: VariableManageEntry) => void;
+    onManage: (holder: ManagedHolder) => void;
     onClose: () => void;
 }
 
@@ -64,7 +72,7 @@ export interface WiredVariableOwnersViewProps {
  * arrives puts its own filters back into the menus.
  */
 export const WiredVariableOwnersView = (props: WiredVariableOwnersViewProps) => {
-    const { variableId, variableName, variablesType, hasValue, describeHolder, onManage, onClose } = props;
+    const { request = 0, variableId, variableName, variable = null, isPersisted = false, variablesType, hasValue, describeHolder, onManage, onClose } = props;
     const [page, setPage] = useState<HoldersPage | null>(null);
     const [userType, setUserType] = useState(USER_FILTER_ALL);
     const [sortType, setSortType] = useState(SORT_HIGHEST_VALUE);
@@ -109,11 +117,11 @@ export const WiredVariableOwnersView = (props: WiredVariableOwnersViewProps) => 
         }
     });
 
-    // The first page of a new variable: everyone, highest value first.
     useEffect(() => {
-        setPage(null);
+        setPage((shown) => (shown?.variableId === variableId ? shown : null));
+        raiseWindow(WINDOW_KEY);
         SendMessageComposer(new WiredVariableHoldersPageComposer(variableId, 1, WIRED_VARIABLE_OWNERS_PAGE_SIZE, SORT_HIGHEST_VALUE, USER_FILTER_ALL));
-    }, [variableId]);
+    }, [variableId, request]);
 
     const changeFilters = (nextUserType: number, nextSortType: number) => {
         if (!requests.canRequestNewPage(false)) return;
@@ -123,19 +131,12 @@ export const WiredVariableOwnersView = (props: WiredVariableOwnersViewProps) => 
         nextFilters.current = null;
     };
 
-    const toManageEntry = (holder: IWiredVariableHolder): VariableManageEntry => {
-        const description = describeHolder(holder.entityType, holder.entityId, holder.entityName);
-
-        return {
-            categoryLabel: description.categoryLabel,
-            entityId: holder.entityId,
-            entityName: description.entityName,
-            createdAt: Math.floor(holder.storage.creationTime / 1000),
-            updatedAt: Math.floor(holder.storage.lastUpdateTime / 1000),
-            value: hasValue ? holder.storage.value : null,
-            manageLabel: localizeWithFallback('wiredmenu.variable_management.manage', 'Manage')
-        };
-    };
+    const toManagedHolder = (holder: IWiredVariableHolder): ManagedHolder => ({
+        type: variablesType,
+        entityId: holder.entityId,
+        isPersisted,
+        ...describeHolder(holder.entityType, holder.entityId, holder.entityName)
+    });
 
     const userTypeFilter = {
         id: 'usertype',
@@ -169,6 +170,8 @@ export const WiredVariableOwnersView = (props: WiredVariableOwnersViewProps) => 
     return (
         <NativeTextTree>
             <WiredVariableOwnersPanel
+                uniqueKey={WINDOW_KEY}
+                variable={variable}
                 variableName={variableName}
                 variablesType={variablesType}
                 hasValue={hasValue}
@@ -180,7 +183,7 @@ export const WiredVariableOwnersView = (props: WiredVariableOwnersViewProps) => 
                 requests={requests}
                 scrollResetKey={scrollKey}
                 filters={variablesType === 'user' ? [userTypeFilter, sortFilter] : [sortFilter]}
-                onManage={(holder) => onManage(toManageEntry(holder))}
+                onManage={(holder) => onManage(toManagedHolder(holder))}
                 onOpenUserProfile={(entityId) => GetUserProfile(entityId)}
                 onClose={onClose}
             />

@@ -1,5 +1,5 @@
 import { GetRoomEngine, GetRoomMessageHandler } from '@octane/renderer';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import { parseTilemap, serializeTilemap } from '../../../components/floorplan-editor/state/encoding';
 import type { FloorplanState } from '../../../components/floorplan-editor/state/types';
 import { useActiveRoomSessionSnapshot } from '../../session/useSessionSnapshots';
@@ -25,6 +25,8 @@ export type UseFloorplanLiveSyncApi = {
     setBaseline: (payload: LivePreviewPayload) => void;
     mergeBaseline: (partial: Partial<LivePreviewPayload>) => void;
     revert: () => void;
+    /** The plan was sent to the server (true) or the server refused it (false): a sent plan stays in the room when the editor closes. */
+    setSaving: (saving: boolean) => void;
 };
 
 const THICKNESS_RENDERER_VALUE: Record<number, number> = {
@@ -43,12 +45,22 @@ export const livePreviewPayloadsEqual = (a: LivePreviewPayload, b: LivePreviewPa
     a.thicknessFloor === b.thicknessFloor &&
     a.wallHeight === b.wallHeight;
 
+/** The room the preview was drawn in, still loaded and on screen. */
+const isRoomOnScreen = (roomId: number): boolean => {
+    if (roomId < 0) return true;
+
+    const engine = GetRoomEngine();
+
+    return !engine || typeof engine.getRoomInstance !== 'function' || (engine.activeRoomId === roomId && !!engine.getRoomInstance(roomId));
+};
+
+/** The editor's wall height is the server's plus one; -1 there lets the walls follow the floor. */
 const applyToRenderer = (payload: LivePreviewPayload, roomId: number): boolean => {
     const handler = GetRoomMessageHandler();
 
     if (!handler || typeof handler.applyFloorModelLocally !== 'function') return false;
 
-    const ok = handler.applyFloorModelLocally(payload.tilemap, Math.max(0, (payload.wallHeight | 0) - 1), true);
+    const ok = handler.applyFloorModelLocally(payload.tilemap, Math.max(-1, (payload.wallHeight | 0) - 1), true);
 
     if (!ok) return false;
 
@@ -72,6 +84,7 @@ export const useFloorplanLiveSync = (opts: UseFloorplanLiveSyncOptions): UseFloo
 
     const baselineRef = useRef<LivePreviewPayload | null>(null);
     const lastAppliedRef = useRef<LivePreviewPayload | null>(null);
+    const savingRef = useRef(false);
 
     const { tiles, door, thickness, wallHeight } = state;
     const currentPayload = useMemo<LivePreviewPayload>(
@@ -94,6 +107,7 @@ export const useFloorplanLiveSync = (opts: UseFloorplanLiveSyncOptions): UseFloo
         };
 
         baselineRef.current = normalized;
+        savingRef.current = false;
         lastAppliedRef.current = normalized;
     }, []);
 
@@ -108,8 +122,10 @@ export const useFloorplanLiveSync = (opts: UseFloorplanLiveSyncOptions): UseFloo
             tilemap: partial.tilemap !== undefined ? normalizeTilemap(partial.tilemap) : previous.tilemap
         };
 
+        const applied = lastAppliedRef.current;
+
         baselineRef.current = next;
-        lastAppliedRef.current = next;
+        lastAppliedRef.current = applied && !livePreviewPayloadsEqual(applied, previous) ? { ...applied, ...partial } : next;
     }, []);
 
     const revert = useCallback(() => {
@@ -128,8 +144,30 @@ export const useFloorplanLiveSync = (opts: UseFloorplanLiveSyncOptions): UseFloo
 
         if (previous && livePreviewPayloadsEqual(currentPayload, previous)) return;
 
+        savingRef.current = false;
+
         if (applyToRenderer(currentPayload, roomId)) lastAppliedRef.current = currentPayload;
     }, [enabled, currentPayload, roomId]);
 
-    return { setBaseline, mergeBaseline, revert };
+    const setSaving = useCallback((saving: boolean) => {
+        savingRef.current = saving;
+    }, []);
+
+    /** Takes a preview nobody saved out of the room again, unless the room itself is already gone. */
+    const leavePreview = useEffectEvent(() => {
+        const baseline = baselineRef.current;
+        const applied = lastAppliedRef.current;
+
+        if (savingRef.current || !baseline || !applied || livePreviewPayloadsEqual(applied, baseline) || !isRoomOnScreen(roomId)) return;
+
+        revert();
+    });
+
+    useEffect(() => {
+        if (!enabled) return;
+
+        return () => leavePreview();
+    }, [enabled]);
+
+    return { setBaseline, mergeBaseline, revert, setSaving };
 };

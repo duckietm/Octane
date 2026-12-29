@@ -23,7 +23,7 @@ describe('collectibles text (collectible_view, collectible_reward)', () => {
     });
 
     it('draws the collection page as collection_content does', () => {
-        expect(rule('.octane-collectibles-navigation-item.is-active')).toContain('color: #ffffff');
+        expect(rule('.octane-collectibles-navigation-item:hover,\n.octane-collectibles-navigation-item.is-active')).toContain('color: #ffffff');
         expect(rule('.octane-collectibles-collection-header')).toContain('background: #cbd1d8');
         expect(rule('.octane-collectibles-collection-name')).toMatch(/color: #000000;[^}]*font-weight: 400/);
         expect(rule('.octane-collectibles-collection-progress')).toMatch(/font-size: 12px;[^}]*font-weight: 400/);

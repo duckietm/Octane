@@ -153,6 +153,8 @@ export interface HandheldCollectiblesCollectionViewProps {
     preview: CollectionPreview;
     timer: { visible: boolean; expired: boolean; fraction: number; msLeft: number } | null;
     selectedItem: CollectibleProductData | null;
+    /** The name in the bubble of a chosen chat style; '' for one's own. */
+    chatName: string;
     onToggleItem: (item: CollectibleProductData) => void;
     onClaim: () => void;
     onBack: (() => void) | null;
@@ -164,7 +166,7 @@ export interface HandheldCollectiblesCollectionViewProps {
  * see it, tap it again for the set). Claim sits in the bar at the foot while the prize can be claimed.
  */
 export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollectionViewProps> = (props) => {
-    const { collection, title, owned, total, complete, preview, timer, selectedItem, onToggleItem, onClaim, onBack } = props;
+    const { collection, title, owned, total, complete, preview, timer, selectedItem, chatName, onToggleItem, onClaim, onBack } = props;
     const claimable = !selectedItem && preview.kind !== 'collection' && preview.claimable;
 
     return (
@@ -191,7 +193,7 @@ export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollecti
                         }
                     >
                         {selectedItem ? (
-                            <CollectibleProductImageView product={selectedItem} />
+                            <CollectibleProductImageView chatName={chatName} product={selectedItem} />
                         ) : preview.kind === 'collection' ? (
                             <div className="octane-collectibles-collection-default" />
                         ) : (
@@ -280,7 +282,7 @@ export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollecti
                                 <span className="octane-handheld-collectibles__tile-image">
                                     <CollectibleProductImageView icon product={item} />
                                 </span>
-                                <span className="octane-handheld-collectibles__badge">{`x${item.amount}`}</span>
+                                <span className="octane-handheld-collectibles__badge" data-none={item.amount <= 0}>{`x${item.amount}`}</span>
                                 {item.amount > 0 && <img alt="" className="octane-handheld-collectibles__check" draggable={false} src={checkmarkIcon} />}
                             </ToggleButton>
                         ))}
@@ -288,7 +290,12 @@ export const HandheldCollectiblesCollectionView: FC<HandheldCollectiblesCollecti
                 </div>
                 {claimable && (
                     <HandheldCollectiblesActions>
-                        <BaseButton className="octane-handheld-collectibles__button is-primary" data-testid="collectibles-claim" onClick={onClaim}>
+                        <BaseButton
+                            className="octane-handheld-collectibles__button is-primary"
+                            data-testid="collectibles-claim"
+                            disabled={preview.waiting}
+                            onClick={onClaim}
+                        >
                             {localizeWithFallback('collectibles.claim', 'Claim reward')}
                         </BaseButton>
                     </HandheldCollectiblesActions>

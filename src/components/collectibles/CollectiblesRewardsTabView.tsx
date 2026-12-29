@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { localizeWithFallback } from '../../api';
+import frankImage from '../../assets/images/collectibles/image_frank_dont_know.png';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { formatCollectibleDate } from '../../hooks/collectibles/collectibles.helpers';
@@ -56,18 +57,23 @@ export const CollectiblesRewardsTabView: FC = () => {
                         })}
                     </div>
                 ) : (
-                    <div className="octane-collectibles-empty">
-                        {localizeWithFallback(
-                            'collectibles.no_claims',
-                            'There is nothing to claim. Come back later! We give monthly rewards based on your collector level.'
-                        )}
+                    <div className="octane-collectibles-rewards-empty">
+                        <span>
+                            {localizeWithFallback(
+                                'collectibles.no_claims',
+                                'There is nothing to claim. Come back later! We give monthly rewards based on your collector level.'
+                            )}
+                        </span>
+                        <img alt="" draggable={false} src={frankImage} />
                     </div>
                 )}
-                <div className="octane-collectibles-reward-footer">
-                    <BaseButton className="octane-collectibles-button is-blue" disabled={!rewardClaims.length} onClick={() => claimAllRewards?.()}>
-                        {localizeWithFallback('collectibles.claim_all', 'Claim rewards')}
-                    </BaseButton>
-                </div>
+                {rewardClaims.length > 0 && (
+                    <div className="octane-collectibles-reward-footer">
+                        <BaseButton className="octane-collectibles-button is-blue" onClick={() => claimAllRewards?.()}>
+                            {localizeWithFallback('collectibles.claim_all', 'Claim rewards')}
+                        </BaseButton>
+                    </div>
+                )}
             </div>
         </NativeTextTree>
     );

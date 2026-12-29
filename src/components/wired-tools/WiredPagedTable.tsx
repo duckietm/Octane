@@ -7,6 +7,7 @@ import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import type { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequests';
 import { HandheldWiredPagedList } from './handheld/HandheldWiredPagedList';
 import { clampInputPage, DEFAULT_PAGING_TEXT, NO_PAGE, parseInputPage, restrictPageInput, splitPagingText } from './WiredPaging.helpers';
+import { WiredCell } from './WiredVariableValueCell';
 
 export interface WiredTableColumn {
     id: string;
@@ -23,6 +24,8 @@ export interface WiredTableCell {
     /** The full text shown on hover when the cell is cut short. */
     title?: string;
     className?: string;
+    /** The text a double-click on the cell opens as a field to copy from. */
+    copyText?: string;
 }
 
 export interface WiredPagedTableProps<T> {
@@ -42,6 +45,8 @@ export interface WiredPagedTableProps<T> {
     bodyClassName?: string;
     /** The window's footer text, e.g. `wiredmenu.logs_overview.bottom_text`, with `%page%` where the page field sits. */
     pagingTextKey?: string;
+    /** A click selects the row, as in AIR's management table. */
+    selectable?: boolean;
 }
 
 /**
@@ -62,10 +67,12 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
         emptyText,
         scrollResetKey = 0,
         bodyClassName = 'max-h-75',
-        pagingTextKey = ''
+        pagingTextKey = '',
+        selectable = false
     } = props;
     const [pageInput, setPageInput] = useState(currentPage === NO_PAGE ? '1' : String(currentPage));
     const [bodyElement, setBodyElement] = useState<HTMLDivElement | null>(null);
+    const [selectedId, setSelectedId] = useState('');
     const isHandheld = useIsHandheld();
 
     useEffect(() => {
@@ -110,7 +117,7 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
     return (
         <NativeTextTree>
             <div className="octane-wired-table">
-                <div ref={setBodyElement} className={`octane-wired-table__border ${bodyClassName}`} data-testid="wired-paged-table-body">
+                <div ref={setBodyElement} className={`octane-wired-table__border ${bodyClassName}`} data-testid="wired-paged-table-body" tabIndex={-1}>
                     <table>
                         <thead>
                             <tr>
@@ -128,7 +135,12 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
                                 </tr>
                             )}
                             {rows.map((row) => (
-                                <tr key={getRowId(row)}>
+                                <tr
+                                    key={getRowId(row)}
+                                    aria-selected={selectable ? getRowId(row) === selectedId : undefined}
+                                    className={selectable && getRowId(row) === selectedId ? 'is-selected' : ''}
+                                    onClick={selectable ? () => setSelectedId(getRowId(row)) : undefined}
+                                >
                                     {columns.map((column) => {
                                         const cell = getCell(row, column.id);
 
@@ -138,7 +150,13 @@ export const WiredPagedTable = <T,>(props: WiredPagedTableProps<T>) => {
                                                 className={`${column.align === 'right' ? 'is-right' : ''} ${cell.className ?? ''}`}
                                                 title={cell.title}
                                             >
-                                                {cell.content}
+                                                {cell.copyText === undefined ? (
+                                                    cell.content
+                                                ) : (
+                                                    <WiredCell label={column.title} text={cell.copyText} title={cell.title}>
+                                                        {cell.content}
+                                                    </WiredCell>
+                                                )}
                                             </td>
                                         );
                                     })}

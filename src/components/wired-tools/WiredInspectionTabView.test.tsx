@@ -1,8 +1,9 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../../api', () => ({
+vi.mock('../../api', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../../api')>()),
     GetConfigurationValue: (_key: string, fallback: string) => fallback,
     localizeWithFallback: (_key: string, fallback: string) => fallback,
     LocalizeText: (key: string) => (key === 'wiredmenu.inspection.highlight_wireds' ? 'Highlight Wired boxes that have this furni in their furni picks' : key)
@@ -20,56 +21,52 @@ vi.mock('../../common', () => ({
     Text: ({ children }: PropsWithChildren) => <span>{children}</span>
 }));
 
-vi.mock('./WiredCreatorTools.constants', () => ({
-    INSPECTION_ELEMENTS: [],
-    PACKED_WIRED_VARIABLE_KEYS: new Set(['@position'])
-}));
-
 const uiState = {
     inspectionType: 'furni',
-    setInspectionType: vi.fn(),
-    isInspectionGiveOpen: false,
-    setIsInspectionGiveOpen: vi.fn(),
-    editingVariable: null as string | null,
-    editingValue: '',
-    setEditingValue: vi.fn()
+    setInspectionType: vi.fn()
 };
 
 vi.mock('./wiredCreatorToolsUiStore', () => ({
     useWiredCreatorToolsUiStore: (selector: (state: typeof uiState) => unknown) => selector(uiState)
 }));
 
-import { WiredInspectionTabView } from './WiredInspectionTabView';
+import type { WiredObjectVariableRow } from './WiredInspectionRows.helpers';
+import { WiredInspectionTabView, type WiredInspectionTabViewProps } from './WiredInspectionTabView';
+
+const row = (id: string, name: string, value: number | null, extra: Partial<WiredObjectVariableRow> = {}): WiredObjectVariableRow => ({
+    id,
+    name,
+    value,
+    text: { kind: value === null ? 'blank' : 'plain', text: value === null ? '' : String(value), tooltip: '' },
+    editText: value === null ? '' : String(value),
+    editable: value !== null,
+    removable: false,
+    ...extra
+});
 
 const HIGHLIGHT = 'Highlight Wired boxes that have this furni in their furni picks';
 
-const renderTab = (overrides: Partial<Parameters<typeof WiredInspectionTabView>[0]> = {}) =>
-    render(
-        <WiredInspectionTabView
-            selectedFurni={null}
-            selectedUser={null}
-            roomId={1}
-            previewPlaceholder="Select a furni"
-            keepSelected={false}
-            onKeepSelectedChange={vi.fn()}
-            displayedVariables={[]}
-            selectedInspectionVariableKey=""
-            onSelectInspectionVariable={vi.fn()}
-            onCancelVariableEdit={vi.fn()}
-            onVariableInputKeyDown={vi.fn()}
-            onBeginVariableEdit={vi.fn()}
-            selectedInspectionGiveDefinition={null}
-            onSelectGiveVariable={vi.fn()}
-            availableInspectionDefinitions={[]}
-            inspectionGiveValue="0"
-            onInspectionGiveValueChange={vi.fn()}
-            canGiveInspectionVariable={false}
-            onGiveInspectionVariable={vi.fn()}
-            canRemoveInspectionVariable={false}
-            onRemoveInspectionVariable={vi.fn()}
-            {...overrides}
-        />
-    );
+const props = (overrides: Partial<WiredInspectionTabViewProps> = {}): WiredInspectionTabViewProps => ({
+    selectedFurni: null,
+    selectedUser: null,
+    roomId: 1,
+    previewPlaceholder: 'Select a furni',
+    keepSelected: false,
+    onKeepSelectedChange: vi.fn(),
+    isLoading: false,
+    objectKey: 'furni:1',
+    rows: [],
+    selectedVariableId: '',
+    onSelectVariable: vi.fn(),
+    onChangeValue: vi.fn(),
+    giveVariables: [],
+    canGive: false,
+    onGive: vi.fn(),
+    canRemove: false,
+    onRemove: vi.fn(),
+    ...overrides
+});
+const renderTab = (overrides: Partial<WiredInspectionTabViewProps> = {}) => render(<WiredInspectionTabView {...props(overrides)} />);
 
 describe('WiredInspectionTabView', () => {
     afterEach(() => {
@@ -102,39 +99,26 @@ describe('WiredInspectionTabView', () => {
         expect(screen.queryByRole('button', { name: HIGHLIGHT })).toBeNull();
     });
 
-    it('hides a value at the edge of the 32-bit range, as the official table does', () => {
-        renderTab({
-            displayedVariables: [
-                { key: 'big', value: '2147483647', editable: true },
-                { key: 'small', value: '5', editable: true }
-            ]
-        });
+    it('shows the text of a value and flashes it when it changes, not when another object is picked', () => {
+        const hidden = row('1', 'big', 2147483647, { text: { kind: 'hidden', text: 'Hidden', tooltip: 'Too big' } });
+        const view = renderTab({ rows: [hidden, row('2', 'small', 5)] });
+        const flash = () => document.querySelector('.octane-wired-cell__flash');
 
         expect(screen.getByText('Hidden')).toBeInTheDocument();
-        expect(screen.queryByText('2147483647')).toBeNull();
-        expect(screen.getByRole('button', { name: '5' })).toBeInTheDocument();
+        expect(flash()).toBeNull();
+
+        view.rerender(<WiredInspectionTabView {...props({ objectKey: 'furni:2', rows: [row('2', 'small', 6)] })} />);
+        expect(flash()).toBeNull();
+
+        view.rerender(<WiredInspectionTabView {...props({ objectKey: 'furni:2', rows: [row('2', 'small', 7)] })} />);
+        expect(flash()).not.toBeNull();
     });
 
-    it('explains a packed variable with the official packed_variable text', () => {
-        vi.useFakeTimers();
+    it('greys "Keep selected" out for the room', () => {
+        uiState.inspectionType = 'global';
+        renderTab();
 
-        try {
-            renderTab({
-                displayedVariables: [
-                    { key: '@position', value: '3600', editable: false },
-                    { key: '@id', value: '7', editable: false }
-                ]
-            });
-
-            fireEvent.mouseEnter(screen.getByText('@position'));
-            act(() => {
-                vi.advanceTimersByTime(2000);
-            });
-            expect(screen.getByRole('tooltip')).toHaveTextContent('This is a packed variable');
-            expect(screen.getByText('@id').classList.contains('cursor-help')).toBe(false);
-        } finally {
-            vi.useRealTimers();
-        }
+        expect(screen.getByRole('checkbox', { name: 'Keep selected' })).toHaveAttribute('aria-disabled', 'true');
     });
 
     it('uses the official texts for its labels', () => {

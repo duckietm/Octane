@@ -1,7 +1,6 @@
+import { FriendlyTime } from '../../api/utils/FriendlyTime';
 import { localizeWithFallback } from '../../api/utils/localizeWithFallback';
-import type { HotelDateTimeParts, MonitorErrorLog, MonitorLog, MonitorRoomStats, MonitorSnapshot } from './WiredCreatorTools.types';
-
-const HOTEL_TIME_FORMATTERS: Map<string, Intl.DateTimeFormat> = new Map();
+import type { MonitorErrorLog, MonitorLog, MonitorRoomStats, MonitorSnapshot } from './WiredCreatorTools.types';
 
 export const createEmptyMonitorSnapshot = (): MonitorSnapshot => ({
     usageCurrentWindow: 0,
@@ -49,7 +48,7 @@ export const wiredMonitorColor = (amount: number, limit: number, thresholds: rea
 export const WIRED_MONITOR_DEFAULT_PERMANENT_FURNI_VARIABLES_LIMIT = 23;
 
 /** AIR WiredMenuMonitorTab.CLEAR_LOGS_TIMEOUT: "Clear all" stays disabled this long after a clear. */
-export const WIRED_MONITOR_CLEAR_LOGS_TIMEOUT_MS = 4000;
+export const WIRED_MONITOR_CLEAR_LOGS_TIMEOUT_MS = 4500;
 
 /**
  * The room counters the monitor shows: the server's room stats packet (AIR 1891) once one arrived (`hasVariableTotals` then also allows
@@ -93,87 +92,18 @@ export const splitMonitorStatLine = (line: string): { label: string; value: stri
     return { label: strip(text.slice(0, index)).replace(/:$/, '').trim(), value: strip(text.slice(index)) };
 };
 
-export const getHotelTimeFormatter = (timeZone: string): Intl.DateTimeFormat => {
-    const formatterTimeZone = timeZone || 'UTC';
-    const existingFormatter = HOTEL_TIME_FORMATTERS.get(formatterTimeZone);
+/** AIR: "5 minutes ago" in the hotel's own words; "/" for an error that never happened. */
+export const formatMonitorLatestOccurrence = (occurredAtMs: number, nowMs: number): string =>
+    occurredAtMs > 0 ? FriendlyTime.format(Math.max(0, nowMs - occurredAtMs) / 1000, '.ago', 3) : '/';
 
-    if (existingFormatter) return existingFormatter;
+/** The exact moment, for the tooltip: `YYYY-MM-DD HH:MM:SS` on the player's clock. */
+export const formatMonitorExactOccurrence = (occurredAtMs: number): string => {
+    if (occurredAtMs <= 0) return '';
 
-    let formatter: Intl.DateTimeFormat = null;
+    const date = new Date(occurredAtMs);
+    const pad = (value: number) => String(value).padStart(2, '0');
 
-    try {
-        formatter = new Intl.DateTimeFormat('en-GB', {
-            timeZone: formatterTimeZone,
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hourCycle: 'h23'
-        });
-    } catch {
-        formatter = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'UTC',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hourCycle: 'h23'
-        });
-    }
-
-    HOTEL_TIME_FORMATTERS.set(formatterTimeZone, formatter);
-
-    return formatter;
-};
-
-export const getHotelDateTimeParts = (epochMs: number, timeZone: string): HotelDateTimeParts => {
-    const normalizedEpochMs = Number.isFinite(epochMs) ? epochMs : Date.now();
-    const date = new Date(normalizedEpochMs);
-    const formatter = getHotelTimeFormatter(timeZone);
-    const formattedParts = formatter.formatToParts(date);
-    const partsMap = new Map<string, string>();
-
-    for (const part of formattedParts) {
-        if (part.type === 'literal') continue;
-
-        partsMap.set(part.type, part.value);
-    }
-
-    return {
-        year: Number(partsMap.get('year') ?? date.getUTCFullYear()),
-        month: Number(partsMap.get('month') ?? date.getUTCMonth() + 1),
-        day: Number(partsMap.get('day') ?? date.getUTCDate()),
-        hour: Number(partsMap.get('hour') ?? date.getUTCHours()),
-        minute: Number(partsMap.get('minute') ?? date.getUTCMinutes()),
-        second: Number(partsMap.get('second') ?? date.getUTCSeconds()),
-        millisecond: ((normalizedEpochMs % 1000) + 1000) % 1000
-    };
-};
-
-export const formatMonitorLatestOccurrence = (latestOccurrenceSeconds: number, nowMs: number): string => {
-    if (latestOccurrenceSeconds <= 0) return '/';
-
-    const diffMs = Math.max(0, nowMs - latestOccurrenceSeconds * 1000);
-    const diffSeconds = Math.floor(diffMs / 1000);
-
-    if (diffSeconds < 5) return localizeWithFallback('octane.wired_tools.just_now', 'Just now');
-    if (diffSeconds < 60) return `${diffSeconds}s ago`;
-
-    const diffMinutes = Math.floor(diffSeconds / 60);
-
-    if (diffMinutes < 60) return `${diffMinutes}m ago`;
-
-    const diffHours = Math.floor(diffMinutes / 60);
-
-    if (diffHours < 24) return `${diffHours}h ago`;
-
-    const diffDays = Math.floor(diffHours / 24);
-
-    return `${diffDays}d ago`;
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 };
 
 export const formatMonitorHistoryOccurrence = (occurredAtSeconds: number): string => {
@@ -233,7 +163,8 @@ export const buildMonitorLogs = (errors: ReadonlyArray<MonitorErrorLog>, details
             type: error.name,
             category: error.category,
             amount: String(amount),
-            latest: amount > 0 && error.latestOccurredAtMs >= 0 ? formatMonitorLatestOccurrence(error.latestOccurredAtMs / 1000, nowMs) : '/',
+            latest: formatMonitorLatestOccurrence(amount > 0 ? error.latestOccurredAtMs : -1, nowMs),
+            latestExact: formatMonitorExactOccurrence(amount > 0 ? error.latestOccurredAtMs : -1),
             latestReason: normalizeMonitorReason(detail?.latestReason),
             latestSourceLabel: String(detail?.latestSourceLabel ?? ''),
             latestSourceId: Number(detail?.latestSourceId ?? 0)
@@ -263,20 +194,6 @@ export const exceedsVariableHighlightLimit = (holderCount: number, hasValue: boo
 
 /** Official VariableTypePicker: the furni / users / global / context buttons are titled `wiredfurni.params.sourcetype.*`. */
 export const wiredSourceTypeLabelKey = (type: string): string => `wiredfurni.params.sourcetype.${type === 'user' ? 'users' : type}`;
-
-const WIRED_INT_MIN = -2147483648;
-const WIRED_INT_MAX = 2147483647;
-
-/** A variable value as the server stores it: a whole number held inside the int32 range, so what is shown is what is saved. */
-export const clampWiredVariableValue = (value: number): number =>
-    Number.isFinite(value) ? Math.min(WIRED_INT_MAX, Math.max(WIRED_INT_MIN, Math.trunc(value))) : 0;
-
-/** A typed variable value, NaN when the text holds no number (the caller then cancels the edit). */
-export const parseWiredVariableValue = (raw: string): number => {
-    const parsed = parseInt(raw.trim(), 10);
-
-    return Number.isNaN(parsed) ? Number.NaN : clampWiredVariableValue(parsed);
-};
 
 /** The note above the context variables (desktop and phone Variables tab). */
 export const contextVariablesNote = () =>

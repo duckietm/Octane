@@ -23,6 +23,8 @@ export interface HandheldCollectiblesShopViewProps {
     categoryKey: string;
     offer: CollectibleShopOfferData | null;
     purchasePending: boolean;
+    /** The name in the bubble of a chosen chat style; '' for one's own. */
+    chatName: string;
     /** Whether an offer still has mints left (the desktop's buy rule). */
     isAvailable: (offer: CollectibleShopOfferData) => boolean;
     onCategory: (categoryKey: string) => void;
@@ -36,7 +38,7 @@ export interface HandheldCollectiblesShopViewProps {
  * its side, where the first offer shows until another is picked). Buying goes through the tab's own handler.
  */
 export const HandheldCollectiblesShopView: FC<HandheldCollectiblesShopViewProps> = (props) => {
-    const { groups, categoryKey, offer, purchasePending, isAvailable, onCategory, onSelect, onBuy } = props;
+    const { groups, categoryKey, offer, purchasePending, chatName, isAvailable, onCategory, onSelect, onBuy } = props;
     const { orientation } = useHandheldLayout();
     const sideBySide = orientation === 'landscape';
     const [open, setOpen] = useState(false);
@@ -101,7 +103,7 @@ export const HandheldCollectiblesShopView: FC<HandheldCollectiblesShopViewProps>
                         <div className="octane-handheld-collectibles__scroll">
                             {!sideBySide && <HandheldCollectiblesBack onClick={() => setOpen(false)} />}
                             <HandheldCollectiblesStage name={<span data-testid="collectibles-shop-name">{getCollectibleProductName(offer.product)}</span>}>
-                                <CollectibleProductImageView product={offer.product} />
+                                <CollectibleProductImageView chatName={chatName} product={offer.product} />
                             </HandheldCollectiblesStage>
                             <HandheldCollectiblesFacts product={offer.product} />
                             {offer.mintLimit > 0 && (

@@ -901,7 +901,7 @@ export const ChooserSelectionFilter = makeEnumProxy('ChooserSelectionFilter');
 
 export const TILE_SIZE = 32;
 
-export const HEIGHT_SCHEME = 'x0123456789abcdefghijklmnopq';
+export const HEIGHT_SCHEME = 'x0123456789abcdefghijklmnopqrst';
 
 export const MAX_NUM_TILE_PER_AXIS = 64;
 
@@ -916,24 +916,27 @@ export const COLORMAP: object = {
     '6': '00ff93',
     '7': '00ff68',
     '8': '00ff3d',
-    '9': '19ff00',
-    a: '44ff00',
-    b: '70ff00',
-    c: '9bff00',
-    d: 'f2ff00',
-    e: 'ffe000',
-    f: 'ffb500',
-    g: 'ff8900',
-    h: 'ff5e00',
-    i: 'ff3200',
-    j: 'ff0700',
-    k: 'ff0023',
-    l: 'ff007a',
-    m: 'ff00a5',
-    n: 'ff00d1',
-    o: 'ff00fc',
-    p: 'd600ff',
-    q: 'aa00ff'
+    '9': '00ff11',
+    a: '19ff00',
+    b: '44ff00',
+    c: '70ff00',
+    d: '9bff00',
+    e: 'c6ff00',
+    f: 'f2ff00',
+    g: 'ffe000',
+    h: 'ffb500',
+    i: 'ff8900',
+    j: 'ff5e00',
+    k: 'ff3200',
+    l: 'ff0700',
+    m: 'ff0023',
+    n: 'ff004f',
+    o: 'ff007a',
+    p: 'ff00a5',
+    q: 'ff00d1',
+    r: 'ff00fc',
+    s: 'd600ff',
+    t: 'aa00ff'
 };
 
 // ---------------------------------------------------------------------------
@@ -1411,6 +1414,10 @@ export class WiredMenuErrorEvent extends StubClass {}
 export class WiredUserPermanentVariablesListEvent extends StubClass {}
 export class WiredPermanentVariableResultEvent extends StubClass {}
 export class WiredPermanentVariablesRequestComposer extends RecordingComposer {}
+export class WiredObjectVariableChangeComposer extends RecordingComposer {}
+export const WIRED_OBJECT_VARIABLE_ACTION_SET = 0;
+export const WIRED_OBJECT_VARIABLE_ACTION_CREATE = 1;
+export const WIRED_OBJECT_VARIABLE_ACTION_DELETE = 2;
 export class WiredPermanentVariableSetComposer extends RecordingComposer {}
 export class WiredVariableDeleteAllHoldersComposer extends RecordingComposer {}
 export class WiredMenuErrorParser extends StubClass {
@@ -1733,8 +1740,11 @@ export class IsBadgeRequestFulfilledEvent extends MessageEvent {}
 export class GetIsBadgeRequestFulfilledComposer extends RecordingComposer {}
 export class RequestABadgeComposer extends RecordingComposer {}
 export class CollectibleWalletsEvent extends MessageEvent {}
+export class CollectiblesInventoryUpdateEvent extends MessageEvent {}
 export class CollectibleMintResultEvent extends MessageEvent {}
 export class ClaimCollectionRewardComposer extends RecordingComposer {}
 export class SelectCollectibleWalletComposer extends RecordingComposer {}
 export class GetCollectibleCollectionsComposer extends RecordingComposer {}
 export class GetCollectibleRewardClaimsComposer extends RecordingComposer {}
+export class GetCollectibleWalletsComposer extends RecordingComposer {}
+export class GetCollectibleTransferFeeComposer extends RecordingComposer {}

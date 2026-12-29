@@ -1,5 +1,5 @@
 import { GetRoomEngine, GetSessionDataManager, RoomObjectCategory, RoomObjectVariable } from '@octane/renderer';
-import { type FC, type KeyboardEvent, type ReactNode, useMemo, useState } from 'react';
+import { type FC, type ReactNode, useMemo, useState } from 'react';
 import {
     GetRoomSession,
     giveableVariables,
@@ -8,7 +8,11 @@ import {
     parseInt32,
     profileToEntries,
     type VariablesWebApiClient,
-    type WebApiVariable
+    type WebApiVariable,
+    WIRED_OFFICIAL_TARGET_FURNI,
+    WIRED_OFFICIAL_TARGET_USER,
+    WIRED_VARIABLE_TYPE_CREATED,
+    wiredVariableValueText
 } from '../../api';
 import wiredGlobalPlaceholderImage from '../../assets/images/wiredtools/wired_global_placeholder.png';
 import { Button, LayoutAvatarImageView, LayoutPetImageView, LayoutRoomObjectImageView } from '../../common';
@@ -87,11 +91,6 @@ const describeLocalHolder = (target: ExplorerHolderTarget, entityId: number | nu
 export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> = ({ client, roomId, target, variables, onClose }) => {
     const { profile, status, setStatus, busy, reload, write } = useVariablesExplorerProfile(client, target);
     const [selectedName, setSelectedName] = useState<string | null>(null);
-    const [editingName, setEditingName] = useState<string | null>(null);
-    const [editingValue, setEditingValue] = useState('');
-    const [isGiveOpen, setIsGiveOpen] = useState(false);
-    const [giveName, setGiveName] = useState('');
-    const [giveValue, setGiveValue] = useState('0');
     const [addValue, setAddValue] = useState('1');
     const canWrite = client.hasWriteAccess;
     const entityId = resolvedEntityId(target, profile);
@@ -99,8 +98,8 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
     const entries = useMemo(() => profileToEntries(profile, variables), [profile, variables]);
     const giveOptions = useMemo(() => (target.scope === 'global' ? [] : giveableVariables(variables, target.scope, entries)), [target, variables, entries]);
     const selectedEntry = entries.find((entry) => entry.name === selectedName) ?? entries[0] ?? null;
-    const selectedGive = giveOptions.find((option) => option.name === giveName) ?? giveOptions[0] ?? null;
     const holderReady = target.scope === 'global' || entityId !== null;
+    const canChange = canWrite && holderReady && !busy;
 
     const setValues = (values: Record<string, number | null | true>) => {
         if (target.scope === 'global') {
@@ -114,48 +113,20 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
         return write(() => client.patchProfile(target.scope, target.kind, entityId, values));
     };
 
-    const commitEdit = () => {
-        if (!editingName) return;
-
-        const value = parseInt32(editingValue);
-
-        setEditingName(null);
+    const changeValue = (name: string, text: string) => {
+        const value = parseInt32(text);
 
         if (value === null) {
             setStatus(localizeWithFallback('octane.variables_explorer.enter_a_whole_number', 'Enter a whole number.'));
             return;
         }
 
-        void setValues({ [editingName]: value });
+        void setValues({ [name]: value });
     };
 
-    const onEditKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-        event.stopPropagation();
-
-        if (event.key === 'Enter' || event.key === 'NumpadEnter') {
-            event.preventDefault();
-            commitEdit();
-        } else if (event.key === 'Escape') {
-            event.preventDefault();
-            setEditingName(null);
-        }
-    };
-
-    const give = () => {
-        if (!selectedGive) return;
-
-        const value = selectedGive.hasValue ? parseInt32(giveValue) : null;
-
-        if (selectedGive.hasValue && value === null) {
-            setStatus(localizeWithFallback('octane.variables_explorer.enter_a_whole_number', 'Enter a whole number.'));
-            return;
-        }
-
-        void setValues({ [selectedGive.name]: selectedGive.hasValue ? value : true }).then((ok) => {
-            if (ok) {
-                setIsGiveOpen(false);
-                setSelectedName(selectedGive.name);
-            }
+    const give = (name: string, hasValue: boolean, value: number) => {
+        void setValues({ [name]: hasValue ? value : true }).then((ok) => {
+            if (ok) setSelectedName(name);
         });
     };
 
@@ -203,36 +174,29 @@ export const VariablesExplorerHolderView: FC<VariablesExplorerHolderViewProps> =
                         ? localizeWithFallback('octane.variables_explorer.room_variables', 'Room variables:')
                         : localizeWithFallback('octane.variables_explorer.assigned_variables', 'Assigned variables:')
                 }
-                entries={entries.map((entry) => ({
+                objectKey={`${target.scope}:${target.scope === 'global' ? '' : target.kind}:${entityId ?? ''}`}
+                rows={entries.map((entry) => ({
                     id: entry.name,
                     name: entry.name,
-                    availability: 'Permanent',
-                    hasValue: entry.hasValue,
-                    value: entry.value
+                    value: entry.value,
+                    text: wiredVariableValueText(null, entry.hasValue ? (entry.value ?? 0) : null),
+                    editText: String(entry.value ?? 0),
+                    editable: canChange && entry.hasValue,
+                    removable: canChange
                 }))}
-                selectedId={selectedEntry?.name ?? null}
+                selectedId={selectedEntry?.name ?? ''}
                 onSelect={setSelectedName}
-                canEdit={canWrite && holderReady && !busy}
-                editingId={editingName}
-                editingValue={editingValue}
-                onBeginEdit={(entry) => {
-                    setSelectedName(entry.id);
-                    setEditingName(entry.id);
-                    setEditingValue(String(entry.value ?? 0));
-                }}
-                onEditingValueChange={setEditingValue}
-                onEditBlur={() => setEditingName(null)}
-                onEditKeyDown={onEditKeyDown}
-                isGiveOpen={isGiveOpen}
-                onToggleGive={() => setIsGiveOpen((value) => !value)}
-                giveOptions={giveOptions.map((option) => ({ id: option.name, name: option.name, hasValue: option.hasValue }))}
-                giveSelectedId={selectedGive?.name ?? ''}
-                onGiveSelect={setGiveName}
-                giveValue={giveValue}
-                onGiveValueChange={setGiveValue}
-                canGive={canWrite && holderReady && !busy && target.scope !== 'global' && !!giveOptions.length}
-                onGive={give}
-                canRemove={canWrite && holderReady && !busy && target.scope !== 'global' && !!selectedEntry}
+                onChangeValue={(row, text) => changeValue(row.name, text)}
+                giveVariables={giveOptions.map((option) => ({
+                    variableId: option.name,
+                    variableName: option.name,
+                    variableTarget: target.scope === 'furni' ? WIRED_OFFICIAL_TARGET_FURNI : WIRED_OFFICIAL_TARGET_USER,
+                    variableType: WIRED_VARIABLE_TYPE_CREATED,
+                    hasValue: option.hasValue
+                }))}
+                canGive={canChange && target.scope !== 'global' && !!giveOptions.length}
+                onGive={(variable, value) => give(variable.variableName, variable.hasValue, value)}
+                canRemove={canChange && target.scope !== 'global' && !!selectedEntry}
                 onRemove={() => selectedEntry && void setValues({ [selectedEntry.name]: null })}
                 status={
                     status ? (

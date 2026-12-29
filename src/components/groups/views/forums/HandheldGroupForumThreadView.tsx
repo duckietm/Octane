@@ -4,7 +4,7 @@ import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { LayoutAvatarImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { forumMessageBlocks, forumMessageLook, MESSAGE_DELETED_BY_STAFF, MESSAGE_HIDDEN_BY_ADMIN } from './forumMessageLook';
+import { forumMessageBlocks, forumMessageLook, forumTextRuns, MESSAGE_DELETED_BY_STAFF, MESSAGE_HIDDEN_BY_ADMIN } from './forumMessageLook';
 import { forumAge } from './GroupForumLayout';
 import { ForumIcon, HandheldForumPages } from './HandheldGroupForumParts';
 
@@ -19,6 +19,8 @@ interface HandheldGroupForumThreadViewProps {
     isStaff: boolean;
     canReport: boolean;
     canReply: boolean;
+    /** The button under a message: there for who may post, in a locked thread too. */
+    canQuote: boolean;
     pageIndex: number;
     pageCount: number;
     /** Why no reply can be written, when it cannot. */
@@ -49,8 +51,22 @@ const lookName = (state: number): 'new' | 'hidden' | 'deleted' | 'read' => {
  * quoting, hiding and reporting are named buttons under each message. GroupForumThreadView hands it everything.
  */
 export const HandheldGroupForumThreadView: FC<HandheldGroupForumThreadViewProps> = (props) => {
-    const { subject, isPinned, isLocked, messages, newMessageIds, canModerate, isStaff, canReport, canReply, pageIndex, pageCount, statusText, viewportRef } =
-        props;
+    const {
+        subject,
+        isPinned,
+        isLocked,
+        messages,
+        newMessageIds,
+        canModerate,
+        isStaff,
+        canReport,
+        canReply,
+        canQuote,
+        pageIndex,
+        pageCount,
+        statusText,
+        viewportRef
+    } = props;
     const { onBack, onPage, onReply, onQuote, onModerate, onReport, onProfile } = props;
 
     return (
@@ -123,21 +139,30 @@ export const HandheldGroupForumThreadView: FC<HandheldGroupForumThreadViewProps>
                                         {forumMessageBlocks(message.messageText).map((block, index) => (
                                             // biome-ignore lint/suspicious/noArrayIndexKey: the blocks are consecutive parts of one message text.
                                             <pre key={index} className={block.quote ? 'octane-handheld-forum__quote' : 'octane-handheld-forum__lines'}>
-                                                {block.lines.join('\n')}
+                                                {block.lines
+                                                    .flatMap((line, row) => [...(row ? forumTextRuns('\n') : []), ...forumTextRuns(line)])
+                                                    .map((run, runIndex) => (
+                                                        <span
+                                                            // biome-ignore lint/suspicious/noArrayIndexKey: the runs are consecutive parts of one text.
+                                                            key={runIndex}
+                                                            data-bold={run.bold || undefined}
+                                                            data-italic={run.italic || undefined}
+                                                            data-underline={run.underline || undefined}
+                                                        >
+                                                            {run.text}
+                                                        </span>
+                                                    ))}
                                             </pre>
                                         ))}
                                     </div>
                                 )}
                                 <footer className="octane-handheld-forum__actions">
-                                    <BaseButton
-                                        className="octane-handheld-forum__chip"
-                                        data-action="quote"
-                                        disabled={!canReply}
-                                        onClick={() => onQuote(message)}
-                                    >
-                                        <ForumIcon name="quote" />
-                                        <span>{localizeWithFallback('octane.handheld.forum.quote', 'Quote')}</span>
-                                    </BaseButton>
+                                    {canQuote && (
+                                        <BaseButton className="octane-handheld-forum__chip" data-action="quote" onClick={() => onQuote(message)}>
+                                            <ForumIcon name="quote" />
+                                            <span>{localizeWithFallback('octane.handheld.forum.quote', 'Quote')}</span>
+                                        </BaseButton>
+                                    )}
                                     {hideAction && (
                                         <BaseButton
                                             className="octane-handheld-forum__chip"

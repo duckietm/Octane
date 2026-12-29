@@ -32,12 +32,7 @@ export const WIRED_MONITOR_ACTION_CLEAR_LOGS = 1;
 export const WIRED_MONITOR_POLL_MS = 250;
 /** AIR WiredMenuMonitorTab.POLL_MONITOR_MS: the room stats request (1957) goes out this often while the tab is open. */
 export const WIRED_MONITOR_ROOM_STATS_POLL_MS = 500;
-export const WIRED_VARIABLES_POLL_MS = 250;
-export const WIRED_VARIABLES_IDLE_POLL_MS = 2000;
-// The inspection tab reads its object on its own (AIR `WiredGetVariablesForObject`), so only the overview needs the live room snapshot.
-export const WIRED_VARIABLES_LIVE_TABS = ['variables'];
-export const WIRED_INSPECTION_REFRESH_MS = 50;
-export const WIRED_CLOCK_REFRESH_MS = 50;
+export const WIRED_CLOCK_REFRESH_MS = 500;
 
 export const MONITOR_ERROR_INFO: Record<string, { description: string[]; severity: string; title: string }> = {
     // AIR's rows 7 and 8 have no `wiredmenu.error_info.<id>` text in the external texts; these stand in for it.
@@ -174,57 +169,3 @@ export const VARIABLES_ELEMENTS: VariablesElementButton[] = [
     { key: 'global', label: 'Global', icon: globalInspectionIcon },
     { key: 'context', label: 'Context', icon: contextInspectionIcon }
 ];
-
-export const EDITABLE_FURNI_VARIABLES: string[] = [
-    '@position_x',
-    '@position_y',
-    '@rotation',
-    '@altitude',
-    '@state',
-    '@opacity',
-    '@gravity',
-    '@wallitem_offset',
-    '~recolorable_furni.color.rgb',
-    '~recolorable_furni.color.rgb.red',
-    '~recolorable_furni.color.rgb.green',
-    '~recolorable_furni.color.rgb.blue'
-];
-export const WIRED_FURNI_RUNTIME_ACTION_READ = 0;
-export const WIRED_FURNI_RUNTIME_ACTION_WRITE = 1;
-/** The room object model key the client keeps a furni's wired gravity (0 / 1) under. */
-export const WIRED_FURNI_GRAVITY_MODEL_KEY = 'wired_furni_gravity';
-export const EDITABLE_USER_VARIABLES: string[] = ['@position_x', '@position_y', '@direction'];
-
-/** Official text connectors of built-in variables: the label shown after a value, per holder. */
-export const WIRED_BUILTIN_TEXT_CONNECTORS: Record<'furni' | 'user', Record<string, Record<number, string>>> = {
-    furni: {
-        '@type': { 0: 'Normal', 1: 'BC', 2: 'Temp' }
-    },
-    user: {
-        '@direction': { 0: 'N', 1: 'NE', 2: 'E', 3: 'SE', 4: 'S', 5: 'SW', 6: 'W', 7: 'NW' },
-        '@gender': { [-1]: 'Unknown', 0: 'M', 1: 'F' },
-        '@type': { 1: 'User', 2: 'Pet', 3: 'Old bot', 4: 'Bot' }
-    }
-};
-
-/** The built-in text connector label of a value, or undefined. */
-export const getBuiltinTextConnectorLabel = (holder: 'furni' | 'user', key: string, value: number): string | undefined =>
-    WIRED_BUILTIN_TEXT_CONNECTORS[holder][key]?.[value];
-
-export const WIRED_FREEZE_EFFECT_IDS: Set<number> = new Set([218, 12, 11, 53, 163]);
-
-export const TEAM_COLOR_NAMES: Record<number, string> = {
-    1: 'red',
-    2: 'green',
-    3: 'blue',
-    4: 'yellow'
-};
-
-export const WEEKDAY_NAMES: string[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-export const MONTH_NAMES: string[] = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-/**
- * The built-ins Habbo sends packed (an empty text table, RoomWiredInternalVariables `packed()`): one value
- * that holds several, shown unpacked. The inspection explains them with `wiredmenu.inspection.packed_variable.desc`.
- */
-export const PACKED_WIRED_VARIABLE_KEYS: ReadonlySet<string> = new Set(['@position', '@occupation', '~recolorable_furni.color.rgb']);

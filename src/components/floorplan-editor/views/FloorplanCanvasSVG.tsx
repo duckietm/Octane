@@ -18,16 +18,17 @@ import { NativeTextTree } from '../../../common/native-text/NativeTextTree';
 import { Hint } from '../../../common/Tooltip';
 import { useHandheldStore } from '../../../state/handheldStore';
 import { tileToScreen, usePointerToTile } from '../hooks/usePointerToTile';
-import { useTool } from '../hooks/useTool';
+import { type StrokeEvents, useTool } from '../hooks/useTool';
 import { MAX_NUM_TILE_PER_AXIS, TILE_SIZE } from '../state/constants';
 import { movePinch, type PinchAnchor, type PinchPoint, startPinch, TOUCH_DRAW_DELAY_MS, TOUCH_DRAW_SLOP } from '../state/pinch';
 import type { FloorplanAction, FloorplanState } from '../state/types';
-import { FloorplanTile } from './FloorplanTile';
+import { FloorplanTile, HEIGHT_LIFT } from './FloorplanTile';
 
 type Props = {
     state: FloorplanState;
     dispatch: Dispatch<FloorplanAction>;
     panMode?: boolean;
+    stroke?: StrokeEvents;
 };
 
 /** The drawable plan in SVG units: every tile of the largest room fits in it. */
@@ -37,7 +38,9 @@ const WORLD_H = (MAX_NUM_TILE_PER_AXIS * TILE_SIZE) / 2;
 const ZOOM_MIN = 0.4;
 const ZOOM_MAX = 6;
 const ZOOM_STEP = 0.2;
-const FIT_PADDING = TILE_SIZE * 2;
+const FIT_PADDING = TILE_SIZE;
+/** The strip under the round buttons, which lie over the top of the plan on the desktop: the room is fitted below it. */
+const BUTTON_STRIP = 42;
 
 /** Screen pixels per SVG unit at zoom 1: the whole plan across the original 340 px wide view. */
 const BASE_SCALE = 340 / WORLD_W;
@@ -66,8 +69,8 @@ const computeRoomBounds = (tiles: FloorplanState['tiles']): { x: number; y: numb
             const [x, y] = tileToScreen(r, c);
             const tileLeft = x - TILE_SIZE / 2;
             const tileRight = x + TILE_SIZE / 2;
-            const tileTop = y;
-            const tileBottom = y + TILE_SIZE / 2;
+            const tileTop = y - TILE_SIZE / 4 - tile.h * HEIGHT_LIFT;
+            const tileBottom = y + TILE_SIZE / 4;
 
             if (tileLeft < minX) minX = tileLeft;
             if (tileRight > maxX) maxX = tileRight;
@@ -87,7 +90,7 @@ const computeRoomBounds = (tiles: FloorplanState['tiles']): { x: number; y: numb
     };
 };
 
-export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
+export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode, stroke }) => {
     const svgRef = useRef<SVGSVGElement | null>(null);
     const scrollRef = useRef<HTMLDivElement | null>(null);
     const [zoom, setZoom] = useState(1);
@@ -98,8 +101,8 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
     const [scroll, setScroll] = useState<{ left: number; top: number }>({ left: 0, top: 0 });
     const [isPanning, setIsPanning] = useState(false);
     const [flipped, setFlipped] = useState(false);
+    const autoFitRef = useRef(true);
     const panStartRef = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
-    const centeredRef = useRef(false);
     // A point of the plan to bring to the middle of the view once the new zoom or size is laid out.
     const pendingCenterRef = useRef<{ x: number; y: number } | null>(null);
     const [centerTick, setCenterTick] = useState(0);
@@ -109,11 +112,14 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
     const scale = zoom * BASE_SCALE;
     const visW = viewport.w / scale;
     const visH = viewport.h / scale;
-    // A plan smaller than the view is centred in it; a bigger one scrolls.
-    const padX = Math.max(0, (visW - WORLD_W) / 2);
-    const padY = Math.max(0, (visH - WORLD_H) / 2);
-    const contentW = Math.max(viewport.w, Math.round(WORLD_W * scale));
-    const contentH = Math.max(viewport.h, Math.round(WORLD_H * scale));
+    /**
+     * Half a view of room around the plan: every tile, the first row's included, can be brought to the middle, and the scroll position
+     * is that middle, so it stays put when the view changes size.
+     */
+    const padX = visW / 2;
+    const padY = visH / 2;
+    const contentW = viewport.w + Math.round(WORLD_W * scale);
+    const contentH = viewport.h + Math.round(WORLD_H * scale);
     const viewX = scroll.left / scale - padX;
     const viewY = scroll.top / scale - padY;
     const viewBox = `${viewX} ${viewY} ${visW} ${visH}`;
@@ -161,33 +167,40 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
         setScroll({ left: element.scrollLeft, top: element.scrollTop });
     }, [centerTick, scale, padX, padY, viewport.w, viewport.h]);
 
-    const centerOnRoom = useCallback(() => {
-        if (!roomBounds) return;
+    const handheld = useHandheldStore((store) => store.layout.active);
+    const topStrip = handheld ? 0 : Math.min(BUTTON_STRIP, viewport.h / 4);
 
-        centerOn(roomBounds.x + roomBounds.w / 2, roomBounds.y + roomBounds.h / 2);
-    }, [roomBounds, centerOn]);
+    const centerOnRoom = useCallback(
+        (atScale: number) => {
+            if (!roomBounds) return;
+
+            centerOn(roomBounds.x + roomBounds.w / 2, roomBounds.y + roomBounds.h / 2 - topStrip / 2 / atScale);
+        },
+        [roomBounds, centerOn, topStrip]
+    );
 
     const fitToRoom = useCallback(() => {
         if (!roomBounds) return;
 
         const zoomFitX = viewport.w / (roomBounds.w * BASE_SCALE);
-        const zoomFitY = viewport.h / (roomBounds.h * BASE_SCALE);
+        const zoomFitY = (viewport.h - topStrip) / (roomBounds.h * BASE_SCALE);
+        const next = clampZoom(Math.min(zoomFitX, zoomFitY));
 
-        setZoom(clampZoom(Math.min(zoomFitX, zoomFitY) * 0.95));
-        centerOnRoom();
-    }, [roomBounds, viewport.w, viewport.h, centerOnRoom]);
+        setZoom(next);
+        centerOnRoom(next * BASE_SCALE);
+    }, [roomBounds, viewport.w, viewport.h, topStrip, centerOnRoom]);
 
-    // The first view of a room: fitted and centred, once the view has its real size.
+    /** Fitted and centred until the plan is touched: a sheet still opening or a phone being turned changes the view's size. */
     useEffect(() => {
-        if (centeredRef.current || !roomBounds || !measured) return;
+        if (!autoFitRef.current || !roomBounds || !measured) return;
 
-        centeredRef.current = true;
         fitToRoom();
     }, [roomBounds, measured, fitToRoom]);
 
     /** Zooms around the middle of the view, so the part being looked at stays in place. */
     const zoomBy = useCallback(
         (step: number) => {
+            autoFitRef.current = false;
             centerOn(viewX + visW / 2, viewY + visH / 2);
             setZoom((current) => clampZoom(current + step));
         },
@@ -195,10 +208,9 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
     );
 
     const projection = usePointerToTile(svgRef, { width: visW, height: visH, x: viewX, y: viewY });
-    const tool = useTool(state, dispatch, projection);
+    const tool = useTool(state, dispatch, projection, stroke);
 
     // Phone layout: one finger draws (after a moment, in case a second one joins), two fingers pinch to zoom and pan the plan.
-    const handheld = useHandheldStore((store) => store.layout.active);
     const touchesRef = useRef(new Map<number, PinchPoint>());
     const pinchRef = useRef<PinchAnchor | null>(null);
     const pendingDrawRef = useRef<{ pointerId: number; x: number; y: number; timer: number } | null>(null);
@@ -364,6 +376,8 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
     // Ctrl + wheel zooms; a plain wheel scrolls the plan, as any scroll box does.
     const onWheel = useCallback(
         (e: WheelEvent<SVGSVGElement>) => {
+            autoFitRef.current = false;
+
             if (!(e.ctrlKey || e.metaKey)) return;
             e.preventDefault();
             zoomBy(e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP);
@@ -396,7 +410,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
         };
     }, [flipped]);
 
-    const isPanGesture = (e: ReactPointerEvent): boolean => e.button === 1 || (e.button === 0 && e.shiftKey) || (e.button === 0 && Boolean(panMode));
+    const isPanGesture = (e: ReactPointerEvent): boolean => e.button === 1 || (e.button === 0 && Boolean(panMode));
 
     const cursorClass = isPanning ? 'cursor-grabbing' : panMode ? 'cursor-grab' : '';
 
@@ -419,6 +433,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                             className={`fp-stage-svg select-none bg-black [shape-rendering:crispEdges] ${cursorClass}`}
                             onWheel={onWheel}
                             onPointerDown={(e) => {
+                                autoFitRef.current = false;
                                 if (touchDown(e)) return;
                                 if (isPanGesture(e)) {
                                     e.preventDefault();
@@ -444,7 +459,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                                 tool.onPointerUp(e);
                             }}
                             onPointerCancel={(e) => {
-                                touchUp(e);
+                                if (!touchUp(e)) tool.onPointerUp(e);
                             }}
                         >
                             {rows}
@@ -472,7 +487,7 @@ export const FloorplanCanvasSVG: FC<Props> = ({ state, dispatch, panMode }) => {
                             data-testid="zoom-recenter"
                             className="fp-round-btn is-small"
                             disabled={!roomBounds}
-                            onClick={centerOnRoom}
+                            onClick={() => centerOnRoom(scale)}
                         >
                             <FaCrosshairs size={10} />
                         </BaseButton>

@@ -59,6 +59,9 @@
     // Client link the notification's open button follows.
     "notifications.new_feature.internal_link.rewardtrack_intro": "reward_track/open/introduction",
 
+    // "not_claimed:<claim id>" follows the link by itself after 5 seconds in the hotel view while the player has not claimed that product; empty: never.
+    "notifications.new_feature.auto_open_condition.rewardtrack_intro": "",
+
 
     // ==== Wired ====
     // Wired limits, chests, the web API.
@@ -71,6 +74,12 @@
 
     // Shows "Skip custom window warnings" in the Other settings.
     "wired.ui.safety.ignore.enabled": true,
+
+    // Shows the wired menu (:wired, the toolbar button and the links to it).
+    "wired.menu.enabled": true,
+
+    // Lets players choose the look of the wired windows in the wired menu settings.
+    "wired.ui_picker_enabled": true,
 
     // Shows the self-donation button in the wired tools settings tab.
     "wired.selfdonation.enabled": false,

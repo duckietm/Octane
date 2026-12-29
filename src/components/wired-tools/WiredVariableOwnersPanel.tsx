@@ -1,6 +1,6 @@
-import type { IWiredVariableHolder } from '@octane/renderer';
+import type { IWiredVariableData, IWiredVariableHolder } from '@octane/renderer';
 import type { ReactNode } from 'react';
-import { localizeWithFallback } from '../../api';
+import { localizeWithFallback, wiredVariableValueText } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
@@ -11,6 +11,7 @@ import type { WiredPageRequests } from '../../hooks/wired-tools/useWiredPageRequ
 import { HandheldWiredButton, HandheldWiredCard, HandheldWiredField, HandheldWiredPage, HandheldWiredPair } from './handheld/HandheldWiredParts';
 import type { VariablesElementType } from './WiredCreatorTools.types';
 import { WiredPagedTable, type WiredTableCell, type WiredTableColumn } from './WiredPagedTable';
+import { WiredVariableValueCell } from './WiredVariableValueCell';
 
 /** The server's holder kinds (`entityType`). */
 export const HOLDER_TYPE_ROOM = 0;
@@ -32,6 +33,8 @@ export interface WiredOwnersFilter {
 
 export interface WiredVariableOwnersPanelProps {
     variableName: string;
+    /** The catalogue's variable, for the text its values are connected to. */
+    variable?: IWiredVariableData | null;
     variablesType: VariablesElementType;
     hasValue: boolean;
     holders: IWiredVariableHolder[];
@@ -64,6 +67,7 @@ const LINK_CLASS = 'text-[#1b57b2] underline underline-offset-2';
 export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) => {
     const {
         variableName,
+        variable = null,
         variablesType,
         hasValue,
         holders,
@@ -110,7 +114,26 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
         { id: 'manage', title: localizeWithFallback('wiredmenu.variable_management.col.manage', 'Manage'), handheld: 'action' }
     ];
 
-    const noValueLabel = hasValue ? '/' : localizeWithFallback('wiredmenu.variable_management.no_value', 'Not supported');
+    const timeCell = (time: string): WiredTableCell =>
+        time ? { content: time, title: time, copyText: time, className: 'tabular-nums' } : { content: '/', className: 'tabular-nums' };
+
+    const valueCell = (holder: IWiredVariableHolder): WiredTableCell => {
+        const text = wiredVariableValueText(variable, hasValue ? holder.storage.value : null);
+
+        if (isHandheld) return { content: text.text };
+
+        return {
+            content: (
+                <WiredVariableValueCell
+                    editText={String(holder.storage.value)}
+                    name={variableName}
+                    objectKey={`${variableName}:${holder.entityType}-${holder.entityId}`}
+                    text={text}
+                />
+            ),
+            className: 'octane-wired-rows__value'
+        };
+    };
 
     const getCell = (holder: IWiredVariableHolder, columnId: string): WiredTableCell => {
         const description = describeHolder(holder.entityType, holder.entityId, holder.entityName);
@@ -128,13 +151,13 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
                           ),
                           title: description.entityName
                       }
-                    : { content: description.entityName, title: description.entityName };
+                    : { content: description.entityName, title: description.entityName, copyText: description.entityName };
             case 'creation_time':
-                return { content: holder.storage.creationTimeStr || '/', className: 'tabular-nums' };
+                return timeCell(holder.storage.creationTimeStr);
             case 'last_update_time':
-                return { content: holder.storage.lastUpdateTimeStr || '/', className: 'tabular-nums' };
+                return timeCell(holder.storage.lastUpdateTimeStr);
             case 'value':
-                return { content: hasValue ? String(holder.storage.value) : noValueLabel, className: 'tabular-nums' };
+                return valueCell(holder);
             default:
                 // Phone: Manage (and Delete) as finger-sized pills at the foot of the holder's card.
                 if (isHandheld)
@@ -172,6 +195,7 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
 
     const table = (
         <WiredPagedTable
+            selectable
             columns={columns}
             rows={holders}
             getRowId={(holder) => `${holder.entityType}-${holder.entityId}`}
@@ -242,7 +266,7 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="octane-wired-menu octane-wired-logs octane-wired-vars"
+                className="octane-wired-menu octane-wired-logs octane-wired-vars is-resizable"
                 theme="primary-slim"
                 uniqueKey={uniqueKey}
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
@@ -283,20 +307,7 @@ export const WiredVariableOwnersPanel = (props: WiredVariableOwnersPanelProps) =
                         ))}
                     </div>
                     {status}
-                    <WiredPagedTable
-                        columns={columns}
-                        rows={holders}
-                        getRowId={(holder) => `${holder.entityType}-${holder.entityId}`}
-                        getCell={getCell}
-                        currentPage={currentPage}
-                        totalEntries={totalEntries}
-                        lastPage={lastPage}
-                        requests={requests}
-                        pagingTextKey="wiredmenu.variable_management.bottom_text"
-                        emptyText={localizeWithFallback('wiredmenu.variable_management.empty', 'Nobody holds this variable with the current filters')}
-                        scrollResetKey={scrollResetKey}
-                        bodyClassName="octane-wired-vars__table"
-                    />
+                    {table}
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

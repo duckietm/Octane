@@ -12,7 +12,8 @@ const mocks = vi.hoisted(() => ({
     handlers: [] as Array<(event: unknown) => void>
 }));
 
-vi.mock('../../api', () => ({
+vi.mock('../../api', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../../api')>()),
     localizeWithFallback: (_key: string, fallback: string, parameters?: string[], replacements?: string[]) =>
         (parameters ?? []).reduce((text, parameter, index) => text.replace(`%${parameter}%`, replacements?.[index] ?? ''), fallback),
     SendMessageComposer: mocks.send
@@ -131,13 +132,11 @@ describe('WiredVariableOwnersView', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Manage' }));
         expect(onManage).toHaveBeenCalledWith({
+            type: 'user',
             categoryLabel: 'Habbo',
             entityId: 5,
             entityName: 'Camwijs',
-            createdAt: 1_700_000_000,
-            updatedAt: 1_700_000_500,
-            value: 12,
-            manageLabel: 'Manage'
+            isPersisted: false
         });
     });
 

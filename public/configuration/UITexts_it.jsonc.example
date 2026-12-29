@@ -1979,7 +1979,7 @@
     // octane.floorplan_editor
     // ------------------------------------------------------------------------
     "octane.floorplan_editor.apply_brush_to_all_tiles": "Applica il pennello a tutte le caselle",
-    "octane.floorplan_editor.area_total_walkable_tiles": "Area: %total% (%walkable% caselle)",
+    "octane.floorplan_editor.area_tiles": "Area: %total% caselle",
     "octane.floorplan_editor.brush_height": "Altezza del pennello",
     "octane.floorplan_editor.brush_height_h": "Altezza del pennello %h%",
     "octane.floorplan_editor.brush_height_selected_h": "Altezza del pennello %selected_h%",
@@ -2005,8 +2005,7 @@
     "octane.floorplan_editor.rotate_left": "Ruota a sinistra",
     "octane.floorplan_editor.rotate_right": "Ruota a destra",
     "octane.floorplan_editor.set_height": "Imposta altezza",
-    "octane.floorplan_editor.thicker": "Più spesso",
-    "octane.floorplan_editor.thinner": "Più sottile",
+    "octane.floorplan_editor.size_limit": "Hai raggiunto la piantina più grande: %side% per %side% caselle.",
     "octane.floorplan_editor.undo_ctrl_z": "Annulla (Ctrl+Z)",
     "octane.floorplan_editor.view_from_the_other_side": "Vista dall'altro lato",
     "octane.floorplan_editor.wall_height": "Altezza dei muri",

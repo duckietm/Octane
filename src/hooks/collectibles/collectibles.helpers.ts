@@ -149,6 +149,26 @@ export const collectibleProductName = (product: CollectibleProductData, lookup: 
     }
 };
 
+const CHAT_STYLE_NAMES: Record<number, string> = {
+    7: 'Evil Frank',
+    10: 'Bonne Blonde',
+    15: 'Furni fairy',
+    22: 'Wacky Wired',
+    35: 'Quacky duck',
+    70: 'Pixel poo',
+    100: 'Bobba filtered'
+};
+
+/** `handlePreviewImageEasterEgg`: the name in the bubble the nth time the same chat style is picked, '' for one's own. */
+export const chatStyleEasterEggName = (picks: number): string => CHAT_STYLE_NAMES[picks] ?? '';
+
+/** Currency types of the server settings `hotel.collectibles.currency.emerald` / `.silver` when left at their defaults. */
+export const DEFAULT_EMERALD_TYPE = 1001;
+export const DEFAULT_SILVER_TYPE = 1000;
+
+/** `MintInventoryListTab`: a relic is its furni type and number; a floor and a wall item may share the number. */
+export const mintableKey = (mintable: { itemType: string; itemTypeId: number }): string => `${mintable.itemType}:${mintable.itemTypeId}`;
+
 /** dd/mm/yyyy, as the official claim and bonus dates. */
 export const formatCollectibleDate = (ms: number): string => {
     const date = new Date(ms);
@@ -190,19 +210,24 @@ export const collectionClaimState = (collection: CollectibleCollectionData, pend
     return { hasBonus, hasReward, bonusDone, rewardDone, bonusClaimable, rewardClaimable };
 };
 
-/** `CollectionView.initRewardClaim`: what the preview shows when no product is selected. */
+/**
+ * `CollectionView.initRewardClaim`: what the preview shows when no product is selected. A claim that waits for its
+ * answer (`waiting`) keeps its prize and its button, which is disabled.
+ */
 export type CollectionPreview =
-    | { kind: 'bonus'; product: CollectibleProductData; claimable: boolean }
-    | { kind: 'reward'; product: CollectibleProductData; claimable: boolean }
+    | { kind: 'bonus'; product: CollectibleProductData; claimable: boolean; waiting: boolean }
+    | { kind: 'reward'; product: CollectibleProductData; claimable: boolean; waiting: boolean }
     | { kind: 'collection' };
 
 export const collectionPreview = (collection: CollectibleCollectionData, pending?: PendingClaims): CollectionPreview => {
-    const state = collectionClaimState(collection, pending);
+    const state = collectionClaimState(collection);
+    const bonusWaiting = !!pending?.bonus;
+    const rewardWaiting = !!pending?.reward;
 
-    if (state.bonusClaimable) return { kind: 'bonus', product: collection.bonusItem, claimable: true };
-    if (state.rewardClaimable) return { kind: 'reward', product: collection.rewardItem, claimable: true };
-    if (state.hasBonus && !state.bonusDone) return { kind: 'bonus', product: collection.bonusItem, claimable: false };
-    if (state.hasReward && !state.rewardDone) return { kind: 'reward', product: collection.rewardItem, claimable: false };
+    if (state.bonusClaimable) return { kind: 'bonus', product: collection.bonusItem, claimable: true, waiting: bonusWaiting };
+    if (state.rewardClaimable) return { kind: 'reward', product: collection.rewardItem, claimable: true, waiting: rewardWaiting };
+    if (state.hasBonus && !state.bonusDone) return { kind: 'bonus', product: collection.bonusItem, claimable: false, waiting: bonusWaiting };
+    if (state.hasReward && !state.rewardDone) return { kind: 'reward', product: collection.rewardItem, claimable: false, waiting: rewardWaiting };
 
     return { kind: 'collection' };
 };

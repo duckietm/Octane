@@ -1,6 +1,7 @@
 import type { CollectibleRewardClaimData } from '@octane/renderer';
 import type { CSSProperties, FC } from 'react';
 import { localizeWithFallback } from '../../api';
+import frankImage from '../../assets/images/collectibles/image_frank_dont_know.png';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { collectorLevelColor, formatCollectibleDate, toHexColor } from '../../hooks/collectibles/collectibles.helpers';
@@ -73,25 +74,25 @@ export const HandheldCollectiblesRewardsView: FC<HandheldCollectiblesRewardsView
                                 );
                             })
                         ) : (
-                            <div className="octane-handheld-collectibles__empty">
-                                {localizeWithFallback(
-                                    'collectibles.no_claims',
-                                    'There is nothing to claim. Come back later! We give monthly rewards based on your collector level.'
-                                )}
+                            <div className="octane-handheld-collectibles__empty has-picture">
+                                <span>
+                                    {localizeWithFallback(
+                                        'collectibles.no_claims',
+                                        'There is nothing to claim. Come back later! We give monthly rewards based on your collector level.'
+                                    )}
+                                </span>
+                                <img alt="" draggable={false} src={frankImage} />
                             </div>
                         )}
                     </div>
                 </div>
-                <HandheldCollectiblesActions>
-                    <BaseButton
-                        className="octane-handheld-collectibles__button is-primary"
-                        data-testid="collectibles-claim-all"
-                        disabled={!claims.length}
-                        onClick={onClaimAll}
-                    >
-                        {localizeWithFallback('collectibles.claim_all', 'Claim rewards')}
-                    </BaseButton>
-                </HandheldCollectiblesActions>
+                {claims.length > 0 && (
+                    <HandheldCollectiblesActions>
+                        <BaseButton className="octane-handheld-collectibles__button is-primary" data-testid="collectibles-claim-all" onClick={onClaimAll}>
+                            {localizeWithFallback('collectibles.claim_all', 'Claim rewards')}
+                        </BaseButton>
+                    </HandheldCollectiblesActions>
+                )}
             </div>
         </NativeTextTree>
     );

@@ -1979,7 +1979,7 @@
     // octane.floorplan_editor
     // ------------------------------------------------------------------------
     "octane.floorplan_editor.apply_brush_to_all_tiles": "Appliquer le pinceau à toutes les cases",
-    "octane.floorplan_editor.area_total_walkable_tiles": "Surface : %total% (%walkable% cases)",
+    "octane.floorplan_editor.area_tiles": "Surface : %total% cases",
     "octane.floorplan_editor.brush_height": "Hauteur du pinceau",
     "octane.floorplan_editor.brush_height_h": "Hauteur du pinceau %h%",
     "octane.floorplan_editor.brush_height_selected_h": "Hauteur du pinceau %selected_h%",
@@ -2005,8 +2005,7 @@
     "octane.floorplan_editor.rotate_left": "Tourner à gauche",
     "octane.floorplan_editor.rotate_right": "Tourner à droite",
     "octane.floorplan_editor.set_height": "Régler la hauteur",
-    "octane.floorplan_editor.thicker": "Plus épais",
-    "octane.floorplan_editor.thinner": "Plus fin",
+    "octane.floorplan_editor.size_limit": "Tu as atteint le plan le plus grand : %side% sur %side% cases.",
     "octane.floorplan_editor.undo_ctrl_z": "Annuler (Ctrl+Z)",
     "octane.floorplan_editor.view_from_the_other_side": "Vue de l'autre côté",
     "octane.floorplan_editor.wall_height": "Hauteur des murs",

@@ -49,7 +49,8 @@ const SHEETS = [
     'HandheldRoomTools.css',
     'HandheldStaffTools.css',
     'HandheldAbout.css',
-    'HandheldWiredUI.css'
+    'HandheldWiredUI.css',
+    'HandheldFloorplan.css'
 ];
 
 /** The sheets written wholly for the phone: every rule of theirs is scoped to it. */
@@ -92,7 +93,8 @@ const PHONE_ONLY = [
     'HandheldRoomTools.css',
     'HandheldStaffTools.css',
     'HandheldAbout.css',
-    'HandheldWiredUI.css'
+    'HandheldWiredUI.css',
+    'HandheldFloorplan.css'
 ];
 
 /** Custom properties a sheet sets itself, on one of its own elements. */

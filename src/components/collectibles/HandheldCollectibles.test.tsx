@@ -75,7 +75,33 @@ let state: Record<string, unknown> = {};
 vi.mock('../../hooks/collectibles/useCollectibles', () => ({
     useCollectibles: () => state,
     isCollectiblesEnabled: () => true,
+    getEmeraldType: () => 1001,
+    getSilverType: () => 1000,
     getCollectibleProductName: (product: { productCode?: string } | null) => product?.productCode ?? 'unknown'
+}));
+
+vi.mock('../catalog/views/CatalogOfferConfirmView', () => ({
+    CatalogOfferConfirmView: ({
+        name,
+        price,
+        onConfirm,
+        onCancel
+    }: {
+        name: string;
+        price: { amount: number; type: number }[];
+        onConfirm: () => void;
+        onCancel: () => void;
+    }) => (
+        <div data-testid="purchase-confirm">
+            <span data-testid="purchase-confirm-text">{`${name} ${price[0].amount}/${price[0].type}`}</span>
+            <button type="button" onClick={onConfirm}>
+                confirm
+            </button>
+            <button type="button" onClick={onCancel}>
+                cancel
+            </button>
+        </div>
+    )
 }));
 
 import { CollectiblesHubView } from './CollectiblesHubView';
@@ -307,14 +333,18 @@ describe('the collectibles hub on a phone', () => {
         expect(screen.getByTestId('collectibles-mint-limit').textContent).toBe('12 of 100 minted');
 
         fireEvent.click(screen.getByTestId('collectibles-buy'));
-        expect(notification.showConfirm).toHaveBeenCalledTimes(1);
+        expect(state.purchase).not.toHaveBeenCalled();
+        expect(screen.getByTestId('purchase-confirm-text').textContent).toBe('gold_duck 50/1001');
+        fireEvent.click(screen.getByText('confirm'));
+        expect(screen.queryByTestId('purchase-confirm')).toBeNull();
         expect(state.purchase).toHaveBeenCalledWith((state.shopOffers as { productCode: string }[])[0]);
 
         fireEvent.click(screen.getByTestId('collectibles-back'));
         fireEvent.click(screen.getByTestId('collectibles-offer-diamond_duck'));
         fireEvent.click(screen.getByTestId('collectibles-buy'));
         // Too few emeralds: the same alert as on the desktop, no purchase.
-        expect(notification.simpleAlert).toHaveBeenCalledTimes(1);
+        expect(notification.simpleAlert).toHaveBeenCalledWith('You do not have enough Emeralds.', null, null, null, 'Not enough Emeralds');
+        expect(screen.queryByTestId('purchase-confirm')).toBeNull();
         expect(state.purchase).toHaveBeenCalledTimes(1);
     });
 
@@ -335,10 +365,16 @@ describe('the collectibles hub on a phone', () => {
 
         expect(screen.getByTestId('collectibles-stamps').textContent).toBe('10');
         expect(within(screen.getByTestId('collectibles-relic-501')).getByText('x2')).toBeTruthy();
-        expect(within(screen.getByTestId('collectibles-relic-502')).getByText('x0')).toBeTruthy();
+        expect(within(screen.getByTestId('collectibles-relic-502')).getByText('-')).toBeTruthy();
 
         selectOption(screen.getByRole('combobox', { name: 'Buy more stamps' }), '20');
         fireEvent.click(screen.getByTestId('collectibles-buy-stamps'));
+        expect(state.buyMintTokens).not.toHaveBeenCalled();
+        expect(screen.getByTestId('purchase-confirm-text').textContent).toBe('20 Stamps 350/1000');
+        fireEvent.click(screen.getByText('cancel'));
+        expect(state.buyMintTokens).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByTestId('collectibles-buy-stamps'));
+        fireEvent.click(screen.getByText('confirm'));
         expect(state.buyMintTokens).toHaveBeenCalledWith((state.mintTokenOffers as unknown[])[1]);
 
         fireEvent.click(screen.getByTestId('collectibles-relic-501'));
@@ -351,6 +387,57 @@ describe('the collectibles hub on a phone', () => {
         fireEvent.click(screen.getByTestId('collectibles-relic-502'));
         expect(screen.getByTestId('collectibles-mint-detail').textContent).toContain("You don't have any relics to collect yet.");
         expect(screen.getByTestId('collectibles-collect').hasAttribute('disabled')).toBe(true);
+    });
+
+    it('keeps a floor and a wall relic with the same number apart', () => {
+        state.mintables = [
+            { itemType: 'i', itemTypeId: 501, price: 4, startTime: 0, endTime: 4102444800, regionLocked: false },
+            { itemType: 's', itemTypeId: 501, price: 3, startTime: 0, endTime: 4102444800, regionLocked: false }
+        ];
+        openTab('minting');
+
+        const [wall, floor] = document.querySelectorAll('.octane-collectibles-item');
+
+        fireEvent.click(floor);
+        expect(floor.classList.contains('is-selected')).toBe(true);
+        expect(wall.classList.contains('is-selected')).toBe(false);
+        expect(wall.querySelector('.octane-collectibles-item-amount').className).toContain('is-none');
+    });
+
+    it('keeps the prize and a disabled button while a claim waits, on desktop and phone', () => {
+        state.pendingClaims = { pirates: { bonus: false, reward: true } };
+        openTab('collections');
+        const button = document.querySelector<HTMLButtonElement>('.octane-collectibles-claim-button');
+
+        expect(button.disabled || button.getAttribute('aria-disabled') === 'true').toBe(true);
+        cleanup();
+        phone('landscape');
+        openTab('collections');
+        expect(screen.getByTestId('collectibles-completion').textContent).toContain('pirate_ship');
+        expect(screen.getByTestId('collectibles-claim').hasAttribute('disabled')).toBe(true);
+    });
+
+    it('clears the search and hides the pill and strip of a set with nothing collected', () => {
+        state.collections = [collection('pirates', [product('pirate_flag', 0)]), collection('space', [product('rocket', 1)])];
+        openTab('collections');
+
+        expect(document.querySelectorAll('.octane-collectibles-navigation-hint')).toHaveLength(1);
+        expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+        fireEvent.change(screen.getByRole('textbox', { name: 'Search' }), { target: { value: 'zzz' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+        expect((screen.getByRole('textbox', { name: 'Search' }) as HTMLInputElement).value).toBe('');
+    });
+
+    it('shows Frank and no claim button when there is nothing to claim', () => {
+        state.rewardClaims = [];
+        openTab('rewards');
+        expect(document.querySelector('.octane-collectibles-rewards-empty img')).toBeTruthy();
+        expect(document.querySelector('.octane-collectibles-reward-footer')).toBeNull();
+        cleanup();
+        phone();
+        openTab('rewards');
+        expect(document.querySelector('.octane-handheld-collectibles__empty img')).toBeTruthy();
+        expect(screen.queryByTestId('collectibles-claim-all')).toBeNull();
     });
 
     it('transfers to a named user after the confirmation', () => {

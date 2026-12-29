@@ -1,5 +1,6 @@
 import { localizeWithFallback } from '../../api';
 import wiredMonitorImage from '../../assets/images/wiredtools/wired_monitor.png';
+import wiredMonitorCalmImage from '../../assets/images/wiredtools/wired_monitor_calm.png';
 import { Button, Text } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
@@ -10,6 +11,8 @@ export interface WiredMonitorTabViewProps {
     monitorLogs: MonitorLog[];
     /** Enables the History button; the view does not render the history itself. */
     monitorHistoryRows: { id: string }[];
+    /** Something is wrong: the picture shows Frank in a panic instead of at ease. */
+    isInTrouble?: boolean;
     onOpenMonitorInfo: () => void;
     onOpenMonitorHistory: () => void;
     /** Opens the room's paged wired log window. */
@@ -37,6 +40,7 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
         monitorStats,
         monitorLogs,
         monitorHistoryRows,
+        isInTrouble = false,
         onOpenMonitorInfo,
         onOpenMonitorHistory,
         onOpenRoomLogs,
@@ -72,7 +76,7 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                         <img
                             alt={localizeWithFallback('octane.wired_tools.monitor_preview', 'Monitor preview')}
                             className="max-w-full max-h-45 object-contain"
-                            src={wiredMonitorImage}
+                            src={isInTrouble ? wiredMonitorImage : wiredMonitorCalmImage}
                         />
                     </div>
                 </div>
@@ -93,25 +97,30 @@ export const WiredMonitorTabView = (props: WiredMonitorTabViewProps) => {
                             </thead>
                             <tbody>
                                 {monitorLogs.map((log, index) => (
-                                    <tr
-                                        key={log.type}
-                                        className={`${index % 2 === 0 ? 'bg-white' : 'bg-[#f8f6f0]'} cursor-pointer hover:bg-[#e8eefc]`}
-                                        onClick={() =>
-                                            onOpenMonitorLogDetails(log.type, {
-                                                errorId: log.errorId,
-                                                severity: log.category,
-                                                amount: log.amount,
-                                                latest: log.latest,
-                                                reason: log.latestReason,
-                                                sourceLabel: log.latestSourceLabel,
-                                                sourceId: log.latestSourceId
-                                            })
-                                        }
-                                    >
-                                        <td className="px-2 py-1 text-[#1b57b2] underline-offset-2 hover:underline">{log.type}</td>
+                                    <tr key={log.type} className={index % 2 === 0 ? 'bg-white' : 'bg-[#f8f6f0]'}>
+                                        <td className="px-2 py-1">
+                                            <BaseButton
+                                                className="octane-wired-link"
+                                                onClick={() =>
+                                                    onOpenMonitorLogDetails(log.type, {
+                                                        errorId: log.errorId,
+                                                        severity: log.category,
+                                                        amount: log.amount,
+                                                        latest: log.latest,
+                                                        reason: log.latestReason,
+                                                        sourceLabel: log.latestSourceLabel,
+                                                        sourceId: log.latestSourceId
+                                                    })
+                                                }
+                                            >
+                                                {log.type}
+                                            </BaseButton>
+                                        </td>
                                         <td className="px-2 py-1">{log.category}</td>
                                         <td className="px-2 py-1">{log.amount}</td>
-                                        <td className="px-2 py-1">{log.latest}</td>
+                                        <td className="px-2 py-1" title={log.latestExact || undefined}>
+                                            {log.latest}
+                                        </td>
                                     </tr>
                                 ))}
                             </tbody>

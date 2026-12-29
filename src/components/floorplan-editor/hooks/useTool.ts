@@ -1,4 +1,6 @@
-import { type Dispatch, type PointerEvent, useCallback, useRef } from 'react';
+import { type Dispatch, type PointerEvent, useCallback, useMemo, useRef } from 'react';
+import { MAX_NUM_TILE_PER_AXIS } from '../state/constants';
+import { isOnPlan } from '../state/reducer';
 import type { FloorplanAction, FloorplanState } from '../state/types';
 import type { PointerProjection } from './usePointerToTile';
 
@@ -8,12 +10,35 @@ type Handlers = {
     onPointerUp: (e: PointerEvent<Element>) => void;
 };
 
-const tileKey = (row: number, col: number) => `${row},${col}` as const;
+export type StrokeEvents = {
+    /** The pointer went down / up: what is drawn between the two belongs together. */
+    onBegin?: () => void;
+    onEnd?: () => void;
+    /** A tile was drawn past the largest plan there can be. */
+    onLimit?: () => void;
+};
 
-const dispatchForBrush = (action: FloorplanState['brush']['action'], h: number, row: number, col: number, dispatch: Dispatch<FloorplanAction>): void => {
-    switch (action) {
+type TilePoint = { row: number; col: number };
+type Gesture = { kind: 'draw' | 'door'; last: TilePoint | null } | { kind: 'rect'; start: TilePoint };
+
+const isPastLimit = ({ row, col }: TilePoint): boolean => row >= MAX_NUM_TILE_PER_AXIS || col >= MAX_NUM_TILE_PER_AXIS;
+
+/** The tiles on the straight line from one tile to another, the first one left out: a fast drag reports only a few of them. */
+export const tilesBetween = (from: TilePoint, to: TilePoint): TilePoint[] => {
+    const rows = to.row - from.row;
+    const cols = to.col - from.col;
+    const steps = Math.max(Math.abs(rows), Math.abs(cols));
+
+    return Array.from({ length: steps }, (_, index) => ({
+        row: from.row + Math.round((rows * (index + 1)) / steps),
+        col: from.col + Math.round((cols * (index + 1)) / steps)
+    }));
+};
+
+const dispatchForBrush = (brush: FloorplanState['brush'], { row, col }: TilePoint, dispatch: Dispatch<FloorplanAction>): void => {
+    switch (brush.action) {
         case 'SET':
-            dispatch({ type: 'PAINT_TILE', row, col, h, source: 'local' });
+            dispatch({ type: 'PAINT_TILE', row, col, h: brush.h, source: 'local' });
             return;
         case 'UNSET':
             dispatch({ type: 'ERASE_TILE', row, col, source: 'local' });
@@ -30,82 +55,109 @@ const dispatchForBrush = (action: FloorplanState['brush']['action'], h: number, 
     }
 };
 
-export const useTool = (state: FloorplanState, dispatch: Dispatch<FloorplanAction>, projection: PointerProjection): Handlers => {
-    const isDownRef = useRef(false);
-    const lastTileRef = useRef<string | null>(null);
-    const squareStartRef = useRef<{ row: number; col: number } | null>(null);
+/**
+ * The drawing tool as in AIR: a drag draws every tile it passes, a drag with Shift (or with the rectangle tool on) draws the whole
+ * rectangle when the pointer goes up, and the door follows the pointer over the tiles. Outside the plan nothing is drawn.
+ */
+export const useTool = (state: FloorplanState, dispatch: Dispatch<FloorplanAction>, projection: PointerProjection, stroke?: StrokeEvents): Handlers => {
+    const gestureRef = useRef<Gesture | null>(null);
+    const { brush, squareSelect } = state;
 
-    const apply = useCallback(
-        (e: PointerEvent<Element>) => {
-            const hit = projection.fromClient(e.clientX, e.clientY);
-            if (!hit) return;
-            const key = tileKey(hit.row, hit.col);
-            if (key === lastTileRef.current) return;
-            lastTileRef.current = key;
-            dispatchForBrush(state.brush.action, state.brush.h, hit.row, hit.col, dispatch);
+    const draw = useCallback(
+        (gesture: Extract<Gesture, { kind: 'draw' | 'door' }>, hit: TilePoint) => {
+            if (gesture.last && gesture.last.row === hit.row && gesture.last.col === hit.col) return;
+
+            const points = gesture.kind === 'draw' && gesture.last ? tilesBetween(gesture.last, hit) : [hit];
+
+            gesture.last = hit;
+
+            for (const point of points) {
+                if (isOnPlan(point.row, point.col)) {
+                    dispatchForBrush(brush, point, dispatch);
+                    continue;
+                }
+
+                if (brush.action !== 'SET' || !isPastLimit(point)) continue;
+
+                /** AIR stops the drag there, so the message does not come up over a line that goes on. */
+                gestureRef.current = null;
+                stroke?.onLimit?.();
+                stroke?.onEnd?.();
+                return;
+            }
         },
-        [projection, state.brush.action, state.brush.h, dispatch]
+        [brush, dispatch, stroke]
     );
 
     const onPointerDown = useCallback(
         (e: PointerEvent<Element>) => {
-            isDownRef.current = true;
-            lastTileRef.current = null;
             try {
                 e.currentTarget.setPointerCapture?.(e.pointerId);
             } catch {
                 // The pointer may already be gone: the gesture goes on without capture.
             }
 
-            if (state.squareSelect) {
-                const hit = projection.fromClient(e.clientX, e.clientY);
-                if (!hit) return;
-                squareStartRef.current = hit;
+            const hit = projection.fromClient(e.clientX, e.clientY);
+
+            stroke?.onBegin?.();
+
+            if (brush.action !== 'DOOR' && (squareSelect || e.shiftKey)) {
+                if (!hit || !isOnPlan(hit.row, hit.col)) return;
+
+                gestureRef.current = { kind: 'rect', start: hit };
                 dispatch({ type: 'SELECT_RECT', from: [hit.row, hit.col], to: [hit.row, hit.col] });
                 return;
             }
 
-            apply(e);
+            const gesture: Gesture = { kind: brush.action === 'DOOR' ? 'door' : 'draw', last: null };
+
+            gestureRef.current = gesture;
+
+            if (hit) draw(gesture, hit);
         },
-        [apply, state.squareSelect, projection, dispatch]
+        [brush.action, squareSelect, projection, dispatch, draw, stroke]
     );
 
     const onPointerMove = useCallback(
         (e: PointerEvent<Element>) => {
-            if (!isDownRef.current) return;
+            const gesture = gestureRef.current;
 
-            if (state.squareSelect && squareStartRef.current) {
-                const hit = projection.fromClient(e.clientX, e.clientY);
-                if (!hit) return;
-                const start = squareStartRef.current;
-                dispatch({ type: 'SELECT_RECT', from: [start.row, start.col], to: [hit.row, hit.col] });
+            if (!gesture) return;
+
+            const hit = projection.fromClient(e.clientX, e.clientY);
+
+            if (!hit) return;
+
+            if (gesture.kind !== 'rect') {
+                draw(gesture, hit);
                 return;
             }
 
-            if (state.brush.action === 'DOOR') return;
-            apply(e);
+            if (brush.action === 'SET' && isPastLimit(hit)) stroke?.onLimit?.();
+
+            dispatch({ type: 'SELECT_RECT', from: [gesture.start.row, gesture.start.col], to: [hit.row, hit.col] });
         },
-        [apply, state.brush.action, state.squareSelect, projection, dispatch]
+        [brush.action, projection, dispatch, draw, stroke]
     );
 
     const onPointerUp = useCallback(
         (e: PointerEvent<Element>) => {
-            isDownRef.current = false;
-            lastTileRef.current = null;
+            const gesture = gestureRef.current;
+
+            gestureRef.current = null;
+
             try {
                 e.currentTarget.releasePointerCapture?.(e.pointerId);
             } catch {
                 // The capture may already be released.
             }
 
-            if (state.squareSelect && squareStartRef.current) {
-                squareStartRef.current = null;
-                dispatch({ type: 'APPLY_BRUSH_TO_SELECTION', source: 'local' });
-                dispatch({ type: 'SQUARE_SELECT_TOGGLE' });
-            }
+            if (gesture?.kind === 'rect') dispatch({ type: 'APPLY_BRUSH_TO_SELECTION', source: 'local' });
+
+            stroke?.onEnd?.();
         },
-        [state.squareSelect, dispatch]
+        [dispatch, stroke]
     );
 
-    return { onPointerDown, onPointerMove, onPointerUp };
+    return useMemo(() => ({ onPointerDown, onPointerMove, onPointerUp }), [onPointerDown, onPointerMove, onPointerUp]);
 };

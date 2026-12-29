@@ -66,7 +66,7 @@ export const HandheldSheetFrame: FC<HandheldSheetFrameProps> = (props) => {
                                 {tab.image ? (
                                     <img alt="" className="octane-handheld-sheet__tab-image" draggable={false} src={tab.image} />
                                 ) : (
-                                    <span className="octane-handheld-sheet__tab-label">{tab.label}</span>
+                                    <span className={`octane-handheld-sheet__tab-label${tab.id === activeTab ? ' is-active' : ''}`}>{tab.label}</span>
                                 )}
                                 {!!tab.count && <span className="octane-handheld-sheet__tab-count">{tab.count}</span>}
                             </TabBarTab>

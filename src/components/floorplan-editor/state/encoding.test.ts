@@ -46,7 +46,7 @@ describe('tileToChar', () => {
 
     it('clamps out-of-range h to nearest valid', () => {
         expect(tileToChar({ h: -1, blocked: false })).toBe('0');
-        expect(tileToChar({ h: 99, blocked: false })).toBe('q');
+        expect(tileToChar({ h: 99, blocked: false })).toBe('t');
     });
 
     it('treats NaN h as h=0 on non-blocked tile (does not collapse to blocked)', () => {

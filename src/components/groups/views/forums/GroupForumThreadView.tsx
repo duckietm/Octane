@@ -22,12 +22,15 @@ import { Hint } from '../../../../common/Tooltip';
 import { useHelp, useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { flatText, GroupText } from '../GroupNativeLayout';
+import { ForumMessageText } from './ForumMessageText';
 import { forumMessageLook, MESSAGE_DELETED_BY_STAFF, MESSAGE_HIDDEN_BY_ADMIN, MESSAGE_VISIBLE, newForumMessageIds } from './forumMessageLook';
 import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumPager, forumAge, forumQuote, stripTags } from './GroupForumLayout';
 import { forumPermissionText } from './GroupForumThreadListView';
 import { HandheldGroupForumThreadView } from './HandheldGroupForumThreadView';
 
 const ITEM_WIDTH = 515;
+/** message_text: 130px of author, then 6px on both sides. */
+const TEXT_WIDTH = ITEM_WIDTH - 130 - 12;
 
 interface GroupForumThreadViewProps {
     forumData: ExtendedForumData;
@@ -185,6 +188,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
         return (
             <HandheldGroupForumThreadView
                 canModerate={canModerate}
+                canQuote={canPost}
                 canReply={canReply}
                 canReport={canReport}
                 isLocked={!!thread?.isLocked}
@@ -247,9 +251,7 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
 
                             return '';
                         };
-                        const text = isModerationMessage ? getModerationMessage() : message.messageText;
-                        const showText = !!text;
-                        const actions = (hideAction ? 1 : 0) + (canReport ? 1 : 0) + 1;
+                        const actions = (hideAction ? 1 : 0) + (canReport ? 1 : 0) + (canPost ? 1 : 0);
                         const actionsWidth = actions * 22;
 
                         return (
@@ -291,27 +293,20 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                                 <img alt="" draggable={false} src={reportIcon} style={{ left: 2, top: 6 }} />
                                             </BaseButton>
                                         )}
-                                        <BaseButton
-                                            className="octane-forum__action is-reply"
-                                            disabled={!canReply}
-                                            type="button"
-                                            onClick={() => onReply(subject, quoteOf(message))}
-                                        >
-                                            <img alt="" draggable={false} src={replyIcon} style={{ left: 2, top: 6 }} />
-                                        </BaseButton>
+                                        {canPost && (
+                                            <BaseButton
+                                                className="octane-forum__action is-reply"
+                                                type="button"
+                                                onClick={() => onReply(subject, quoteOf(message))}
+                                            >
+                                                <img alt="" draggable={false} src={replyIcon} style={{ left: 2, top: 6 }} />
+                                            </BaseButton>
+                                        )}
                                     </div>
                                 </div>
                                 <div className="octane-forum__message-body">
                                     <div className="octane-forum__message-author" style={{ background: `#${panelColor.toString(16).padStart(6, '0')}` }}>
-                                        <GroupText
-                                            background={panelColor}
-                                            className="is-link"
-                                            overrides={{ bold: true }}
-                                            text={message.authorName}
-                                            x={2}
-                                            y={5}
-                                            onClick={() => GetUserProfile(message.authorId)}
-                                        />
+                                        <GroupText background={panelColor} overrides={{ bold: true }} text={message.authorName} x={2} y={5} />
                                         <GroupText
                                             background={panelColor}
                                             text={LocalizeText(
@@ -325,25 +320,29 @@ export const GroupForumThreadView: FC<GroupForumThreadViewProps> = ({
                                         <Hint content={message.authorName}>
                                             <BaseButton
                                                 aria-label={message.authorName}
-                                                className="octane-forum__message-avatar"
+                                                className="octane-forum__message-profile"
                                                 type="button"
                                                 onClick={() => GetUserProfile(message.authorId)}
                                             >
-                                                <LayoutAvatarImageView direction={2} figure={message.authorFigure} />
+                                                <span className="octane-forum__message-avatar">
+                                                    <LayoutAvatarImageView direction={2} figure={message.authorFigure} />
+                                                </span>
                                             </BaseButton>
                                         </Hint>
                                     </div>
                                     <div className="octane-forum__message-text" style={{ background: `#${textColor.toString(16).padStart(6, '0')}` }}>
-                                        {showText && (
+                                        {isModerationMessage ? (
                                             <GroupText
                                                 background={textColor}
                                                 overrides={flatText(12)}
-                                                text={text}
-                                                width={ITEM_WIDTH - 130 - 12}
+                                                text={getModerationMessage()}
+                                                width={TEXT_WIDTH}
                                                 wrap
                                                 x={8}
                                                 y={4}
                                             />
+                                        ) : (
+                                            <ForumMessageText background={textColor} text={message.messageText} width={TEXT_WIDTH} />
                                         )}
                                     </div>
                                 </div>

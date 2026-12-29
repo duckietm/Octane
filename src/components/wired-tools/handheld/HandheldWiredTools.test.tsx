@@ -52,10 +52,11 @@ vi.mock('../../../common', async () => {
 import { DESKTOP_LAYOUT, type HandheldLayout } from '../../../api/handheld/handheldLayout';
 import { useHandheldStore } from '../../../state/handheldStore';
 import { WiredChestsTabView } from '../WiredChestsTabView';
+import type { WiredObjectVariableRow } from '../WiredInspectionRows.helpers';
 import { WiredPagedTable } from '../WiredPagedTable';
 import { NO_PAGE } from '../WiredPaging.helpers';
 import { WiredToolsSettingsTabView } from '../WiredToolsSettingsTabView';
-import { WiredVariableHolderPanelView } from '../WiredVariableHolderPanelView';
+import { WiredVariableHolderPanelView, type WiredVariableHolderPanelViewProps } from '../WiredVariableHolderPanelView';
 import { useWiredCreatorToolsUiStore } from '../wiredCreatorToolsUiStore';
 import { HandheldWiredInspectionTab, type HandheldWiredInspectionTabProps } from './HandheldWiredInspectionTab';
 import { HandheldWiredMonitorTab, type HandheldWiredMonitorTabProps } from './HandheldWiredMonitorTab';
@@ -92,11 +93,8 @@ const requests = () => ({
 beforeEach(() => {
     useWiredCreatorToolsUiStore.setState({
         inspectionType: 'furni',
-        variablesType: 'user',
-        editingVariable: null,
-        editingValue: '',
-        isInspectionGiveOpen: false
-    } as never);
+        variablesType: 'user'
+    });
 });
 
 afterEach(() => {
@@ -176,6 +174,17 @@ describe('HandheldWiredToolsView', () => {
     });
 });
 
+const row = (id: string, name: string, value: number | null, extra: Partial<WiredObjectVariableRow> = {}): WiredObjectVariableRow => ({
+    id,
+    name,
+    value,
+    text: { kind: value === null ? 'blank' : 'plain', text: value === null ? '' : String(value), tooltip: '' },
+    editText: value === null ? '' : String(value),
+    editable: value !== null,
+    removable: false,
+    ...extra
+});
+
 const inspectionProps = (overrides: Partial<HandheldWiredInspectionTabProps> = {}): HandheldWiredInspectionTabProps => ({
     selectedFurni: { objectId: 5, category: 10, info: { name: 'Trigger' } as never },
     selectedUser: null,
@@ -183,25 +192,17 @@ const inspectionProps = (overrides: Partial<HandheldWiredInspectionTabProps> = {
     previewPlaceholder: 'Select a furni',
     keepSelected: false,
     onKeepSelectedChange: vi.fn(),
-    displayedVariables: [
-        { key: '@altitude', value: '125', editable: true },
-        { key: '@id', value: '5', editable: false }
-    ],
-    selectedInspectionVariableKey: '@id',
-    onSelectInspectionVariable: vi.fn(),
-    onCancelVariableEdit: vi.fn(),
-    onVariableInputKeyDown: vi.fn(),
-    onBeginVariableEdit: vi.fn(),
-    onCommitVariableEdit: vi.fn(),
-    selectedInspectionGiveDefinition: { itemId: 1, name: 'score', hasValue: true },
-    onSelectGiveVariable: vi.fn(),
-    availableInspectionDefinitions: [{ itemId: 1, name: 'score', hasValue: true }],
-    inspectionGiveValue: '0',
-    onInspectionGiveValueChange: vi.fn(),
-    canGiveInspectionVariable: true,
-    onGiveInspectionVariable: vi.fn(),
-    canRemoveInspectionVariable: false,
-    onRemoveInspectionVariable: vi.fn(),
+    isLoading: false,
+    objectKey: 'furni:5',
+    rows: [row('10', '@altitude', 125), row('11', '@id', 5, { editable: false })],
+    selectedVariableId: '11',
+    onSelectVariable: vi.fn(),
+    onChangeValue: vi.fn(),
+    giveVariables: [{ variableId: '1', variableName: 'score', variableTarget: 1, variableType: 0, hasValue: true }],
+    canGive: true,
+    onGive: vi.fn(),
+    canRemove: false,
+    onRemove: vi.fn(),
     canHighlightWireds: true,
     isHighlightingWireds: false,
     onToggleHighlightWireds: vi.fn(),
@@ -219,7 +220,7 @@ describe('HandheldWiredInspectionTab', () => {
         fireEvent.click(screen.getByTestId('wired-pick'));
         fireEvent.click(screen.getByTestId('wired-highlight-wireds'));
 
-        expect(props.onSelectInspectionVariable).toHaveBeenCalledWith(props.displayedVariables[0]);
+        expect(props.onSelectVariable).toHaveBeenCalledWith('10');
         expect(props.onStartPicking).toHaveBeenCalledTimes(1);
         expect(props.onToggleHighlightWireds).toHaveBeenCalledTimes(1);
         expect(screen.getByTestId('wired-remove-variable')).toBeDisabled();
@@ -227,31 +228,25 @@ describe('HandheldWiredInspectionTab', () => {
 
     it('edits a value in place with Save and Cancel', () => {
         phone();
-        useWiredCreatorToolsUiStore.setState({ editingVariable: '@altitude', editingValue: '125' } as never);
-        const props = inspectionProps();
+        const props = inspectionProps({ selectedVariableId: '10' });
 
         render(<HandheldWiredInspectionTab {...props} />);
-        fireEvent.change(screen.getByRole('textbox', { name: '@altitude' }), { target: { value: '200' } });
-
-        expect(useWiredCreatorToolsUiStore.getState().editingValue).toBe('200');
-
-        fireEvent.click(screen.getByTestId('wired-variable-save'));
+        fireEvent.click(screen.getByTestId('wired-variable-@altitude'));
         fireEvent.click(screen.getByTestId('wired-variable-cancel'));
+        expect(props.onChangeValue).not.toHaveBeenCalled();
 
-        expect(props.onCommitVariableEdit).toHaveBeenCalledTimes(1);
-        expect(props.onCancelVariableEdit).toHaveBeenCalledTimes(1);
+        fireEvent.click(screen.getByTestId('wired-variable-@altitude'));
+        fireEvent.change(screen.getByRole('textbox', { name: '@altitude' }), { target: { value: '200' } });
+        fireEvent.click(screen.getByTestId('wired-variable-save'));
+        expect(props.onChangeValue).toHaveBeenCalledWith(props.rows[0], '200');
     });
 
-    it('opens the Give form from the bar and creates through the desktop handler', () => {
+    it('opens the Give form from the bar with nothing chosen beforehand', () => {
         phone();
-        const props = inspectionProps();
-
-        render(<HandheldWiredInspectionTab {...props} />);
+        render(<HandheldWiredInspectionTab {...inspectionProps()} />);
         fireEvent.click(screen.getByTestId('wired-give-variable'));
-        fireEvent.click(screen.getByTestId('wired-give-create'));
 
-        expect(useWiredCreatorToolsUiStore.getState().isInspectionGiveOpen).toBe(true);
-        expect(props.onGiveInspectionVariable).toHaveBeenCalledTimes(1);
+        expect(screen.getByTestId('wired-give-create')).toBeDisabled();
     });
 
     it('switches the element type through the store', () => {
@@ -326,7 +321,17 @@ describe('HandheldWiredVariablesTab', () => {
 const monitorProps = (overrides: Partial<HandheldWiredMonitorTabProps> = {}): HandheldWiredMonitorTabProps => ({
     monitorStats: [{ label: 'Wired usage', value: '1/10' }],
     monitorLogs: [
-        { errorId: 3, type: 'KILLED', category: 'ERROR', amount: '2', latest: 'now', latestReason: 'loop', latestSourceId: 9, latestSourceLabel: 'box' }
+        {
+            errorId: 3,
+            type: 'KILLED',
+            category: 'ERROR',
+            amount: '2',
+            latest: 'now',
+            latestExact: '',
+            latestReason: 'loop',
+            latestSourceId: 9,
+            latestSourceLabel: 'box'
+        }
     ],
     monitorHistoryRows: [{ id: 'h' }],
     onOpenMonitorInfo: vi.fn(),
@@ -461,7 +466,7 @@ describe('WiredPagedTable on a phone', () => {
 });
 
 describe('holder page', () => {
-    const holderProps = () => ({
+    const holderProps = (): WiredVariableHolderPanelViewProps => ({
         title: 'Kim',
         warningText: '',
         onRefresh: vi.fn(),
@@ -469,24 +474,12 @@ describe('holder page', () => {
         preview: null,
         infoLines: ['Name: Kim'],
         variablesTitle: 'Assigned variables:',
-        entries: [{ id: '1', name: 'score', availability: '', hasValue: true, value: 4 }],
+        objectKey: 'user:7',
+        rows: [row('1', 'score', 4)],
         selectedId: '1',
         onSelect: vi.fn(),
-        canEdit: true,
-        editingId: null,
-        editingValue: '',
-        onBeginEdit: vi.fn(),
-        onEditingValueChange: vi.fn(),
-        onEditBlur: vi.fn(),
-        onEditKeyDown: vi.fn(),
-        onCommitEdit: vi.fn(),
-        isGiveOpen: false,
-        onToggleGive: vi.fn(),
-        giveOptions: [],
-        giveSelectedId: '',
-        onGiveSelect: vi.fn(),
-        giveValue: '0',
-        onGiveValueChange: vi.fn(),
+        onChangeValue: vi.fn(),
+        giveVariables: [],
         canGive: false,
         onGive: vi.fn(),
         canRemove: true,
@@ -498,11 +491,11 @@ describe('holder page', () => {
         const props = holderProps();
 
         withWindows(<WiredVariableHolderPanelView {...props} />);
-        fireEvent.click(screen.getByTestId('wired-holder-variable-1'));
+        fireEvent.click(screen.getByTestId('wired-variable-score'));
+        expect(screen.getByRole('textbox', { name: 'score' })).toBeInTheDocument();
         fireEvent.click(screen.getByTestId('wired-holder-remove'));
         fireEvent.click(screen.getByTestId('wired-back'));
 
-        expect(props.onBeginEdit).toHaveBeenCalledWith(props.entries[0]);
         expect(props.onRemove).toHaveBeenCalledTimes(1);
         expect(props.onClose).toHaveBeenCalledTimes(1);
         expect(screen.getByTestId('wired-holder-give')).toBeDisabled();

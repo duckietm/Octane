@@ -14,6 +14,8 @@ export interface UseWiredObjectInspectionOptions {
     active: boolean;
     /** The object the tab looks at, or null when there is nothing to read. */
     request: WiredObjectInspectionRequest | null;
+    /** Re-reads the object while it is shown (the tab); off for a window that only reads when it is asked to. */
+    poll?: boolean;
 }
 
 /**
@@ -21,7 +23,7 @@ export interface UseWiredObjectInspectionOptions {
  * soon as an object is inspected (or the global type is picked), a re-read every 500 ms while the tab
  * is open, and only replies about the inspected object are kept.
  */
-export const useWiredObjectInspection = ({ active, request }: UseWiredObjectInspectionOptions) => {
+export const useWiredObjectInspection = ({ active, request, poll = true }: UseWiredObjectInspectionOptions) => {
     const [data, setData] = useState<WiredObjectInspectionData | null>(null);
     const requestRef = useRef<WiredObjectInspectionRequest | null>(request);
     const type = request?.type ?? null;
@@ -47,12 +49,14 @@ export const useWiredObjectInspection = ({ active, request }: UseWiredObjectInsp
 
         send();
 
+        if (!poll) return;
+
         const interval = window.setInterval(() => {
             if (!document.hidden) send();
         }, WIRED_OBJECT_INSPECTION_POLL_MS);
 
         return () => window.clearInterval(interval);
-    }, [active, type, objectId, send]);
+    }, [active, type, objectId, poll, send]);
 
     useMessageEvent<WiredVariablesForObjectEvent>(WiredVariablesForObjectEvent, (event) => {
         const parser = event.getParser();

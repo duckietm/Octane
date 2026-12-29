@@ -1,4 +1,5 @@
 import {
+    ActivityPointNotificationMessageEvent,
     AddLinkEventTracker,
     ClaimCollectibleRewardsComposer,
     ClaimCollectionBonusComposer,
@@ -66,6 +67,8 @@ import {
     COLLECTIBLES_LINK_PREFIX,
     type CollectiblesTab,
     collectibleProductName,
+    DEFAULT_EMERALD_TYPE,
+    DEFAULT_SILVER_TYPE,
     type PendingClaims,
     rarityColor
 } from './collectibles.helpers';
@@ -82,6 +85,12 @@ export const getCollectibleProductName = (product: CollectibleProductData): stri
         badgeName: (code) => LocalizeBadgeName(code),
         localize: (key, fallback) => localizeWithFallback(key, fallback)
     });
+
+/** The activity point types that are emeralds and silver, as the server has them set. */
+export const getEmeraldType = (): number => GetConfigurationValue<number>('collectibles.currency.emerald', DEFAULT_EMERALD_TYPE);
+export const getSilverType = (): number => GetConfigurationValue<number>('collectibles.currency.silver', DEFAULT_SILVER_TYPE);
+
+const isTransferEnabled = (): boolean => GetConfigurationValue<boolean>('collectibles.transfer.enabled', false) === true;
 
 export interface CollectorScore {
     score: number;
@@ -144,13 +153,19 @@ const useCollectiblesStore = () => {
         setIsVisible(true);
         SendMessageComposer(new GetCollectibleWalletsComposer());
         if (GetConfigurationValue<boolean>('nft.shop.enabled', false)) SendMessageComposer(new GetCollectibleShopComposer());
-        if (GetConfigurationValue<boolean>('collectibles.transfer.enabled', false)) SendMessageComposer(new GetCollectibleTransferFeeComposer());
         if (GetConfigurationValue<boolean>('nft.minting.enabled', false)) {
             SendMessageComposer(new GetMintableItemsComposer());
             SendMessageComposer(new GetMintingEnabledComposer());
             SendMessageComposer(new GetMintTokenOffersComposer());
         }
     }, []);
+
+    /** The fee depends on how many collectibles there are: asked for each time the tab opens, and again when they change. */
+    const isTransferOpen = isVisible && currentTab === 'transfer';
+
+    useEffect(() => {
+        if (isTransferOpen && isTransferEnabled()) SendMessageComposer(new GetCollectibleTransferFeeComposer());
+    }, [isTransferOpen]);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
@@ -186,6 +201,14 @@ const useCollectiblesStore = () => {
     useMessageEvent<CollectibleEmeraldBalanceEvent>(CollectibleEmeraldBalanceEvent, (event) => setEmeralds(event.getParser().amount));
 
     useMessageEvent<CollectibleSilverBalanceEvent>(CollectibleSilverBalanceEvent, (event) => setSilver(event.getParser().amount));
+
+    /** Emeralds and silver given or taken anywhere else in the hotel, while the hub is open. */
+    useMessageEvent<ActivityPointNotificationMessageEvent>(ActivityPointNotificationMessageEvent, (event) => {
+        const { type, amount } = event.getParser();
+
+        if (type === getEmeraldType()) setEmeralds(amount);
+        if (type === getSilverType()) setSilver(amount);
+    });
 
     useMessageEvent<CollectorScoreEvent>(CollectorScoreEvent, (event) => {
         const parser = event.getParser();
@@ -250,6 +273,7 @@ const useCollectiblesStore = () => {
         setInventory((current) => (current ? applyCollectiblesUpdate(current, parser.added, parser.removed) : current));
 
         if (activeWallet) SendMessageComposer(new GetCollectibleCollectionsComposer(activeWallet));
+        if (isTransferOpen && isTransferEnabled()) SendMessageComposer(new GetCollectibleTransferFeeComposer());
     });
 
     useMessageEvent<CollectibleTransferFeeEvent>(CollectibleTransferFeeEvent, (event) => setTransferFee(event.getParser().amount));

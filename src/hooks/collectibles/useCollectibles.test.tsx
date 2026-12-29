@@ -20,13 +20,21 @@ vi.mock('../events', () => ({
 }));
 vi.mock('../../api', async (importOriginal) => ({
     ...(await importOriginal<object>()),
+    GetConfigurationValue: (key: string, fallback: unknown) => (key === 'collectibles.transfer.enabled' || key === 'collectibles.enabled' ? true : fallback),
     SendMessageComposer: (composer: unknown) => mocks.send(composer)
 }));
 vi.mock('../notification', () => ({
     useNotificationActions: () => ({ showSingleBubble: mocks.bubble, simpleAlert: vi.fn(), showConfirm: vi.fn() })
 }));
 
-import { ClaimCollectionRewardComposer, CollectibleMintResultEvent, CollectibleWalletsEvent } from '@octane/renderer';
+import {
+    ActivityPointNotificationMessageEvent,
+    ClaimCollectionRewardComposer,
+    CollectibleMintResultEvent,
+    CollectiblesInventoryUpdateEvent,
+    CollectibleWalletsEvent,
+    GetCollectibleTransferFeeComposer
+} from '@octane/renderer';
 import { useCollectibles } from './useCollectibles';
 
 const dispatch = async (type: unknown, parser: Record<string, unknown>) => {
@@ -62,5 +70,32 @@ describe('useCollectibles notices', () => {
         await dispatch(CollectibleMintResultEvent, { result: 0 });
 
         expect(mocks.bubble.mock.calls.map(([message]) => message)).toEqual(['Collected successfully', 'Collecting failed']);
+    });
+
+    it('follows emeralds and silver changed elsewhere in the hotel', async () => {
+        const { result } = renderHook(() => useCollectibles());
+
+        await dispatch(ActivityPointNotificationMessageEvent, { type: 1001, amount: 70 });
+        await dispatch(ActivityPointNotificationMessageEvent, { type: 1000, amount: 900 });
+        await dispatch(ActivityPointNotificationMessageEvent, { type: 5, amount: 3 });
+
+        expect(result.current.emeralds).toBe(70);
+        expect(result.current.silver).toBe(900);
+    });
+
+    it('asks for the transfer fee each time the tab opens and when the collection changes', async () => {
+        const { result } = renderHook(() => useCollectibles());
+        const asked = () => mocks.send.mock.calls.filter(([composer]) => composer instanceof GetCollectibleTransferFeeComposer).length;
+
+        await act(async () => result.current.openHub());
+        await act(async () => result.current.setCurrentTab('transfer'));
+        expect(asked()).toBe(1);
+
+        await dispatch(CollectiblesInventoryUpdateEvent, { added: [], removed: [], products: new Map() });
+        expect(asked()).toBe(2);
+
+        await act(async () => result.current.setCurrentTab('shop'));
+        await act(async () => result.current.setCurrentTab('transfer'));
+        expect(asked()).toBe(3);
     });
 });

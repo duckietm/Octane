@@ -1243,6 +1243,9 @@
 .octane-wired__vpicker-node-name {
     flex: 1 1 auto;
     min-width: 0;
+    /* A Volter glyph starts one pixel left of its text box: room for it inside the clip. */
+    margin-left: -1px;
+    padding-left: 1px;
     overflow: hidden;
     text-overflow: clip;
 }
@@ -1589,6 +1592,13 @@
         background: #2b2b2b !important;
         color: #fff !important;
         box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.4);
+    }
+
+    /* AIR leaves the variable picker as it is in Volter (NewVariablePicker.setWiredStyle): one white field with dark text. */
+    .octane-wired__vpicker-input-region .octane-wired__vpicker-input {
+        background: transparent !important;
+        color: #555 !important;
+        box-shadow: none !important;
     }
 
     .octane-wired__button,

@@ -1979,7 +1979,7 @@
     // octane.floorplan_editor
     // ------------------------------------------------------------------------
     "octane.floorplan_editor.apply_brush_to_all_tiles": "Penseel op alle vakjes toepassen",
-    "octane.floorplan_editor.area_total_walkable_tiles": "Oppervlak: %total% (%walkable% vakjes)",
+    "octane.floorplan_editor.area_tiles": "Oppervlak: %total% vakjes",
     "octane.floorplan_editor.brush_height": "Penseelhoogte",
     "octane.floorplan_editor.brush_height_h": "Penseelhoogte %h%",
     "octane.floorplan_editor.brush_height_selected_h": "Penseelhoogte %selected_h%",
@@ -2005,8 +2005,7 @@
     "octane.floorplan_editor.rotate_left": "Naar links draaien",
     "octane.floorplan_editor.rotate_right": "Naar rechts draaien",
     "octane.floorplan_editor.set_height": "Hoogte instellen",
-    "octane.floorplan_editor.thicker": "Dikker",
-    "octane.floorplan_editor.thinner": "Dunner",
+    "octane.floorplan_editor.size_limit": "Je hebt de grootste plattegrond bereikt: %side% bij %side% vakjes.",
     "octane.floorplan_editor.undo_ctrl_z": "Ongedaan maken (Ctrl+Z)",
     "octane.floorplan_editor.view_from_the_other_side": "Weergave van de andere kant",
     "octane.floorplan_editor.wall_height": "Muurhoogte",
