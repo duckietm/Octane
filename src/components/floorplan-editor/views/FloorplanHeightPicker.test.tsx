@@ -31,7 +31,7 @@ describe('FloorplanHeightPicker', () => {
         expect(onSelect).toHaveBeenLastCalledWith(4);
 
         fireEvent.keyDown(slider, { key: 'End' });
-        expect(onSelect).toHaveBeenLastCalledWith(26);
+        expect(onSelect).toHaveBeenLastCalledWith(29);
 
         fireEvent.keyDown(slider, { key: 'Home' });
         expect(onSelect).toHaveBeenLastCalledWith(0);
@@ -40,7 +40,7 @@ describe('FloorplanHeightPicker', () => {
     it('does not fire onSelect when the key press keeps the current height', () => {
         const onSelect = vi.fn();
 
-        render(<FloorplanHeightPicker selectedH={26} onSelect={onSelect} />);
+        render(<FloorplanHeightPicker selectedH={29} onSelect={onSelect} />);
 
         fireEvent.keyDown(screen.getByRole('slider', { name: 'Brush height' }), { key: 'ArrowUp' });
 

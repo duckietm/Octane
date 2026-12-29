@@ -218,4 +218,63 @@ describe('livePreviewPayloadsEqual', () => {
     it('detects a door diff', () => {
         expect(livePreviewPayloadsEqual(p, { ...p, doorDir: 4 })).toBe(false);
     });
+
+    describe('a preview nobody saved', () => {
+        const drawn: FloorplanState = { ...baseState, tiles: [[{ h: 4, blocked: false }]] };
+        const original = serializeTilemap(baseState.tiles);
+
+        const openWithPreview = () => {
+            const hook = renderHook(({ state, enabled }: { state: FloorplanState; enabled: boolean }) => useFloorplanLiveSync({ enabled, state }), {
+                initialProps: { state: baseState, enabled: true }
+            });
+
+            act(() => hook.result.current.setBaseline(samePayload(baseState)));
+            hook.rerender({ state: drawn, enabled: true });
+            expect(applyMock).toHaveBeenLastCalledWith('4', 0, true);
+            applyMock.mockClear();
+
+            return hook;
+        };
+
+        it('leaves the room when the editor closes', () => {
+            const hook = openWithPreview();
+
+            hook.unmount();
+            expect(applyMock).toHaveBeenCalledTimes(1);
+            expect(applyMock).toHaveBeenLastCalledWith(original, 0, true);
+        });
+
+        it('leaves the room when the live preview is switched off', () => {
+            const hook = openWithPreview();
+
+            hook.rerender({ state: drawn, enabled: false });
+            expect(applyMock).toHaveBeenLastCalledWith(original, 0, true);
+        });
+
+        it('stays when it was sent to the server, and leaves again when the server refused it', () => {
+            const saved = openWithPreview();
+
+            act(() => saved.result.current.setSaving(true));
+            saved.unmount();
+            expect(applyMock).not.toHaveBeenCalled();
+
+            const refused = openWithPreview();
+
+            act(() => refused.result.current.setSaving(true));
+            act(() => refused.result.current.setSaving(false));
+            refused.unmount();
+            expect(applyMock).toHaveBeenLastCalledWith(original, 0, true);
+        });
+    });
+
+    it('lets the walls follow the floor when they have no fixed height', () => {
+        const { result, rerender } = renderHook(({ state }: { state: FloorplanState }) => useFloorplanLiveSync({ enabled: true, state }), {
+            initialProps: { state: baseState }
+        });
+
+        act(() => result.current.setBaseline(samePayload(baseState)));
+        rerender({ state: { ...baseState, wallHeight: 0 } });
+
+        expect(applyMock).toHaveBeenLastCalledWith(serializeTilemap(baseState.tiles), -1, true);
+    });
 });

@@ -3,7 +3,8 @@ import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { LayoutBadgeImageView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
-import { forumAge, stripTags } from './GroupForumLayout';
+import { HandheldForumDetails } from './ForumDetails';
+import { forumAge } from './GroupForumLayout';
 import type { GroupForumsListData } from './GroupForumListView';
 import { ForumIcon, HandheldForumPages } from './HandheldGroupForumParts';
 
@@ -47,12 +48,10 @@ export const HandheldGroupForumListView: FC<HandheldGroupForumListViewProps> = (
                 <div className="octane-handheld-forum__rows">
                     {list.forums.map((forum) => {
                         const isUnread = forum.unreadMessages > 0;
-                        const details = stripTags(
-                            LocalizeText(
-                                'groupforum.view.forum_details',
-                                ['RATING', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
-                                [String(forum.leaderboardScore), forum.lastMessageAuthorName, forumAge(forum.lastMessageTimeAsSecondsAgo)]
-                            )
+                        const details = LocalizeText(
+                            'groupforum.view.forum_details',
+                            ['RATING', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
+                            [String(forum.leaderboardScore), forum.lastMessageAuthorName, forumAge(forum.lastMessageTimeAsSecondsAgo)]
                         );
 
                         return (
@@ -64,12 +63,17 @@ export const HandheldGroupForumListView: FC<HandheldGroupForumListViewProps> = (
                                 >
                                     <LayoutBadgeImageView badgeCode={forum.icon} isGroup={true} />
                                 </BaseButton>
-                                <BaseButton className="octane-handheld-forum__row-main" onClick={() => onOpenForum(forum.groupId)}>
+                                <div className="octane-handheld-forum__row-main">
                                     <span className="octane-handheld-forum__row-text">
                                         <span className="octane-handheld-forum__row-title">
-                                            <span className="octane-handheld-forum__row-subject">{forum.name}</span>
+                                            <BaseButton
+                                                className="octane-handheld-forum__row-subject octane-handheld-forum__row-open"
+                                                onClick={() => onOpenForum(forum.groupId)}
+                                            >
+                                                {forum.name}
+                                            </BaseButton>
                                         </span>
-                                        <span className="octane-handheld-forum__row-details">{details}</span>
+                                        <HandheldForumDetails html={details} />
                                         <span className="octane-handheld-forum__row-meta">
                                             <span className="octane-handheld-forum__count">
                                                 {LocalizeText(
@@ -88,7 +92,7 @@ export const HandheldGroupForumListView: FC<HandheldGroupForumListViewProps> = (
                                         </span>
                                     </span>
                                     <ForumIcon name="forward" />
-                                </BaseButton>
+                                </div>
                             </div>
                         );
                     })}

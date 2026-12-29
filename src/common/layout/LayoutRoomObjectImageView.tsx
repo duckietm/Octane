@@ -9,11 +9,15 @@ interface LayoutRoomObjectImageViewProps extends BaseProps<HTMLDivElement> {
     category: number;
     direction?: number;
     scale?: number;
+    /** The room there is for the picture: one that is bigger is drawn at half its size, as AIR's previewers do. */
+    room?: { width: number; height: number };
 }
 
 export const LayoutRoomObjectImageView: FC<LayoutRoomObjectImageViewProps> = (props) => {
-    const { roomId = -1, objectId = 1, category = -1, direction = 2, scale = 1, style = {}, ...rest } = props;
+    const { roomId = -1, objectId = 1, category = -1, direction = 2, scale: ownScale = 1, room, style = {}, ...rest } = props;
     const [imageElement, setImageElement] = useState<HTMLImageElement>(null);
+    const isTooBig = !!room && !!imageElement && (imageElement.width > room.width || imageElement.height > room.height);
+    const scale = isTooBig ? ownScale / 2 : ownScale;
     const isMounted = useRef(true);
     const requestIdRef = useRef(0);
 
@@ -32,6 +36,7 @@ export const LayoutRoomObjectImageView: FC<LayoutRoomObjectImageViewProps> = (pr
             newStyle.backgroundImage = `url('${imageElement.src}')`;
             newStyle.width = imageElement.width;
             newStyle.height = imageElement.height;
+            newStyle.flexShrink = 0;
         }
 
         if (scale !== 1) {
@@ -68,7 +73,7 @@ export const LayoutRoomObjectImageView: FC<LayoutRoomObjectImageViewProps> = (pr
         if (!imageResult) return;
 
         void updateImage(imageResult, requestId);
-    }, [roomId, objectId, category, direction, scale, updateImage]);
+    }, [roomId, objectId, category, direction, updateImage]);
 
     if (!imageElement) return null;
 

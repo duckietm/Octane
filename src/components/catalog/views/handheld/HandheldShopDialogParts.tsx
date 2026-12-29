@@ -23,6 +23,8 @@ export interface HandheldShopPricePart {
     amount: number | string;
     /** -1 for credits, else the activity point type. */
     type: number;
+    /** The currency's own picture, for one the wallet icons do not have (emeralds, silver). */
+    icon?: string;
 }
 
 /** A price as the shop tiles show it: each amount with its currency icon, "+" between them. */
@@ -34,7 +36,7 @@ export const HandheldShopPrice: FC<{ parts: HandheldShopPricePart[]; label?: str
                 // biome-ignore lint/suspicious/noArrayIndexKey: a price is its parts in a set order, and nothing keeps two of them from sharing a currency.
                 <span key={`${part.type}-${index}`} className="octane-handheld-shop-dialog__price-part" data-currency-type={part.type}>
                     <strong>{index > 0 ? `+ ${part.amount}` : String(part.amount)}</strong>
-                    <LayoutCurrencyIcon type={part.type} />
+                    {part.icon ? <img alt="" draggable={false} src={part.icon} /> : <LayoutCurrencyIcon type={part.type} />}
                 </span>
             ))}
         </span>

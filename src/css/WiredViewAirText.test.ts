@@ -17,6 +17,14 @@ describe('wired box text (wired_style_illumina / wired_style_volter)', () => {
         expect(css).toContain('.text-\\[\\#000000\\] {\n        color: #fff !important;');
     });
 
+    it('keeps the variable picker one white field in the dark Volter style, as AIR does', () => {
+        const volter = css.slice(css.indexOf('.octane-wired.octane-wired--style-volter {'), css.indexOf('.octane-wired.octane-wired--inner-border {'));
+        const picker = volter.indexOf('.octane-wired__vpicker-input-region .octane-wired__vpicker-input {');
+
+        expect(picker).toBeGreaterThan(volter.indexOf('background: #2b2b2b !important;'));
+        expect(volter.slice(picker)).toMatch(/^[^}]*background: transparent !important;[^}]*color: #555 !important;/);
+    });
+
     it('sets the wired menu windows in regular Ubuntu', () => {
         expect(css).toMatch(/\.octane-wired-menu :where\(\*\):not\(svg, svg \*, \.font-mono\) \{[^}]*HabboAirUbuntu/);
     });

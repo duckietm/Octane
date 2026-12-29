@@ -14,6 +14,8 @@ const mocks = vi.hoisted(() => ({
     groupInfo: [] as number[],
     profiles: [] as number[],
     reports: [] as unknown[][],
+    alerts: [] as unknown[][],
+    htmlDetails: false,
     now: 100000
 }));
 
@@ -60,7 +62,15 @@ vi.mock('@octane/renderer', () => {
 });
 
 // A text is its key, followed by what fills it: "groupforum.view.thread_details1(12)".
-const localize = (key: string, _parameters: string[] = null, values: string[] = null) => (values?.length ? `${key}(${[...new Set(values)].join(',')})` : key);
+const localize = (key: string, _parameters: string[] = null, values: string[] = null) => {
+    if (mocks.htmlDetails && /(thread|forum)_details$/.test(key))
+        return values
+            .filter((value) => /^(Alba|Bram)$/.test(value))
+            .map((name) => `door <a href="event:friendbar/user/${name}">${name}</a> `)
+            .join('');
+
+    return values?.length ? `${key}(${[...new Set(values)].join(',')})` : key;
+};
 
 vi.mock('../../../../api', () => ({
     CreateLinkEvent: (link: string) => mocks.links.push(link),
@@ -83,7 +93,7 @@ vi.mock('../../../../hooks', async () => {
 
     return {
         useHelp: () => ({ report: (...args: unknown[]) => mocks.reports.push(args) }),
-        useNotificationActions: () => ({ simpleAlert: vi.fn() }),
+        useNotificationActions: () => ({ simpleAlert: (...args: unknown[]) => mocks.alerts.push(args) }),
         // The newest handler of every mounted view, by event class.
         useMessageEvent: (type: unknown, handler: (event: unknown) => void) => {
             const latest = useRef(handler);
@@ -168,6 +178,7 @@ const forumData = (rights: Record<string, unknown> = {}) => ({
     icon: 'badge-7',
     readPermissionError: '',
     lastReadMessageId: 0,
+    lastMessageId: 0,
     totalMessages: 47,
     totalThreads: 3,
     readPermissions: 0,
@@ -269,6 +280,8 @@ beforeEach(() => {
     mocks.groupInfo.length = 0;
     mocks.profiles.length = 0;
     mocks.reports.length = 0;
+    mocks.alerts.length = 0;
+    mocks.htmlDetails = false;
     // Every test starts past the cooldown of the post before it.
     mocks.now += 120000;
     vi.spyOn(performance, 'now').mockImplementation(() => mocks.now);
@@ -550,10 +563,9 @@ describe('the group forums on a phone', () => {
         phone();
         openThread({ canPostMessage: false, canPostThread: false, postMessagePermissionError: 'not_member' });
 
-        // No settings, no hiding, no reporting; quoting and replying are off, with the reason.
         expect(screen.queryByTestId('forum-settings')).toBeNull();
         expect(document.querySelector('[data-action="hide"], [data-action="unhide"], [data-action="report"]')).toBeNull();
-        expect(within(screen.getByTestId('message-1101')).getByText('Quote').closest('button')).toBeDisabled();
+        expect(within(screen.getByTestId('message-1101')).queryByText('Quote')).toBeNull();
         expect(screen.getByTestId('forum-reply')).toBeDisabled();
         expect(screen.getByTestId('forum-thread').textContent).toContain('groupforum.view.error.not_member');
 
@@ -706,5 +718,122 @@ describe('the group forums on the desktop', () => {
 
         expect(document.querySelectorAll('.octane-forum__forum')).toHaveLength(2);
         expect(document.querySelector('.octane-handheld-forum')).toBeNull();
+    });
+
+    const openDesktopForum = (rights: Record<string, unknown> = {}) => {
+        openList();
+        fireEvent.click(document.querySelector('.octane-forum__forum-header'));
+        emit(renderer.ForumDataMessageEvent, { extendedForumData: forumData(rights) });
+        emit(renderer.GuildForumThreadsEvent, { groupId: GROUP, startIndex: 0, threads: THREADS });
+    };
+    const openDesktopThread = (rights: Record<string, unknown> = {}, messages = MESSAGES, index = 0) => {
+        openDesktopForum(rights);
+        fireEvent.click(document.querySelectorAll('.octane-forum__thread-header')[index]);
+        emit(renderer.ThreadMessagesMessageEvent, { groupId: GROUP, threadId: THREADS[index].threadId, startIndex: 0, messages });
+    };
+    const isOpen = (name: string) => !!document.querySelector(`.octane-forum.octane-group-forum${name}`);
+
+    it('open no window for a forum that may not be read, only the reason', () => {
+        render(<GroupForumView />);
+        link(`groupforum/${GROUP}`);
+
+        expect(isOpen('')).toBe(false);
+
+        emit(renderer.ForumDataMessageEvent, { extendedForumData: forumData({ readPermissionError: 'not_member' }) });
+
+        expect(isOpen('')).toBe(false);
+        expect(mocks.alerts).toHaveLength(1);
+        expect(mocks.alerts[0][0]).toContain('groupforum.view.error.not_member');
+
+        link(`groupforum/${GROUP}`);
+        emit(renderer.ForumDataMessageEvent, { extendedForumData: forumData() });
+
+        expect(isOpen('')).toBe(true);
+    });
+
+    it('keep the composer and the settings when the forum goes to another list or closes', () => {
+        openDesktopForum({ canChangeSettings: true });
+        fireEvent.click(document.querySelector('.octane-forum__settings'));
+        fireEvent.click(screen.getByText('groupforum.view.start_thread'));
+        fireEvent.change(screen.getByLabelText('groupforum.compose.subject'), { target: { value: 'A long enough subject' } });
+        fireEvent.change(screen.getByLabelText('groupforum.compose.message'), { target: { value: 'A long enough message' } });
+
+        link('groupforum/list/active');
+        emit(renderer.ForumsListMessageEvent, { listCode: 0, totalAmount: 1, startIndex: 0, forums: [forum(8, 'Traders')] });
+
+        expect(isOpen('-compose')).toBe(true);
+        expect(isOpen('-settings')).toBe(true);
+
+        link('groupforum/hide');
+
+        expect(isOpen('')).toBe(false);
+        expect(isOpen('-compose')).toBe(true);
+        expect(isOpen('-settings')).toBe(true);
+
+        fireEvent.click(document.querySelector('.octane-group-forum-compose .octane-forum__header-click'));
+        fireEvent.click(document.querySelector('.octane-group-forum-settings .octane-forum__header-click'));
+
+        expect(mocks.groupInfo).toEqual([GROUP, GROUP]);
+
+        fireEvent.click(screen.getByText('groupforum.compose.post'));
+
+        expect(sentOf('PostMessage')).toEqual([[GROUP, 0, 'A long enough subject', 'A long enough message']]);
+
+        emit(renderer.PostThreadMessageEvent, { groupId: GROUP, thread: thread(14, 'A long enough subject') });
+
+        expect(isOpen('-compose')).toBe(false);
+        expect(isOpen('')).toBe(false);
+    });
+
+    it('link the names in the thread and forum rows to their profiles', () => {
+        const names = () => [...document.querySelectorAll('.octane-forum__details-link')];
+
+        mocks.htmlDetails = true;
+        openList();
+
+        expect(names().map((name) => name.textContent)).toEqual(['Alba', 'Alba']);
+
+        fireEvent.click(document.querySelector('.octane-forum__forum-header'));
+        emit(renderer.ForumDataMessageEvent, { extendedForumData: forumData() });
+        emit(renderer.GuildForumThreadsEvent, { groupId: GROUP, startIndex: 0, threads: THREADS });
+
+        expect(names()).toHaveLength(6);
+
+        fireEvent.click(names()[1]);
+
+        expect(mocks.links).toEqual(['friendbar/user/Bram']);
+        expect(document.querySelector('.octane-forum__thread')).toBeTruthy();
+    });
+
+    it('offer the reply of a message to who may post, in a locked thread too', () => {
+        openDesktopThread({ moderatePermissionError: 'not_admin' }, MESSAGES, 1);
+
+        const replies = () => document.querySelectorAll<HTMLButtonElement>('.octane-forum__action.is-reply');
+
+        expect(replies()).toHaveLength(3);
+        expect(replies()[0]).not.toBeDisabled();
+        expect(screen.getByText('groupforum.view.reply').closest('button')).toBeDisabled();
+        cleanup();
+
+        openDesktopThread({ canPostMessage: false });
+
+        expect(replies()).toHaveLength(0);
+    });
+
+    it('open the profile from the whole author panel', () => {
+        openDesktopThread();
+        fireEvent.click(document.querySelector('.octane-forum__message-author > .octane-forum__message-profile'));
+
+        expect(mocks.profiles).toEqual([500]);
+    });
+
+    it('count only what was seen as read, and mark the forum up to that message', () => {
+        openDesktopThread({ lastMessageId: 9000, lastReadMessageId: 42, totalMessages: 47 });
+
+        link('groupforum/list/my');
+
+        const marker = sentOf('UpdateForumReadMarker')[0][0] as { args: unknown[] }[] | { args: unknown[] };
+
+        expect((Array.isArray(marker) ? marker[0] : marker).args).toEqual([GROUP, 1103, false]);
     });
 });

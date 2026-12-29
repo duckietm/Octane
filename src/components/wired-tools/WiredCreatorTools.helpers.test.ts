@@ -1,16 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
     buildMonitorLogs,
-    clampWiredVariableValue,
     createEmptyMonitorSnapshot,
     exceedsVariableHighlightLimit,
+    formatMonitorExactOccurrence,
     formatMonitorHistoryOccurrence,
     formatMonitorLatestOccurrence,
     formatMonitorSource,
     isStackOnlyVariable,
     monitorDiagnosticType,
     normalizeMonitorReason,
-    parseWiredVariableValue,
     resolveMonitorErrorDescription,
     resolveMonitorRoomCounters,
     splitMonitorStatLine,
@@ -45,36 +44,14 @@ describe('WiredCreatorTools helpers', () => {
     });
 
     describe('formatMonitorLatestOccurrence', () => {
-        const NOW = 1_700_000_000_000;
-
-        it('returns "/" when no occurrence has been recorded yet', () => {
-            expect(formatMonitorLatestOccurrence(0, NOW)).toBe('/');
-            expect(formatMonitorLatestOccurrence(-1, NOW)).toBe('/');
+        it('returns "/" for an error that never happened', () => {
+            expect(formatMonitorLatestOccurrence(-1, 1_000)).toBe('/');
+            expect(formatMonitorExactOccurrence(-1)).toBe('');
         });
 
-        it('returns "Just now" for diffs under 5 seconds', () => {
-            const occurredAt = NOW / 1000;
-            expect(formatMonitorLatestOccurrence(occurredAt, NOW)).toBe('Just now');
-        });
-
-        it('returns "<n>s ago" for diffs under a minute', () => {
-            const tenSecondsAgo = (NOW - 10_000) / 1000;
-            expect(formatMonitorLatestOccurrence(tenSecondsAgo, NOW)).toBe('10s ago');
-        });
-
-        it('returns "<n>m ago" for diffs under an hour', () => {
-            const fiveMinutesAgo = (NOW - 5 * 60 * 1000) / 1000;
-            expect(formatMonitorLatestOccurrence(fiveMinutesAgo, NOW)).toBe('5m ago');
-        });
-
-        it('returns "<n>h ago" for diffs under a day', () => {
-            const threeHoursAgo = (NOW - 3 * 60 * 60 * 1000) / 1000;
-            expect(formatMonitorLatestOccurrence(threeHoursAgo, NOW)).toBe('3h ago');
-        });
-
-        it('returns "<n>d ago" for older diffs', () => {
-            const twoDaysAgo = (NOW - 2 * 24 * 60 * 60 * 1000) / 1000;
-            expect(formatMonitorLatestOccurrence(twoDaysAgo, NOW)).toBe('2d ago');
+        it('says how long ago in the friendly time of the hotel, and the exact moment apart', () => {
+            expect(formatMonitorLatestOccurrence(1_000, 601_000)).not.toBe('/');
+            expect(formatMonitorExactOccurrence(new Date(2026, 0, 2, 3, 4, 5).getTime())).toBe('2026-01-02 03:04:05');
         });
     });
 
@@ -209,7 +186,9 @@ describe('WiredCreatorTools helpers', () => {
             );
 
             expect(logs.map((log) => log.type)).toEqual(['PLACEMENT_FAILURE', 'EXECUTION_CAP']);
-            expect(logs[0]).toMatchObject({ errorId: 8, amount: '1', latest: '10s ago', latestReason: 'tile taken', latestSourceId: 9 });
+            expect(logs[0]).toMatchObject({ errorId: 8, amount: '1', latestReason: 'tile taken', latestSourceId: 9 });
+            expect(logs[0].latest).not.toBe('/');
+            expect(logs[0].latestExact).not.toBe('');
             expect(logs[1]).toMatchObject({ errorId: 0, amount: '0', latest: '/', latestSourceLabel: '' });
             expect(monitorDiagnosticType('KILLED')).toBe('KILLED');
         });
@@ -232,20 +211,5 @@ describe('variable overview helpers', () => {
     it('titles the type buttons with the official source type keys', () => {
         expect(wiredSourceTypeLabelKey('user')).toBe('wiredfurni.params.sourcetype.users');
         expect(wiredSourceTypeLabelKey('furni')).toBe('wiredfurni.params.sourcetype.furni');
-    });
-});
-
-describe('wired variable values', () => {
-    it('holds a value inside the int32 range the server stores', () => {
-        expect(clampWiredVariableValue(99999999999)).toBe(2147483647);
-        expect(clampWiredVariableValue(-99999999999)).toBe(-2147483648);
-        expect(clampWiredVariableValue(12.7)).toBe(12);
-        expect(clampWiredVariableValue(Number.NaN)).toBe(0);
-    });
-
-    it('parses typed text, NaN when there is no number', () => {
-        expect(parseWiredVariableValue(' 42 ')).toBe(42);
-        expect(parseWiredVariableValue('3000000000')).toBe(2147483647);
-        expect(parseWiredVariableValue('abc')).toBeNaN();
     });
 });

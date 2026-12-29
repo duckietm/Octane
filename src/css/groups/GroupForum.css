@@ -97,6 +97,10 @@
     background: #000;
 }
 
+.octane-forum__header-icon {
+    pointer-events: none;
+}
+
 .octane-forum__header-icon > img {
     position: absolute;
 }
@@ -288,6 +292,28 @@
     position: absolute;
 }
 
+/* details: the plain pieces and the name links of one line; every piece brings its own 2px gutters. */
+.octane-forum__details {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    display: flex;
+    white-space: pre;
+}
+
+.octane-forum__details > * + * {
+    margin-left: -4px;
+}
+
+.octane-forum__details-link {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
 .octane-forum__thread-actions {
     top: 0;
     height: 40px;
@@ -377,12 +403,24 @@
 }
 
 .octane-forum__message-author > .octane-group-native__text {
+    pointer-events: none;
     position: absolute;
     z-index: 1;
 }
 
-.octane-forum__message-avatar {
+/* author_region: the whole panel opens the profile. */
+.octane-forum__message-profile {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
+    overflow: hidden;
+}
+
+.octane-forum__message-avatar {
     position: absolute;
     left: -18px;
     top: 18px;
@@ -399,6 +437,48 @@
 .octane-forum__message-text > .octane-group-native__text {
     position: absolute;
     white-space: normal;
+}
+
+.octane-forum__message-blocks {
+    padding: 4px 4px 4px 8px;
+}
+
+.octane-forum__block + .octane-forum__block {
+    margin-top: 2px;
+}
+
+.octane-forum__block {
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.octane-forum__styled-lines {
+    box-sizing: border-box;
+    min-height: 15px;
+    padding: 2px;
+    font-size: 12px;
+    line-height: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.octane-forum__styled-lines > div {
+    min-height: 15px;
+}
+
+.octane-forum__styled-lines [data-bold],
+.octane-handheld-forum__text [data-bold] {
+    font-weight: 700;
+}
+
+.octane-forum__styled-lines [data-italic],
+.octane-handheld-forum__text [data-italic] {
+    font-style: italic;
+}
+
+.octane-forum__styled-lines [data-underline],
+.octane-handheld-forum__text [data-underline] {
+    text-decoration: underline;
 }
 
 /* footer: Back / Mark As Read, New Thread / Reply and the pager sit 37px above the bottom edge */

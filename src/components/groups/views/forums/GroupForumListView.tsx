@@ -5,6 +5,7 @@ import { ClassicScrollAreaView, LayoutBadgeImageView } from '../../../../common'
 import { BaseButton } from '../../../../common/BaseButton';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { flatText, GroupText } from '../GroupNativeLayout';
+import { ForumDetails } from './ForumDetails';
 import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumPager, forumAge, stripTags } from './GroupForumLayout';
 import { HandheldGroupForumListView } from './HandheldGroupForumListView';
 
@@ -72,12 +73,10 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
                         const isUnread = forum.unreadMessages > 0;
                         const background = rowIndex % 2 === 1 ? 0xb2e6fa : 0xeefeff;
                         const rowColor = `#${background.toString(16).padStart(6, '0')}`;
-                        const details = stripTags(
-                            LocalizeText(
-                                'groupforum.view.forum_details',
-                                ['RATING', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
-                                [String(forum.leaderboardScore), forum.lastMessageAuthorName, forumAge(forum.lastMessageTimeAsSecondsAgo)]
-                            )
+                        const details = LocalizeText(
+                            'groupforum.view.forum_details',
+                            ['RATING', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
+                            [String(forum.leaderboardScore), forum.lastMessageAuthorName, forumAge(forum.lastMessageTimeAsSecondsAgo)]
                         );
 
                         return (
@@ -93,7 +92,7 @@ export const GroupForumListView: FC<GroupForumListViewProps> = ({ list, onMarkAs
                                 </BaseButton>
                                 <div className="octane-forum__forum-body" style={{ left: 42, width: ROW_WIDTH - 42 - 1 - 100, background: rowColor }}>
                                     <GroupText background={background} overrides={isUnread ? { bold: true } : undefined} text={forum.name} x={0} y={0} />
-                                    <GroupText background={background} overrides={flatText(10)} text={details} x={0} y={16} />
+                                    <ForumDetails background={background} html={details} />
                                     {/* header_region: the 280x17 strip over the group name opens the forum. */}
                                     <BaseButton className="octane-forum__forum-header" type="button" onClick={() => onOpenForum(forum.groupId)} />
                                 </div>

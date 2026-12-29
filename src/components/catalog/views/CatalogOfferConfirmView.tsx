@@ -18,17 +18,18 @@ interface CatalogOfferConfirmViewProps {
     /** Text lines under the name: the average price, how many are for sale. */
     lines?: string[];
     price?: HandheldShopPricePart[];
+    className?: string;
     onConfirm: () => void;
     onCancel: () => void;
 }
 
 /**
  * The purchase confirmation of something that is no catalogue offer: a marketplace offer (AIR
- * MarketplaceConfirmationDialog) or the targeted offer (AIR TargetedOfferPurchaseConfirmationView), in the frame of the
+ * MarketplaceConfirmationDialog), the targeted offer (AIR TargetedOfferPurchaseConfirmationView) or a collectible, in the frame of the
  * catalogue's own confirmation.
  */
 export const CatalogOfferConfirmView: FC<CatalogOfferConfirmViewProps> = (props) => {
-    const { uniqueKey, title, name, preview, quantity = 1, lines = [], price = [], onConfirm, onCancel } = props;
+    const { uniqueKey, title, name, preview, quantity = 1, lines = [], price = [], className = '', onConfirm, onCancel } = props;
     const hasDisclaimer = GetConfigurationValue<boolean>('disclaimer.credit_spending.enabled', false) === true;
     const [accepted, setAccepted] = useState(!hasDisclaimer);
     const isHandheld = useIsHandheld();
@@ -59,7 +60,7 @@ export const CatalogOfferConfirmView: FC<CatalogOfferConfirmViewProps> = (props)
                     <OctaneCardView
                         {...popupProps}
                         innerRef={ref as MutableRefObject<HTMLDivElement>}
-                        classNames={['octane-catalog-purchase-confirm']}
+                        classNames={['octane-catalog-purchase-confirm', className].filter(Boolean)}
                         frameStyle={3}
                         isResizable={false}
                         theme="primary-slim"
@@ -90,7 +91,7 @@ export const CatalogOfferConfirmView: FC<CatalogOfferConfirmViewProps> = (props)
                                     {price.map((part, index) => (
                                         <span key={part.type} className="octane-catalog-purchase-confirm-price" data-currency-type={part.type}>
                                             <strong>{index > 0 ? `+ ${part.amount}` : String(part.amount)}</strong>
-                                            <LayoutCurrencyIcon type={part.type} />
+                                            {part.icon ? <img alt="" draggable={false} src={part.icon} /> : <LayoutCurrencyIcon type={part.type} />}
                                         </span>
                                     ))}
                                 </span>

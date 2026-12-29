@@ -50,9 +50,16 @@ const activeWiredShader: WiredFilter = new WiredFilter({
     alpha: 0.8
 });
 let activeWiredId: number = null;
+/** Official VARIABLE_HOLDER_FILTER: red x 0.9, green + 40, blue + 80 at 85 % alpha, with a pale blue glow inside the edges. */
 const variableHighlightShader: WiredFilter = new WiredFilter({
-    lineColor: [0.52, 0.92, 1],
-    color: [0.2, 0.7, 1]
+    lineColor: [0, 0, 0],
+    color: [0, 0, 0],
+    mix: 0,
+    replaceLine: false,
+    scale: [0.9, 1, 1],
+    offset: [0, 40 / 255, 80 / 255],
+    alpha: 0.85,
+    innerGlow: 0xbbf7fa
 });
 /**
  * What should be highlighted, by "category:objectId". A furni's sprites can be rebuilt (a state

@@ -1,15 +1,16 @@
 import type { CollectibleMintableData, CollectibleMintTokenOfferData } from '@octane/renderer';
 import { type CSSProperties, type FC, useState } from 'react';
 import { FriendlyTime, localizeWithFallback, ProductTypeEnum } from '../../api';
+import stampLarge from '../../assets/images/collectibles/collectables_icon_curator_stamp_large.png';
+import stampSmall from '../../assets/images/collectibles/collectables_icon_curator_stamp_small.png';
 import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
 import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';
-import tokenLarge from '../../assets/images/collectibles/minting_token_large.png';
-import tokenSmall from '../../assets/images/collectibles/minting_token_small.png';
 import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { LayoutFurniIconImageView, LayoutFurniImageView, Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
+import { mintableKey } from '../../hooks/collectibles/collectibles.helpers';
 import { useHandheldLayout } from '../../hooks/handheld/useHandheldLayout';
 import {
     HandheldCollectiblesActions,
@@ -34,13 +35,12 @@ export interface HandheldCollectiblesMintViewProps {
     offerIndex: number;
     tokenOffer: CollectibleMintTokenOfferData | null;
     canBuyTokens: boolean;
-    onSelect: (itemTypeId: number) => void;
+    onSelect: (key: string) => void;
     onCollect: () => void;
     onOfferIndex: (index: number) => void;
     onBuyTokens: () => void;
 }
 
-const keyOf = (mintable: CollectibleMintableData) => `${mintable.itemType}:${mintable.itemTypeId}`;
 const productType = (mintable: CollectibleMintableData) => (mintable.itemType === 'i' ? ProductTypeEnum.WALL : ProductTypeEnum.FLOOR);
 
 /**
@@ -91,7 +91,7 @@ export const HandheldCollectiblesMintView: FC<HandheldCollectiblesMintViewProps>
                             </div>
                             <div className="octane-handheld-collectibles__stamps">
                                 <div className="octane-handheld-collectibles__stamps-balance">
-                                    <img alt="" draggable={false} src={tokenLarge} />
+                                    <img alt="" draggable={false} src={stampLarge} />
                                     <span className="octane-handheld-collectibles__stamps-text">
                                         <span>{localizeWithFallback('shop.minting.tokens', 'Stamps')}</span>
                                         <strong data-testid="collectibles-stamps">{tokens}</strong>
@@ -127,13 +127,13 @@ export const HandheldCollectiblesMintView: FC<HandheldCollectiblesMintViewProps>
                             <div className="octane-handheld-collectibles__tiles is-wide">
                                 {mintables.map((mintable) => (
                                     <ToggleButton
-                                        key={keyOf(mintable)}
+                                        key={mintableKey(mintable)}
                                         aria-label={furniName(mintable)}
                                         className="octane-handheld-collectibles__tile"
                                         data-testid={`collectibles-relic-${mintable.itemTypeId}`}
-                                        pressed={sideBySide && !!selected && keyOf(selected) === keyOf(mintable)}
+                                        pressed={sideBySide && !!selected && mintableKey(selected) === mintableKey(mintable)}
                                         onClick={() => {
-                                            onSelect(mintable.itemTypeId);
+                                            onSelect(mintableKey(mintable));
                                             setOpen(true);
                                         }}
                                     >
@@ -141,7 +141,9 @@ export const HandheldCollectiblesMintView: FC<HandheldCollectiblesMintViewProps>
                                             <LayoutFurniIconImageView productClassId={mintable.itemTypeId} productType={productType(mintable)} />
                                         </span>
                                         <span className="octane-handheld-collectibles__tile-name">{furniName(mintable)}</span>
-                                        <span className="octane-handheld-collectibles__badge">{`x${ownedCount(mintable)}`}</span>
+                                        <span className="octane-handheld-collectibles__badge" data-none={!ownedCount(mintable)}>
+                                            {ownedCount(mintable) ? `x${ownedCount(mintable)}` : '-'}
+                                        </span>
                                     </ToggleButton>
                                 ))}
                             </div>
@@ -183,7 +185,7 @@ export const HandheldCollectiblesMintView: FC<HandheldCollectiblesMintViewProps>
                             )}
                         </div>
                         <HandheldCollectiblesActions>
-                            <HandheldCollectiblesPrice amount={selected.price} className="is-large" icon={tokenSmall} />
+                            <HandheldCollectiblesPrice amount={selected.price} className="is-large" icon={stampSmall} />
                             <BaseButton
                                 className="octane-handheld-collectibles__button is-primary"
                                 data-testid="collectibles-collect"

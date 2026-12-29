@@ -36,3 +36,17 @@ export const serializeTilemap = (tiles: Tile[][]): string => {
     if (!tiles || tiles.length === 0) return '';
     return tiles.map((row) => row.map(tileToChar).join('')).join('\r');
 };
+
+/**
+ * A floor plan typed or pasted as text, the way the server reads it: rows apart by a carriage return, none of them empty, all as
+ * wide as the widest. A text field turns every row break into a line feed, which the server refuses.
+ */
+export const normalizeTilemapText = (raw: string): string => {
+    const rows = raw
+        .split(/\r\n|\r|\n/)
+        .map((row) => row.trim())
+        .filter((row) => row.length > 0);
+    const width = rows.reduce((widest, row) => Math.max(widest, row.length), 0);
+
+    return rows.map((row) => row.padEnd(width, 'x')).join('\r');
+};

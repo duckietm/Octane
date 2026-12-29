@@ -14,8 +14,8 @@ const open = (url: string) => {
 
 const options = () => ({
     canInspect: true,
-    refreshSelectedFurni: vi.fn(),
-    refreshSelectedUser: vi.fn(),
+    inspectFurni: vi.fn(),
+    inspectUser: vi.fn(),
     simpleAlert: vi.fn(),
     setPendingVariableName: vi.fn()
 });
@@ -28,7 +28,7 @@ afterEach(() => {
 });
 
 describe('the links of the Wired creator tools', () => {
-    it('shows, hides and toggles the menu, toggling onto the monitor tab', () => {
+    it('shows, hides and toggles the menu, on the tab it last showed', () => {
         renderHook(() => useWiredCreatorToolsLinks(options()));
 
         open('wired-tools/open');
@@ -38,7 +38,7 @@ describe('the links of the Wired creator tools', () => {
 
         useWiredCreatorToolsUiStore.setState({ activeTab: 'variables' });
         open('wired-tools/toggle');
-        expect(useWiredCreatorToolsUiStore.getState()).toMatchObject({ isVisible: true, activeTab: 'monitor' });
+        expect(useWiredCreatorToolsUiStore.getState()).toMatchObject({ isVisible: true, activeTab: 'variables' });
     });
 
     it('inspects a furni or a user from a link', () => {
@@ -46,15 +46,14 @@ describe('the links of the Wired creator tools', () => {
         renderHook(() => useWiredCreatorToolsLinks(callbacks));
 
         open('wired-tools/inspection/furni/12/10');
-        expect(callbacks.refreshSelectedFurni).toHaveBeenCalledWith(12, 10);
-        expect(useWiredCreatorToolsUiStore.getState()).toMatchObject({ isVisible: true, activeTab: 'inspection', inspectionType: 'furni' });
+        expect(callbacks.inspectFurni).toHaveBeenCalledWith(12, 10);
+        expect(useWiredCreatorToolsUiStore.getState()).toMatchObject({ isVisible: true, activeTab: 'inspection' });
 
         open('wired-tools/inspection/user/4');
-        expect(callbacks.refreshSelectedUser).toHaveBeenCalledWith(4);
-        expect(useWiredCreatorToolsUiStore.getState().inspectionType).toBe('user');
+        expect(callbacks.inspectUser).toHaveBeenCalledWith(4);
     });
 
-    it('opens a tab, remembers the variable a variables link names, and opens the room log', () => {
+    it('opens a tab, remembers the variable a variables link names, and opens the room log without the menu', () => {
         const callbacks = options();
         renderHook(() => useWiredCreatorToolsLinks(callbacks));
 
@@ -64,7 +63,7 @@ describe('the links of the Wired creator tools', () => {
 
         useWiredCreatorToolsUiStore.setState({ isVisible: false });
         open('wired-tools/logs');
-        expect(useWiredCreatorToolsUiStore.getState()).toMatchObject({ isVisible: true, activeTab: 'monitor', isRoomLogsOpen: true });
+        expect(useWiredCreatorToolsUiStore.getState()).toMatchObject({ isVisible: false, activeTab: 'variables', isRoomLogsOpen: true });
     });
 
     it('translates the official wiredmenu links, but only alerts without read permission', () => {

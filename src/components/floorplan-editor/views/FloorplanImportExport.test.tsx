@@ -34,16 +34,18 @@ describe('FloorplanImportExport', () => {
         const button = document.querySelector('[data-testid="import-load"]') as HTMLButtonElement;
         expect(button).toBeTruthy();
         fireEvent.click(button);
-        expect(dispatch).toHaveBeenCalledWith({ type: 'IMPORT_STRING', raw: 'xq\n00', source: 'local' });
+        expect(dispatch).toHaveBeenCalledWith({ type: 'IMPORT_STRING', raw: 'xq\r00', source: 'local' });
     });
 
     it('clicking Save invokes onSaveFromText with textarea content', () => {
         const onSaveFromText = vi.fn();
-        render(<FloorplanImportExport state={initialState} dispatch={() => {}} onClose={() => {}} onSaveFromText={onSaveFromText} onRevertText={() => ''} />);
+        const onClose = vi.fn();
+        render(<FloorplanImportExport state={initialState} dispatch={() => {}} onClose={onClose} onSaveFromText={onSaveFromText} onRevertText={() => ''} />);
         const ta = document.querySelector('textarea') as HTMLTextAreaElement;
-        fireEvent.change(ta, { target: { value: '00\n01' } });
+        fireEvent.change(ta, { target: { value: ' 00\n\n01 ' } });
         const saveBtn = document.querySelector('[data-testid="import-save"]') as HTMLButtonElement;
         fireEvent.click(saveBtn);
-        expect(onSaveFromText).toHaveBeenCalledWith('00\n01');
+        expect(onSaveFromText).toHaveBeenCalledWith('00\r01');
+        expect(onClose).not.toHaveBeenCalled();
     });
 });

@@ -6,12 +6,12 @@ import settingsIcon from '../../../../assets/images/groups/native/pursearea_sett
 import { DraggableWindowPosition, LayoutBadgeImageView, OctaneCardHeaderView, OctaneCardView } from '../../../../common';
 import { BaseButton } from '../../../../common/BaseButton';
 import { flatText, GroupText, GroupWindowTitle } from '../GroupNativeLayout';
+import { stripTags } from './forumDetailParts';
 import { FORUM_QUOTE_LINE } from './forumMessageLook';
 
 export const FORUM_PAGE_SIZE = 20;
 
-// The texts reach the client cut at their first quote ("<a href"); the v75 html fields drop the stray bracket and show "a href".
-export const stripTags = (text: string) => text.replace(/<[^>]*>/g, '').replace(/</g, '');
+export { stripTags };
 
 // The surface of the forum windows and the dark teal header band (HabboFriendBarCom groupforum_*).
 export const FORUM_SURFACE = 0xe9e9e1;
@@ -182,6 +182,47 @@ export const ForumHeader: FC<ForumHeaderProps> = ({
                 />
             </BaseButton>
         )}
+    </div>
+);
+
+interface ForumDialogHeaderProps {
+    title: string;
+    description: string;
+    badge: string;
+    /** The client width of the window. */
+    width: number;
+    onClick: () => void;
+}
+
+/** The same band in the compose and settings windows; a click on it opens the group (onTopAreaClick). */
+export const ForumDialogHeader: FC<ForumDialogHeaderProps> = ({ title, description, badge, width, onClick }) => (
+    <div className="octane-forum__header" style={{ width }}>
+        <BaseButton type="button" aria-label={title} className="octane-forum__header-click" onClick={onClick} />
+        <div className="octane-forum__header-icon">
+            <div className="octane-forum__header-badge">
+                <LayoutBadgeImageView badgeCode={badge} isGroup={true} />
+            </div>
+        </div>
+        <GroupText
+            background={FORUM_HEADER}
+            height={30}
+            overrides={{ size: 24, color: 0xffffff }}
+            text={title}
+            textStyle="u_headline_big"
+            width={width - 93}
+            x={90}
+            y={10}
+        />
+        <GroupText
+            background={FORUM_HEADER}
+            height={40}
+            overrides={flatText(12, { color: 0xffffff })}
+            text={description}
+            width={width - 94}
+            wrap
+            x={90}
+            y={40}
+        />
     </div>
 );
 

@@ -1,110 +1,62 @@
-// @vitest-environment jsdom
-import { GetLocalizationManager, GetRoomEngine, RoomObjectCategory } from '@octane/renderer';
+/* @vitest-environment jsdom */
+import { GetLocalizationManager, GetRoomEngine, type IRoomSession, RoomObjectCategory } from '@octane/renderer';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ManagedHolder } from './WiredCreatorTools.types';
 import {
-    availableHolderDefinitions,
-    buildManagedHolderVariableEntries,
-    managedHolderFurniCategory,
+    findFurniHolder,
     managedHolderInfoLines,
     managedHolderPanelTitle,
+    permanentHolderInfoLines,
     variableManageCategoryHeader
 } from './WiredVariableManage.helpers';
+
+const holder = (type: ManagedHolder['type'], entityId: number, categoryLabel = 'User'): ManagedHolder => ({
+    type,
+    entityId,
+    entityName: 'Test 1',
+    categoryLabel,
+    isPersisted: true
+});
 
 beforeEach(() => {
     vi.mocked(GetLocalizationManager).mockReturnValue({ getValueWithParameters: (key: string) => key } as never);
 });
 
-const definition = (itemId: number, name: string, extra: object = {}) => ({ itemId, name, hasValue: true, availability: 0, ...extra });
-const holder = (entityId: number, categoryLabel = 'User') => ({
-    entityId,
-    entityName: 'Ada',
-    categoryLabel,
-    manageLabel: '',
-    createdAt: 0,
-    updatedAt: 0,
-    value: null
-});
-
-const input = {
-    variablesType: 'user' as const,
-    holder: holder(7),
-    userVariableAssignments: {
-        7: [
-            { variableItemId: 2, value: 5, createdAt: 10, updatedAt: 20 },
-            { variableItemId: 99, value: 1 }
-        ]
-    },
-    userVariableDefinitionsById: new Map([
-        [1, definition(1, 'zeta')],
-        [2, definition(2, 'alpha', { isReadOnly: true, availability: 10 })]
-    ]),
-    furniVariableAssignments: { 3: [{ variableItemId: 4, value: 8 }] },
-    furniVariableDefinitionsById: new Map([[4, definition(4, 'lit')]]),
-    roomVariableDefinitions: [definition(6, 'round'), definition(5, 'phase')],
-    roomVariableAssignmentMap: new Map([[6, { value: 3, updatedAt: 40 }]])
-};
-
-describe('the Manage panel of the Variables tab', () => {
-    it('lists the variables a user in the room has, by name, leaving out what it has no definition for', () => {
-        expect(buildManagedHolderVariableEntries(input)).toEqual([
-            { variableItemId: 2, name: 'alpha', hasValue: true, isReadOnly: true, value: 5, availability: 'Permanent', createdAt: 10, updatedAt: 20 }
-        ]);
-    });
-
-    it("reads a user who is away from the server's permanent variables, in seconds", () => {
-        const entries = buildManagedHolderVariableEntries({
-            ...input,
-            absentVariables: [{ variableId: 'user:1', value: 4, creationTime: 5_000, lastUpdateTime: 9_999 }] as never
-        });
-
-        expect(entries).toEqual([expect.objectContaining({ variableItemId: 1, name: 'zeta', value: 4, createdAt: 5, updatedAt: 9 })]);
-        expect(buildManagedHolderVariableEntries({ ...input, absentVariables: null })).toEqual([]);
-    });
-
-    it("lists a furni's variables, every room variable (0 when unset) and nothing for a context", () => {
-        expect(buildManagedHolderVariableEntries({ ...input, variablesType: 'furni', holder: holder(3, 'Floor furni') }).map((entry) => entry.name)).toEqual([
-            'lit'
-        ]);
-        expect(buildManagedHolderVariableEntries({ ...input, variablesType: 'global' }).map((entry) => [entry.name, entry.value, entry.updatedAt])).toEqual([
-            ['phase', 0, 0],
-            ['round', 3, 40]
-        ]);
-        expect(buildManagedHolderVariableEntries({ ...input, variablesType: 'context' })).toEqual([]);
-        expect(buildManagedHolderVariableEntries({ ...input, holder: null })).toEqual([]);
-    });
-
-    it('offers only unassigned, writable variables, and to a user who is away only the kept ones', () => {
-        const definitions = [
-            definition(1, 'zeta'),
-            definition(2, 'alpha'),
-            definition(3, 'read only', { isReadOnly: true }),
-            definition(4, 'kept', { availability: 11 })
-        ];
-        const entries = [{ variableItemId: 2 }] as never;
-
-        expect(availableHolderDefinitions('user', holder(7), entries, definitions, false).map((entry) => entry.name)).toEqual(['kept', 'zeta']);
-        expect(availableHolderDefinitions('user', holder(7), entries, definitions, true).map((entry) => entry.name)).toEqual(['kept']);
-        expect(availableHolderDefinitions('global', holder(7), entries, definitions, false)).toEqual([]);
-    });
-
-    it('names the panel and the holder kind, and finds a wall furni', () => {
+describe('the texts of the management windows', () => {
+    it('names the window and the holder kind', () => {
         expect(managedHolderPanelTitle('furni')).toBe('Manage Furni Variables');
         expect(variableManageCategoryHeader('global')).toBe('Scope');
-        expect(managedHolderFurniCategory(holder(3, 'Wall furni'))).toBe(RoomObjectCategory.WALL);
-        expect(managedHolderFurniCategory(holder(3, 'Floor furni'))).toBe(RoomObjectCategory.FLOOR);
     });
 
-    it('describes a furni holder with its owner, and the room by its id', () => {
-        vi.mocked(GetRoomEngine).mockReturnValue({ getRoomObject: () => ({ model: { getValue: () => 'Bob' } }) } as never);
-        const roomSession = { roomId: 12 } as never;
+    it('describes a player, and a pet or bot with its owner, whether in the room or not', () => {
+        const permanent = { entityType: 1, entityId: 7, name: 'Test 1', figure: '', ownerId: 0, ownerName: '', variables: [] };
 
-        expect(managedHolderInfoLines('furni', holder(3, 'Floor furni'), roomSession)).toEqual([
-            'Furni type: Floor furni',
-            'Name: Ada',
-            'Owner: Bob',
+        expect(permanentHolderInfoLines(permanent)).toEqual(['Name: Test 1', 'User ID: 7']);
+        expect(permanentHolderInfoLines({ ...permanent, entityType: 2, entityId: -14, ownerId: 9, ownerName: 'Test 2' })).toEqual([
+            'Name: Test 1',
+            'Pet ID: 7',
+            'Owner: Test 2',
+            'Owner ID: 9'
+        ]);
+        expect(permanentHolderInfoLines({ ...permanent, entityType: 4, entityId: -15 })[1]).toBe('Bot ID: 7');
+    });
+
+    it('describes a furni with its owner, and the room by its id', () => {
+        const wall = { model: { getValue: () => 'Test 2' } };
+
+        vi.mocked(GetRoomEngine).mockReturnValue({
+            getRoomObject: (_room: number, _id: number, category: number) => (category === RoomObjectCategory.WALL ? wall : null)
+        } as never);
+
+        const roomSession = { roomId: 12 } as unknown as IRoomSession;
+
+        expect(findFurniHolder(12, 3)).toEqual({ roomObject: wall, category: RoomObjectCategory.WALL });
+        expect(managedHolderInfoLines(holder('furni', 3, 'Wall furni'), roomSession)).toEqual([
+            'Furni type: Wall furni',
+            'Name: Test 1',
+            'Owner: Test 2',
             'Furni id: 3'
         ]);
-        expect(managedHolderInfoLines('global', holder(0, 'Room'), roomSession)).toEqual(['Scope: Room', 'Name: Room #12', 'Room id: 12']);
-        expect(managedHolderInfoLines('global', holder(0), null)).toEqual([]);
+        expect(managedHolderInfoLines(holder('global', 12, 'Room'), roomSession)).toEqual(['Scope: Room', 'Name: Room #12', 'Room id: 12']);
     });
 });

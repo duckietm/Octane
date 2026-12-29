@@ -45,5 +45,10 @@ export const translateWiredMenuLink = (url: string): string | null => {
     return tab ? `wired-tools/tab/${tab}` : 'wired-tools/open';
 };
 
-/** The official tab title key of one of our tabs. */
-export const wiredMenuTabKey = (tab: string) => `wiredmenu.${tab === 'variables' ? 'variable_overview' : tab}.tab`;
+const officialTabName = (tab: string) => (tab === 'variables' ? 'variable_overview' : tab);
+
+/** The official text key on one of our tabs. */
+export const wiredMenuTabKey = (tab: string) => `wiredmenu.${officialTabName(tab)}.tab`;
+
+/** The official text key of the title in the blue strip over a tab. */
+export const wiredMenuTitleKey = (tab: string) => `wiredmenu.${officialTabName(tab)}.title`;

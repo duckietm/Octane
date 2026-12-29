@@ -1,113 +1,327 @@
 /*
- * Phone floor plan editor. The window is a sheet (handheldSheet); its 662 x 600 two-panel layout reflows: in portrait the plan
- * panel comes first with a tall plan, the preview panel under it, and the whole body scrolls; in landscape the panels stay side by
- * side with a narrower preview. One finger draws on the plan, two fingers pinch and pan it (FloorplanCanvasSVG), so the browser is
- * told not to scroll or zoom there. Buttons and tools get finger-sized. Scoped to :root[data-handheld].
+ * The floor plan editor on a phone (HandheldFloorplanEditorView), in the Octane handheld look (HandheldTokens.css) inside the shared
+ * sheet (HandheldSheet.css). Three pages: the plan with its tools, the door and walls with the preview, and the plan as text. Upright
+ * the tools stand over the plan, on its side they are a column beside it. The round zoom buttons have a row of their own under the
+ * plan, so they never lie over it. One finger draws, two fingers pinch and pan (FloorplanCanvasSVG), so the browser is told not to
+ * scroll or zoom there. The tools, sliders and drop-downs are the desktop's (FloorplanEditorView.css), finger-sized. Everything is
+ * scoped to :root[data-handheld].
  */
 
-:root[data-handheld] .octane-floorplan-window .octane-card-content-shell {
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
+:root[data-handheld] .octane-handheld-floorplan .octane-handheld-sheet__body {
+    padding: 0;
+}
+
+/* The round "show the room" button takes the place of the window's picture. */
+:root[data-handheld] .octane-handheld-floorplan .octane-handheld-sheet__mark {
+    visibility: hidden;
+}
+
+:root[data-handheld] .octane-handheld-floorplan__page {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: var(--hh-space-2);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--hh-space-2) var(--hh-space-3);
+}
+
+:root[data-handheld] .octane-handheld-floorplan__page[hidden] {
+    display: none;
+}
+
+:root[data-handheld="landscape"] .octane-handheld-floorplan__page.is-plan {
+    flex-direction: row-reverse;
+}
+
+:root[data-handheld] .octane-handheld-floorplan__page.is-room {
+    overflow-x: hidden;
+    overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-body {
-    height: auto;
-    min-height: 100%;
-}
-
-:root[data-handheld] .octane-floorplan-window .fp-banner {
-    flex-wrap: wrap;
-    height: auto;
-    min-height: 46px;
-    padding: 4px 8px;
-}
-
-:root[data-handheld="portrait"] .octane-floorplan-window .fp-banner-text {
-    flex-basis: calc(100% - 44px);
-}
-
-:root[data-handheld] .octane-floorplan-window .fp-toggle {
-    min-height: 32px;
-}
-
-:root[data-handheld="portrait"] .octane-floorplan-window .fp-panels {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+:root[data-handheld] .octane-handheld-floorplan__page.is-room > * {
     flex: none;
-    padding: 6px 6px 0;
 }
 
-:root[data-handheld="landscape"] .octane-floorplan-window .fp-panels {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 40%);
-    gap: 8px;
-    padding: 6px 6px 0;
+:root[data-handheld="landscape"] .octane-handheld-floorplan__page.is-room {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
 }
 
-/* The plan takes most of a portrait screen: the canvas is where the fingers work. */
-:root[data-handheld="portrait"] .octane-floorplan-window .fp-panel.is-plan .fp-panel-body {
+/* ---------------------------------------------------------------- tools */
+
+:root[data-handheld] .octane-handheld-floorplan__tools {
+    display: flex;
     flex: none;
-    height: min(58dvh, 520px);
-    min-height: 260px;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    min-width: 0;
 }
 
-:root[data-handheld="portrait"] .octane-floorplan-window .fp-panel.is-preview .fp-panel-body {
-    flex: none;
-    height: 200px;
+:root[data-handheld="landscape"] .octane-handheld-floorplan__tools {
+    width: 262px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
-:root[data-handheld="landscape"] .octane-floorplan-window .fp-panel.is-plan .fp-panel-body {
-    min-height: 220px;
+/* The tabs name the page: AIR's "draw mode" line would only take height from the plan. */
+:root[data-handheld] .octane-handheld-floorplan__tools .fp-group-label {
+    display: none;
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-stage-svg {
+:root[data-handheld] .octane-handheld-floorplan .fp-control-group {
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-tools {
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-tool {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: var(--hh-touch);
+    margin: 0;
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-blue-deep);
+    transition: background-color var(--hh-fast) ease-out;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-tool.is-active {
+    border-color: var(--hh-air-blue-deep);
+    background: var(--hh-air-track-active);
+    box-shadow: inset 0 0 0 1px var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-floorplan__line {
+    display: flex;
+    align-items: center;
+    gap: var(--hh-space-2);
+    min-height: 20px;
+    color: var(--hh-air-text);
+    font-size: var(--hh-size-m);
+}
+
+:root[data-handheld] .octane-handheld-floorplan__area {
+    margin-left: auto;
+    color: var(--hh-air-text-muted);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-badge {
+    min-width: 24px;
+    height: 22px;
+    font-size: var(--hh-size-m);
+}
+
+/* The bars are drawn as on the desktop with more room around them; a finger takes the whole height. */
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-colormap {
+    height: 40px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-colormap .fp-hslider-track {
+    height: 26px;
+    border-radius: var(--hh-radius-s);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-colormap .fp-hslider-thumb {
+    top: 25px !important;
+    width: 18px;
+    height: 14px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-colormap .fp-hslider-thumb::before {
+    border-right-width: 9px;
+    border-bottom-width: 14px;
+    border-left-width: 9px;
+}
+
+/* ---------------------------------------------------------------- plan */
+
+:root[data-handheld] .octane-handheld-floorplan .fp-stage {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--hh-space-2);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-stage-scroll {
+    position: relative;
+    inset: auto;
+    flex: 1 1 0;
+    min-height: 0;
+    border-radius: var(--hh-radius-m);
+    overflow: auto;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-stage-svg {
     touch-action: none;
     -webkit-user-select: none;
     user-select: none;
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-stage-buttons {
-    top: 6px;
-    gap: 8px;
+:root[data-handheld] .octane-handheld-floorplan .fp-stage-buttons {
+    position: static;
+    flex: none;
+    justify-content: center;
+    gap: var(--hh-space-3);
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-round-btn {
+:root[data-handheld] .octane-handheld-floorplan .fp-round-btn {
+    position: relative;
     width: 40px;
     height: 40px;
+    background: var(--hh-air-blue);
+    box-shadow: var(--hh-edge);
+    transition: background-color var(--hh-fast) ease-out;
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-round-btn.is-small {
-    width: 34px;
-    height: 34px;
+:root[data-handheld] .octane-handheld-floorplan .fp-round-btn::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-tools {
-    gap: 6px;
+:root[data-handheld] .octane-handheld-floorplan .fp-round-btn.is-on {
+    background: var(--hh-air-green-mid);
 }
 
-/* The footer stays in reach at the bottom of the scrolling body. */
-:root[data-handheld] .octane-floorplan-window .fp-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 6px calc(8px + var(--octane-safe-bottom));
-    background: #ece8dc;
-    box-shadow: 0 -1px 0 #a3a39b;
+:root[data-handheld] .octane-handheld-floorplan .fp-round-btn:disabled {
+    background: var(--hh-air-border);
 }
 
-:root[data-handheld] .octane-floorplan-window .fp-footer-right {
-    flex: 1 1 auto;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 6px;
-}
+/* ---------------------------------------------------------------- door and walls */
 
-:root[data-handheld] .octane-floorplan-window .fp-btn {
-    flex: 1 1 auto;
+:root[data-handheld] .octane-handheld-floorplan__card {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    box-sizing: border-box;
+    gap: var(--hh-space-2);
     min-width: 0;
-    height: 44px;
-    padding: 0 12px;
+    padding: var(--hh-space-3);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-m);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+}
+
+:root[data-handheld] .octane-handheld-floorplan :is(.octane-handheld-floorplan__caption, .fp-group-label, .fp-panel-title) {
+    font-family: var(--hh-font-bold);
+    font-size: var(--hh-size-l);
+    font-weight: 700;
+    line-height: 20px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-orientation {
+    gap: var(--hh-space-4);
+    height: 80px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-orientation-step {
+    width: var(--hh-touch);
+    height: var(--hh-touch);
+    border: 1px solid var(--hh-air-box);
+    border-radius: var(--hh-radius-pill);
+    background: var(--hh-air-panel);
+    color: var(--hh-air-blue-deep);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-select {
+    width: 100%;
+    height: var(--hh-touch);
+    padding: 0 var(--hh-space-3);
+    border-color: var(--hh-air-box-line);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    font-size: var(--hh-size-field);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-wall-height {
+    flex-wrap: wrap;
+    gap: var(--hh-space-2);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-wall-height-check {
+    flex: 1 1 auto;
+    gap: var(--hh-space-3);
+    min-height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-wall-height-check .octane-checkbox {
+    flex: none;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    margin: 0 !important;
+    background-size: 100% 100% !important;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-ladder {
+    flex: 1 0 100%;
+    height: var(--hh-touch);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-ladder .fp-hslider-track {
+    top: 18px;
+    height: 8px;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-hslider.is-ladder .fp-hslider-thumb {
+    top: 8px !important;
+    width: 28px;
+    height: 28px;
+    border-color: var(--hh-air-box-line);
+    border-radius: var(--hh-radius-pill);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .fp-air-preview {
+    flex: none;
+    height: 180px;
+    border: 0;
+}
+
+/* ---------------------------------------------------------------- text and actions */
+
+:root[data-handheld] .octane-handheld-floorplan__text {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    padding: var(--hh-space-2);
+    border: 1px solid var(--hh-air-box-line);
+    border-radius: var(--hh-radius-s);
+    background: var(--hh-air-white);
+    color: var(--hh-air-text);
+    font-family: monospace;
+    font-size: var(--hh-size-field);
+    line-height: 18px;
+    overflow: auto;
+    resize: none;
+    white-space: pre;
+}
+
+:root[data-handheld] .octane-handheld-floorplan__text:focus-visible {
+    outline: var(--hh-focus-on-paper);
+}
+
+:root[data-handheld] .octane-handheld-floorplan .octane-handheld-floorplan__actions {
+    flex-wrap: nowrap;
+}
+
+:root[data-handheld] .octane-handheld-floorplan .octane-handheld-floorplan__actions > .octane-handheld-page__button {
+    flex: 1 1 0;
+    min-width: 0;
 }

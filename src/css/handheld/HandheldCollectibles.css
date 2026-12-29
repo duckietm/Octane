@@ -396,6 +396,13 @@
     --collectibles-bar: var(--hh-air-count-red);
 }
 
+:root[data-handheld] .octane-handheld-collectibles__empty.has-picture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--hh-space-3);
+}
+
 /* ---------------------------------------------------------------- the stage: what is picked, on the turning star */
 
 :root[data-handheld] .octane-handheld-collectibles__stage {
@@ -652,6 +659,10 @@
     font-weight: 700;
     line-height: 16px;
     pointer-events: none;
+}
+
+:root[data-handheld] .octane-handheld-collectibles__badge[data-none="true"] {
+    background: var(--hh-air-count-none);
 }
 
 :root[data-handheld] .octane-handheld-collectibles__check {

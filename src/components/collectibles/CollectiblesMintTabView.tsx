@@ -1,20 +1,22 @@
-import { type CollectibleMintableData, GetSessionDataManager } from '@octane/renderer';
+import { type CollectibleMintableData, type CollectibleMintTokenOfferData, GetSessionDataManager } from '@octane/renderer';
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { FriendlyTime, localizeWithFallback, ProductTypeEnum } from '../../api';
+import stampLarge from '../../assets/images/collectibles/collectables_icon_curator_stamp_large.png';
+import stampSmall from '../../assets/images/collectibles/collectables_icon_curator_stamp_small.png';
 import lockClosed from '../../assets/images/collectibles/collectables_lock_closed.png';
 import lockOpen from '../../assets/images/collectibles/collectables_lock_open.png';
 import tokenLarge from '../../assets/images/collectibles/minting_token_large.png';
-import tokenSmall from '../../assets/images/collectibles/minting_token_small.png';
 import silverIcon from '../../assets/images/collectibles/pursearea_mid_silver_icon.png';
 import { LayoutFurniIconImageView, LayoutFurniImageView, Select } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
-import { canMint } from '../../hooks/collectibles/collectibles.helpers';
-import { useCollectibles } from '../../hooks/collectibles/useCollectibles';
+import { canMint, mintableKey } from '../../hooks/collectibles/collectibles.helpers';
+import { getSilverType, useCollectibles } from '../../hooks/collectibles/useCollectibles';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { useInventoryFurni } from '../../hooks/inventory/useInventoryFurni';
 import { useNotificationActions } from '../../hooks/notification';
+import { CollectiblePurchaseConfirmView } from './CollectiblePurchaseConfirmView';
 import { CollectiblesLoadingView } from './CollectiblesLoadingView';
 import { HandheldCollectiblesMintView } from './HandheldCollectiblesMintView';
 
@@ -57,7 +59,8 @@ export const CollectiblesMintTabView: FC = () => {
     );
     const { groupItems = [], activate = null, deactivate = null } = useInventoryFurni('groupItems', 'activate', 'deactivate');
     const { showConfirm = null } = useNotificationActions();
-    const [selectedId, setSelectedId] = useState<number>(null);
+    const [selectedKey, setSelectedKey] = useState('');
+    const [confirming, setConfirming] = useState<CollectibleMintTokenOfferData | null>(null);
     const [offerIndex, setOfferIndex] = useState(0);
     const [now, setNow] = useState(() => Date.now());
 
@@ -92,8 +95,8 @@ export const CollectiblesMintTabView: FC = () => {
 
     if (mintables === null || mintTokens === null) return <CollectiblesLoadingView />;
 
-    const idsOf = (mintable: CollectibleMintableData) => ownedIds.get(`${mintable.itemType}:${mintable.itemTypeId}`) ?? [];
-    const selected = mintables.find((mintable) => mintable.itemTypeId === selectedId) ?? mintables[0] ?? null;
+    const idsOf = (mintable: CollectibleMintableData) => ownedIds.get(mintableKey(mintable)) ?? [];
+    const selected = mintables.find((mintable) => mintableKey(mintable) === selectedKey) ?? mintables[0] ?? null;
     const offer = mintTokenOffers[offerIndex] ?? mintTokenOffers[0] ?? null;
     const owned = selected ? idsOf(selected).length : 0;
     const enabled = selected
@@ -130,26 +133,45 @@ export const CollectiblesMintTabView: FC = () => {
 
     const canBuyTokens = !!offer && offer.silverPrice <= silver && !purchasePending;
 
+    const confirmation = confirming && (
+        <CollectiblePurchaseConfirmView
+            amount={confirming.silverPrice}
+            currencyIcon={silverIcon}
+            currencyType={getSilverType()}
+            name={`${confirming.amount} ${localizeWithFallback('shop.minting.tokens', 'Stamps')}`}
+            preview={<img alt="" draggable={false} src={tokenLarge} />}
+            uniqueKey="collectibles-stamps-confirm"
+            onCancel={() => setConfirming(null)}
+            onConfirm={() => {
+                buyMintTokens?.(confirming);
+                setConfirming(null);
+            }}
+        />
+    );
+
     if (isHandheld) {
         return (
-            <HandheldCollectiblesMintView
-                canBuyTokens={canBuyTokens}
-                canCollect={enabled}
-                furniName={furniName}
-                mintables={mintables}
-                offerIndex={offerIndex}
-                ownedCount={(mintable) => idsOf(mintable).length}
-                selected={selected}
-                timeFraction={timeFraction}
-                timeLeft={timeLeft}
-                tokenOffer={offer}
-                tokenOffers={mintTokenOffers}
-                tokens={mintTokens}
-                onBuyTokens={() => buyMintTokens?.(offer)}
-                onCollect={onCollect}
-                onOfferIndex={setOfferIndex}
-                onSelect={setSelectedId}
-            />
+            <>
+                <HandheldCollectiblesMintView
+                    canBuyTokens={canBuyTokens}
+                    canCollect={enabled}
+                    furniName={furniName}
+                    mintables={mintables}
+                    offerIndex={offerIndex}
+                    ownedCount={(mintable) => idsOf(mintable).length}
+                    selected={selected}
+                    timeFraction={timeFraction}
+                    timeLeft={timeLeft}
+                    tokenOffer={offer}
+                    tokenOffers={mintTokenOffers}
+                    tokens={mintTokens}
+                    onBuyTokens={() => setConfirming(offer)}
+                    onCollect={onCollect}
+                    onOfferIndex={setOfferIndex}
+                    onSelect={setSelectedKey}
+                />
+                {confirmation}
+            </>
         );
     }
 
@@ -169,17 +191,19 @@ export const CollectiblesMintTabView: FC = () => {
                     <div className="octane-collectibles-mint-grid">
                         {mintables.map((mintable) => (
                             <ToggleButton
-                                key={`${mintable.itemType}:${mintable.itemTypeId}`}
+                                key={mintableKey(mintable)}
                                 aria-label={furniName(mintable)}
                                 className={`octane-collectibles-item${selected === mintable ? ' is-selected' : ''}`}
                                 pressed={selected === mintable}
-                                onClick={() => setSelectedId(mintable.itemTypeId)}
+                                onClick={() => setSelectedKey(mintableKey(mintable))}
                             >
                                 <LayoutFurniIconImageView
                                     productClassId={mintable.itemTypeId}
                                     productType={mintable.itemType === 'i' ? ProductTypeEnum.WALL : ProductTypeEnum.FLOOR}
                                 />
-                                <span className="octane-collectibles-item-amount">{`x${idsOf(mintable).length}`}</span>
+                                <span className={`octane-collectibles-item-amount${idsOf(mintable).length ? '' : ' is-none'}`}>
+                                    {idsOf(mintable).length ? `x${idsOf(mintable).length}` : '-'}
+                                </span>
                             </ToggleButton>
                         ))}
                     </div>
@@ -195,6 +219,20 @@ export const CollectiblesMintTabView: FC = () => {
                                     />
                                 </div>
                                 <div className="octane-collectibles-preview-name">{furniName(selected)}</div>
+                                {owned === 0 && (
+                                    <div className="octane-collectibles-mint-nofurni">
+                                        <span>{localizeWithFallback('shop.minting.no_furni', "You don't have any relics to collect yet.")}</span>
+                                    </div>
+                                )}
+                                <div className="octane-collectibles-buy-bar is-collect">
+                                    <span className="octane-collectibles-price">
+                                        {selected.price}
+                                        <img alt="" draggable={false} src={stampSmall} />
+                                    </span>
+                                    <BaseButton className="octane-collectibles-button is-green" disabled={!enabled} onClick={onCollect}>
+                                        {localizeWithFallback('collectibles.collect', 'Collect')}
+                                    </BaseButton>
+                                </div>
                                 <div className="octane-collectibles-mint-lock">
                                     <img alt="" draggable={false} src={selected.regionLocked ? lockClosed : lockOpen} />
                                     <span>
@@ -202,68 +240,61 @@ export const CollectiblesMintTabView: FC = () => {
                                             ? localizeWithFallback('shop.minting.region_locked', 'This relic is locked.')
                                             : localizeWithFallback('shop.minting.region_unlocked', 'This relic can be collected.')}
                                     </span>
-                                </div>
-                                {timeLeft !== null && (
-                                    <div className="octane-collectibles-timer">
-                                        <div className="octane-collectibles-timer-fill" style={{ width: `${Math.round(timeFraction * 100)}%` }} />
-                                        <span className="octane-collectibles-timer-text">
-                                            {timeLeft <= 0
-                                                ? localizeWithFallback('shop.minting.time_ended', 'Minting period ended')
-                                                : `${localizeWithFallback('shop.minting.time_left', 'Time left')}: ${FriendlyTime.format(timeLeft / 1000)}`}
-                                        </span>
-                                    </div>
-                                )}
-                                {owned === 0 && (
-                                    <div className="octane-collectibles-mint-nofurni">
-                                        {localizeWithFallback('shop.minting.no_furni', "You don't have any relics to collect yet.")}
-                                    </div>
-                                )}
-                                <div className="octane-collectibles-buy-bar">
-                                    <span className="octane-collectibles-price">
-                                        {selected.price}
-                                        <img alt="" draggable={false} src={tokenSmall} />
-                                    </span>
-                                    <BaseButton className="octane-collectibles-button is-green" disabled={!enabled} onClick={onCollect}>
-                                        {localizeWithFallback('collectibles.collect', 'Collect')}
-                                    </BaseButton>
+                                    {timeLeft !== null && (
+                                        <div className="octane-collectibles-timer">
+                                            <div className="octane-collectibles-timer-fill" style={{ width: `${Math.round(timeFraction * 100)}%` }} />
+                                            <span className="octane-collectibles-timer-text">
+                                                {timeLeft <= 0
+                                                    ? localizeWithFallback('shop.minting.time_ended', 'Minting period ended')
+                                                    : `${localizeWithFallback('shop.minting.time_left', 'Time left')}: ${FriendlyTime.format(timeLeft / 1000)}`}
+                                            </span>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </div>
                     )}
                 </div>
                 <div className="octane-collectibles-stamps">
-                    <img alt="" className="octane-collectibles-stamps-icon" draggable={false} src={tokenLarge} />
-                    <div className="octane-collectibles-stamps-balance">
-                        <span>{localizeWithFallback('shop.minting.tokens', 'Stamps')}</span>
-                        <span className="octane-collectibles-stamps-value" data-testid="collectibles-stamps">
-                            {mintTokens}
-                        </span>
+                    <div className="octane-collectibles-stamps-box">
+                        <img alt="" className="octane-collectibles-stamps-icon" draggable={false} src={stampLarge} />
+                        <div className="octane-collectibles-stamps-balance">
+                            <span>{localizeWithFallback('shop.minting.tokens', 'Stamps')}</span>
+                            <span className="octane-collectibles-stamps-value" data-testid="collectibles-stamps">
+                                {mintTokens}
+                            </span>
+                        </div>
                     </div>
                     {mintTokenOffers.length > 0 && (
-                        <div className="octane-collectibles-stamps-buy">
-                            <span>{localizeWithFallback('collectibles.buy.mint.tokens', 'Buy more stamps')}</span>
-                            <Select
-                                aria-label={localizeWithFallback('collectibles.buy.mint.tokens', 'Buy more stamps')}
-                                className="octane-collectibles-select is-small"
-                                value={String(offerIndex)}
-                                onChange={(event) => setOfferIndex(Number(event.target.value))}
-                            >
-                                {mintTokenOffers.map((entry, index) => (
-                                    <option key={entry.offerId} value={String(index)}>
-                                        {entry.amount}
-                                    </option>
-                                ))}
-                            </Select>
-                            <span className="octane-collectibles-price">
-                                {offer?.silverPrice ?? 0}
-                                <img alt="" draggable={false} src={silverIcon} />
-                            </span>
-                            <BaseButton className="octane-collectibles-button is-blue" disabled={!canBuyTokens} onClick={() => buyMintTokens?.(offer)}>
-                                {localizeWithFallback('generic.buy', 'Buy')}
-                            </BaseButton>
+                        <div className="octane-collectibles-stamps-box is-buy">
+                            <div className="octane-collectibles-stamps-row">
+                                <span>{localizeWithFallback('collectibles.buy.mint.tokens', 'Buy more stamps')}</span>
+                                <Select
+                                    aria-label={localizeWithFallback('collectibles.buy.mint.tokens', 'Buy more stamps')}
+                                    className="octane-collectibles-select is-small"
+                                    value={String(offerIndex)}
+                                    onChange={(event) => setOfferIndex(Number(event.target.value))}
+                                >
+                                    {mintTokenOffers.map((entry, index) => (
+                                        <option key={entry.offerId} value={String(index)}>
+                                            {entry.amount}
+                                        </option>
+                                    ))}
+                                </Select>
+                            </div>
+                            <div className="octane-collectibles-stamps-row">
+                                <span className="octane-collectibles-price">
+                                    {offer?.silverPrice ?? 0}
+                                    <img alt="" draggable={false} src={silverIcon} />
+                                </span>
+                                <BaseButton className="octane-collectibles-button is-blue" disabled={!canBuyTokens} onClick={() => setConfirming(offer)}>
+                                    {localizeWithFallback('generic.buy', 'Buy')}
+                                </BaseButton>
+                            </div>
                         </div>
                     )}
                 </div>
+                {confirmation}
             </div>
         </NativeTextTree>
     );

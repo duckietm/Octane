@@ -32,7 +32,7 @@ describe('FloorplanWallHeightSlider', () => {
         expect(onChange).toHaveBeenLastCalledWith(16);
 
         fireEvent.keyDown(slider, { key: 'Home' });
-        expect(onChange).toHaveBeenLastCalledWith(0);
+        expect(onChange).toHaveBeenLastCalledWith(1);
     });
 
     it('does not fire when the key press keeps the current value', () => {

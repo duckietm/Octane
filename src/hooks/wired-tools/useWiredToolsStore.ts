@@ -27,6 +27,7 @@ import {
     type WiredStyleName,
     wiredPlayTestNotificationKey
 } from '../../api';
+import wiredNotificationIcon from '../../assets/images/wiredtools/icon_wired_notification.png';
 import { useMessageEvent } from '../events';
 import { useNotificationActions } from '../notification';
 import { useRoom } from '../rooms';
@@ -341,7 +342,7 @@ export const useWiredToolsStore = () => {
                 'Info: you are currently in playtest mode. Disable in the Wired Menu (click)'
             ),
             NotificationBubbleType.INFO,
-            null,
+            wiredNotificationIcon,
             'wiredmenu/open/settings'
         );
     });
@@ -405,7 +406,7 @@ export const useWiredToolsStore = () => {
                         : localizeWithFallback('octane.wired_tools.playtest_mode_disabled', 'Playtest mode disabled')
                 ),
                 NotificationBubbleType.INFO,
-                null,
+                wiredNotificationIcon,
                 'wiredmenu/open/settings'
             );
         },
@@ -787,7 +788,7 @@ export const useWiredToolsStore = () => {
             return;
         }
 
-        CreateLinkEvent('wired-tools/show');
+        CreateLinkEvent('wired-tools/toggle');
     }, [roomSettings.canInspect, showInvalidRoomAlert]);
 
     const openInspectionForFurni = useCallback(

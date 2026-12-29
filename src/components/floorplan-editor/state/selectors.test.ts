@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { areaCount, tileFill } from './selectors';
 
 describe('areaCount', () => {
-    it('returns zeros for empty grid', () => {
-        expect(areaCount([])).toEqual({ total: 0, walkable: 0 });
+    it('is 0 for empty grid', () => {
+        expect(areaCount([])).toBe(0);
     });
 
-    it('counts total = walkable when no blocked tiles', () => {
+    it('counts every tile when none is blocked', () => {
         const grid = [
             [
                 { h: 0, blocked: false },
@@ -17,10 +17,10 @@ describe('areaCount', () => {
                 { h: 3, blocked: false }
             ]
         ];
-        expect(areaCount(grid)).toEqual({ total: 4, walkable: 4 });
+        expect(areaCount(grid)).toBe(4);
     });
 
-    it('excludes blocked from walkable but counts in total', () => {
+    it('leaves blocked tiles out', () => {
         const grid = [
             [
                 { h: 0, blocked: false },
@@ -31,7 +31,7 @@ describe('areaCount', () => {
                 { h: 3, blocked: false }
             ]
         ];
-        expect(areaCount(grid)).toEqual({ total: 3, walkable: 3 });
+        expect(areaCount(grid)).toBe(3);
     });
 
     it('treats blocked tiles as non-tiles (per existing UI semantics)', () => {
@@ -47,7 +47,7 @@ describe('areaCount', () => {
                 { h: 0, blocked: true }
             ]
         ];
-        expect(areaCount(grid)).toEqual({ total: 2, walkable: 2 });
+        expect(areaCount(grid)).toBe(2);
     });
 });
 
@@ -59,5 +59,13 @@ describe('tileFill', () => {
 
     it('returns COLORMAP entry for blocked tile', () => {
         expect(tileFill({ h: 5, blocked: true })).toBe('#101010');
+    });
+
+    it('draws a tile with furni on it in the dull tone of its height', () => {
+        const fill = tileFill({ h: 0, blocked: false, occupied: true });
+
+        expect(fill).not.toBe('#0065ff');
+        expect(fill).toBe(tileFill({ h: 0, blocked: false, occupied: true }));
+        expect(fill).not.toBe(tileFill({ h: 10, blocked: false, occupied: true }));
     });
 });

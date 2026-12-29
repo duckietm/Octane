@@ -29,6 +29,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('../../api', () => ({
+    isWiredStylePickerEnabled: () => mocks.config['wired.ui_picker_enabled'] !== false,
     GetConfigurationValue: (key: string, fallback: unknown) => (key in mocks.config ? mocks.config[key] : fallback),
     GetConfigurationList: (key: string) => {
         const value = mocks.config[key];

@@ -349,6 +349,7 @@
 
 .octane-collectibles-side {
     flex: 0 0 184px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -357,8 +358,35 @@
 
 .octane-collectibles-select,
 .octane-collectibles-search {
-    width: 100%;
+    padding: 0 22px 0 4px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    color: #000;
+}
+
+/* search_clear_button over icons_close: only while something is typed (setSearchState). */
+.octane-collectibles-search-box {
+    position: relative;
+    flex: none;
     height: 24px;
+}
+
+.octane-collectibles-search-box > .octane-collectibles-search {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.octane-collectibles-search-clear {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: url("@/assets/images/habbo-skin/slices/inventory-search-clear.png") center no-repeat;
+    image-rendering: var(--octane-pixel-art, pixelated);
+    cursor: pointer;
 }
 
 .octane-collectibles-search {
@@ -397,6 +425,7 @@
     cursor: pointer;
 }
 
+.octane-collectibles-navigation-item:hover,
 .octane-collectibles-navigation-item.is-active {
     background: linear-gradient(#82d1ed, #63c5e9);
     /* The highlighted row (item_hilight_inner #63c5e9) carries white text, as in the catalogue. */
@@ -439,6 +468,11 @@
     font-size: 12px;
 }
 
+/* setProgressLook: the share of a set in the list shows only under the pointer. */
+.octane-collectibles-navigation-item:not(:hover) .octane-collectibles-progress-pill {
+    display: none;
+}
+
 /* ---- set / shop detail (collection_content, 290 wide) ---- */
 
 .octane-collectibles-collection {
@@ -477,6 +511,31 @@
     border-radius: 4px;
     background: #3d1f39;
     overflow: hidden;
+    isolation: isolate;
+}
+
+/* collection_preview_bg: the two score patterns at 30 %, and the gradient in 0x45ace2 at 70 % over them. */
+.octane-collectibles-preview::before,
+.octane-collectibles-preview::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+}
+
+.octane-collectibles-preview::before {
+    background:
+        url("@/assets/images/collectibles/collectables_score_background_right.png") 139px -18px no-repeat,
+        url("@/assets/images/collectibles/collectables_score_background.png") -15px -8px no-repeat;
+    opacity: 0.3;
+}
+
+.octane-collectibles-preview::after {
+    background: #45ace2;
+    -webkit-mask: url("@/assets/images/collectibles/collectables_score_background_gradient2.png") repeat-x left top / 10px 100%;
+    mask: url("@/assets/images/collectibles/collectables_score_background_gradient2.png") repeat-x left top / 10px 100%;
+    opacity: 0.7;
 }
 
 .octane-collectibles-preview-star,
@@ -494,7 +553,8 @@
 
 .octane-collectibles-preview-image {
     position: absolute;
-    inset: 26px 0 60px;
+    /* product_preview: 300x300 at -5,-20, the middle of the area. */
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -504,6 +564,28 @@
     width: 108px;
     height: 132px;
     background: url("@/assets/images/collectibles/collectables_collection_default.png") no-repeat center;
+}
+
+/* effect_image_widget: 100x260. The empty gradient keeps the previewer transparent over the star. */
+.octane-collectibles-effect {
+    align-self: stretch;
+    width: 100px;
+    max-height: 260px;
+    margin: auto 0;
+    height: 100%;
+    background: linear-gradient(transparent, transparent);
+    pointer-events: none;
+}
+
+.octane-collectibles-effect > * {
+    box-shadow: none;
+}
+
+.octane-collectibles-chat-bubble {
+    position: relative;
+    color: #000;
+    text-align: left;
+    white-space: nowrap;
 }
 
 .octane-collectibles-unknown {
@@ -525,34 +607,40 @@
 
 .octane-collectibles-preview-info {
     position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 34px;
+    left: 0;
+    right: 0;
+    top: 26px;
+    height: 194px;
+    padding: 24px;
     display: none;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
+    z-index: 2;
+    background: rgba(59, 24, 41, 0.6);
+    pointer-events: none;
 }
 
-.octane-collectibles-preview:hover .octane-collectibles-preview-info,
-.octane-collectibles-preview-info.is-shop {
+/* onProductNameHover: only while the pointer is on the name bar. */
+.octane-collectibles-preview-name:hover + .octane-collectibles-preview-info {
     display: flex;
 }
 
-.octane-collectibles-preview-info.is-shop {
-    top: auto;
-    bottom: 40px;
-}
 
 .octane-collectibles-preview-info div {
-    display: flex;
-    justify-content: space-between;
-    padding: 1px 4px;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    height: 20px;
+    line-height: 18px;
     background: rgba(17, 11, 20, 0.73);
 }
 
 /* product_info_key: 0xeb8f01; product_info_value: white. */
 .octane-collectibles-preview-info div > span:first-child {
     color: #eb8f01;
+}
+
+.octane-collectibles-preview-info div > span:last-child {
+    opacity: 0.8;
 }
 
 /* preview_reward_text / procuct_score_text: 11 px white. */
@@ -659,6 +747,13 @@
     gap: 8px;
 }
 
+/* collect_container: 62x30 at 220,180, above the lock strip. */
+.octane-collectibles-buy-bar.is-collect {
+    top: 180px;
+    right: 8px;
+    bottom: auto;
+}
+
 /* price_text / mintlimit_text: u_bold 14 px. */
 .octane-collectibles-price {
     display: flex;
@@ -669,7 +764,14 @@
 }
 
 .octane-collectibles-mint-limit {
-    margin-right: auto;
+    /* mintlimit_container: 30 px above the price, with the small stamp. */
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
     font-size: 14px;
     font-weight: bold;
 }
@@ -718,9 +820,30 @@
     overflow: hidden;
 }
 
+/* AbstractCollectibleItemRenderer: normal, active and hovered; a collected item has the green set. */
 .octane-collectibles-item.is-selected {
-    border-color: #fff;
-    box-shadow: 0 0 0 1px #2b9ddf;
+    border-color: #ffffff;
+    background: #e6e6e6;
+}
+
+.octane-collectibles-item:hover {
+    border-color: #f5f6f8;
+    background: #dbdddf;
+}
+
+.octane-collectibles-item.is-owned {
+    border-color: #86a182;
+    background: #d2e2cf;
+}
+
+.octane-collectibles-item.is-owned.is-selected {
+    border-color: #ffffff;
+    background: #e2ede0;
+}
+
+.octane-collectibles-item.is-owned:hover {
+    border-color: #f5f6f8;
+    background: #dae7d8;
 }
 
 .octane-collectibles-item-amount {
@@ -735,6 +858,26 @@
     font-size: 10px;
     line-height: 12px;
     text-align: center;
+}
+
+.octane-collectibles-item-amount.is-none {
+    background: #718daa;
+}
+
+/* ShopCollectibleItemRenderer: the price in bold black with the tiny emerald, no box behind it. */
+.octane-collectibles-item-price {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 14px;
 }
 
 .octane-collectibles-item-check {
@@ -759,54 +902,103 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
 }
 
+/* itemlist item_template: 466x50. */
 .octane-collectibles-reward-item {
-    display: flex;
-    gap: 8px;
-    padding: 4px;
-    border: 1px solid #a1a19b;
+    position: relative;
+    flex: none;
+    height: 50px;
+    border: 1px solid #8f9db1;
     border-radius: 4px;
-    background: #3a3a3a;
+    background: #c8cdd3;
+    color: #000;
 }
 
 .octane-collectibles-reward-icon {
-    position: relative;
-    width: 44px;
-    height: 48px;
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 50px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    border: 1px solid #8f9db1;
+    border-radius: 4px;
 }
 
 .octane-collectibles-reward-amount {
     position: absolute;
-    right: 0;
+    right: 2px;
     bottom: 0;
-    padding: 0 3px;
+    min-width: 20px;
+    height: 14px;
+    padding: 0 2px;
     border-radius: 2px;
-    background: #337c00;
+    background: #8f9db1;
+    color: #fff;
     font-size: 10px;
+    line-height: 14px;
+    text-align: center;
 }
 
-/* collection_text / expires_text: 10 px html with a bold key; item_name: u_bold 12 px white. */
+/* collection_text / expires_text: 10 px html with a bold key; item_name: u_bold 12 px white on its own bar. */
 .octane-collectibles-reward-texts {
+    position: absolute;
+    left: 53px;
+    right: 3px;
+    top: 3px;
     display: flex;
     flex-direction: column;
-    gap: 1px;
     font-size: 10px;
+    line-height: 13px;
 }
 
 .octane-collectibles-reward-name {
+    height: 16px;
+    margin-bottom: 1px;
+    padding: 0 2px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #8f9db1;
+    color: #fff;
     font-size: 12px;
     font-weight: bold;
+    line-height: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
+/* bottom_container: 486x50. */
 .octane-collectibles-reward-footer {
+    flex: none;
     display: flex;
+    align-items: center;
     justify-content: center;
-    padding-top: 10px;
+    height: 50px;
+    margin-top: 6px;
+    border-radius: 4px;
+    background: #bac3cd;
+}
+
+/* no_content_container: the text at 19,28 and Frank at 150. */
+.octane-collectibles-rewards-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.octane-collectibles-rewards-empty > span {
+    height: 146px;
+    padding: 24px 14px 0;
+    text-align: center;
+}
+
+.octane-collectibles-rewards-empty > img {
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 /* ---- transfer / info / mint ---- */
@@ -822,11 +1014,21 @@
 }
 
 .octane-collectibles-transfer-safe {
+    /* 400x180 at 42,120. */
+    position: absolute;
+    left: 50%;
+    top: 116px;
     width: 400px;
     max-width: 100%;
     height: 180px;
-    margin: 0 auto;
+    transform: translateX(-50%);
     background: url("@/assets/images/collectibles/collectables_transfer_safe.png") no-repeat center / contain;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+.octane-collectibles-transfer,
+.octane-collectibles-info {
+    position: relative;
 }
 
 .octane-collectibles-transfer-form,
@@ -836,8 +1038,29 @@
     gap: 6px;
 }
 
+/* transfer_container: 488x50 at the foot. */
+.octane-collectibles-transfer-form {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50px;
+    padding: 0 10px;
+    border-radius: 4px;
+    background: #bac3cd;
+    color: #000;
+}
+
 .octane-collectibles-transfer-form .octane-collectibles-search {
-    flex: 1;
+    flex: 0 1 260px;
+}
+
+.octane-collectibles-transfer-fee {
+    margin-left: auto;
+}
+
+.octane-collectibles-transfer-fee .octane-collectibles-button {
+    min-width: 100px;
 }
 
 /* transfer_fee_text: 16 px, bold=false. */
@@ -851,21 +1074,40 @@
     font-weight: bold;
 }
 
+/* collectables_collection_default at twice its size: 216x264 at 128,155. */
+.octane-collectibles-info-cabinet {
+    position: absolute;
+    left: 123px;
+    top: 151px;
+    width: 216px;
+    height: 264px;
+    background: url("@/assets/images/collectibles/collectables_collection_default.png") no-repeat center / 100% 100%;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
 .octane-collectibles-info-text a {
     color: #82d1ed;
 }
 
+/* loaded_content of mintingContainer: heading 58, furniture 260, footer 100. */
+.octane-collectibles-mint {
+    gap: 4px;
+    padding: 0;
+}
+
 .octane-collectibles-mint-header {
     display: flex;
+    flex: 0 0 56px;
     flex-direction: column;
     gap: 2px;
+    padding: 0 10px;
+    overflow: hidden;
 }
 
 .octane-collectibles-mint-body {
-    flex: 1;
-    min-height: 0;
+    flex: 0 0 260px;
     display: flex;
-    gap: 6px;
+    gap: 12px;
 }
 
 .octane-collectibles-mint-grid {
@@ -873,57 +1115,101 @@
 }
 
 .octane-collectibles-mint-preview {
-    flex: 1;
+    flex: 0 1 290px;
     display: flex;
     flex-direction: column;
 }
 
-.octane-collectibles-preview.is-mint {
-    flex: 1;
-}
-
+/* mint_info_container: 290x46 at 214; the lock at 7,208, text and bar from 64. */
 .octane-collectibles-mint-lock {
     position: absolute;
-    left: 6px;
-    right: 6px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46px;
+    padding: 3px 6px 0 64px;
+    background: rgba(0, 0, 0, 0.67);
+    font-size: 11px;
+}
+
+.octane-collectibles-mint-lock > img {
+    position: absolute;
+    left: 7px;
+    bottom: 6px;
+    image-rendering: var(--octane-pixel-art, pixelated);
+}
+
+.octane-collectibles-mint-lock > span {
+    display: block;
+    height: 21px;
+}
+
+.octane-collectibles-mint-lock > .octane-collectibles-timer {
+    margin-top: 0;
+}
+
+/* no_furni_notify: 282x50 at 4,30, 0x5a1003 at 82 %. */
+.octane-collectibles-mint-nofurni {
+    position: absolute;
+    left: 4px;
+    right: 4px;
     top: 30px;
     display: flex;
     align-items: center;
-    gap: 6px;
-}
-
-.octane-collectibles-mint-lock img {
-    width: 34px;
-    height: auto;
-}
-
-.octane-collectibles-preview.is-mint .octane-collectibles-timer {
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    bottom: 42px;
-}
-
-.octane-collectibles-mint-nofurni {
-    position: absolute;
-    left: 6px;
-    right: 6px;
-    bottom: 64px;
+    justify-content: center;
+    height: 50px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: rgba(90, 16, 3, 0.82);
+    font-size: 11px;
     text-align: center;
 }
 
+/* category_footer: 488x100, the two boxes 200x72 at 14. */
 .octane-collectibles-stamps {
     display: flex;
+    flex: 0 0 100px;
     align-items: center;
-    gap: 10px;
-    padding: 6px;
+    justify-content: center;
+    gap: 4px;
     border-radius: 4px;
-    background: #3a3a3a;
+    background: #bac3cd;
+    color: #000;
+}
+
+.octane-collectibles-stamps-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 200px;
+    height: 72px;
+    padding: 0 12px;
+    border-radius: 4px;
+    background: #d6dbe1;
+}
+
+.octane-collectibles-stamps-box.is-buy {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 4px;
+}
+
+.octane-collectibles-stamps-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.octane-collectibles-stamps-row .octane-collectibles-button {
+    min-width: 100px;
 }
 
 .octane-collectibles-stamps-icon {
     width: 48px;
-    height: 40px;
+    height: 48px;
+    image-rendering: var(--octane-pixel-art, pixelated);
 }
 
 .octane-collectibles-stamps-balance {
@@ -940,13 +1226,6 @@
     font-size: 30px;
     font-weight: 400;
     line-height: 1;
-}
-
-.octane-collectibles-stamps-buy {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
 }
 
 .octane-collectibles-select.is-small {
@@ -1015,9 +1294,13 @@
     height: 300px;
 }
 
+/* rotating_star: the star multiplied by 0xffecac. */
 .octane-collectibles-reward-box-star {
     left: 0;
     top: 0;
+    background: #ddeca3;
+    -webkit-mask: url("@/assets/images/collectibles/bg_star_300x300.png") no-repeat center;
+    mask: url("@/assets/images/collectibles/bg_star_300x300.png") no-repeat center;
     opacity: 0.75;
 }
 
@@ -1135,4 +1418,9 @@
 .octane-inventory-collectibles-state {
     padding: 24px;
     text-align: center;
+}
+
+/* PurchaseConfirmationDialog of a collectible or of stamps: the title bar in 0x2a2a2a. */
+.octane-card-shell.octane-card-frame-3.octane-catalog-purchase-confirm.is-collectible {
+    --octane-card-frame-3-title: #2a2a2a;
 }

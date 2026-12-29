@@ -1,6 +1,6 @@
 import { AddLinkEventTracker, type ILinkEventTracker, RemoveLinkEventTracker } from '@octane/renderer';
 import { useEffect, useRef } from 'react';
-import { LocalizeText, NotificationAlertType } from '../../api';
+import { isWiredMenuEnabled, LocalizeText, NotificationAlertType } from '../../api';
 import { TABS } from '../../components/wired-tools/WiredCreatorTools.constants';
 import type { WiredToolsTab } from '../../components/wired-tools/WiredCreatorTools.types';
 import { translateWiredMenuLink } from '../../components/wired-tools/WiredMenuLinks';
@@ -8,13 +8,13 @@ import { useWiredCreatorToolsUiStore } from '../../components/wired-tools/wiredC
 
 // The store builds its setters once and never replaces them: taking them here keeps them out of every render
 // and out of every dependency list.
-const { setIsVisible, setActiveTab, setInspectionType, setIsRoomLogsOpen, setIsSelfDonationOpen } = useWiredCreatorToolsUiStore.getState();
+const { setIsVisible, setActiveTab, openRoomLogs, setIsSelfDonationOpen } = useWiredCreatorToolsUiStore.getState();
 
 export interface WiredCreatorToolsLinksOptions {
     /** Whether the player may read the room's wired; without it every wiredmenu link only alerts. */
     canInspect: boolean;
-    refreshSelectedFurni: (objectId: number, category: number) => void;
-    refreshSelectedUser: (roomIndex: number) => void;
+    inspectFurni: (objectId: number, category: number) => void;
+    inspectUser: (roomIndex: number) => void;
     simpleAlert: ((message: string, type?: string, clickUrl?: string, clickUrlText?: string, title?: string) => void) | null;
     /** A variables link names the variable to open once the catalogue has it. */
     setPendingVariableName: (name: string) => void;
@@ -24,13 +24,7 @@ export interface WiredCreatorToolsLinksOptions {
  * The links that open the Wired creator tools: our own `wired-tools/...` (show, open, hide, toggle, invalid,
  * inspection/furni|user, logs, selfdonation, tab) and the official `wiredmenu/...` ones, which are translated to ours.
  */
-export const useWiredCreatorToolsLinks = ({
-    canInspect,
-    refreshSelectedFurni,
-    refreshSelectedUser,
-    simpleAlert,
-    setPendingVariableName
-}: WiredCreatorToolsLinksOptions) => {
+export const useWiredCreatorToolsLinks = ({ canInspect, inspectFurni, inspectUser, simpleAlert, setPendingVariableName }: WiredCreatorToolsLinksOptions) => {
     const canInspectRef = useRef(false);
 
     useEffect(() => {
@@ -39,27 +33,18 @@ export const useWiredCreatorToolsLinks = ({
                 const parts = url.split('/');
 
                 if (parts.length < 2) return;
+                if (parts[1] !== 'hide' && !isWiredMenuEnabled()) return;
 
                 switch (parts[1]) {
                     case 'show':
-                        setActiveTab('monitor');
-                        setIsVisible(true);
-                        return;
                     case 'open':
-                        // wiredmenu/open: the menu on its current tab.
                         setIsVisible(true);
                         return;
                     case 'hide':
                         setIsVisible(false);
                         return;
                     case 'toggle':
-                        setIsVisible((prevValue) => {
-                            const nextValue = !prevValue;
-
-                            if (nextValue) setActiveTab('monitor');
-
-                            return nextValue;
-                        });
+                        setIsVisible((prevValue) => !prevValue);
                         return;
                     case 'invalid':
                         if (simpleAlert)
@@ -79,8 +64,7 @@ export const useWiredCreatorToolsLinks = ({
                                     const category = parseInt(parts[4] ?? '-1', 10);
 
                                     if (Number.isInteger(objectId) && Number.isInteger(category)) {
-                                        setInspectionType('furni');
-                                        refreshSelectedFurni(objectId, category);
+                                        inspectFurni(objectId, category);
                                         setActiveTab('inspection');
                                         setIsVisible(true);
                                     }
@@ -90,8 +74,7 @@ export const useWiredCreatorToolsLinks = ({
                                     const roomIndex = parseInt(parts[3], 10);
 
                                     if (Number.isInteger(roomIndex)) {
-                                        setInspectionType('user');
-                                        refreshSelectedUser(roomIndex);
+                                        inspectUser(roomIndex);
                                         setActiveTab('inspection');
                                         setIsVisible(true);
                                     }
@@ -101,14 +84,7 @@ export const useWiredCreatorToolsLinks = ({
                         }
                         return;
                     case 'logs':
-                        // The log action's header button: the room log window. As the official menu does, a closed
-                        // menu is shown first, on its monitor tab.
-                        setIsVisible((prevValue) => {
-                            if (!prevValue) setActiveTab('monitor');
-
-                            return true;
-                        });
-                        setIsRoomLogsOpen(true);
+                        openRoomLogs();
                         return;
                     case 'selfdonation':
                         // selfdonation/open: the sandbox donation tool (the server decides who may use it).
@@ -152,7 +128,7 @@ export const useWiredCreatorToolsLinks = ({
             RemoveLinkEventTracker(linkTracker);
             RemoveLinkEventTracker(wiredMenuTracker);
         };
-    }, [refreshSelectedFurni, refreshSelectedUser, simpleAlert, setIsRoomLogsOpen, setPendingVariableName]);
+    }, [inspectFurni, inspectUser, simpleAlert, setPendingVariableName]);
 
     useEffect(() => {
         canInspectRef.current = canInspect;

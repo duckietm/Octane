@@ -2,9 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     canHighlightWiredBoxesFor,
     getWiredObjectInspectionRequest,
-    getWiredObjectInspectionValues,
     isWiredObjectInspectionFor,
-    toWiredInspectionAssignments,
     WIRED_INSPECTION_OBJECT_TYPE_FURNI,
     WIRED_INSPECTION_OBJECT_TYPE_GLOBAL,
     WIRED_INSPECTION_OBJECT_TYPE_USER,
@@ -64,24 +62,6 @@ describe('WiredObjectInspection', () => {
             expect(isWiredObjectInspectionFor(user, { type: 1, objectId: 5 })).toBe(true);
             expect(isWiredObjectInspectionFor(user, { type: 1, objectId: 6 })).toBe(false);
             expect(isWiredObjectInspectionFor(room, { type: -10, objectId: 0 })).toBe(true);
-        });
-    });
-
-    describe('getWiredObjectInspectionValues', () => {
-        it('keys the values of one target by their definition box id and skips the rest', () => {
-            const data = furniData(77, { 'furni:12': 5, 'furni:30': -2, 'user:12': 9, 'room:4': 1, 'furni:abc': 3, '@position_x': 4 });
-
-            expect([...getWiredObjectInspectionValues(data, 'furni')]).toEqual([
-                [12, 5],
-                [30, -2]
-            ]);
-            expect([...getWiredObjectInspectionValues(data, 'user')]).toEqual([[12, 9]]);
-            expect([...getWiredObjectInspectionValues(data, 'room')]).toEqual([[4, 1]]);
-            expect(getWiredObjectInspectionValues(null, 'furni').size).toBe(0);
-        });
-
-        it('turns values into held assignments for the table and its give/remove buttons', () => {
-            expect(toWiredInspectionAssignments(new Map([[12, 5]]))).toEqual([{ variableItemId: 12, value: 5, hasValue: true, createdAt: 0, updatedAt: 0 }]);
         });
     });
 

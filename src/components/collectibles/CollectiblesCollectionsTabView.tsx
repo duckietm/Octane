@@ -9,6 +9,7 @@ import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { ToggleButton } from '../../common/ToggleButton';
 import {
     bonusTimer,
+    chatStyleEasterEggName,
     collectionOwnedCount,
     collectionPreview,
     collectionProgressColor,
@@ -34,6 +35,7 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
     const { pendingClaims = {}, claimCollection = null } = useCollectibles('pendingClaims', 'claimCollection');
     const isHandheld = useIsHandheld();
     const [selected, setSelected] = useState<CollectibleProductData>(null);
+    const [picks, setPicks] = useState({ code: '', count: 0 });
     const [now, setNow] = useState(() => Date.now());
     const owned = collectionOwnedCount(collection);
     const total = collection.items.length;
@@ -52,12 +54,22 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
     }, [timer?.visible, timer?.expired]);
 
     const complete = owned === total && total > 0;
-    const toggleItem = (item: CollectibleProductData) => setSelected((current) => (current?.productCode === item.productCode ? null : item));
+    const toggleItem = (item: CollectibleProductData) => {
+        if (selected?.productCode === item.productCode) {
+            setSelected(null);
+            return;
+        }
+
+        setSelected(item);
+        setPicks((current) => ({ code: item.productCode, count: current.code === item.productCode ? current.count + 1 : 1 }));
+    };
+    const chatName = selectedItem ? chatStyleEasterEggName(picks.count) : '';
     const claim = () => claimCollection?.(collection.collectionId, preview.kind === 'bonus');
 
     if (isHandheld) {
         return (
             <HandheldCollectiblesCollectionView
+                chatName={chatName}
                 collection={collection}
                 complete={complete}
                 owned={owned}
@@ -86,7 +98,7 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                     <div className="octane-collectibles-preview-star" />
                     <div className="octane-collectibles-preview-image">
                         {selectedItem ? (
-                            <CollectibleProductImageView product={selectedItem} />
+                            <CollectibleProductImageView chatName={chatName} product={selectedItem} />
                         ) : preview.kind === 'collection' ? (
                             <div className="octane-collectibles-collection-default" />
                         ) : (
@@ -155,7 +167,11 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                                 )}
                             </div>
                             {preview.claimable && (
-                                <BaseButton className="octane-collectibles-button is-green octane-collectibles-claim-button" onClick={claim}>
+                                <BaseButton
+                                    className="octane-collectibles-button is-green octane-collectibles-claim-button"
+                                    disabled={preview.waiting}
+                                    onClick={claim}
+                                >
                                     {localizeWithFallback('collectibles.claim', 'Claim reward')}
                                 </BaseButton>
                             )}
@@ -198,7 +214,7 @@ const CollectionDetailView: FC<{ collection: CollectibleCollectionData; onBack?:
                             onClick={() => toggleItem(item)}
                         >
                             <CollectibleProductImageView icon product={item} />
-                            <span className="octane-collectibles-item-amount">{`x${item.amount}`}</span>
+                            <span className={`octane-collectibles-item-amount${item.amount > 0 ? '' : ' is-none'}`}>{`x${item.amount}`}</span>
                             {item.amount > 0 && <img alt="" className="octane-collectibles-item-check" draggable={false} src={checkmarkIcon} />}
                         </ToggleButton>
                     ))}
@@ -260,13 +276,22 @@ export const CollectiblesCollectionsTabView: FC = () => {
                         <option value="1">{localizeWithFallback('collectibles.sort.progress', 'Progress')}</option>
                         <option value="2">{localizeWithFallback('collectibles.sort.score', 'Score')}</option>
                     </Select>
-                    <input
-                        aria-label={localizeWithFallback('generic.search', 'Search')}
-                        className="octane-collectibles-search"
-                        placeholder={localizeWithFallback('generic.search', 'Search')}
-                        value={search}
-                        onChange={(event) => setSearch(event.target.value)}
-                    />
+                    <div className="octane-collectibles-search-box">
+                        <input
+                            aria-label={localizeWithFallback('generic.search', 'Search')}
+                            className="octane-collectibles-search"
+                            placeholder={localizeWithFallback('generic.search', 'Search')}
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                        />
+                        {search.length > 0 && (
+                            <BaseButton
+                                aria-label={localizeWithFallback('generic.clear', 'Clear')}
+                                className="octane-collectibles-search-clear"
+                                onClick={() => setSearch('')}
+                            />
+                        )}
+                    </div>
                     <div className="octane-collectibles-navigation">
                         {shown.map((collection) => {
                             const owned = collectionOwnedCount(collection);
@@ -279,17 +304,21 @@ export const CollectiblesCollectionsTabView: FC = () => {
                                     pressed={selected?.collectionId === collection.collectionId}
                                     onClick={() => setSelectedId(collection.collectionId)}
                                 >
-                                    <span
-                                        className="octane-collectibles-navigation-hint"
-                                        style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}
-                                    />
+                                    {owned > 0 && (
+                                        <span
+                                            className="octane-collectibles-navigation-hint"
+                                            style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}
+                                        />
+                                    )}
                                     <span className="octane-collectibles-navigation-title">{collectionTitle(collection)}</span>
-                                    <span
-                                        className="octane-collectibles-progress-pill"
-                                        style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}
-                                    >
-                                        {`${total ? Math.floor((owned * 100) / total) : 0}%`}
-                                    </span>
+                                    {owned > 0 && (
+                                        <span
+                                            className="octane-collectibles-progress-pill"
+                                            style={{ backgroundColor: toHexColor(collectionProgressColor(owned, total)) }}
+                                        >
+                                            {`${total ? Math.floor((owned * 100) / total) : 0}%`}
+                                        </span>
+                                    )}
                                 </ToggleButton>
                             );
                         })}

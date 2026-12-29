@@ -54,6 +54,7 @@
     --hh-air-count-yellow: #ffb11b;
     --hh-air-count-red: #c2332c;
     --hh-air-count-empty: #cbcac1;
+    --hh-air-count-none: #718daa;
 
     /* The dark see-through greys AIR lays over the room, and its black outline (--habbo-toolbar and our HUD panels). */
     --hh-air-hud: rgba(47, 46, 41, 0.8);

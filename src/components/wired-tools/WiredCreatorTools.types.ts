@@ -23,37 +23,13 @@ export interface InspectionFurniSelection {
     info: AvatarInfoFurni;
 }
 
-export interface InspectionFurniLiveState {
-    positionX: number;
-    positionY: number;
-    altitude: number;
-    rotation: number;
-    state: number;
-}
-
 export interface InspectionUserSelection {
     kind: 'user' | 'bot' | 'rentable_bot' | 'pet';
     roomIndex: number;
     name: string;
     figure: string;
-    gender: string;
     userId: number;
-    level: number;
-    achievementScore: number;
-    isHC: boolean;
-    hasRights: boolean;
-    isOwner: boolean;
-    favouriteGroupId: number;
-    roomEntryMethod: string;
-    roomEntryTeleportId: number;
     posture?: string;
-}
-
-export interface InspectionUserLiveState {
-    positionX: number;
-    positionY: number;
-    altitude: number;
-    direction: number;
 }
 
 export interface MonitorStat {
@@ -70,6 +46,8 @@ export interface MonitorLog {
     category: string;
     amount: string;
     latest: string;
+    /** The exact time of the latest occurrence, empty when there is none. */
+    latestExact: string;
     latestReason: string;
     latestSourceId: number;
     latestSourceLabel: string;
@@ -158,15 +136,6 @@ export interface MonitorLogDetails {
     type: string;
 }
 
-export interface InspectionVariable {
-    key: string;
-    value: string;
-    /** A text connector label shown after the value as "value (label)"; editing keeps the bare value. */
-    label?: string;
-    editable?: boolean;
-    valueClassName?: string;
-}
-
 export interface VariableDefinition {
     key: string;
     /** The server's variable id (`user:12`, `-125`, `~133`) of a catalogue variable. */
@@ -201,21 +170,30 @@ export interface VariableTextValue {
     text: string;
 }
 
-export interface VariableManageEntry {
-    categoryLabel: string;
-    createdAt: number;
+/** The variable the "Variable Management" window lists. */
+export interface ManagedVariable {
+    variableId: string;
+    name: string;
+    hasValue: boolean;
+    type: VariablesElementType;
+    /** Kept outside the room (AIR isPersisted): a user's detail then comes from the hotel, not from the room. */
+    isPersisted: boolean;
+}
+
+/** One holder of a variable, opened in the detail window. */
+export interface ManagedHolder {
+    type: VariablesElementType;
     entityId: number;
     entityName: string;
-    manageLabel: string;
-    updatedAt: number;
-    value: number | null;
+    categoryLabel: string;
+    isPersisted: boolean;
 }
 
 export interface VariableHighlightTarget {
     category: number;
-    hasValue: boolean;
     objectId: number;
-    value: number | null;
+    /** The value as its table cell writes it; empty for a variable without one. */
+    text: string;
 }
 
 export interface VariableHighlightOverlay extends VariableHighlightTarget {
@@ -224,42 +202,10 @@ export interface VariableHighlightOverlay extends VariableHighlightTarget {
     y: number;
 }
 
-export interface ManagedHolderVariableEntry {
-    availability: string;
-    createdAt: number;
-    hasValue: boolean;
-    name: string;
-    isReadOnly?: boolean;
-    updatedAt: number;
-    value: number | null;
-    variableItemId: number;
-}
-
-export interface InspectionUserTeamData {
-    colorId: number;
-    typeId: number;
-    score: number;
-}
-
-export interface TeamEffectData {
-    colorId: number;
-    typeId: number;
-}
-
 export interface ParsedWallLocation {
     width: number;
     height: number;
     localX: number;
     localY: number;
     direction: string;
-}
-
-export interface HotelDateTimeParts {
-    year: number;
-    month: number;
-    day: number;
-    hour: number;
-    minute: number;
-    second: number;
-    millisecond: number;
 }

@@ -1979,7 +1979,7 @@
     // octane.floorplan_editor
     // ------------------------------------------------------------------------
     "octane.floorplan_editor.apply_brush_to_all_tiles": "Fırçayı tüm karelere uygula",
-    "octane.floorplan_editor.area_total_walkable_tiles": "Alan: %total% (%walkable% kare)",
+    "octane.floorplan_editor.area_tiles": "Alan: %total% kare",
     "octane.floorplan_editor.brush_height": "Fırça yüksekliği",
     "octane.floorplan_editor.brush_height_h": "Fırça yüksekliği %h%",
     "octane.floorplan_editor.brush_height_selected_h": "Fırça yüksekliği %selected_h%",
@@ -2005,8 +2005,7 @@
     "octane.floorplan_editor.rotate_left": "Sola döndür",
     "octane.floorplan_editor.rotate_right": "Sağa döndür",
     "octane.floorplan_editor.set_height": "Yüksekliği ayarla",
-    "octane.floorplan_editor.thicker": "Daha kalın",
-    "octane.floorplan_editor.thinner": "Daha ince",
+    "octane.floorplan_editor.size_limit": "En büyük kat planına ulaştın: %side% x %side% kare.",
     "octane.floorplan_editor.undo_ctrl_z": "Geri al (Ctrl+Z)",
     "octane.floorplan_editor.view_from_the_other_side": "Diğer taraftan görünüm",
     "octane.floorplan_editor.wall_height": "Duvar yüksekliği",

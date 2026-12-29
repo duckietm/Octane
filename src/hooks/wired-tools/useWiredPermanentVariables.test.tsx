@@ -29,15 +29,10 @@ vi.mock('../events', () => ({
 }));
 
 import { WiredUserPermanentVariablesListEvent } from '@octane/renderer';
-import {
-    permanentVariableItemId,
-    useWiredPermanentVariables,
-    WIRED_PERMANENT_VARIABLE_CREATE,
-    WIRED_PERMANENT_VARIABLE_DELETE
-} from './useWiredPermanentVariables';
+import { useWiredPermanentVariables } from './useWiredPermanentVariables';
 
 const list = (entityId: number, variables: { variableId: string; value: number }[]) => ({
-    getParser: () => ({ entityId, entityFigure: 'hr-1', variables })
+    getParser: () => ({ entityType: 1, entityId, entityName: 'Test 1', entityFigure: 'hr-1', ownerId: 0, ownerName: '', variables })
 });
 
 describe('useWiredPermanentVariables', () => {
@@ -57,26 +52,26 @@ describe('useWiredPermanentVariables', () => {
     it('keeps only the answer for its holder and drops it when the holder changes', () => {
         const { result, rerender } = renderHook(({ key }) => useWiredPermanentVariables(key), { initialProps: { key: 7 as number | null } });
 
-        expect(result.current.variables).toBeNull();
+        expect(result.current.holder).toBeNull();
 
         act(() => mocks.handlers.get(WiredUserPermanentVariablesListEvent)?.(list(8, [{ variableId: 'user:10', value: 1 }])));
-        expect(result.current.variables).toBeNull();
+        expect(result.current.holder).toBeNull();
 
         act(() => mocks.handlers.get(WiredUserPermanentVariablesListEvent)?.(list(7, [{ variableId: 'user:10', value: 5 }])));
-        expect(result.current.variables).toEqual([{ variableId: 'user:10', value: 5 }]);
-        expect(result.current.figure).toBe('hr-1');
+        expect(result.current.holder?.variables).toEqual([{ variableId: 'user:10', value: 5 }]);
+        expect(result.current.holder?.figure).toBe('hr-1');
 
         rerender({ key: 9 });
-        expect(result.current.variables).toBeNull();
+        expect(result.current.holder).toBeNull();
     });
 
     it('sends changes with the official actions', () => {
         const { result } = renderHook(() => useWiredPermanentVariables(7));
 
         mocks.sent.length = 0;
-        act(() => result.current.change(10, 4, WIRED_PERMANENT_VARIABLE_CREATE));
-        act(() => result.current.change(10, 0, WIRED_PERMANENT_VARIABLE_DELETE));
-        act(() => result.current.change(0, 1, WIRED_PERMANENT_VARIABLE_CREATE));
+        act(() => result.current.change('user:10', 4, 1));
+        act(() => result.current.change('user:10', 0, 2));
+        act(() => result.current.change('', 1, 1));
         act(() => result.current.refresh());
 
         expect(mocks.sent).toEqual([
@@ -86,9 +81,12 @@ describe('useWiredPermanentVariables', () => {
         ]);
     });
 
-    it('reads the item id of a user variable id', () => {
-        expect(permanentVariableItemId('user:12')).toBe(12);
-        expect(permanentVariableItemId('furni:12')).toBe(0);
-        expect(permanentVariableItemId('')).toBe(0);
+    it('loads until the answer for its holder came', () => {
+        const { result } = renderHook(() => useWiredPermanentVariables(7));
+
+        expect(result.current.isLoading).toBe(true);
+
+        act(() => mocks.handlers.get(WiredUserPermanentVariablesListEvent)?.(list(7, [])));
+        expect(result.current.isLoading).toBe(false);
     });
 });

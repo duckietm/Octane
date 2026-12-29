@@ -23,6 +23,7 @@ import {
     GetOptionalConfigurationValue,
     isBuildersClubEnabled,
     isHousekeepingEnabled,
+    isWiredMenuEnabled,
     localizeWithFallback,
     MessengerIconState,
     OpenMessengerChat,
@@ -185,7 +186,8 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = (props) => {
     const toolbarOpaqueClass = useMemo(() => (GetOptionalConfigurationValue<boolean>('toolbar.transparent', true) === false ? ' is-opaque' : ''), []);
     const buildersClubEnabled = useMemo(() => isBuildersClubEnabled(), []);
     const fortuneWheelEnabled = useMemo(() => GetConfigurationValue<boolean>('toolbar.fortunewheel.enabled', true), []);
-    const { openMonitor, showToolbarButton } = useWiredTools('openMonitor', 'showToolbarButton');
+    const { openMonitor, showToolbarButton: wantsWiredButton } = useWiredTools('openMonitor', 'showToolbarButton');
+    const showToolbarButton = wantsWiredButton && isWiredMenuEnabled();
     const { enabled: soundboardEnabled, reset: resetSoundboard } = useSoundboard('enabled', 'reset');
     const { available: buildHeightAvailable, toggle: toggleBuildHeight } = useBuildHeight();
     const isMod = useHasPermission('acc_supporttool');

@@ -372,13 +372,11 @@
     border: 1px solid #000;
     border-radius: 3px;
     background: #fff;
+    color: #000;
+    font-size: 12px;
     line-height: 16px;
-}
-
-.octane-wired-holder__lines > div {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: pre;
+    resize: none;
 }
 
 /* variable_values_table_container: 303 x 211. */
@@ -386,27 +384,223 @@
     height: 211px;
 }
 
-.octane-wired-holder__table tbody tr {
+/* TableRowView: the selected row, 0xb8e2fc while the table holds the focus, 0xd1d1d1 when it does not. */
+.octane-wired-table__border tbody tr[aria-selected] {
     cursor: pointer;
 }
 
-/* TableRowView: the selected row, 0xb8e2fc. */
 .octane-wired-table__border tbody tr.is-selected {
+    background: #d1d1d1;
+}
+
+.octane-wired-table__border:focus-within tbody tr.is-selected {
     background: #b8e2fc;
 }
 
-.octane-wired-holder__value-column {
-    width: 96px;
+.octane-wired-table__border:focus {
+    outline: none;
 }
 
-.octane-wired-holder .octane-wired-holder__value-input {
+/* The variables of an object: the name 65 %, the value 35 %. */
+.octane-wired-rows td {
+    position: relative;
+}
+
+.octane-wired-rows__value {
+    position: relative;
+    width: 35%;
+}
+
+.octane-wired-holder .octane-wired-rows__value {
+    text-align: right;
+}
+
+.octane-wired-inspection__table {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* TableCellView: a cell is plain text until a double-click opens it as a field. */
+.octane-wired-cell {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: inherit;
+}
+
+.octane-wired-cell.is-packed,
+.octane-handheld-wired__row-value.is-packed {
+    color: #9b01c6;
+}
+
+.octane-wired-cell.is-hidden,
+.octane-handheld-wired__row-value.is-hidden {
+    color: #ff5733;
+}
+
+.octane-wired-menu .octane-wired-cell__field {
     box-sizing: border-box;
-    width: 86px;
-    height: 18px;
+    width: 100%;
+    height: 17px;
+    margin: 0;
+    padding: 0 2px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+/* A value that changed lights up for half a second. */
+.octane-wired-cell__flash {
+    position: absolute;
+    inset: 0;
+    background: #ffd800;
+    opacity: 0;
+    pointer-events: none;
+    animation: octane-wired-cell-flash 500ms linear;
+}
+
+@keyframes octane-wired-cell-flash {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* create_var_bubble: 186 wide, over the table above the Give variable button. */
+.octane-wired-give.is-bubble {
+    position: absolute;
+    right: -5px;
+    bottom: calc(100% + 6px);
+    z-index: 10;
+    box-sizing: border-box;
+    width: 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 17px;
+    border: 1px solid #000;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.octane-wired-give.is-bubble > button {
+    margin-top: 6px;
+    height: 25px;
+}
+
+.octane-wired-menu .octane-wired-give__value {
+    box-sizing: border-box;
+    width: 80px;
+    height: 22px;
     padding: 0 3px;
     border: 1px solid #000;
+    border-radius: 0;
     background: #fff;
+    color: #000;
     font-size: 12px;
+}
+
+.octane-wired-menu .octane-wired-give__value:disabled {
+    background: #dadada;
+}
+
+/* wired_menu_view header (498 x 50): the frame 0x486f81, the strip 0x235061 with its box drawings, the title. */
+.octane-wired-header {
+    position: relative;
+    flex: 0 0 50px;
+    height: 50px;
+    overflow: hidden;
+    border: 2px solid #486f81;
+    background: #235061;
+}
+
+.octane-wired-header__lines {
+    position: absolute;
+    max-width: none;
+    opacity: 0.3;
+    image-rendering: pixelated;
+}
+
+.octane-wired-header__title {
+    position: absolute;
+    inset: 12px 0 auto;
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 20px;
+    text-align: center;
+}
+
+.octane-wired-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(218, 218, 218, 0.75);
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.octane-wired-menu .octane-wired-link {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #1b57b2;
+    font: inherit;
+    text-align: left;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.octane-wired-menu .octane-wired-link:hover {
+    text-decoration: underline;
+}
+
+/* wired_error_info (337 wide): the name, the 40 x 40 icon at the top right, the text. */
+.octane-wired-error {
+    width: 337px;
+    min-width: 337px;
+    max-width: 337px;
+}
+
+.octane-wired-error__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+}
+
+.octane-wired-holder__profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
 }
 
 /* delete_var_btn and add_var_btn: 145 x 25, 13 px apart. */
@@ -425,32 +619,41 @@
     padding-right: 2px !important;
 }
 
-/* create_var_bubble: 186 wide, over the table above the Give variable button. */
-.octane-wired-holder__bubble {
-    position: absolute;
-    right: -5px;
-    bottom: calc(100% + 6px);
-    z-index: 10;
-    box-sizing: border-box;
-    width: 186px;
+/* AIR: these windows grow in height and their table with them. */
+.octane-wired-menu.is-resizable {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding: 8px;
-    border: 1px solid #000;
-    border-radius: 6px;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    resize: vertical;
+    overflow: hidden;
 }
 
-.octane-wired-holder__bubble > button {
-    margin-top: 6px;
-    height: 25px;
+.octane-wired-logs.is-resizable {
+    height: 462px;
+    min-height: 380px;
+    max-height: 700px;
 }
 
-.octane-wired-holder .octane-wired-holder__give-value {
-    width: 80px;
-    height: 22px;
+.octane-wired-holder.is-resizable {
+    height: 480px;
+    min-height: 400px;
+    max-height: 650px;
+}
+
+.is-resizable > .octane-wired-logs__content,
+.is-resizable > .octane-wired-holder__content {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.is-resizable .octane-wired-holder__section.is-variables {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.is-resizable :is(.octane-wired-logs__table, .octane-wired-vars__table, .octane-wired-holder__table) {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
 }
 
 /* AIR wired_menu_view, variable_overview_container (500 x 382): the Variables tab of the wired menu. */

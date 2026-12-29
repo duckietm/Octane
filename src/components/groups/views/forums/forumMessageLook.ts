@@ -65,7 +65,7 @@ export interface ForumMessageBlock {
 /**
  * The text of a message as the blocks a phone card draws: the lines in their order, runs of quoted lines (the ">" rule
  * the composer writes quotes with) set apart from the author's own. Blank lines at the edges of a block are dropped,
- * since the gap between two blocks stands for them. Nothing else in a message is markup.
+ * since the gap between two blocks stands for them. forumTextRuns reads the markup inside the lines.
  */
 export const forumMessageBlocks = (text: string): ForumMessageBlock[] => {
     const blocks: ForumMessageBlock[] = [];
@@ -85,4 +85,62 @@ export const forumMessageBlocks = (text: string): ForumMessageBlock[] => {
     }
 
     return blocks.filter((block) => block.lines.length > 0);
+};
+
+/** A piece of a message in one look. */
+export interface ForumTextRun {
+    text: string;
+    bold: boolean;
+    italic: boolean;
+    underline: boolean;
+}
+
+/** MessageListView.LINE_PATTERN: *bold*, _italic_ or @name, the first of a line; a backslash before one keeps it as typed. */
+const FORUM_MARKUP = /\\?(?:(?:\*([^*]+)\*)|(?:_([^_]+)_)|(?:@\S+))/;
+
+type ForumTextLook = Omit<ForumTextRun, 'text'>;
+
+/** MessageListView.parseMessageChunk: bold and italic get a space on both sides, a name loses its "@" and is underlined. */
+const parseForumChunk = (chunk: string, look: ForumTextLook, add: (text: string, look: ForumTextLook) => void) => {
+    let rest = chunk;
+
+    for (let match = FORUM_MARKUP.exec(rest); match; match = FORUM_MARKUP.exec(rest)) {
+        const { index } = match;
+        const found = match[0];
+        const sign = rest.charAt(index);
+        const inner = found.slice(1, -1);
+
+        add(rest.slice(0, index), look);
+
+        if (sign === '*' || sign === '_') {
+            add(' ', look);
+            parseForumChunk(inner, sign === '*' ? { ...look, bold: true } : { ...look, italic: true }, add);
+            add(' ', look);
+            rest = rest.slice(index + found.length);
+        } else if (sign === '@' && (index === 0 || rest.charAt(index - 1) === ' ')) {
+            add(found.slice(1), { ...look, underline: true });
+            rest = rest.slice(index + found.length);
+        } else {
+            add(sign === '@' ? rest.slice(index, index + 2) : rest.charAt(index + 1), look);
+            rest = rest.slice(index + 2);
+        }
+    }
+
+    add(rest, look);
+};
+
+/** One line of a message as runs of one look each; a line without markup is one run. */
+export const forumTextRuns = (line: string): ForumTextRun[] => {
+    const runs: ForumTextRun[] = [];
+
+    parseForumChunk(line, { bold: false, italic: false, underline: false }, (text, look) => {
+        if (!text) return;
+
+        const last = runs[runs.length - 1];
+
+        if (last && last.bold === look.bold && last.italic === look.italic && last.underline === look.underline) last.text += text;
+        else runs.push({ text, ...look });
+    });
+
+    return runs;
 };

@@ -69,6 +69,7 @@ vi.mock('../../../api', async () => {
     return {
         ...header,
         ...style,
+        isWiredStylePickerEnabled: () => true,
         CreateLinkEvent: (link: string) => mocks.links.push(link),
         GetConfigurationValue: () => '',
         NotificationBubbleType: { INFO: 'info' },

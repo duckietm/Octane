@@ -4,6 +4,7 @@ import { localizeWithFallback, SendMessageComposer } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { Checkbox } from '../../common/Checkbox';
+import { raiseWindow } from '../../common/draggable-window/DraggableWindow';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Select } from '../../common/Select';
 import { useMessageEvent } from '../../hooks';
@@ -35,7 +36,11 @@ interface LogPage {
     query: string;
 }
 
+const WINDOW_KEY = 'wired-room-logs';
+
 export interface WiredRoomLogsViewProps {
+    /** Counts how often the window was asked for. */
+    request?: number;
     onClose: () => void;
 }
 
@@ -58,7 +63,7 @@ export const wiredLogLevelLabel = (level: number): string => {
  * puts its filters back into the controls and scrolls to the top; an auto refresh leaves both
  * alone.
  */
-export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
+export const WiredRoomLogsView = ({ request = 0, onClose }: WiredRoomLogsViewProps) => {
     const [page, setPage] = useState<LogPage | null>(null);
     const [source, setSource] = useState(-1);
     const [level, setLevel] = useState(-1);
@@ -115,10 +120,11 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
         }
     });
 
-    // The first page, with no filters.
     useEffect(() => {
+        pageRequestedSilently.current = false;
         SendMessageComposer(new WiredRoomLogsPageComposer(1, WIRED_ROOM_LOGS_PAGE_SIZE, -1, -1, ''));
-    }, []);
+        raiseWindow(WINDOW_KEY);
+    }, [request]);
 
     const updateFilters = (changes: Partial<{ source: number; level: number; query: string }> = {}) => {
         if (!requests.canRequestNewPage(false)) return;
@@ -154,9 +160,9 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
     }, [autoRefresh, refreshEpoch]);
 
     const columns: WiredTableColumn[] = [
-        { id: 'timestamp', title: localizeWithFallback('wiredmenu.logs_overview.col.timestamp', 'Timestamp'), className: 'w-37.5', handheld: 'meta' },
-        { id: 'source', title: localizeWithFallback('wiredmenu.logs_overview.col.source', 'Source'), className: 'w-37.5', handheld: 'meta' },
-        { id: 'level', title: localizeWithFallback('wiredmenu.logs_overview.col.level', 'Level'), className: 'w-20', handheld: 'meta' },
+        { id: 'timestamp', title: localizeWithFallback('wiredmenu.logs_overview.col.timestamp', 'Timestamp'), className: 'w-[20%]', handheld: 'meta' },
+        { id: 'source', title: localizeWithFallback('wiredmenu.logs_overview.col.source', 'Source'), className: 'w-[8%]', handheld: 'meta' },
+        { id: 'level', title: localizeWithFallback('wiredmenu.logs_overview.col.level', 'Level'), className: 'w-[8%]', handheld: 'meta' },
         { id: 'message', title: localizeWithFallback('wiredmenu.logs_overview.col.message', 'Message'), handheld: 'title' }
     ];
 
@@ -165,13 +171,13 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
 
         switch (columnId) {
             case 'timestamp':
-                return { content: entry.timestampStr, title: entry.timestampStr, className: `${className} tabular-nums` };
+                return { content: entry.timestampStr, title: entry.timestampStr, copyText: entry.timestampStr, className: `${className} tabular-nums` };
             case 'source':
                 return { content: wiredLogSourceLabel(entry.logSource), className };
             case 'level':
                 return { content: wiredLogLevelLabel(entry.logLevel), className };
             default:
-                return { content: entry.logMessage, title: entry.logMessage, className };
+                return { content: entry.logMessage, title: entry.logMessage, copyText: entry.logMessage, className };
         }
     };
 
@@ -279,7 +285,7 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
                     </HandheldWiredCard>
                 }
                 title={localizeWithFallback('wiredmenu.logs_overview.title', 'Wired room logs')}
-                uniqueKey="wired-room-logs"
+                uniqueKey={WINDOW_KEY}
                 onClose={onClose}
             >
                 {table}
@@ -293,9 +299,9 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="octane-wired-menu octane-wired-logs"
+                className="octane-wired-menu octane-wired-logs is-resizable"
                 theme="primary-slim"
-                uniqueKey="wired-room-logs"
+                uniqueKey={WINDOW_KEY}
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
                 offsetLeft={560}
                 offsetTop={40}
@@ -333,65 +339,18 @@ export const WiredRoomLogsView = ({ onClose }: WiredRoomLogsViewProps) => {
                         </label>
                         <label className="octane-wired-logs__field">
                             <b>{localizeWithFallback('wiredmenu.logs_overview.log_source', 'Log source:')}</b>
-                            <Select
-                                className="octane-wired-logs__menu"
-                                value={source}
-                                onChange={(event) => {
-                                    const next = Number(event.target.value);
-
-                                    // AIR refuses the menu selection while the limiter holds requests back.
-                                    if (!requests.canRequestNewPage(false)) return;
-
-                                    setSource(next);
-                                    updateFilters({ source: next });
-                                }}
-                            >
-                                <option value={-1}>{localizeWithFallback('wiredmenu.logs_overview.log_source.all', 'All')}</option>
-                                {WIRED_LOG_SOURCES.map((name, index) => (
-                                    <option key={name} value={index}>
-                                        {wiredLogSourceLabel(index)}
-                                    </option>
-                                ))}
+                            <Select className="octane-wired-logs__menu" value={source} onChange={(event) => changeSource(Number(event.target.value))}>
+                                {sourceOptions}
                             </Select>
                         </label>
                         <label className="octane-wired-logs__field">
                             <b>{localizeWithFallback('wiredmenu.logs_overview.log_level', 'Log level:')}</b>
-                            <Select
-                                className="octane-wired-logs__menu"
-                                value={level}
-                                onChange={(event) => {
-                                    const next = Number(event.target.value);
-
-                                    // AIR refuses the menu selection while the limiter holds requests back.
-                                    if (!requests.canRequestNewPage(false)) return;
-
-                                    setLevel(next);
-                                    updateFilters({ level: next });
-                                }}
-                            >
-                                <option value={-1}>{localizeWithFallback('wiredmenu.logs_overview.log_level.all', 'All')}</option>
-                                {WIRED_LOG_LEVELS.map((name, index) => (
-                                    <option key={name} value={index}>
-                                        {wiredLogLevelLabel(index)}
-                                    </option>
-                                ))}
+                            <Select className="octane-wired-logs__menu" value={level} onChange={(event) => changeLevel(Number(event.target.value))}>
+                                {levelOptions}
                             </Select>
                         </label>
                     </div>
-                    <WiredPagedTable
-                        columns={columns}
-                        rows={page?.entries ?? []}
-                        getRowId={(entry) => String(entry.id)}
-                        getCell={getCell}
-                        currentPage={currentPage}
-                        totalEntries={page?.totalEntries ?? 0}
-                        lastPage={lastPage}
-                        requests={requests}
-                        emptyText={localizeWithFallback('wiredmenu.logs_overview.empty', 'No log lines match the current filters')}
-                        pagingTextKey="wiredmenu.logs_overview.bottom_text"
-                        scrollResetKey={scrollKey}
-                        bodyClassName="octane-wired-logs__table"
-                    />
+                    {table}
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

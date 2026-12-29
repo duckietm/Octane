@@ -21,7 +21,8 @@ import { BaseButton } from '../../../../common/BaseButton';
 import { useHelp, useMessageEvent } from '../../../../hooks';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
 import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumPager, forumAge, stripTags } from './GroupForumLayout';
+import { ForumDetails } from './ForumDetails';
+import { FORUM_PAGE_SIZE, FORUM_SURFACE, ForumButton, ForumPager, forumAge } from './GroupForumLayout';
 import { HandheldGroupForumThreadListView } from './HandheldGroupForumThreadListView';
 
 // Thread states: 1 visible, 10 hidden by a group administrator, 20 deleted by Hotel staff.
@@ -188,12 +189,10 @@ export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({
                         const rowColor = `#${background.toString(16).padStart(6, '0')}`;
                         const subject = thread.header === '' ? '(No Subject)' : thread.header;
                         const header = thread.state > 1 && !canModerate && !isStaff ? moderationMessage(thread) : subject;
-                        const details = stripTags(
-                            LocalizeText(
-                                'groupforum.view.thread_details',
-                                ['THREAD_AUTHOR_NAME', 'CREATION_TIME', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
-                                [thread.authorName, forumAge(thread.creationTimeAsSecondsAgo), thread.lastUserName, forumAge(thread.lastCommentTime)]
-                            )
+                        const details = LocalizeText(
+                            'groupforum.view.thread_details',
+                            ['THREAD_AUTHOR_NAME', 'CREATION_TIME', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
+                            [thread.authorName, forumAge(thread.creationTimeAsSecondsAgo), thread.lastUserName, forumAge(thread.lastCommentTime)]
                         );
                         const hideAction = hideActionOf(thread);
                         const buttonCount = (hideAction ? 1 : 0) + (canReport ? 1 : 0);
@@ -230,7 +229,7 @@ export const GroupForumThreadListView: FC<GroupForumThreadListViewProps> = ({
                                 </div>
                                 <div className="octane-forum__thread-body" style={{ left: 21, width: textsWidth, background: rowColor }}>
                                     <GroupText background={background} overrides={isUnread ? { bold: true } : undefined} text={header} x={0} y={0} />
-                                    <GroupText background={background} overrides={flatText(10)} text={details} x={0} y={16} />
+                                    <ForumDetails background={background} html={details} />
                                     {/* header_region and unread_region go to the first unread message (onGoToFirstUnread). */}
                                     <BaseButton className="octane-forum__thread-header" type="button" onClick={() => onOpenThread(thread)} />
                                 </div>

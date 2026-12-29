@@ -1,4 +1,4 @@
-import { EMPTY_DOOR, MAX_NUM_TILE_PER_AXIS, MAX_WALL_HEIGHT, MIN_WALL_HEIGHT } from './constants';
+import { EMPTY_DOOR, HEIGHT_BRUSH_MAX, HEIGHT_BRUSH_MIN, MAX_NUM_TILE_PER_AXIS, MAX_WALL_HEIGHT, MIN_WALL_HEIGHT } from './constants';
 import { parseTilemap } from './encoding';
 import type { FloorplanAction, FloorplanState, Tile } from './types';
 
@@ -15,8 +15,22 @@ export const initialState: FloorplanState = {
     seq: 0
 };
 
-const clampHeight = (h: number): number => Math.max(0, Math.min(26, h | 0));
-const clamp64 = (n: number): number => Math.max(0, Math.min(MAX_NUM_TILE_PER_AXIS - 1, n | 0));
+const clampHeight = (h: number): number => Math.max(HEIGHT_BRUSH_MIN, Math.min(HEIGHT_BRUSH_MAX, h | 0));
+
+/** Whether a place is on the largest plan there can be. */
+export const isOnPlan = (row: number, col: number): boolean => row >= 0 && col >= 0 && row < MAX_NUM_TILE_PER_AXIS && col < MAX_NUM_TILE_PER_AXIS;
+
+/**
+ * AIR's rule for the first row and the first column: together they hold one tile at most, the one the door goes on. Only a new tile
+ * is held to it, so a room that already has more there can still be changed and cleaned up.
+ */
+export const isNewTileAllowed = (tiles: Tile[][], row: number, col: number): boolean => {
+    if (row !== 0 && col !== 0) return true;
+    if (tiles[row]?.[col] && !tiles[row][col].blocked) return true;
+    if (tiles[0]?.some((tile, c) => !tile.blocked && c !== (row === 0 ? col : -1))) return false;
+
+    return !tiles.some((cells, r) => cells[0] && !cells[0].blocked && r !== (col === 0 ? row : -1));
+};
 
 const ensureRect = (tiles: Tile[][], rows: number, cols: number): Tile[][] => {
     const tRows = Math.min(MAX_NUM_TILE_PER_AXIS, Math.max(rows, tiles.length));
@@ -59,8 +73,9 @@ const carryOccupied = (previous: Tile[][], next: Tile[][]): Tile[][] =>
 export const reducer = (state: FloorplanState, action: FloorplanAction): FloorplanState => {
     switch (action.type) {
         case 'PAINT_TILE': {
-            const row = clamp64(action.row);
-            const col = clamp64(action.col);
+            const row = action.row | 0;
+            const col = action.col | 0;
+            if (!isOnPlan(row, col) || !isNewTileAllowed(state.tiles, row, col)) return state;
             if (isLocked(state, state.tiles[row]?.[col])) return state;
             const tiles = ensureRect(state.tiles, row + 1, col + 1);
             const target = { h: clampHeight(action.h), blocked: false };
@@ -91,8 +106,10 @@ export const reducer = (state: FloorplanState, action: FloorplanAction): Floorpl
             return { ...state, tiles: next };
         }
         case 'SET_DOOR': {
-            const x = clamp64(action.x);
-            const y = clamp64(action.y);
+            const x = action.x | 0;
+            const y = action.y | 0;
+            if (!isOnPlan(y, x)) return state;
+            if (action.source === 'local' && (state.tiles[y]?.[x]?.blocked ?? true)) return state;
             if (state.door.x === x && state.door.y === y) return state;
             return { ...state, door: { ...state.door, x, y } };
         }
@@ -188,6 +205,7 @@ export const reducer = (state: FloorplanState, action: FloorplanAction): Floorpl
 
                 switch (state.brush.action) {
                     case 'SET':
+                        if (!isNewTileAllowed(tiles, row, col)) continue;
                         tiles = setTile(tiles, row, col, { h: clampHeight(state.brush.h), blocked: false });
                         break;
                     case 'UNSET':

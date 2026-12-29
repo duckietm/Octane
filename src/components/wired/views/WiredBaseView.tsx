@@ -15,6 +15,7 @@ import { type CSSProperties, type FC, type PropsWithChildren, type ReactNode, us
 import {
     CreateLinkEvent,
     GetWebApiDocsUrl,
+    isWiredStylePickerEnabled,
     LocalizeText,
     localizeWithFallback,
     NotificationBubbleType,
@@ -182,7 +183,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = (props) 
     const isHandheld = useIsHandheld();
     const { showSingleBubble = null, showConfirm = null, simpleAlert = null } = useNotificationActions();
     // Official determineActiveWiredStyle(): the proto furni force their own look, the rest wear the user's pick.
-    const wiredStyle = resolveWiredStyle(accountPreferences?.wiredStyle, furniClassName);
+    const wiredStyle = resolveWiredStyle(isWiredStylePickerEnabled() ? accountPreferences?.wiredStyle : '', furniClassName);
     const styleTokens = WIRED_STYLE_TOKENS[wiredStyle];
     const bannerArt = WIRED_THEME_ART[wiredStyle];
     const popupTheme = useMemo(

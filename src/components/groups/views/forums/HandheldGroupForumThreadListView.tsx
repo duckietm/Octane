@@ -3,6 +3,7 @@ import { type FC, useState } from 'react';
 import { LocalizeText, localizeWithFallback } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { NativeTextTree } from '../../../../common/native-text/NativeTextTree';
+import { HandheldForumDetails } from './ForumDetails';
 import { forumAge, stripTags } from './GroupForumLayout';
 import { moderationMessage, THREAD_DELETED_BY_STAFF, THREAD_HIDDEN_BY_ADMIN } from './GroupForumThreadListView';
 import { ForumIcon, HandheldForumPages } from './HandheldGroupForumParts';
@@ -65,12 +66,10 @@ export const HandheldGroupForumThreadListView: FC<HandheldGroupForumThreadListVi
                             const notice = thread.state > 1 ? moderationMessage(thread) : '';
                             // Who may not moderate reads the notice in place of the subject of a hidden thread.
                             const header = notice && !canManage ? notice : subject;
-                            const details = stripTags(
-                                LocalizeText(
-                                    'groupforum.view.thread_details',
-                                    ['THREAD_AUTHOR_NAME', 'CREATION_TIME', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
-                                    [thread.authorName, forumAge(thread.creationTimeAsSecondsAgo), thread.lastUserName, forumAge(thread.lastCommentTime)]
-                                )
+                            const details = LocalizeText(
+                                'groupforum.view.thread_details',
+                                ['THREAD_AUTHOR_NAME', 'CREATION_TIME', 'LAST_AUTHOR_NAME', 'UPDATE_TIME'],
+                                [thread.authorName, forumAge(thread.creationTimeAsSecondsAgo), thread.lastUserName, forumAge(thread.lastCommentTime)]
                             );
                             const hideAction = hideActionOf(thread);
                             const hasActions = canManage || canReport;
@@ -85,7 +84,7 @@ export const HandheldGroupForumThreadListView: FC<HandheldGroupForumThreadListVi
                                     data-testid={`thread-${thread.threadId}`}
                                     data-unread={isUnread}
                                 >
-                                    <BaseButton className="octane-handheld-forum__row-main" onClick={() => onOpenThread(thread)}>
+                                    <div className="octane-handheld-forum__row-main">
                                         <span className="octane-handheld-forum__row-text">
                                             <span className="octane-handheld-forum__row-title">
                                                 {thread.isPinned && (
@@ -94,10 +93,15 @@ export const HandheldGroupForumThreadListView: FC<HandheldGroupForumThreadListVi
                                                 {thread.isLocked && (
                                                     <ForumIcon label={localizeWithFallback('octane.handheld.forum.locked', 'Locked')} name="lock" />
                                                 )}
-                                                <span className="octane-handheld-forum__row-subject">{header}</span>
+                                                <BaseButton
+                                                    className="octane-handheld-forum__row-subject octane-handheld-forum__row-open"
+                                                    onClick={() => onOpenThread(thread)}
+                                                >
+                                                    {header}
+                                                </BaseButton>
                                             </span>
                                             {notice && header !== notice && <span className="octane-handheld-forum__row-notice">{notice}</span>}
-                                            <span className="octane-handheld-forum__row-details">{details}</span>
+                                            <HandheldForumDetails html={details} />
                                             <span className="octane-handheld-forum__row-meta">
                                                 <span className="octane-handheld-forum__count">
                                                     {LocalizeText(
@@ -116,7 +120,7 @@ export const HandheldGroupForumThreadListView: FC<HandheldGroupForumThreadListVi
                                             </span>
                                         </span>
                                         {!hasActions && <ForumIcon name="forward" />}
-                                    </BaseButton>
+                                    </div>
                                     {hasActions && (
                                         <BaseButton
                                             aria-expanded={isOpen}

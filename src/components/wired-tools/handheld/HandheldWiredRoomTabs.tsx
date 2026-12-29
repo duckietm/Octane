@@ -107,15 +107,17 @@ export const HandheldWiredSettingsTab: FC<HandheldWiredSettingsTabProps> = (prop
             <div className="octane-handheld-wired__heading">{localizeWithFallback('wiredmenu.settings.preferences', 'Account preferences:')}</div>
             <HandheldWiredCard title={localizeWithFallback('wiredmenu.settings.preferences.general', 'General:')}>
                 <CheckRows rows={preferenceRows} />
-                <HandheldWiredField label={localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}>
-                    <Select value={wiredStyle} onChange={(event) => onWiredStyleChange(event.target.value)}>
-                        {wiredStyleOptions.map((option) => (
-                            <option key={option.value || 'default'} value={option.value}>
-                                {option.label}
-                            </option>
-                        ))}
-                    </Select>
-                </HandheldWiredField>
+                {!!wiredStyleOptions.length && (
+                    <HandheldWiredField label={localizeWithFallback('wiredmenu.settings.preferences.wired_style', 'Wired UI style:')}>
+                        <Select value={wiredStyle} onChange={(event) => onWiredStyleChange(event.target.value)}>
+                            {wiredStyleOptions.map((option) => (
+                                <option key={option.value || 'default'} value={option.value}>
+                                    {option.label}
+                                </option>
+                            ))}
+                        </Select>
+                    </HandheldWiredField>
+                )}
             </HandheldWiredCard>
             {!!onOpenSelfDonation && (
                 <HandheldWiredCard title={localizeWithFallback('selfdonation.section', 'Sandbox tools:')}>

@@ -4,21 +4,24 @@ import {
     convertSettingToNumber,
     GetOccupiedTilesMessageComposer,
     GetRoomEntryTileMessageComposer,
+    NotificationDialogMessageEvent,
     RoomEntryTileMessageEvent,
     RoomOccupiedTilesMessageEvent,
     UpdateFloorPropertiesMessageComposer
 } from '@octane/renderer';
-import { type FC, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import { type FC, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { LocalizeText, localizeWithFallback, SendMessageComposer } from '../../api';
 import { Base, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
 import { BaseButton } from '../../common/BaseButton';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
 import { Hint } from '../../common/Tooltip';
-import { useMessageEvent } from '../../hooks';
+import { useMessageEvent, useNotificationActions } from '../../hooks';
+import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { isTextEntryTarget } from '../../hooks/rooms/useRoomKeyboardMovement';
 import { useFloorplanLiveSync } from '../../hooks/rooms/widgets/useFloorplanLiveSync';
 import { useFloorplanReducer } from './hooks/useFloorplanReducer';
-import { MAX_WALL_HEIGHT, MIN_WALL_HEIGHT } from './state/constants';
+import type { StrokeEvents } from './hooks/useTool';
+import { MAX_NUM_TILE_PER_AXIS } from './state/constants';
 import { serializeTilemap } from './state/encoding';
 import { localizeOr } from './state/localize';
 import { areaCount } from './state/selectors';
@@ -29,7 +32,8 @@ import { FloorplanHeightPicker } from './views/FloorplanHeightPicker';
 import { FloorplanImportExport } from './views/FloorplanImportExport';
 import { FloorplanOptionsPanel } from './views/FloorplanOptionsPanel';
 import { FloorplanToolbar } from './views/FloorplanToolbar';
-import { FloorplanWallHeightSlider } from './views/FloorplanWallHeightSlider';
+import { FloorplanWallHeightControl } from './views/FloorplanWallHeightControl';
+import { HandheldFloorplanEditorView } from './views/HandheldFloorplanEditorView';
 
 /** The room's floor plan as the server last sent it (`FloorHeightMapEvent`). */
 export type FloorplanRoomHeightMap = {
@@ -66,7 +70,10 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
     const [importExportVisible, setImportExportVisible] = useState(false);
     const [liveSync, setLiveSync] = useState(true);
     const [panMode, setPanMode] = useState(false);
-    const { state, dispatch, loadFromServer, undo, redo, canUndo, canRedo } = useFloorplanReducer();
+    const isHandheld = useIsHandheld();
+    const { simpleAlert } = useNotificationActions();
+    const { state, dispatch, loadFromServer, beginStroke, endStroke, undo, redo, canUndo, canRedo } = useFloorplanReducer();
+    const limitShownRef = useRef(false);
     const originalRef = useRef<{
         tilemap: string;
         entryPoint: [number, number];
@@ -76,14 +83,44 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
         wallHeight: number;
     } | null>(null);
 
-    const area = useMemo(() => areaCount(state.tiles), [state.tiles]);
+    const area = useMemo(() => String(areaCount(state.tiles)), [state.tiles]);
+    const areaText = localizeWithFallback('octane.floorplan_editor.area_tiles', 'Area: %total% tiles', ['total'], [area]);
 
-    const { setBaseline, mergeBaseline, revert: revertLivePreview } = useFloorplanLiveSync({ enabled: liveSync, state });
+    const { setBaseline, mergeBaseline, revert: revertLivePreview, setSaving } = useFloorplanLiveSync({ enabled: liveSync, state });
 
-    useEffect(() => {
+    const requestRoomTiles = () => {
         SendMessageComposer(new GetRoomEntryTileMessageComposer());
         SendMessageComposer(new GetOccupiedTilesMessageComposer());
-    }, []);
+    };
+
+    const requestRoomTilesOnOpen = useEffectEvent(requestRoomTiles);
+
+    useEffect(() => requestRoomTilesOnOpen(), []);
+
+    /** Once for each plan the room sends, as in AIR. */
+    const showSizeLimit = useCallback(() => {
+        if (limitShownRef.current) return;
+
+        limitShownRef.current = true;
+        simpleAlert(
+            localizeWithFallback(
+                'octane.floorplan_editor.size_limit',
+                'You have reached the largest floor plan: %side% by %side% tiles.',
+                ['side'],
+                [String(MAX_NUM_TILE_PER_AXIS)]
+            ),
+            null,
+            null,
+            null,
+            localizeOr('floor.plan.editor.alert', LocalizeText('floor.plan.editor.title'))
+        );
+    }, [simpleAlert]);
+
+    const stroke = useMemo<StrokeEvents>(() => ({ onBegin: beginStroke, onEnd: endStroke, onLimit: showSizeLimit }), [beginStroke, endStroke, showSizeLimit]);
+
+    useMessageEvent<NotificationDialogMessageEvent>(NotificationDialogMessageEvent, (event) => {
+        if (event.getParser().type === 'floorplan_editor.error') setSaving(false);
+    });
 
     useMessageEvent<RoomOccupiedTilesMessageEvent>(RoomOccupiedTilesMessageEvent, (event) => {
         dispatch({ type: 'SET_OCCUPIED_TILES', map: event.getParser().blockedTilesMap });
@@ -136,6 +173,7 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
             wallHeight
         };
         originalRef.current = settings;
+        limitShownRef.current = false;
         loadFromServer(settings);
         setBaseline({
             tilemap: settings.tilemap,
@@ -170,22 +208,18 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
         return () => window.removeEventListener('keydown', handler);
     }, [undo, redo]);
 
-    const onWallHeightChange = (value: number) => {
-        if (Number.isNaN(Number(value)) || value <= 0) value = MIN_WALL_HEIGHT;
-        if (value > MAX_WALL_HEIGHT) value = MAX_WALL_HEIGHT;
-        dispatch({ type: 'SET_WALL_HEIGHT', value, source: 'local' });
-    };
-
-    const saveFloorChanges = () => {
+    /** Sends the plan (or the one typed as text) with the door, the walls and the switches as they stand. */
+    const saveFloorChanges = (tilemap: string) => {
+        setSaving(true);
         SendMessageComposer(
             new UpdateFloorPropertiesMessageComposer(
-                serializeTilemap(state.tiles),
+                tilemap,
                 state.door.x,
                 state.door.y,
                 state.door.dir,
                 convertNumbersForSaving(state.thickness.wall),
                 convertNumbersForSaving(state.thickness.floor),
-                state.wallHeight - 1,
+                Math.max(-1, state.wallHeight - 1),
                 state.pickUpBlocking
             )
         );
@@ -196,12 +230,37 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
         if (!o) return;
         loadFromServer(o);
         if (liveSync) revertLivePreview();
+        requestRoomTiles();
     };
 
     const closeEditor = () => {
         setImportExportVisible(false);
         onHide();
     };
+
+    const receivedTilemap = () => originalRef.current?.tilemap ?? serializeTilemap(state.tiles);
+
+    if (isHandheld)
+        return (
+            <HandheldFloorplanEditorView
+                areaText={areaText}
+                canRedo={canRedo}
+                canUndo={canUndo}
+                dispatch={dispatch}
+                liveSync={liveSync}
+                panMode={panMode}
+                receivedTilemap={receivedTilemap}
+                setLiveSync={setLiveSync}
+                setPanMode={setPanMode}
+                state={state}
+                stroke={stroke}
+                onClose={closeEditor}
+                onRedo={redo}
+                onRevert={revertChanges}
+                onSave={saveFloorChanges}
+                onUndo={undo}
+            />
+        );
 
     return (
         <NativeTextTree>
@@ -210,8 +269,6 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
                 // heightmap) on the left, the preview panel (enter direction, room options, wall height, preview) on the
                 // right and the reload / import-export / cancel / save buttons at the bottom.
                 <OctaneCardView
-                    handheldSheet
-                    handheldPeek={{ label: LocalizeText('floor.plan.editor.title') }}
                     uniqueKey="floorpan-editor"
                     className="w-165.5 h-150 min-w-165.5 min-h-150 max-w-[calc(100vw-16px)] max-h-[calc(100vh-16px)]"
                     classNames={['octane-floorplan-window']}
@@ -316,22 +373,12 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
                                             </div>
                                         </Hint>
                                         <span className="fp-panel-info" data-testid="floorplan-area">
-                                            {localizeOr(
-                                                'floor.plan.editor.area',
-                                                localizeWithFallback(
-                                                    'octane.floorplan_editor.area_total_walkable_tiles',
-                                                    'Area: %total% (%walkable% tiles)',
-                                                    ['total', 'walkable'],
-                                                    [String(area.total), String(area.walkable)]
-                                                ),
-                                                ['total', 'walkable'],
-                                                [String(area.total), String(area.walkable)]
-                                            )}
+                                            {areaText}
                                         </span>
                                     </div>
                                     <FloorplanHeightPicker selectedH={state.brush.h} onSelect={(h) => dispatch({ type: 'BRUSH_SET', h })} />
                                     <div className="fp-panel-body">
-                                        <FloorplanCanvasSVG state={state} dispatch={dispatch} panMode={panMode} />
+                                        <FloorplanCanvasSVG state={state} dispatch={dispatch} panMode={panMode} stroke={stroke} />
                                     </div>
                                 </div>
                                 <div className="fp-panel is-preview" data-testid="floorplan-preview-panel">
@@ -339,23 +386,7 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
                                         <FloorplanOptionsPanel state={state} dispatch={dispatch} />
                                     </div>
                                     <div className="fp-panel-head">
-                                        <span className="fp-panel-title">{LocalizeText('floor.editor.wall.height')}</span>
-                                        <Hint content={localizeWithFallback('octane.floorplan_editor.wall_height', 'Wall height')}>
-                                            <div
-                                                aria-label={localizeWithFallback(
-                                                    'octane.floorplan_editor.wall_height_wall_height',
-                                                    'Wall height %wall_height%',
-                                                    ['wall_height'],
-                                                    [String(state.wallHeight)]
-                                                )}
-                                                className="fp-badge"
-                                                data-testid="wall-height-badge"
-                                                role="img"
-                                            >
-                                                {state.wallHeight}
-                                            </div>
-                                        </Hint>
-                                        <FloorplanWallHeightSlider value={state.wallHeight} onChange={onWallHeightChange} />
+                                        <FloorplanWallHeightControl dispatch={dispatch} state={state} />
                                     </div>
                                     <div className="fp-panel-body">
                                         <FloorplanAirPreview state={state} />
@@ -386,7 +417,7 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
                                         pointer
                                         className="fp-btn is-blue"
                                         data-testid="floorplan-save"
-                                        onClick={saveFloorChanges}
+                                        onClick={() => saveFloorChanges(serializeTilemap(state.tiles))}
                                     >
                                         {LocalizeText('floor.plan.editor.save')}
                                     </Base>
@@ -401,21 +432,8 @@ export const FloorplanEditorPanel: FC<Props> = ({ heightMap = null, visualizatio
                     state={state}
                     dispatch={dispatch}
                     onClose={() => setImportExportVisible(false)}
-                    onSaveFromText={(raw) => {
-                        SendMessageComposer(
-                            new UpdateFloorPropertiesMessageComposer(
-                                raw,
-                                state.door.x,
-                                state.door.y,
-                                state.door.dir,
-                                convertNumbersForSaving(state.thickness.wall),
-                                convertNumbersForSaving(state.thickness.floor),
-                                state.wallHeight - 1,
-                                state.pickUpBlocking
-                            )
-                        );
-                    }}
-                    onRevertText={() => originalRef.current?.tilemap ?? serializeTilemap(state.tiles)}
+                    onSaveFromText={saveFloorChanges}
+                    onRevertText={receivedTilemap}
                 />
             )}
         </NativeTextTree>

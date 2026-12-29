@@ -1,57 +1,35 @@
-import type { KeyboardEvent, ReactNode } from 'react';
+import { type ReactNode, useId, useState } from 'react';
 import { localizeWithFallback } from '../../api';
 import { HANDHELD_MIN_FRAME_SCALE } from '../../api/handheld/handheldWindowFit';
 import { Button, DraggableWindowPosition, OctaneCardContentView, OctaneCardHeaderView, OctaneCardView } from '../../common';
-import { NumberInput } from '../../common/NumberInput';
 import { NativeTextTree } from '../../common/native-text/NativeTextTree';
-import { Select } from '../../common/Select';
 import { useIsHandheld } from '../../hooks/handheld/useHandheldLayout';
 import { HandheldWiredHolderPanel } from './handheld/HandheldWiredHolderPanel';
-
-export interface WiredHolderPanelEntry {
-    id: string;
-    name: string;
-    availability: string;
-    hasValue: boolean;
-    value: number | null;
-    isReadOnly?: boolean;
-}
-
-export interface WiredHolderPanelGiveOption {
-    id: string;
-    name: string;
-    hasValue: boolean;
-}
+import { WiredGiveVariableForm } from './WiredGiveVariableForm';
+import type { WiredGiveVariable, WiredObjectVariableRow } from './WiredInspectionRows.helpers';
+import { WiredMenuLoading } from './WiredMenuLoading';
+import { WiredVariableTable } from './WiredVariableTable';
 
 export interface WiredVariableHolderPanelViewProps {
     title: string;
     warningText: string;
     onRefresh: () => void;
     onClose: () => void;
+    /** Opens the window's help page. */
+    onHelp?: () => void;
     preview: ReactNode;
     infoLines: string[];
     variablesTitle: string;
-    entries: WiredHolderPanelEntry[];
-    selectedId: string | null;
+    /** The holder: another one's values never flash as a change. */
+    objectKey: string;
+    rows: WiredObjectVariableRow[];
+    selectedId: string;
     onSelect: (id: string) => void;
-    canEdit: boolean;
-    editingId: string | null;
-    editingValue: string;
-    onBeginEdit: (entry: WiredHolderPanelEntry) => void;
-    onEditingValueChange: (value: string) => void;
-    onEditBlur: () => void;
-    onEditKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
-    /** Phone layout: saves the value being edited (the desktop field saves on Enter). */
-    onCommitEdit?: () => void;
-    isGiveOpen: boolean;
-    onToggleGive: () => void;
-    giveOptions: WiredHolderPanelGiveOption[];
-    giveSelectedId: string;
-    onGiveSelect: (id: string) => void;
-    giveValue: string;
-    onGiveValueChange: (value: string) => void;
+    onChangeValue: (row: WiredObjectVariableRow, text: string) => void;
+    isLoading?: boolean;
+    giveVariables: WiredGiveVariable[];
     canGive: boolean;
-    onGive: () => void;
+    onGive: (variable: WiredGiveVariable, value: number) => void;
     canRemove: boolean;
     onRemove: () => void;
     status?: ReactNode;
@@ -67,6 +45,8 @@ export interface WiredVariableHolderPanelViewProps {
  */
 export const WiredVariableHolderPanelView = (props: WiredVariableHolderPanelViewProps) => {
     const isHandheld = useIsHandheld();
+    const [givingTo, setGivingTo] = useState('');
+    const infoId = useId();
 
     // A phone shows the holder as a page of the sheet, with the same data and writes.
     if (isHandheld) return <HandheldWiredHolderPanel {...props} />;
@@ -76,26 +56,17 @@ export const WiredVariableHolderPanelView = (props: WiredVariableHolderPanelView
         warningText,
         onRefresh,
         onClose,
+        onHelp,
         preview,
         infoLines,
         variablesTitle,
-        entries,
+        objectKey,
+        rows,
         selectedId,
         onSelect,
-        canEdit,
-        editingId,
-        editingValue,
-        onBeginEdit,
-        onEditingValueChange,
-        onEditBlur,
-        onEditKeyDown,
-        isGiveOpen,
-        onToggleGive,
-        giveOptions,
-        giveSelectedId,
-        onGiveSelect,
-        giveValue,
-        onGiveValueChange,
+        onChangeValue,
+        isLoading = false,
+        giveVariables,
         canGive,
         onGive,
         canRemove,
@@ -106,138 +77,63 @@ export const WiredVariableHolderPanelView = (props: WiredVariableHolderPanelView
         offsetLeft = 890,
         offsetTop = 110
     } = props;
-    const selectedGiveOption = giveOptions.find((option) => option.id === giveSelectedId) ?? null;
+    const isGiveOpen = canGive && givingTo === objectKey;
 
-    // AIR variables_management_detail (339 wide): the info box with Refresh beside it, the holder's picture (94 x 94)
-    // next to its text box, the variables in the AIR table, and two 145 px buttons under it. A value is edited after
-    // a double click on it; Give variable opens the create bubble over the table.
     return (
         <NativeTextTree>
             <OctaneCardView
                 handheldScale={HANDHELD_MIN_FRAME_SCALE}
-                className="octane-wired-menu octane-wired-holder"
+                className="octane-wired-menu octane-wired-holder is-resizable"
                 theme="primary-slim"
                 uniqueKey={uniqueKey}
                 windowPosition={DraggableWindowPosition.TOP_LEFT}
                 offsetLeft={offsetLeft}
                 offsetTop={offsetTop}
             >
-                <OctaneCardHeaderView headerText={title} onCloseClick={onClose} />
+                <OctaneCardHeaderView headerText={title} isInfoToHabboPages={!!onHelp} onClickInfoHabboPages={onHelp} onCloseClick={onClose} />
                 <OctaneCardContentView className="octane-wired-holder__content" overflow="hidden">
                     <div className="octane-wired-holder__top">
-                        <div className="octane-wired-logs__info octane-wired-holder__info">{warningText}</div>
+                        <div className="octane-wired-logs__info octane-wired-holder__info">
+                            <p className="m-0 w-full">{warningText}</p>
+                        </div>
                         <Button variant="secondary" onClick={onRefresh}>
                             {localizeWithFallback('wiredmenu.list_view.refresh', 'Refresh')}
                         </Button>
                     </div>
                     <div className="octane-wired-holder__section">
-                        <b>{localizeWithFallback('wiredmenu.variable_management_detail.holder_info', 'Holder info:')}</b>
+                        <label className="font-bold" htmlFor={infoId}>
+                            {localizeWithFallback('wiredmenu.variable_management_detail.holder_info', 'Holder info:')}
+                        </label>
                         <div className="octane-wired-holder__holder">
                             <div className="octane-wired-holder__preview">{preview}</div>
-                            <div className="octane-wired-holder__lines">
-                                {infoLines.map((line, index) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: the lines of the holder's description, in reading order.
-                                    <div key={`${line}-${index}`}>{line}</div>
-                                ))}
-                            </div>
+                            <textarea readOnly className="octane-wired-holder__lines" id={infoId} spellCheck={false} value={infoLines.join('\n')} wrap="off" />
                         </div>
                     </div>
                     {status}
                     <div className="octane-wired-holder__section is-variables">
                         <b>{variablesTitle}</b>
-                        <div className="octane-wired-table__border octane-wired-holder__table">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>{localizeWithFallback('octane.wired_tools.variable', 'Variable')}</th>
-                                        <th className="octane-wired-holder__value-column">{localizeWithFallback('octane.wired_tools.value', 'Value')}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {!entries.length && (
-                                        <tr className="is-empty">
-                                            <td colSpan={2}>
-                                                {localizeWithFallback('octane.wired_tools.no_variables_currently_assigned', 'No variables currently assigned')}
-                                            </td>
-                                        </tr>
-                                    )}
-                                    {entries.map((entry) => {
-                                        const isSelected = selectedId === entry.id;
-                                        const isEditing = editingId === entry.id;
-                                        const isEditable = canEdit && !entry.isReadOnly;
-
-                                        return (
-                                            <tr
-                                                key={entry.id}
-                                                aria-selected={isSelected}
-                                                className={isSelected ? 'is-selected' : ''}
-                                                onClick={() => onSelect(entry.id)}
-                                            >
-                                                <td title={entry.availability ? `${entry.name} (${entry.availability})` : entry.name}>{entry.name}</td>
-                                                <td
-                                                    className="octane-wired-holder__value-column"
-                                                    onDoubleClick={() => {
-                                                        // AIR TableCellView: an editable cell turns into its field on a double click.
-                                                        if (entry.hasValue && isEditable && !isEditing) onBeginEdit(entry);
-                                                    }}
-                                                >
-                                                    {!entry.hasValue && '/'}
-                                                    {!!entry.hasValue && !isEditing && (entry.value ?? 0)}
-                                                    {!!entry.hasValue && isEditing && (
-                                                        <NumberInput
-                                                            autoFocus
-                                                            className="octane-wired-holder__value-input"
-                                                            steppers={false}
-                                                            value={editingValue}
-                                                            onBlur={onEditBlur}
-                                                            onChange={(event) => onEditingValueChange(event.target.value)}
-                                                            onClick={(event) => event.stopPropagation()}
-                                                            onKeyDownCapture={onEditKeyDown}
-                                                        />
-                                                    )}
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
+                        <WiredVariableTable
+                            className="octane-wired-holder__table"
+                            objectKey={objectKey}
+                            rows={rows}
+                            selectedId={selectedId}
+                            onChangeValue={onChangeValue}
+                            onSelect={onSelect}
+                        />
                     </div>
                     {extraActions}
                     <div className="octane-wired-holder__buttons">
                         {isGiveOpen && (
-                            <div className="octane-wired-holder__bubble">
-                                <b>{localizeWithFallback('wiredmenu.inspection.select_variable', 'Variable:')}</b>
-                                <Select value={selectedGiveOption?.id ?? ''} onChange={(event) => onGiveSelect(event.target.value)}>
-                                    {!giveOptions.length && (
-                                        <option value="">{localizeWithFallback('octane.wired_tools.no_variables_available', 'No variables available')}</option>
-                                    )}
-                                    {giveOptions.map((option) => (
-                                        <option key={option.id} value={option.id}>
-                                            {option.name}
-                                        </option>
-                                    ))}
-                                </Select>
-                                <b>{localizeWithFallback('wiredmenu.inspection.select_value', 'Value:')}</b>
-                                <NumberInput
-                                    className="octane-wired-holder__give-value"
-                                    disabled={!selectedGiveOption?.hasValue}
-                                    steppers={false}
-                                    value={giveValue}
-                                    onChange={(event) => onGiveValueChange(event.target.value)}
-                                />
-                                <Button disabled={!canGive || !selectedGiveOption} variant="secondary" onClick={onGive}>
-                                    {localizeWithFallback('wiredmenu.inspection.create', 'Create')}
-                                </Button>
-                            </div>
+                            <WiredGiveVariableForm className="is-bubble" variables={giveVariables} onClose={() => setGivingTo('')} onGive={onGive} />
                         )}
                         <Button disabled={!canRemove} variant="secondary" onClick={onRemove}>
                             {localizeWithFallback('wiredmenu.inspection.delete', 'Remove variable')}
                         </Button>
-                        <Button disabled={!canGive} variant="secondary" onClick={onToggleGive}>
+                        <Button data-wired-give-toggle disabled={!canGive} variant="secondary" onClick={() => setGivingTo(isGiveOpen ? '' : objectKey)}>
                             {localizeWithFallback('wiredmenu.inspection.add', 'Give variable')}
                         </Button>
                     </div>
+                    {isLoading && <WiredMenuLoading />}
                 </OctaneCardContentView>
             </OctaneCardView>
         </NativeTextTree>

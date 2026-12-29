@@ -316,6 +316,7 @@
 }
 
 :root[data-handheld] .octane-handheld-forum__row-main {
+    position: relative;
     display: flex;
     flex: 1 1 0;
     box-sizing: border-box;
@@ -357,6 +358,36 @@
     line-height: 20px;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* The subject opens the row: its button reaches over the whole of it, the names in the details lie on top. */
+:root[data-handheld] .octane-handheld-forum__row-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+:root[data-handheld] .octane-handheld-forum__row-open::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+}
+
+:root[data-handheld] .octane-handheld-forum__row-link {
+    position: relative;
+    z-index: 2;
+    margin: -8px 0;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--hh-air-blue-deep);
+    cursor: pointer;
+    font: inherit;
 }
 
 :root[data-handheld] .octane-handheld-forum__row-subject {
@@ -684,6 +715,7 @@
 }
 
 :root[data-handheld] .octane-handheld-forum__message-head {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--hh-space-2);
@@ -719,7 +751,6 @@
 }
 
 :root[data-handheld] .octane-handheld-forum__author {
-    position: relative;
     min-width: var(--hh-touch);
     max-width: 100%;
     padding: 0;
@@ -739,7 +770,8 @@
 :root[data-handheld] .octane-handheld-forum__author::after {
     content: "";
     position: absolute;
-    inset: -7px 0;
+    z-index: 1;
+    inset: 0;
 }
 
 :root[data-handheld] .octane-handheld-forum__message-meta {

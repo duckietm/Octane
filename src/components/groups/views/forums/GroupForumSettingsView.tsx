@@ -1,11 +1,10 @@
 import { type ExtendedForumData, UpdateForumSettingsMessageComposer } from '@octane/renderer';
 import { type FC, useRef, useState } from 'react';
-import { CreateLinkEvent, LocalizeText, SendMessageComposer } from '../../../../api';
-import { LayoutBadgeImageView } from '../../../../common';
+import { CreateLinkEvent, GetGroupInformation, LocalizeText, SendMessageComposer } from '../../../../api';
 import { BaseButton } from '../../../../common/BaseButton';
 import { useIsHandheld } from '../../../../hooks/handheld/useHandheldLayout';
-import { flatText, GroupText } from '../GroupNativeLayout';
-import { FORUM_HEADER, ForumButton, ForumFrame } from './GroupForumLayout';
+import { GroupText } from '../GroupNativeLayout';
+import { ForumButton, ForumDialogHeader, ForumFrame } from './GroupForumLayout';
 import { HandheldGroupForumSettingsView } from './HandheldGroupForumSettingsView';
 
 // Permission levels: 0 everybody, 1 group members, 2 group administrators, 3 the owner.
@@ -109,33 +108,13 @@ export const GroupForumSettingsView: FC<GroupForumSettingsViewProps> = ({ forumD
             onClose={onClose}
             onHelp={() => CreateLinkEvent('habbopages/forums')}
         >
-            <div className="octane-forum__header" style={{ width: 348 }}>
-                <div className="octane-forum__header-icon">
-                    <div className="octane-forum__header-badge">
-                        <LayoutBadgeImageView badgeCode={forumData.icon} isGroup={true} />
-                    </div>
-                </div>
-                <GroupText
-                    background={FORUM_HEADER}
-                    height={30}
-                    overrides={{ size: 24, color: 0xffffff }}
-                    text={forumData.name}
-                    textStyle="u_headline_big"
-                    width={255}
-                    x={90}
-                    y={10}
-                />
-                <GroupText
-                    background={FORUM_HEADER}
-                    height={40}
-                    overrides={flatText(12, { color: 0xffffff })}
-                    text={forumData.description}
-                    width={254}
-                    wrap
-                    x={90}
-                    y={40}
-                />
-            </div>
+            <ForumDialogHeader
+                badge={forumData.icon}
+                description={forumData.description}
+                title={forumData.name}
+                width={348}
+                onClick={() => GetGroupInformation(groupId)}
+            />
             {SECTIONS.map((section, sectionIndex) => (
                 <div key={section.labelKey} className="octane-forum__section" style={{ top: section.y }}>
                     <GroupText text={LocalizeText(section.labelKey)} x={0} y={0} />
