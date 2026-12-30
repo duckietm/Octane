@@ -33,6 +33,7 @@ import {
     GetHotelSettings,
     GetUserProfile,
     getBadgesRank,
+    isCrikeyMotto,
     LocalizeText,
     localizeWithFallback,
     profileAvatarOffsetStyle,
@@ -42,6 +43,7 @@ import {
     SendMessageComposer
 } from '../../../../../api';
 import { getWornBadgeSlotCount } from '../../../../../api/badges/badgeSlots';
+import crocodileSticker from '../../../../../assets/images/infostand/air/sticker_croco.png';
 import homeIcon from '../../../../../assets/images/infostand/home-icon.png';
 import pencilIcon from '../../../../../assets/images/infostand/pencil-icon.png';
 import { Base, Column, Flex, LayoutAvatarImageView, LayoutBadgeImageView, Text, UserIdentityView } from '../../../../../common';
@@ -260,6 +262,7 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
     if (!avatarInfo || isBlocked) return null;
 
     const isOwnUser = avatarInfo.type === AvatarInfoUser.OWN_USER;
+    const isCrocodile = isCrikeyMotto(motto);
     const mottoMaxLength = resolveServerLength(GetHotelSettings(), 'mottoMaxLength', GetConfigurationValue<number>('motto.max.length', 38));
     const showAchievementScore = GetConfigurationValue<boolean>('activity.point.display.enabled', true);
     const hasRelationships = !!relationships?.relationshipStatusMap.length && GetConfigurationValue<boolean>('relationship.status.enabled', true) !== false;
@@ -311,17 +314,20 @@ export const InfoStandWidgetUserView: FC<InfoStandWidgetUserViewProps> = (props)
                             onClick={handleProfileClick}
                         >
                             <Base position="absolute" className={`profile-stand ${infostandStandClass}`} />
-                            <LayoutAvatarImageView
-                                direction={avatarPose.direction}
-                                figure={figureUnderOverlay(avatarInfo.figure, overlayId)}
-                                style={profileAvatarOffsetStyle(avatarPose.offsetX, avatarPose.offsetY)}
-                            />
+                            {!isCrocodile && (
+                                <LayoutAvatarImageView
+                                    direction={avatarPose.direction}
+                                    figure={figureUnderOverlay(avatarInfo.figure, overlayId)}
+                                    style={profileAvatarOffsetStyle(avatarPose.offsetX, avatarPose.offsetY)}
+                                />
+                            )}
                             <Base
                                 position="absolute"
                                 className={`profile-overlay ${infostandOverlayClass}`}
                                 style={profileOverlayOffsetStyle(overlayId, avatarPose.offsetX, avatarPose.offsetY)}
                             />
                         </BaseButton>
+                        {isCrocodile && <img alt="" className="octane-infostand__crocodile" draggable={false} src={crocodileSticker} />}
                         {avatarInfo.type === AvatarInfoUser.OWN_USER && (
                             <Base
                                 component={BaseButton}

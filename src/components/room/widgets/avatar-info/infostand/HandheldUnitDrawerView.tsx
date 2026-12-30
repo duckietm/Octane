@@ -1,6 +1,16 @@
 import type { FC, ReactNode } from 'react';
 import { FaUser } from 'react-icons/fa';
-import { AvatarInfoPet, AvatarInfoRentableBot, AvatarInfoUser, GetUserProfile, type IAvatarInfo, LocalizeText, localizeWithFallback } from '../../../../../api';
+import {
+    AvatarInfoPet,
+    AvatarInfoRentableBot,
+    AvatarInfoUser,
+    GetUserProfile,
+    type IAvatarInfo,
+    isCrikeyMotto,
+    LocalizeText,
+    localizeWithFallback
+} from '../../../../../api';
+import crocodileSticker from '../../../../../assets/images/infostand/air/sticker_croco.png';
 import { LayoutAvatarImageView, LayoutPetImageView } from '../../../../../common';
 import { HandheldDrawerAction, HandheldInfoDrawer } from '../../../../../common/handheld/HandheldInfoDrawer';
 import { NativeTextTree } from '../../../../../common/native-text/NativeTextTree';
@@ -33,7 +43,12 @@ export const HandheldUnitDrawerView: FC<HandheldUnitDrawerViewProps> = ({ avatar
         picture = <LayoutPetImageView direction={2} figure={avatarInfo.petFigure} headOnly={true} posture={avatarInfo.posture} />;
         subtitle = LocalizeText(`pet.breed.${avatarInfo.petType}.${avatarInfo.petBreed}`);
     } else if (!isBlocked && (avatarInfo instanceof AvatarInfoUser || avatarInfo instanceof AvatarInfoRentableBot)) {
-        picture = <LayoutAvatarImageView direction={2} figure={avatarInfo.figure} headOnly={true} />;
+        picture =
+            avatarInfo instanceof AvatarInfoUser && isCrikeyMotto(avatarInfo.motto) ? (
+                <img alt="" draggable={false} src={crocodileSticker} />
+            ) : (
+                <LayoutAvatarImageView direction={2} figure={avatarInfo.figure} headOnly={true} />
+            );
         subtitle = avatarInfo.motto;
     }
 

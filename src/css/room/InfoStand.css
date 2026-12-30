@@ -433,6 +433,19 @@
         z-index: 1;
     }
 
+    /* AIR sticker_croco, 87 x 59 along the bottom of the avatar box, wider than the box. */
+    .octane-infostand__crocodile {
+        position: absolute;
+        bottom: 0;
+        left: -9px;
+        z-index: 1;
+        width: 87px;
+        max-width: none;
+        height: 59px;
+        image-rendering: var(--octane-pixel-art, pixelated);
+        pointer-events: none;
+    }
+
     .octane-infostand__badges {
         position: relative;
         z-index: 1;

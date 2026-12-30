@@ -108,6 +108,7 @@ const profile = (overrides: object = {}) => ({
     registration: '04/10/2026',
     secondsSinceLastVisit: 120,
     achievementPoints: 8,
+    level: 21,
     isOnline: true,
     isMyFriend: false,
     requestSent: false,
@@ -284,7 +285,7 @@ describe('UserProfileView on a phone, own profile', () => {
 
         expect(cells).toHaveLength(3);
         expect(cells[1]).toHaveTextContent('5 (#52)');
-        expect(cells[2]).toHaveTextContent('8');
+        expect(cells[2]).toHaveTextContent('21');
         fireEvent.click(cells[0]);
         expect(mocks.createLinkEvent).toHaveBeenCalledWith('navigator/search/hotel_view/owner:DeployCheck');
         fireEvent.click(cells[1]);
@@ -341,6 +342,15 @@ describe('UserProfileView on a phone, somebody else', () => {
         expect(mocks.showConfirm).toHaveBeenCalledTimes(1);
     });
 
+    it('shows the level without a button: the achievements it would open are your own', async () => {
+        await show({ id: 9, username: 'Frank' });
+
+        const cells = document.querySelectorAll('.octane-handheld-profile__cell');
+
+        expect(cells[2].tagName).toBe('DIV');
+        expect(cells[2]).toHaveTextContent('21');
+    });
+
     it('says a friend is a friend, and covers a blocked user', async () => {
         mocks.blocked = true;
         await show({ id: 9, username: 'Frank', isMyFriend: true });
@@ -362,6 +372,21 @@ describe('UserProfileView on a phone, somebody else', () => {
 });
 
 describe('UserProfileView on the desktop', () => {
+    it('ends the middle bar with the account level, which opens the achievements on your own profile only', async () => {
+        act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
+        const own = await show();
+        const lastCell = () => document.querySelector('.octane-extended-profile__summary-bar').lastElementChild;
+
+        expect(lastCell()).toHaveTextContent('21');
+        fireEvent.click(lastCell());
+        expect(mocks.createLinkEvent).toHaveBeenCalledWith('achievements/toggle');
+        own.unmount();
+
+        await show({ id: 9, username: 'Frank' });
+        expect(lastCell().tagName).toBe('DIV');
+        expect(lastCell()).toHaveTextContent('21');
+    });
+
     it('keeps the AIR window, with the groups under the profile', async () => {
         act(() => useHandheldStore.setState({ layout: DESKTOP_LAYOUT }));
         await show();

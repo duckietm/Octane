@@ -65,6 +65,22 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
     const requestSent = !isMyFriend && (userProfile.requestSent || sentRequests.includes(userProfile.id));
     const { userId: viewerUserId } = useUserDataSnapshot();
     const isOwnProfile = userProfile.id === viewerUserId;
+    /** AIR levelRegion: the account level. On your own profile it also opens your achievements. */
+    const levelLabel = localizeWithFallback('generic.level', 'Level');
+    const handheldLevel = (
+        <>
+            <img src={profileLevelIcon} alt="" />
+            <span className="octane-handheld-profile__cell-label">{levelLabel}</span>
+            <span className="octane-handheld-profile__cell-value">{userProfile.level}</span>
+        </>
+    );
+    const desktopLevel = (
+        <>
+            <img className="octane-extended-profile__summary-icon" src={profileLevelIcon} alt="" />
+            <span className="octane-extended-profile__summary-label">{levelLabel}</span>
+            <span className="octane-extended-profile__summary-value">{userProfile.level}</span>
+        </>
+    );
     // "Hide my profile": the server left the counts, last login and relationships out.
     const profileHidden = isProfileHiddenFromViewer(userProfile, viewerUserId);
     const canSendFriendRequest = !requestSent && !isOwnProfile && !isMyFriend;
@@ -229,11 +245,13 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                                     {badgesRank > 0 ? ` (#${badgesRank})` : ''}
                                 </span>
                             </BaseButton>
-                            <BaseButton className="octane-handheld-profile__cell" onClick={() => CreateLinkEvent('achievements/toggle')}>
-                                <img src={profileLevelIcon} alt="" />
-                                <span className="octane-handheld-profile__cell-label">{LocalizeText('extendedprofile.achievementscore')}</span>
-                                <span className="octane-handheld-profile__cell-value">{userProfile.achievementPoints}</span>
-                            </BaseButton>
+                            {isOwnProfile ? (
+                                <BaseButton className="octane-handheld-profile__cell" onClick={() => CreateLinkEvent('achievements/toggle')}>
+                                    {handheldLevel}
+                                </BaseButton>
+                            ) : (
+                                <div className="octane-handheld-profile__cell is-static">{handheldLevel}</div>
+                            )}
                         </div>
                     </div>
                     <section className="octane-handheld-profile__card is-friends">
@@ -417,15 +435,17 @@ export const UserContainerView: FC<UserContainerViewProps> = (props) => {
                         <span className="octane-extended-profile__summary-value">{totalBadges}</span>
                         {badgesRank > 0 && <span className="octane-extended-profile__summary-rank">(#{badgesRank})</span>}
                     </BaseButton>
-                    <BaseButton
-                        className="octane-extended-profile__summary-button octane-extended-profile__summary-button--center"
-                        type="button"
-                        onClick={() => CreateLinkEvent('achievements/toggle')}
-                    >
-                        <img className="octane-extended-profile__summary-icon" src={profileLevelIcon} alt="" />
-                        <span className="octane-extended-profile__summary-label">{LocalizeText('extendedprofile.achievementscore')}</span>
-                        <span className="octane-extended-profile__summary-value">{userProfile.achievementPoints}</span>
-                    </BaseButton>
+                    {isOwnProfile ? (
+                        <BaseButton
+                            className="octane-extended-profile__summary-button octane-extended-profile__summary-button--center"
+                            type="button"
+                            onClick={() => CreateLinkEvent('achievements/toggle')}
+                        >
+                            {desktopLevel}
+                        </BaseButton>
+                    ) : (
+                        <div className="octane-extended-profile__summary-button is-static">{desktopLevel}</div>
+                    )}
                 </div>
             </div>
         </NativeTextTree>

@@ -377,7 +377,11 @@
     transition: background-color var(--hh-fast) var(--hh-ease);
 }
 
-:root[data-handheld] .octane-handheld-profile__cell:active {
+:root[data-handheld] .octane-handheld-profile__cell.is-static {
+    cursor: default;
+}
+
+:root[data-handheld] .octane-handheld-profile__cell:not(.is-static):active {
     background: var(--hh-air-track-light);
 }
 
