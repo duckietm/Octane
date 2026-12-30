@@ -17,6 +17,7 @@ export * from './ChatStyleTraits';
 export * from './ChooserSearch';
 export * from './ChooserSelectionVisualizer';
 export * from './CommandDefinition';
+export * from './CrikeyMotto';
 export * from './confirmCompostPlant';
 export * from './DimmerFurnitureWidgetPresetItem';
 export * from './FurnitureDimmerUtilities';

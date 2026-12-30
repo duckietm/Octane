@@ -319,6 +319,10 @@
     cursor: pointer;
 }
 
+.octane-extended-profile__summary-button.is-static {
+    cursor: default;
+}
+
 .octane-extended-profile__summary-icon {
     width: auto;
     height: auto;
